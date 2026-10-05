@@ -1,10 +1,11 @@
 ---
 id: TASK-2
 title: Create standalone C++ build and test scaffold
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-05 22:20'
+updated_date: '2026-10-05 22:26'
 labels:
   - decision-needed
 milestone: m-0
