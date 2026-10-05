@@ -5,9 +5,8 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-05 22:29'
-labels:
-  - decision-needed
+updated_date: '2026-10-05 22:30'
+labels: []
 milestone: m-0
 dependencies:
   - TASK-1
@@ -49,19 +48,19 @@ Scope guard: preserve the guide contracts and the m-0 gate. Add focused software
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 C++17 core, namespaced alias, standalone tool targets and CTest build without Python, PyTorch or MPI.
-- [ ] #2 Python bindings are optional and Debug/Release compile commands are inspectable; validation paths do not enable or inherit fast-math.
-- [ ] #3 A clean-build test and README distinguish available commands from proposed commands.
+- [x] #1 C++17 core, namespaced alias, standalone tool targets and CTest build without Python, PyTorch or MPI.
+- [x] #2 Python bindings are optional and Debug/Release compile commands are inspectable; validation paths do not enable or inherit fast-math.
+- [x] #3 A clean-build test and README distinguish available commands from proposed commands.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The repository contains a minimal C++17 core target, `channel_rans::core` alias, two explicitly named standalone tool targets, and focused CTest smoke coverage; no configuration or solver behavior from later tasks is implied.
-- [ ] #2 Fresh Debug and Release builds configure, compile, and pass CTest with `BUILD_TESTING=ON` and `CHANNEL_RANS_BUILD_PYTHON=OFF` on the recorded tested environment, without discovering or linking Python, PyTorch, pybind11, NumPy, or MPI.
-- [ ] #3 Actual compile commands for Debug and Release are inspectable and contain no fast-math option; a focused negative check proves inherited fast-math is rejected rather than silently accepted.
-- [ ] #4 README commands have been executed from a clean checkout/build directory and clearly distinguish currently available standalone commands from proposed later-phase solver and Python commands.
-- [ ] #5 DECISIONS.md D19 records the evidenced standalone compiler/CMake/environment and adopted target interfaces while leaving JSON, packaging/library versions, callback ABI, and benchmark-size decisions unresolved under TASK-3, TASK-4, TASK-5, and TASK-39.
-- [ ] #6 All acceptance criteria are verified with reviewable build/test evidence, repository checks pass, and no scaffold test is described as numerical verification or physical-model validation.
+- [x] #1 The repository contains a minimal C++17 core target, `channel_rans::core` alias, two explicitly named standalone tool targets, and focused CTest smoke coverage; no configuration or solver behavior from later tasks is implied.
+- [x] #2 Fresh Debug and Release builds configure, compile, and pass CTest with `BUILD_TESTING=ON` and `CHANNEL_RANS_BUILD_PYTHON=OFF` on the recorded tested environment, without discovering or linking Python, PyTorch, pybind11, NumPy, or MPI.
+- [x] #3 Actual compile commands for Debug and Release are inspectable and contain no fast-math option; a focused negative check proves inherited fast-math is rejected rather than silently accepted.
+- [x] #4 README commands have been executed from a clean checkout/build directory and clearly distinguish currently available standalone commands from proposed later-phase solver and Python commands.
+- [x] #5 DECISIONS.md D19 records the evidenced standalone compiler/CMake/environment and adopted target interfaces while leaving JSON, packaging/library versions, callback ABI, and benchmark-size decisions unresolved under TASK-3, TASK-4, TASK-5, and TASK-39.
+- [x] #6 All acceptance criteria are verified with reviewable build/test evidence, repository checks pass, and no scaffold test is described as numerical verification or physical-model validation.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -84,4 +83,6 @@ Scope guard: preserve the guide contracts and the m-0 gate. Add focused software
 Implemented the standalone C++17 scaffold after confirming the initial missing-CMake red failure. Added the core/alias, explicitly named non-solving tools, CTest smoke coverage, default-OFF Python boundary, exported compile commands, inherited fast-math rejection with a negative test, and a reproducible clean Debug/Release build script.
 
 Verification on RHEL 8.8 / GCC 8.5.0 / CMake 3.26.5 / GNU Make 4.2.1: `./scripts/check_clean_builds.sh` configured fresh Debug and Release trees, built all targets, and passed 4/4 CTests in each. Compile databases use `-std=c++17`, contain no fast-math flags, and CMake caches contain no Python/PyTorch/pybind11/NumPy/MPI discovery. Direct `CHANNEL_RANS_BUILD_PYTHON=ON` and `CXXFLAGS=-ffast-math` configuration checks failed with the intended diagnostics. `git diff --check` and `bash -n scripts/check_clean_builds.sh` passed. These are software/build checks, not numerical verification or physical-model validation.
+
+Final verification reran the README Debug and Release command sequences from freshly removed `build/debug` and `build/release` directories: 4/4 CTests passed in each. The final clean-build script additionally checked strict `-std=c++17`, absence of fast-math and optional-dependency cache/link entries, then passed. Both non-solving executable outputs were exercised directly.
 <!-- SECTION:NOTES:END -->
