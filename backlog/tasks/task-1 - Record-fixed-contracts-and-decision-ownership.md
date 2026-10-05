@@ -1,10 +1,11 @@
 ---
 id: TASK-1
 title: Record fixed contracts and decision ownership
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-05 22:02'
+updated_date: '2026-10-05 22:07'
 labels:
   - decision-needed
 milestone: m-0
