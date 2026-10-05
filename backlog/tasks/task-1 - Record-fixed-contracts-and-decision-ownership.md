@@ -4,6 +4,7 @@ title: Record fixed contracts and decision ownership
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:55'
+updated_date: '2026-10-05 22:02'
 labels:
   - decision-needed
 milestone: m-0
@@ -31,3 +32,23 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 - [ ] #2 Fixed positive G and derived units, physical-C actions, terminal-only learning, parameter exploration, sequential initial collection and pause-on-failure remain explicit invariants.
 - [ ] #3 Guide ambiguities are documented: Section 6.8 governs initial failure handling (no penalty replay); proposed layout names are not external dependencies.
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 A decision-register document is committed in version control and linked from TASK-1, with one complete, consistently structured entry for each of D1–D20.
+- [ ] #2 Each entry identifies the fixed contract, current proposal, unresolved details, evidence required, owning backlog task(s), and the milestone or gate it blocks; unresolved values are not presented as agreed defaults.
+- [ ] #3 The register has been checked against implementation_guide.md Sections 1–2, 6.8, and 7, and explicitly preserves the fixed invariants and failure-handling precedence named in the acceptance criteria.
+- [ ] #4 Documentation references are valid, proposed layout names are clearly non-binding, and every open decision has an identifiable downstream owner or is explicitly flagged as an ownership gap.
+- [ ] #5 All acceptance criteria are verified with reviewable documentation evidence; no test result is represented as physical-model validation.
+<!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Re-read the governing guide sections and inventory D1–D20, separating immutable contracts from proposals and genuinely unresolved values.
+2. Inspect the backlog dependency graph and relevant downstream tasks to map each decision to an owning task and blocking milestone/gate; flag rather than guess any ownership gaps.
+3. Add a versioned decision-register document with a consistent schema: ID/topic, fixed contract, proposal, unresolved detail, evidence needed, owner task(s), and blocking milestone/gate.
+4. Populate all 20 entries, preserving positive-G/derived-unit, physical-C, terminal-learning, parameter-exploration, sequential-collection, and pause-on-failure invariants; make Section 6.8 precedence explicit.
+5. Cross-link the register from TASK-1 and, if appropriate after review, from the implementation guide without turning proposed paths or names into dependencies.
+6. Review the completed register against TASK-1 acceptance criteria and the guide, then record objective verification evidence before finalizing the task.
+<!-- SECTION:PLAN:END -->
