@@ -5,13 +5,18 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-05 22:07'
+updated_date: '2026-10-05 22:11'
 labels:
   - decision-needed
 milestone: m-0
 dependencies: []
 references:
   - implementation_guide.md
+  - DECISIONS.md
+documentation:
+  - DECISIONS.md
+modified_files:
+  - DECISIONS.md
 ordinal: 1000
 ---
 
@@ -53,3 +58,11 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 5. Cross-link the register from TASK-1 and, if appropriate after review, from the implementation guide without turning proposed paths or names into dependencies.
 6. Review the completed register against TASK-1 acceptance criteria and the guide, then record objective verification evidence before finalizing the task.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Created DECISIONS.md register version 1 with one consistently structured entry for D1–D20. Each entry separates fixed contract, current proposal, unresolved detail, required evidence, owner task(s), and blocking milestone/gate. Explicitly recorded D20 and later optional work as ownership gaps rather than guessing owners.
+
+Review checks: parsed exactly D1–D20 in sequence; verified all six fields in every entry; verified the implementation_guide.md link exists; git diff --check passes. The register explicitly preserves positive-G derived units, physical-C actions, terminal-only learning, per-evaluation parameter exploration, sequential collection, and Section 6.8 pause/exclusion precedence. Documentation checks are not represented as physical-model validation.
+<!-- SECTION:NOTES:END -->
