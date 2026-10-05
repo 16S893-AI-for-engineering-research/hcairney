@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-05 22:59'
+updated_date: '2026-10-05 23:08'
 labels:
   - decision-needed
 milestone: m-0
@@ -68,6 +68,14 @@ Scope guard: preserve the guide contracts and this milestone gate. Do not implem
 9. Update DECISIONS.md D1 and D19 with the adopted unit/configuration representation, exact schema and tested JSON dependency evidence, while preserving downstream ownership of verification-case selection, Python packaging, and artifact production.
 10. Run focused tests plus fresh Debug and Release builds/CTest, inspect dependency and fast-math boundaries, run `git diff --check`, and review every acceptance and Definition of Done item. Record software/contract evidence without claiming numerical verification or physical-model validation.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented strict schema-v1 typed C++ configuration, path-specific recursive validation, fixed-scale derivation/Re_tau consistency checks, deterministic metadata serialization, and the four-flag dry-run CLI. Added the system nlohmann_json CMake target, schema documentation, a clearly labeled Phase-0 fixture, decision/README updates, C++ contract tests, and command-level no-artifact tests.
+
+Verification so far: test-first configure initially failed on missing Config.cpp as expected; focused Debug tests pass. Fresh Debug and Release builds via `./scripts/check_clean_builds.sh build/task-3-clean` each passed all 5 CTest tests, including inherited-fast-math rejection. The Python-enabled configure still fails at the TASK-4 boundary, and `git diff --check` passes.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
