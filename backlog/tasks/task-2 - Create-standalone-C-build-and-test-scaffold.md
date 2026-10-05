@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-05 22:26'
+updated_date: '2026-10-05 22:29'
 labels:
   - decision-needed
 milestone: m-0
@@ -14,6 +14,19 @@ dependencies:
 references:
   - implementation_guide.md
   - DECISIONS.md
+modified_files:
+  - CMakeLists.txt
+  - README.md
+  - DECISIONS.md
+  - .gitignore
+  - cmake/RejectFastMath.cmake
+  - include/channel_rans/Scaffold.h
+  - src/Scaffold.cpp
+  - tools/run_solver.cpp
+  - tools/generate_reference.cpp
+  - tests/cpp/core_smoke.cpp
+  - tests/cmake/reject_fast_math.cmake
+  - scripts/check_clean_builds.sh
 ordinal: 2000
 ---
 
@@ -64,3 +77,11 @@ Scope guard: preserve the guide contracts and the m-0 gate. Add focused software
 8. Run the clean-build and hostile-flag checks from clean directories, record exact tool versions and results, and update DECISIONS.md D19 in the same change with only the standalone decisions evidenced by TASK-2; retain the other unresolved D19 items and their owners.
 9. Review the diff against all acceptance criteria and Definition of Done items, run formatting/static repository checks such as `git diff --check`, and record objective build/test evidence without making a physical-model validation claim.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented the standalone C++17 scaffold after confirming the initial missing-CMake red failure. Added the core/alias, explicitly named non-solving tools, CTest smoke coverage, default-OFF Python boundary, exported compile commands, inherited fast-math rejection with a negative test, and a reproducible clean Debug/Release build script.
+
+Verification on RHEL 8.8 / GCC 8.5.0 / CMake 3.26.5 / GNU Make 4.2.1: `./scripts/check_clean_builds.sh` configured fresh Debug and Release trees, built all targets, and passed 4/4 CTests in each. Compile databases use `-std=c++17`, contain no fast-math flags, and CMake caches contain no Python/PyTorch/pybind11/NumPy/MPI discovery. Direct `CHANNEL_RANS_BUILD_PYTHON=ON` and `CXXFLAGS=-ffast-math` configuration checks failed with the intended diagnostics. `git diff --check` and `bash -n scripts/check_clean_builds.sh` passed. These are software/build checks, not numerical verification or physical-model validation.
+<!-- SECTION:NOTES:END -->
