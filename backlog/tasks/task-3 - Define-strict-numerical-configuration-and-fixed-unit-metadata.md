@@ -1,7 +1,7 @@
 ---
 id: TASK-3
 title: Define strict numerical configuration and fixed-unit metadata
-status: In Progress
+status: Done
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
@@ -13,6 +13,17 @@ dependencies:
   - TASK-2
 references:
   - implementation_guide.md
+modified_files:
+  - CMakeLists.txt
+  - DECISIONS.md
+  - README.md
+  - configs/phase0_software_example.json
+  - docs/configuration-schema-v1.md
+  - include/channel_rans/Config.h
+  - src/Config.cpp
+  - tools/run_solver.cpp
+  - tests/cmake/run_solver_cli.cmake
+  - tests/cpp/configuration_test.cpp
 ordinal: 3000
 ---
 
@@ -37,21 +48,21 @@ Scope guard: preserve the guide contracts and this milestone gate. Do not implem
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Versioned configuration round-trips physics, grid, closure, initial state, numerics, termination and output groups; unknown keys, invalid enums and nonfinite values fail.
-- [ ] #2 Derived u_tau, Re_tau and wall units agree with h, nu, G; inconsistent independent Reynolds specifications are rejected.
-- [ ] #3 Runner help and dry-run resolve overrides without advancing or creating output; metadata records schema and conventions.
+- [x] #1 Versioned configuration round-trips physics, grid, closure, initial state, numerics, termination and output groups; unknown keys, invalid enums and nonfinite values fail.
+- [x] #2 Derived u_tau, Re_tau and wall units agree with h, nu, G; inconsistent independent Reynolds specifications are rejected.
+- [x] #3 Runner help and dry-run resolve overrides without advancing or creating output; metadata records schema and conventions.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 A documented schema v1 and typed C++ representation cover `schema_version`, `physics`, `grid`, `closure`, `initial_condition`, `forcing`, `numerics`, `termination`, and `output`; each field has explicit type, units/convention, required/default status, supported values, and validation rules, and unsupported future modes fail explicitly.
-- [ ] #2 Configuration parsing and serialization use the system `nlohmann_json::nlohmann_json` CMake target without network fetching or vendored sources. The tested package version and environment are recorded, while no unevidenced minimum-version or portability claim is made.
-- [ ] #3 A valid configuration survives parse–validate–serialize–parse without loss of supported values. Unknown keys at any depth, missing required values, wrong types, invalid enums, unsupported modes, malformed lengths/profiles, nonfinite numbers, invalid ranges, and inconsistent cross-field values produce path-specific errors and a nonzero runner result.
-- [ ] #4 Finite positive dimensional `h`, `nu`, and fixed `G` are the authoritative physical inputs. Derived `u_tau`, `Re_tau`, and wall-unit conversions match independent analytical fixtures, and any independently supplied Reynolds consistency assertion is rejected when inconsistent under a documented roundoff rule.
-- [ ] #5 Versioned metadata serialization contains the resolved configuration, derived scales, schema identifiers, units, positive-G convention, half-channel coordinate/boundary conventions, and cell-average versus face-field location conventions; TASK-3 does not create metadata or numerical output files.
-- [ ] #6 `run_solver --help` documents only the supported TASK-3 interface. `--dry-run` applies the `--output-directory` override, prints deterministic resolved configuration and metadata JSON, performs no advancement, creates no directory or artifact, and reports malformed CLI/configuration input with a nonzero exit status.
-- [ ] #7 Representative Phase-0 configuration fixtures and README instructions are present and clearly identified as schema/software examples rather than scientifically qualified D2 cases. DECISIONS.md D1/D19 record the adopted representation and tested JSON dependency while preserving downstream decision ownership.
-- [ ] #8 Focused configuration, dimensional-consistency, metadata, and command-level tests pass in fresh Debug and Release builds alongside the existing CTest suite; fast-math and standalone no-Python boundaries remain intact, repository checks pass, and no test result is described as physical-model validation.
+- [x] #1 A documented schema v1 and typed C++ representation cover `schema_version`, `physics`, `grid`, `closure`, `initial_condition`, `forcing`, `numerics`, `termination`, and `output`; each field has explicit type, units/convention, required/default status, supported values, and validation rules, and unsupported future modes fail explicitly.
+- [x] #2 Configuration parsing and serialization use the system `nlohmann_json::nlohmann_json` CMake target without network fetching or vendored sources. The tested package version and environment are recorded, while no unevidenced minimum-version or portability claim is made.
+- [x] #3 A valid configuration survives parse–validate–serialize–parse without loss of supported values. Unknown keys at any depth, missing required values, wrong types, invalid enums, unsupported modes, malformed lengths/profiles, nonfinite numbers, invalid ranges, and inconsistent cross-field values produce path-specific errors and a nonzero runner result.
+- [x] #4 Finite positive dimensional `h`, `nu`, and fixed `G` are the authoritative physical inputs. Derived `u_tau`, `Re_tau`, and wall-unit conversions match independent analytical fixtures, and any independently supplied Reynolds consistency assertion is rejected when inconsistent under a documented roundoff rule.
+- [x] #5 Versioned metadata serialization contains the resolved configuration, derived scales, schema identifiers, units, positive-G convention, half-channel coordinate/boundary conventions, and cell-average versus face-field location conventions; TASK-3 does not create metadata or numerical output files.
+- [x] #6 `run_solver --help` documents only the supported TASK-3 interface. `--dry-run` applies the `--output-directory` override, prints deterministic resolved configuration and metadata JSON, performs no advancement, creates no directory or artifact, and reports malformed CLI/configuration input with a nonzero exit status.
+- [x] #7 Representative Phase-0 configuration fixtures and README instructions are present and clearly identified as schema/software examples rather than scientifically qualified D2 cases. DECISIONS.md D1/D19 record the adopted representation and tested JSON dependency while preserving downstream decision ownership.
+- [x] #8 Focused configuration, dimensional-consistency, metadata, and command-level tests pass in fresh Debug and Release builds alongside the existing CTest suite; fast-math and standalone no-Python boundaries remain intact, repository checks pass, and no test result is described as physical-model validation.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,6 +86,8 @@ Scope guard: preserve the guide contracts and this milestone gate. Do not implem
 Implemented strict schema-v1 typed C++ configuration, path-specific recursive validation, fixed-scale derivation/Re_tau consistency checks, deterministic metadata serialization, and the four-flag dry-run CLI. Added the system nlohmann_json CMake target, schema documentation, a clearly labeled Phase-0 fixture, decision/README updates, C++ contract tests, and command-level no-artifact tests.
 
 Verification so far: test-first configure initially failed on missing Config.cpp as expected; focused Debug tests pass. Fresh Debug and Release builds via `./scripts/check_clean_builds.sh build/task-3-clean` each passed all 5 CTest tests, including inherited-fast-math rejection. The Python-enabled configure still fails at the TASK-4 boundary, and `git diff --check` passes.
+
+Final verification: reran both fresh-build test trees after implementation review; Debug and Release each passed 5/5 CTest tests. `git diff --check` passed. Command checks confirmed the four-flag help surface, deterministic override-resolved dry-run output, no output path creation, nonzero malformed-input and non-dry-run behavior, and the preserved Python-off boundary.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -86,3 +99,9 @@ created: 2026-10-05 22:55
 Planning update approved by the user: adopt the installed system nlohmann_json package (tested version 3.6.1), a strict minimal Phase-0 schema, one output-directory override, and stdout-only no-artifact dry-run metadata. No implementation or task status change was made.
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented the strict minimal Phase-0 schema and typed C++ configuration/metadata layer using the system nlohmann_json target. Added recursive path-specific validation, fixed dimensional scale derivation and Reynolds consistency assertions, deterministic stdout-only dry-run CLI behavior, schema/example documentation, and D1/D19 decision updates. Verified through focused configuration/dimensional/metadata/CLI tests and fresh no-Python Debug and Release builds (5/5 CTest in each), inherited-fast-math rejection, the Python boundary check, and `git diff --check`; these are software and dimensional-contract checks, not numerical verification or physical-model validation.
+<!-- SECTION:FINAL_SUMMARY:END -->
