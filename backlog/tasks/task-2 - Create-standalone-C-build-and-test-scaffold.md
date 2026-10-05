@@ -1,7 +1,7 @@
 ---
 id: TASK-2
 title: Create standalone C++ build and test scaffold
-status: In Progress
+status: Done
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
@@ -86,3 +86,9 @@ Verification on RHEL 8.8 / GCC 8.5.0 / CMake 3.26.5 / GNU Make 4.2.1: `./scripts
 
 Final verification reran the README Debug and Release command sequences from freshly removed `build/debug` and `build/release` directories: 4/4 CTests passed in each. The final clean-build script additionally checked strict `-std=c++17`, absence of fast-math and optional-dependency cache/link entries, then passed. Both non-solving executable outputs were exercised directly.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed the minimal standalone C++17/CMake/CTest scaffold with the adopted core alias and explicitly named non-solving tools. Added a default-OFF Python boundary, inspectable strict-C++17 compile commands, inherited fast-math rejection and negative coverage, reproducible clean Debug/Release checks, supported-command documentation, and the evidenced D19 standalone decisions while preserving downstream ownership. Verified on the recorded RHEL 8.8 toolchain by running the README Debug and Release builds and `./scripts/check_clean_builds.sh`; each configuration passed 4/4 CTests, and generated cache/link/compile commands passed dependency, extension, and fast-math inspections. These results establish software/build behavior only, not numerical verification or physical-model validation.
+<!-- SECTION:FINAL_SUMMARY:END -->
