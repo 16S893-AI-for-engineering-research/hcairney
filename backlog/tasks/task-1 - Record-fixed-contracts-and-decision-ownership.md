@@ -1,11 +1,11 @@
 ---
 id: TASK-1
 title: Record fixed contracts and decision ownership
-status: In Progress
+status: Done
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-05 22:11'
+updated_date: '2026-10-05 22:12'
 labels:
   - decision-needed
 milestone: m-0
@@ -34,18 +34,18 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A versioned decision register covers D1–D20 with fixed contract, proposal, unresolved detail, evidence needed and blocking milestone distinguished.
-- [ ] #2 Fixed positive G and derived units, physical-C actions, terminal-only learning, parameter exploration, sequential initial collection and pause-on-failure remain explicit invariants.
-- [ ] #3 Guide ambiguities are documented: Section 6.8 governs initial failure handling (no penalty replay); proposed layout names are not external dependencies.
+- [x] #1 A versioned decision register covers D1–D20 with fixed contract, proposal, unresolved detail, evidence needed and blocking milestone distinguished.
+- [x] #2 Fixed positive G and derived units, physical-C actions, terminal-only learning, parameter exploration, sequential initial collection and pause-on-failure remain explicit invariants.
+- [x] #3 Guide ambiguities are documented: Section 6.8 governs initial failure handling (no penalty replay); proposed layout names are not external dependencies.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 A decision-register document is committed in version control and linked from TASK-1, with one complete, consistently structured entry for each of D1–D20.
-- [ ] #2 Each entry identifies the fixed contract, current proposal, unresolved details, evidence required, owning backlog task(s), and the milestone or gate it blocks; unresolved values are not presented as agreed defaults.
-- [ ] #3 The register has been checked against implementation_guide.md Sections 1–2, 6.8, and 7, and explicitly preserves the fixed invariants and failure-handling precedence named in the acceptance criteria.
-- [ ] #4 Documentation references are valid, proposed layout names are clearly non-binding, and every open decision has an identifiable downstream owner or is explicitly flagged as an ownership gap.
-- [ ] #5 All acceptance criteria are verified with reviewable documentation evidence; no test result is represented as physical-model validation.
+- [x] #1 A decision-register document is committed in version control and linked from TASK-1, with one complete, consistently structured entry for each of D1–D20.
+- [x] #2 Each entry identifies the fixed contract, current proposal, unresolved details, evidence required, owning backlog task(s), and the milestone or gate it blocks; unresolved values are not presented as agreed defaults.
+- [x] #3 The register has been checked against implementation_guide.md Sections 1–2, 6.8, and 7, and explicitly preserves the fixed invariants and failure-handling precedence named in the acceptance criteria.
+- [x] #4 Documentation references are valid, proposed layout names are clearly non-binding, and every open decision has an identifiable downstream owner or is explicitly flagged as an ownership gap.
+- [x] #5 All acceptance criteria are verified with reviewable documentation evidence; no test result is represented as physical-model validation.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,4 +65,12 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 Created DECISIONS.md register version 1 with one consistently structured entry for D1–D20. Each entry separates fixed contract, current proposal, unresolved detail, required evidence, owner task(s), and blocking milestone/gate. Explicitly recorded D20 and later optional work as ownership gaps rather than guessing owners.
 
 Review checks: parsed exactly D1–D20 in sequence; verified all six fields in every entry; verified the implementation_guide.md link exists; git diff --check passes. The register explicitly preserves positive-G derived units, physical-C actions, terminal-only learning, per-evaluation parameter exploration, sequential collection, and Section 6.8 pause/exclusion precedence. Documentation checks are not represented as physical-model validation.
+
+Final verification: a parser compared the guide Section 1.3 source inventory with the register and found exactly D1–D20, each with exactly one required field; every referenced TASK and milestone ID exists; local Markdown links resolve; required invariants, Section 6.8 precedence, non-binding layout language, and the explicit ownership gap are present. TASK-1 JSON confirms the register is linked as both reference and documentation and the implementation plan remains recorded. git diff --check passed, the worktree is clean, and DECISIONS.md is tracked in commit 056a2cae2b9d.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added and committed DECISIONS.md register version 1 for D1–D20. The register distinguishes fixed contracts from proposals and unresolved details, assigns evidence and downstream ownership, identifies blocking gates, preserves all required invariants, gives Section 6.8 precedence over deferred penalty replay, and treats guide layout names as non-binding. Verified structurally against the guide and live Backlog IDs, checked links and task linkage, and confirmed a clean committed worktree at 056a2cae2b9d. These are documentation/contract checks, not physical-model validation.
+<!-- SECTION:FINAL_SUMMARY:END -->
