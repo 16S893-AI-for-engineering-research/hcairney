@@ -1,10 +1,11 @@
 ---
 id: TASK-3
 title: Define strict numerical configuration and fixed-unit metadata
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-05 22:55'
+updated_date: '2026-10-05 22:59'
 labels:
   - decision-needed
 milestone: m-0
