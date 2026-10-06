@@ -1,10 +1,11 @@
 ---
 id: TASK-4
 title: Validate optional Python packaging and CPU dtype contract
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-06 00:27'
+updated_date: '2026-10-06 00:44'
 labels:
   - decision-needed
 milestone: m-0
