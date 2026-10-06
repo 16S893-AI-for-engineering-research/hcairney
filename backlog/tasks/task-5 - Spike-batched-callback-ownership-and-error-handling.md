@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-06 17:57'
+updated_date: '2026-10-06 21:50'
 labels:
   - decision-needed
 milestone: m-0
@@ -13,6 +13,12 @@ dependencies:
   - TASK-4
 references:
   - implementation_guide.md
+modified_files:
+  - bindings/python_module.cpp
+  - python/channel_rans/__init__.py
+  - python/channel_rans/_snapshot_spike.py
+  - tests/python/test_callback_spike.py
+  - tests/python/test_snapshot_spike.py
 ordinal: 5000
 ---
 
@@ -63,3 +69,11 @@ Scope guard: use synthetic feature columns and validate only shape, dtype, order
 8. Document the callback shape, dtype, order, lifetime, copying, GIL and exception contract and update D19 with the resolved ownership rule and toy benchmark evidence, while leaving D18 and the production feature/schedule decisions open.
 9. Run focused pytest checks in fresh Debug and Release editable installs, rerun fresh Python-disabled Debug and Release CMake/CTest checks, inspect dependency and fast-math boundaries, and record software-contract evidence without claiming numerical verification or physical-model validation.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Established the pre-change Python baseline in the existing development venv: 8 tests passed and the build-info test failed because the imported TASK-4 artifact was stale and lacked build_testing; this was not a source regression.
+
+Completed a red-green slice for the private callback and snapshot contracts. Added focused tests that initially failed on missing private APIs, then implemented a synchronous C++ harness with explicit GIL release/reacquisition, strict no-conversion return validation, transactional C++ copying/commit, independently owned output, and a private deep-copied evaluation-mode zero-noise snapshot helper. The 14 focused tests now pass.
+<!-- SECTION:NOTES:END -->
