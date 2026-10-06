@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-06 22:53'
+updated_date: '2026-10-06 23:00'
 labels:
   - decision-needed
 milestone: m-0
@@ -13,6 +13,11 @@ dependencies:
   - TASK-4
 references:
   - implementation_guide.md
+modified_files:
+  - DECISIONS.md
+  - docs/task-6-terminal-learner-spike.md
+  - tests/python/terminal_learner_spike.py
+  - tests/python/test_terminal_learner_spike.py
 ordinal: 6000
 ---
 
@@ -69,3 +74,11 @@ The observation is an exogenous, fixed input: during actor differentiation hold 
 4. Document all toy fixtures, settings, measured evidence, reproduction commands, and scientific/scope limitations; update D9/D15 evidence without resolving production choices.
 5. Run focused tests repeatedly and the available full Python regression suite, review scope, then finalize TASK-6 against each criterion.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented a pytest-private TASK-6 harness with explicit CPU float64 tensors, analytic loss/gradient fixtures, central finite differences, detached fixed-record regression, temporary critic freezing, and separate Adam optimizers. Added deterministic scalar and contextual fixed-data demonstrations and documented all grids, probes, budgets, tolerances, measured results, and scope limits. Updated D9/D15 with toy-only feasibility evidence while preserving unresolved production decisions.
+
+Verification: focused suite passed twice consecutively (8 passed each); full existing Python suite passed (32 passed). The installed CUDA-enabled PyTorch emitted one non-failing warning that the host NVIDIA driver is older than that build; all tensors and work remained explicitly on CPU. The initial full-suite baseline was blocked by a stale editable extension lacking the already-existing TASK-5 symbol; rebuilding the editable Release extension resolved that environment issue before the final regression run.
+<!-- SECTION:NOTES:END -->
