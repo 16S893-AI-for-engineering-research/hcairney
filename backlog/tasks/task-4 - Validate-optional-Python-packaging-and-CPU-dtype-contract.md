@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-06 00:44'
+updated_date: '2026-10-06 01:08'
 labels:
   - decision-needed
 milestone: m-0
@@ -61,3 +61,11 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 8. Document the venv + pip reference workflow, optional use from an already activated Conda environment, dependency/version policy, Debug/Release rebuild procedure, loaded-artifact inspection, and the distinction between standalone and installed extension builds. Update D19 with only the decisions and tested evidence owned by TASK-4.
 9. Review the implementation against the scope boundary and every acceptance/Definition-of-Done item, run repository consistency checks, and record exact commands, versions, artifact paths, and results as software/build evidence rather than physical-model validation.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented scikit-build-core editable packaging with an optional pybind11 target linked only to the existing core. Added package/build identity reporting, a strict test-only NumPy float64/C++ double copy probe, CPU torch interoperability tests, exact direct constraints, clean Debug/Release install automation, README workflows, and the D19 resolution.
+
+Evidence so far: clean Python 3.11.15 Debug and Release editable installs each reported the site-packages extension and passed 8 tests before the added endian case; rebuilt Debug/Release extensions then passed 9 tests each. Release `ldd` listed only libc/libm/libgcc/libstdc++ and no LibTorch/Python library. Fresh Python-disabled standalone Debug and Release builds passed all 5 CTests each, fast-math negative checks, and dependency/cache/link inspections.
+<!-- SECTION:NOTES:END -->
