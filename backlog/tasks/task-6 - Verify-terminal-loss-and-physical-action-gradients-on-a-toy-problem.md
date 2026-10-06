@@ -1,11 +1,11 @@
 ---
 id: TASK-6
 title: Verify terminal-loss and physical-action gradients on a toy problem
-status: In Progress
+status: Done
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-06 23:00'
+updated_date: '2026-10-06 23:01'
 labels:
   - decision-needed
 milestone: m-0
@@ -48,21 +48,21 @@ The observation is an exogenous, fixed input: during actor differentiation hold 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Exact analytic fixtures verify terminal MSE values and critic-parameter gradients, actor-loss sign, and action-gradient directions on both sides of the quadratic optimum, independently of learned-critic approximation error.
-- [ ] #2 Central finite differences validate critic action derivatives and actor-parameter gradients through the bounded physical action map at multiple interior points. Endpoint outputs and zero actor gradients strictly outside the clipping interval are tested; finite differences do not straddle or claim differentiability at the kinks, and no straight-through estimator is used.
-- [ ] #3 Terminal targets exactly equal detached stored returns, with no bootstrap or target networks. Tests using deliberately graph-connected inputs verify that critic regression cannot backpropagate into the stored return/action producers. During actor differentiation, critic parameter gradients are disabled and critic weights remain unchanged, while nonzero interior action/actor gradients remain available; gradient flags are restored afterward.
-- [ ] #4 A reproducible CPU float64 demonstration fits a small critic to a fixed action/return table, then optimizes a small actor through that frozen learned critic using separate Adam optimizers. From interior starts on both sides of the optimum, true analytic return improves and final action error meets a documented test-only tolerance within a fixed budget. Critic fit and action-gradient quality are checked at independent probe actions; the actor update does not use the analytic reward gradient directly.
-- [ ] #5 The harness remains private and independent of solver calls, online collection, exploration, replay and production lifecycle machinery. Toy models, bounds and numerical settings are explicitly identified as fixtures rather than production defaults.
-- [ ] #6 An additional reproducible contextual experiment uses s in [-1,1], C_star(s)=0.5+0.25*s and R(s,C)=-(C-C_star(s))^2. A critic fitted to fixed (s,C,R) records guides an observation-dependent actor through the bounded map with s held fixed. Held-out observations are excluded from both critic fitting and actor optimization; critic value/action-gradient checks and actor finite differences pass, true return improves from initialization, and maximum action error meets a documented tolerance that rules out a constant policy. The learned policy outperforms the best constant-action baseline on the declared held-out set. Actor optimization uses neither optimal-action labels nor direct analytic reward gradients; no state transitions or flow-feedback differentiation are introduced.
+- [x] #1 Exact analytic fixtures verify terminal MSE values and critic-parameter gradients, actor-loss sign, and action-gradient directions on both sides of the quadratic optimum, independently of learned-critic approximation error.
+- [x] #2 Central finite differences validate critic action derivatives and actor-parameter gradients through the bounded physical action map at multiple interior points. Endpoint outputs and zero actor gradients strictly outside the clipping interval are tested; finite differences do not straddle or claim differentiability at the kinks, and no straight-through estimator is used.
+- [x] #3 Terminal targets exactly equal detached stored returns, with no bootstrap or target networks. Tests using deliberately graph-connected inputs verify that critic regression cannot backpropagate into the stored return/action producers. During actor differentiation, critic parameter gradients are disabled and critic weights remain unchanged, while nonzero interior action/actor gradients remain available; gradient flags are restored afterward.
+- [x] #4 A reproducible CPU float64 demonstration fits a small critic to a fixed action/return table, then optimizes a small actor through that frozen learned critic using separate Adam optimizers. From interior starts on both sides of the optimum, true analytic return improves and final action error meets a documented test-only tolerance within a fixed budget. Critic fit and action-gradient quality are checked at independent probe actions; the actor update does not use the analytic reward gradient directly.
+- [x] #5 The harness remains private and independent of solver calls, online collection, exploration, replay and production lifecycle machinery. Toy models, bounds and numerical settings are explicitly identified as fixtures rather than production defaults.
+- [x] #6 An additional reproducible contextual experiment uses s in [-1,1], C_star(s)=0.5+0.25*s and R(s,C)=-(C-C_star(s))^2. A critic fitted to fixed (s,C,R) records guides an observation-dependent actor through the bounded map with s held fixed. Held-out observations are excluded from both critic fitting and actor optimization; critic value/action-gradient checks and actor finite differences pass, true return improves from initialization, and maximum action error meets a documented tolerance that rules out a constant policy. The learned policy outperforms the best constant-action baseline on the declared held-out set. Actor optimization uses neither optimal-action labels nor direct analytic reward gradients; no state transitions or flow-feedback differentiation are introduced.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Focused automated tests cover every acceptance criterion; record commands and outcomes, including the existing Python regression suite, before checking any criterion.
-- [ ] #2 Document the toy objective/map, model definitions, fixed dataset and probe points, initializations/seeds, optimizer settings, iteration budgets, finite-difference steps and justified tolerances. Record critic error, gradient agreement and final action/return results for the learning demonstration.
-- [ ] #3 Document a reproducible invocation and explicitly state the toy-versus-production boundary and scientific limitations. Update DECISIONS.md with TASK-6 feasibility evidence while leaving physical D9 and production D15 choices unresolved.
-- [ ] #4 Review the final changes for no public production learner API, no new runtime dependency or global dtype mutation, and no accidental solver/replay/exploration integration; keep the implementation plan aligned with the delivered harness.
-- [ ] #5 Document both scalar and contextual experiments, including observation roles, fixed training grids, held-out observations/action probes, analytic and learned gradient checks, action-function error and constant-policy comparison. State explicitly that contextual success tests observation-conditioned terminal learning, not policy-dependent equilibrium-state feedback.
+- [x] #1 Focused automated tests cover every acceptance criterion; record commands and outcomes, including the existing Python regression suite, before checking any criterion.
+- [x] #2 Document the toy objective/map, model definitions, fixed dataset and probe points, initializations/seeds, optimizer settings, iteration budgets, finite-difference steps and justified tolerances. Record critic error, gradient agreement and final action/return results for the learning demonstration.
+- [x] #3 Document a reproducible invocation and explicitly state the toy-versus-production boundary and scientific limitations. Update DECISIONS.md with TASK-6 feasibility evidence while leaving physical D9 and production D15 choices unresolved.
+- [x] #4 Review the final changes for no public production learner API, no new runtime dependency or global dtype mutation, and no accidental solver/replay/exploration integration; keep the implementation plan aligned with the delivered harness.
+- [x] #5 Document both scalar and contextual experiments, including observation roles, fixed training grids, held-out observations/action probes, analytic and learned gradient checks, action-function error and constant-policy comparison. State explicitly that contextual success tests observation-conditioned terminal learning, not policy-dependent equilibrium-state feedback.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -82,3 +82,9 @@ Implemented a pytest-private TASK-6 harness with explicit CPU float64 tensors, a
 
 Verification: focused suite passed twice consecutively (8 passed each); full existing Python suite passed (32 passed). The installed CUDA-enabled PyTorch emitted one non-failing warning that the host NVIDIA driver is older than that build; all tensors and work remained explicitly on CPU. The initial full-suite baseline was blocked by a stale editable extension lacking the already-existing TASK-5 symbol; rebuilding the editable Release extension resolved that environment issue before the final regression run.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented the private TASK-6 CPU-float64 terminal-learning feasibility harness. Exact fixtures verify MSE, detachment, loss signs, clipping/saturation, finite-difference action and actor gradients, critic freezing, and optimizer isolation. Deterministic scalar and contextual fixed-record critics guide bounded actors to independent/held-out analytic optima without reward gradients or labels; measured errors and all test-only settings are documented in docs/task-6-terminal-learner-spike.md. DECISIONS.md now records this as toy-only D9/D15 evidence while leaving production mapping and learner settings unresolved. Verification passed twice for the focused suite (8 tests each), passed the full Python regression suite (32 tests), passed py_compile and git diff --check, and confirmed the harness has no channel_rans/solver/replay/exploration integration.
+<!-- SECTION:FINAL_SUMMARY:END -->
