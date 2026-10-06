@@ -4,6 +4,7 @@ title: Validate optional Python packaging and CPU dtype contract
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:55'
+updated_date: '2026-10-06 00:27'
 labels:
   - decision-needed
 milestone: m-0
@@ -28,7 +29,34 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A clean development install builds and imports the optional extension and runs pytest without affecting the no-Python build.
-- [ ] #2 Tested Python, NumPy, PyTorch, pybind11 and backend versions, CPU double dtypes and extension build flags are recorded.
-- [ ] #3 Debug/Release extension rebuild instructions identify the loaded artifact.
+- [ ] #1 A clean documented `venv` + pip editable install uses scikit-build-core to build and import the `channel_rans` package and `_channel_rans` extension, then runs the Python pytest suite successfully in both Debug and Release configurations.
+- [ ] #2 The default `CHANNEL_RANS_BUILD_PYTHON=OFF` Debug/Release CMake builds and CTest suite remain clean and do not discover or link Python, NumPy, PyTorch, pybind11, scikit-build-core, or LibTorch.
+- [ ] #3 A clearly test-only binding hook round-trips a one-dimensional C-contiguous NumPy `float64` array through C++ `double` without silent casting, rejects unsupported dtype/layout and nonfinite values, and is exercised from an explicit CPU `torch.float64` tensor conversion; production callback ABI and ownership semantics remain deferred to TASK-5.
+- [ ] #4 The selected backend and exact tested Python, NumPy, PyTorch, pybind11, pytest, and scikit-build-core versions are recorded with the tested platform; package metadata uses documented compatible ranges where appropriate and a checked-in constraints file reproduces the evidenced Python environment.
+- [ ] #5 Documented clean rebuild commands select the extension build type and CMake flags, report the imported module artifact path and build configuration, and demonstrate that a standalone CMake rebuild is not treated as an installed-extension rebuild.
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 `pyproject.toml`, the minimal `python/channel_rans` package, and the optional `_channel_rans` pybind11 target provide a standards-based editable install through scikit-build-core; the C++ core and standalone executables remain independently buildable.
+- [ ] #2 The extension links the existing C++ core through pybind11 and Python/NumPy only; PyTorch remains a Python development/learner dependency, no LibTorch linkage is introduced, and no learner, solver callback, GIL policy, or production array-ownership contract is implemented in this task.
+- [ ] #3 Focused pytest coverage verifies package/extension import, loaded-artifact and build-configuration reporting, strict NumPy `float64`/C++ `double` round trips and rejection cases, and explicit CPU `torch.float64` interoperability without changing PyTorch’s process-wide default dtype.
+- [ ] #4 Fresh isolated Debug and Release editable installs build the extension and pass the Python tests, while fresh Python-disabled Debug and Release builds pass the existing CTest and dependency/flag inspections, including fast-math rejection.
+- [ ] #5 README setup/rebuild instructions and the checked-in tested-version constraints are executable and distinguish supported pip/venv usage, optional use inside Conda, standalone CMake artifacts, and the extension artifact actually imported by Python.
+- [ ] #6 DECISIONS.md D19 records scikit-build-core, the tested dependency/tool versions, CPU-double policy, extension build/rebuild workflow, and evidence gathered here, while leaving callback copy ABI and broader portability unresolved under their existing owners.
+- [ ] #7 All acceptance criteria are supported by recorded commands and reviewable software/build evidence; repository checks pass and no packaging or dtype test is described as numerical verification or physical-model validation.
+<!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Establish the baseline and first red checks: run the existing clean standalone Debug/Release script, confirm `CHANNEL_RANS_BUILD_PYTHON=ON` still fails for the intended unimplemented boundary, inventory the active Python/toolchain, and draft focused pytest expectations for package import, build identity, and strict dtype behavior.
+2. Add the minimum Python packaging metadata and `python/channel_rans` skeleton. Select scikit-build-core as the PEP 517 editable-build backend, declare compatible runtime/development dependencies, and add an exact tested-environment constraints file without making Conda mandatory.
+3. Replace the Python-ON CMake failure with an isolated optional pybind11 module target that links `channel_rans::core`, installs into the Python package, records the requested build configuration and relevant flags for inspection, and introduces no Python or LibTorch dependency when the option is OFF.
+4. Implement only the test-facing dtype probe agreed for this task: accept a one-dimensional C-contiguous NumPy `float64` array without force-casting, validate finite values in Debug and Release, pass values through C++ `double`, and return `float64`; reject wrong dtype, layout, shape, and nonfinite input. Keep it explicitly separate from the production callback ABI owned by TASK-5.
+5. Add focused pytest tests for package and extension import, imported artifact path/build identity, successful dtype round trip and rejection cases, and conversion from an explicitly created CPU `torch.float64` tensor. Do not change the global PyTorch default dtype or add learner/gradient behavior owned by later tasks.
+6. Create and exercise clean, isolated editable-install workflows for Debug and Release using documented scikit-build-core configuration. Ensure each workflow rebuilds and imports the intended artifact rather than reusing a stale extension, then run the complete Python test suite in each configuration.
+7. Re-run fresh standalone Debug and Release builds with `CHANNEL_RANS_BUILD_PYTHON=OFF`; verify CTest, compile-command inspection, fast-math rejection, and absence of Python, NumPy, PyTorch, pybind11, backend, and LibTorch discovery/linkage.
+8. Document the venv + pip reference workflow, optional use from an already activated Conda environment, dependency/version policy, Debug/Release rebuild procedure, loaded-artifact inspection, and the distinction between standalone and installed extension builds. Update D19 with only the decisions and tested evidence owned by TASK-4.
+9. Review the implementation against the scope boundary and every acceptance/Definition-of-Done item, run repository consistency checks, and record exact commands, versions, artifact paths, and results as software/build evidence rather than physical-model validation.
+<!-- SECTION:PLAN:END -->
