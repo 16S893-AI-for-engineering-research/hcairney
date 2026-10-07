@@ -1,7 +1,7 @@
 ---
 id: TASK-11
 title: Complete standalone runner and versioned numerical artifacts
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
@@ -41,24 +41,24 @@ Scope guard: preserve the guide contracts and this milestone gate. TASK-12 owns 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 run_solver executes fixed-time and sustained-steady molecular forward-Euler requests using TASK-9/10 semantics; documented nonzero exit codes distinguish invalid input, failed requested solves, and infrastructure/I/O errors. --help and --output-directory remain supported; --dry-run resolves and validates without advancing or creating outputs.
-- [ ] #2 The strict compatible configuration-v1 extension documents and validates exact mode-specific fields, explicit numerical controls, budgets, and output settings; rejects unknown keys, unsupported modes, and invalid values; preserves old configuration-only inputs for dry-run while rejecting them for execution.
-- [ ] #3 Executable configurations support zero and exact continuum laminar cell-average initialization at time zero. Profile import and restart remain unsupported and are rejected rather than silently interpreted; laminar initialization is not described as guaranteed discrete equilibrium.
-- [ ] #4 Accepted-state sampling uses separately configurable positive physical-time history/profile intervals with explicit periodic-disable settings; faces follow profiles. Initial and terminal states are recorded once, crossed deadlines coalesce to one accepted-state record, and every record identifies actual state time and step count.
-- [ ] #5 Changing or disabling periodic output does not alter accepted solution values, achieved time, solver status, accepted/rejected counts, or steady-convergence evidence in same-build comparisons. Output never clips steps, interpolates states, resets solve budgets, or changes steady observation boundaries.
-- [ ] #6 The five agreed channel_* artifacts conform to documented numerical-artifact schema v1, with exact CSV columns/JSON keys, schema linkage, cell-average versus point and cell versus face declarations, units, geometry identifiers, round-trip-safe doubles, and explicit unavailable/not-applicable representations.
-- [ ] #7 Metadata records the resolved configuration including CLI overrides, fixed scales/conventions, configured and consumed budgets, achieved time, convergence evidence, status/failure reason, build-source revision/dirty status and compiler/build settings. Unknown provenance is explicit and runtime checkout state is not substituted for build provenance.
-- [ ] #8 No existing reserved artifact is overwritten or truncated. Before starting a run, existing-directory conflicts are rejected; existing directories without reserved artifacts are allowed. Invalid configuration creates no run outputs, and output creation/write/finalization failures produce nonzero exit without claiming artifact completion.
-- [ ] #9 Numerical failure and exhausted budgets retain the last accepted state and available diagnostics in artifacts. Terminal metadata separately identifies requested-solve success, steady convergence, and artifact completion; fixed-time success alone does not certify equilibrium. Failed runs and runs with absent/incomplete terminal metadata are explicitly invalid for equilibrium use.
+- [x] #1 run_solver executes fixed-time and sustained-steady molecular forward-Euler requests using TASK-9/10 semantics; documented nonzero exit codes distinguish invalid input, failed requested solves, and infrastructure/I/O errors. --help and --output-directory remain supported; --dry-run resolves and validates without advancing or creating outputs.
+- [x] #2 The strict compatible configuration-v1 extension documents and validates exact mode-specific fields, explicit numerical controls, budgets, and output settings; rejects unknown keys, unsupported modes, and invalid values; preserves old configuration-only inputs for dry-run while rejecting them for execution.
+- [x] #3 Executable configurations support zero and exact continuum laminar cell-average initialization at time zero. Profile import and restart remain unsupported and are rejected rather than silently interpreted; laminar initialization is not described as guaranteed discrete equilibrium.
+- [x] #4 Accepted-state sampling uses separately configurable positive physical-time history/profile intervals with explicit periodic-disable settings; faces follow profiles. Initial and terminal states are recorded once, crossed deadlines coalesce to one accepted-state record, and every record identifies actual state time and step count.
+- [x] #5 Changing or disabling periodic output does not alter accepted solution values, achieved time, solver status, accepted/rejected counts, or steady-convergence evidence in same-build comparisons. Output never clips steps, interpolates states, resets solve budgets, or changes steady observation boundaries.
+- [x] #6 The five agreed channel_* artifacts conform to documented numerical-artifact schema v1, with exact CSV columns/JSON keys, schema linkage, cell-average versus point and cell versus face declarations, units, geometry identifiers, round-trip-safe doubles, and explicit unavailable/not-applicable representations.
+- [x] #7 Metadata records the resolved configuration including CLI overrides, fixed scales/conventions, configured and consumed budgets, achieved time, convergence evidence, status/failure reason, build-source revision/dirty status and compiler/build settings. Unknown provenance is explicit and runtime checkout state is not substituted for build provenance.
+- [x] #8 No existing reserved artifact is overwritten or truncated. Before starting a run, existing-directory conflicts are rejected; existing directories without reserved artifacts are allowed. Invalid configuration creates no run outputs, and output creation/write/finalization failures produce nonzero exit without claiming artifact completion.
+- [x] #9 Numerical failure and exhausted budgets retain the last accepted state and available diagnostics in artifacts. Terminal metadata separately identifies requested-solve success, steady convergence, and artifact completion; fixed-time success alone does not certify equilibrium. Failed runs and runs with absent/incomplete terminal metadata are explicitly invalid for equilibrium use.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Configuration and artifact/runner documentation includes exact schemas, cadence edge cases, no-overwrite rules, exit codes, completion/failure interpretation, provenance semantics, and explicit scope exclusions; relevant guide and TASK-9/10 handoff text is reconciled.
-- [ ] #2 Focused automated parser, scheduler, writer, and end-to-end CLI tests cover acceptance criteria, including old-v1 dry-run compatibility, both solve modes and initializations, cadence independence, failure/budget artifacts, missing diagnostics, output conflicts, and I/O failure handling.
-- [ ] #3 Relevant CTest suites and CLI integration tests pass in Debug and Release; reproducible commands and actual results are recorded in task implementation notes, with acceptance criteria checked only against objective evidence.
-- [ ] #4 Runnable fixed-time and steady example configurations use explicit provisional software-verification controls and document how to inspect artifacts; examples make no calibrated-tolerance, mesh-adequacy, equilibrium-from-fixed-time, or physical-validation claim.
-- [ ] #5 The implementation plan reflects the delivered solution and final handoff records schema compatibility, limitations, and TASK-12 refinement/calibration ownership without claiming deferred functionality.
+- [x] #1 Configuration and artifact/runner documentation includes exact schemas, cadence edge cases, no-overwrite rules, exit codes, completion/failure interpretation, provenance semantics, and explicit scope exclusions; relevant guide and TASK-9/10 handoff text is reconciled.
+- [x] #2 Focused automated parser, scheduler, writer, and end-to-end CLI tests cover acceptance criteria, including old-v1 dry-run compatibility, both solve modes and initializations, cadence independence, failure/budget artifacts, missing diagnostics, output conflicts, and I/O failure handling.
+- [x] #3 Relevant CTest suites and CLI integration tests pass in Debug and Release; reproducible commands and actual results are recorded in task implementation notes, with acceptance criteria checked only against objective evidence.
+- [x] #4 Runnable fixed-time and steady example configurations use explicit provisional software-verification controls and document how to inspect artifacts; examples make no calibrated-tolerance, mesh-adequacy, equilibrium-from-fixed-time, or physical-validation claim.
+- [x] #5 The implementation plan reflects the delivered solution and final handoff records schema compatibility, limitations, and TASK-12 refinement/calibration ownership without claiming deferred functionality.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -94,3 +94,9 @@ Refinement after review: a subnormal cadence can overflow the deadline index whi
 
 Documentation/manual handoff reviewed: docs/numerical-artifacts-v1.md specifies exact field sets, schemas, units/locations, cadence, exit/completion rules, build provenance and exclusions; README and TASK-9/10/guide are reconciled. Both checked-in molecular examples execute successfully in the integration suite with explicit provisional settings. Configuration v1 remains compatible for old dry-run inputs; no import/restart, new integrator, nonlinear closure or Python solver binding was added. TASK-12 retains continuum refinement, mesh adequacy and tolerance calibration; tests establish focused software/numerical behavior, not physical-model validity. Optional Python binding suites were not rerun because no binding behavior changed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented molecular fixed-time and sustained-steady run_solver execution using unchanged TASK-9/10 numerical contracts. Added compatible strict configuration-v1 controls, zero/analytic-laminar initialization, independent accepted-state sampling, five documented numerical-artifact-v1 outputs, exclusive no-overwrite creation, explicit failure/completion/equilibrium flags, and build-time Git/compiler provenance. Added focused parser/scheduler and real CLI/artifact tests plus provisional runnable examples and reconciled documentation. Final Debug and Release CTest both pass 12/12; testing-disabled standalone Release build and git diff --check pass. Existing configuration-only inputs remain dry-run compatible. Profile import/restart, nonlinear/implicit methods and physical validation remain excluded; TASK-12 owns refinement/calibration.
+<!-- SECTION:FINAL_SUMMARY:END -->
