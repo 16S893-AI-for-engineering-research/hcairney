@@ -1,10 +1,11 @@
 ---
 id: TASK-11
 title: Complete standalone runner and versioned numerical artifacts
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 05:23'
+updated_date: '2026-10-07 05:30'
 labels: []
 milestone: m-1
 dependencies:
