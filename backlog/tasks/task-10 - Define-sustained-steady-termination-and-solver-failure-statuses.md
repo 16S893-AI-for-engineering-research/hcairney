@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 04:26'
+updated_date: '2026-10-07 04:35'
 labels: []
 milestone: m-1
 dependencies:
@@ -14,6 +14,18 @@ references:
   - implementation_guide.md
   - DECISIONS.md
   - docs/task-9-molecular-transient.md
+documentation:
+  - docs/task-10-molecular-steady.md
+modified_files:
+  - CMakeLists.txt
+  - include/channel_rans/Transient.h
+  - src/Transient.cpp
+  - tests/cpp/molecular_steady_test.cpp
+  - docs/task-10-molecular-steady.md
+  - docs/task-9-molecular-transient.md
+  - README.md
+  - implementation_guide.md
+  - DECISIONS.md
 ordinal: 10000
 ---
 
@@ -55,18 +67,26 @@ Scope guard: TASK-11 owns configuration/schema integration, runner execution, ar
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Review Transient.h/.cpp, Diagnostics.h/.cpp, molecular_transient_test.cpp and CMake test registration. Preserve existing transactional commits, diagnostic availability, observer exception behavior and transient API semantics. Keep this task C++-only and molecular/unforced.
-2. Define dedicated steady controls, status/reason and result types, plus an optional synchronous cancellation predicate. Specify validation, unavailable fields, global counters and deterministic ordering: validate inputs and establish available initial diagnostics; check cancellation before further advancement; after a valid commit evaluate convergence before budget exhaustion. Do not catch arbitrary callback/programming exceptions.
-3. Add focused test-first coverage for the convergence monitor: maximum-norm normalized profile change, fixed full intervals, inclusive thresholds, initial/start-state residual checks, every-accepted-state residual qualification, persistent interval invalidation, streak reset and K-interval acceptance. Use synthetic sequences for monitor edge cases that are hard to generate with a molecular trajectory; add end-to-end solver coverage separately.
-4. Implement the interval/streak monitor with an owned previous-boundary profile, an interval residual-valid flag and explicit unavailable profile-change state. Keep convergence observation separate from user/output observers and require a full window even for an initially equilibrated state.
-5. Integrate molecular forward-Euler advancement with exact observation/time-limit clipping, whole-solve attempt accounting and last-accepted-state diagnostics. Reuse existing numerical stepping internally where practical without changing the public transient contract; do not reset budgets or emit duplicate initial observer events at interval boundaries. Detect nonrepresentable time/observation advancement. Check cancellation before advancement and between accepted steps.
-6. Add end-to-end verification using a known discrete molecular equilibrium and transient fixtures. Cover sustained success, tiny-step and rounded-state nonconvergence, initially converged input, partial final intervals, zero/exact time and attempt limits, convergence exactly at a limit, numerical failure/state preservation, invalid inputs, interruption, exception propagation and observer independence. Label all numerical settings provisional; distinguish discrete equilibrium from continuum laminar cell averages.
-7. Run focused and full relevant C++ suites in Debug and Release, retaining TASK-9 regressions. Record commands, outcomes and any limitations. Do not infer physical-model validation or calibrated production tolerances from passing tests.
-8. Document the agreed contract and provisional controls in task-specific documentation and relevant guide/decision references. Preserve TASK-11 schema/runner/artifact and TASK-12 calibration handoffs. Update task evidence and check AC/DoD only after verification; no source implementation is authorized by this planning-only update.
+1. Preserve the TASK-9 transient API while adding dedicated steady controls, progress, status/reason, result, observer and cancellation types in Transient.h.
+2. Implement a reusable sustained-window monitor for normalized maximum profile change, every-state residual qualification, complete fixed-time intervals, streak reset and K-interval acceptance.
+3. Integrate transactional molecular forward-Euler steady advancement with exact observation/end clipping, global time and attempt accounting, candidate validation, time-stagnation detection and deterministic convergence/cancellation/limit precedence.
+4. Add focused synthetic-monitor and end-to-end one-cell tests for success, reset/recovery, initial equilibrium, rounded plateaus, partial intervals, limits, invalid/numerical paths, observer independence, cancellation and exception propagation.
+5. Run the full C++ suite in fresh Debug and Release builds, preserving TASK-9 regressions.
+6. Document the API and semantics in a task-specific guide and update README, implementation guide, D13 and the TASK-9 handoff without claiming calibration or validation.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Planning-only update: user accepted the proposed stopping semantics and requested updated acceptance criteria, Definition of Done and implementation plan. Includes the subsequently recommended dedicated result/cancellation contract. No source edits or verification runs performed; task remains To Do and all implementation criteria remain unchecked.
+
+Implemented the dedicated C++ molecular steady API and reusable sustained monitor. The monitor uses inclusive normalized residual/profile gates, invalidates an interval on any accepted-state residual failure, and requires complete consecutive intervals. Solver advancement is transactional, clips to observation and global elapsed boundaries, reports dedicated limit/failure/interruption statuses, and leaves TASK-9 transient behavior unchanged.
+
+Verification (GCC 8.5.0, CMake 3.26.5):
+- `cmake -S . -B build/task-10-debug -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DCHANNEL_RANS_BUILD_PYTHON=OFF && cmake --build build/task-10-debug -j2 && ctest --test-dir build/task-10-debug --output-on-failure` — 10/10 passed.
+- `cmake -S . -B build/task-10-release -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCHANNEL_RANS_BUILD_PYTHON=OFF && cmake --build build/task-10-release -j2 && ctest --test-dir build/task-10-release --output-on-failure` — 10/10 passed.
+- After extending diagnostic-unavailability and observer-independence coverage, focused Debug and Release reruns with `ctest --test-dir build/task-10-{debug,release} --output-on-failure -R channel_rans.molecular_\(steady\|transient\)` each passed 2/2.
+- `git diff --check` passed.
+
+All fixture tolerances, intervals, timesteps and budgets are explicitly provisional software-verification values. Passing evidence verifies the specified discrete/software contracts only; it does not resolve D13 calibration, establish mesh adequacy, validate the physical model, assert target fit, or confer replay eligibility. TASK-11/TASK-12 and later nonlinear/production ownership remain unchanged.
 <!-- SECTION:NOTES:END -->
