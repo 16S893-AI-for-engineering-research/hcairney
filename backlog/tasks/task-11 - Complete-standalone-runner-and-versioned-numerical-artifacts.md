@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 05:37'
+updated_date: '2026-10-07 05:45'
 labels: []
 milestone: m-1
 dependencies:
@@ -64,13 +64,13 @@ Scope guard: preserve the guide contracts and this milestone gate. TASK-12 owns 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Specify the compatible configuration-v1 extension and numerical-artifact v1 contract before implementation: exact mode-specific fields, disabled-cadence representation, columns/keys, schema linkage, units/locations, missing values, laminar-only applicability, exit codes, completion protocol, and build-provenance capture/dirty semantics. Reconcile guide and TASK-9/10 handoffs with the agreed no-import scope.
-2. Add focused configuration tests, then extend configuration types, parsing, validation, and resolved serialization. Preserve Phase-0 dry-run inputs, require explicit execution settings, and expose zero/laminar initialization without profile import or restart.
-3. Add scheduler tests, then implement a read-only accepted-state sampler independent of solver advancement and steady monitoring. Cover interval boundaries, multiple crossed deadlines, periodic disabling, initial/terminal deduplication, actual times/counts, and non-progressing floating-point schedule arithmetic.
-4. Add artifact/provenance tests, then implement versioned serializers and a recorder with round-trip-safe numbers, explicit missing/applicability semantics, build-source provenance, no-overwrite file creation, and terminal completion metadata. Test directory conflicts, preservation of existing files, partial/incomplete outputs, and write/finalization errors.
-5. Integrate run_solver with the existing fixed-time and sustained-steady APIs, explicit initial-state construction, and recorder observers. Validate configuration before creating outputs; preserve global solver accounting and convergence semantics; translate solver and infrastructure outcomes to documented CLI exits and last-accepted-state artifacts. Do not add signal handling, restart, or new integrators.
-6. Add end-to-end CLI tests for successful fixed-time/steady runs, zero/laminar initialization, dry-run non-mutation, invalid requests, zero/exhausted budgets, numerical failure and unavailable diagnostics, output conflicts, and I/O errors. Compare disabled/sparse/dense cadences in the same build for identical solution, status, counts, time, and steady evidence; parse artifacts against their documented schemas.
-7. Supply explicit provisional fixed-time/steady examples and usage documentation. Run relevant Debug and Release CTest/CLI checks, record reproducible evidence and limitations, and hand off broader numerical refinement/calibration to TASK-12. Only then assess AC/DoD completion; this planning update itself changes no source files.
+1. Document the compatible configuration-v1 molecular execution extension and numerical-artifact v1 schema in docs/numerical-artifacts-v1.md; reconcile configuration, guide and TASK-9/10 handoffs with no profile import/restart.
+2. Extend strict parsing and resolved serialization for explicit forward-Euler controls, fixed-time/steady budgets, zero/laminar initialization and positive-or-null output intervals; test legacy and executable round trips and invalid fields.
+3. Implement and test the pure AcceptedStateSchedule filter: accepted-state-only deadlines, coalescing, terminal deduplication, disabled cadence and O(1) floating-point overflow/non-progress handling.
+4. Implement exclusive artifact creation, max_digits10 CSVs, missing diagnostics, terminal-last metadata and build-time CMake provenance; test preservation/conflicts, unknown Git provenance and real file-size-limit I/O failures.
+5. Integrate tools/Runner.cpp with unchanged TASK-9/10 APIs and read-only observers; validate geometry/initialization before creating output, preserve global solver accounting and report exits 0/2/3/4.
+6. Exercise end-to-end CLI behavior, independent one-cell Euler expectation, both initializations/modes, cadence identity, failure/budget artifacts, exact schemas and CLI overrides.
+7. Provide runnable provisional fixed-time/steady examples and artifact inspection guidance; run Debug/Release CTest plus a testing-disabled standalone build; record objective evidence and hand off refinement/calibration to TASK-12.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -81,4 +81,16 @@ Planning-only update: user approved accepted-state sampling, zero/laminar initia
 Implementation started after user authorization. Existing seven-step plan retained; using existing solver observers and initialization helpers, with focused test-first slices and Debug/Release checks.
 
 Baseline TASK-10 Debug CTest: 10/10 passed. Red CLI test initially rejected execution cadence; implemented compatible parser extension, then real runner/artifacts. Expanded invalid-input test exposed missing mode incorrectly returning infrastructure exit; fixed required-string validation. Current Debug suite passes 12/12, including exact one-cell Euler expectation, cadence identity in both modes, numerical/budget artifacts, missing diagnostics, no-overwrite and real RLIMIT_FSIZE finalization failure. Added GCC<9 filesystem link support for host GCC 8.5.
+
+Final verification commands and results (GCC 8.5.0, system nlohmann_json 3.6.1; CTest integration Python 3.13.13):
+- cmake -S . -B build/task-11-debug -DCMAKE_BUILD_TYPE=Debug -DCHANNEL_RANS_BUILD_PYTHON=OFF; cmake --build build/task-11-debug -j4; ctest --test-dir build/task-11-debug --output-on-failure: 12/12 passed after final changes.
+- cmake -S . -B build/task-11-release -DCMAKE_BUILD_TYPE=Release -DCHANNEL_RANS_BUILD_PYTHON=OFF; cmake --build build/task-11-release -j4; ctest --test-dir build/task-11-release --output-on-failure: 12/12 passed after final changes.
+- cmake -S . -B build/task-11-standalone -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCHANNEL_RANS_BUILD_PYTHON=OFF; cmake --build build/task-11-standalone -j4: passed with no Python discovery. Testing-enabled builds now use a standard-library-only Python interpreter for CLI tests, not Python bindings/runtime.
+- git diff --check: passed.
+
+Evidence mapping: AC1–3: existing help/CLI tests, parser round trips/missing controls, old dry-run compatibility, mode/init/import rejection, independent one-cell ODE final value and laminar exact 1/3 initial average. AC4–5: schedule test boundaries/coalescing/overflow and integration dense/sparse/off comparisons of every terminal metadata field except output configuration, plus byte-identical final CSVs in both modes; split history/profile cadence and face alignment. AC6–7: exact CSV/terminal JSON key assertions, fixed-unit metadata regression, CLI override assertion, generated build header equals executed metadata outside Git, capture-script test outside Git returns null provenance. AC8–9: each reserved filename, directories/dangling symlinks, existing clean directory and creation conflict; invalid configs create nothing; attempt/time budgets, initial/candidate numerical failures, unavailable diagnostics and preserved state; real CSV and metadata finalization failures return 3 with absent/invalid terminal metadata.
+
+Refinement after review: a subnormal cadence can overflow the deadline index while still crossing deadlines at every accepted time. Added a failing schedule test, then changed fallback to nextafter rather than disabling dense output; final Debug/Release tests pass. CMake provenance capture runs at build time, not configure or runtime; dirty includes normal tracked/untracked Git status and ignored files remain ignored. CSV completion precedes terminal metadata; no durability/fsync or signal recovery guarantee is claimed.
+
+Documentation/manual handoff reviewed: docs/numerical-artifacts-v1.md specifies exact field sets, schemas, units/locations, cadence, exit/completion rules, build provenance and exclusions; README and TASK-9/10/guide are reconciled. Both checked-in molecular examples execute successfully in the integration suite with explicit provisional settings. Configuration v1 remains compatible for old dry-run inputs; no import/restart, new integrator, nonlinear closure or Python solver binding was added. TASK-12 retains continuum refinement, mesh adequacy and tolerance calibration; tests establish focused software/numerical behavior, not physical-model validity. Optional Python binding suites were not rerun because no binding behavior changed.
 <!-- SECTION:NOTES:END -->
