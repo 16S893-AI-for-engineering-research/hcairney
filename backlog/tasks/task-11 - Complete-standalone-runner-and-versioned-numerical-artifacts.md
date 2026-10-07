@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 05:30'
+updated_date: '2026-10-07 05:37'
 labels: []
 milestone: m-1
 dependencies:
@@ -79,4 +79,6 @@ Scope guard: preserve the guide contracts and this milestone gate. TASK-12 owns 
 Planning-only update: user approved accepted-state sampling, zero/laminar initialization without profile import, compatible configuration-v1 extension, no overwrite, and the operational defaults recorded above. Removed the resolved decision-needed label. Task remains To Do; no source changes, implementation, verification runs, or checklist completion are claimed.
 
 Implementation started after user authorization. Existing seven-step plan retained; using existing solver observers and initialization helpers, with focused test-first slices and Debug/Release checks.
+
+Baseline TASK-10 Debug CTest: 10/10 passed. Red CLI test initially rejected execution cadence; implemented compatible parser extension, then real runner/artifacts. Expanded invalid-input test exposed missing mode incorrectly returning infrastructure exit; fixed required-string validation. Current Debug suite passes 12/12, including exact one-cell Euler expectation, cadence identity in both modes, numerical/budget artifacts, missing diagnostics, no-overwrite and real RLIMIT_FSIZE finalization failure. Added GCC<9 filesystem link support for host GCC 8.5.
 <!-- SECTION:NOTES:END -->
