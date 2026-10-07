@@ -1,10 +1,11 @@
 ---
 id: TASK-7
 title: Implement half-channel geometry and cell-average state
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 01:39'
+updated_date: '2026-10-07 01:40'
 labels: []
 milestone: m-1
 dependencies:
