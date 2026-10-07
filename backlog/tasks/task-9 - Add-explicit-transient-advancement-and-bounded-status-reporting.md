@@ -4,7 +4,7 @@ title: Add explicit transient advancement and bounded status reporting
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 03:31'
+updated_date: '2026-10-07 03:34'
 labels: []
 milestone: m-1
 dependencies:
@@ -83,3 +83,14 @@ Scope guard: preserve guide contracts and the milestone gate. Tests establish so
 - [ ] #7 A focused forward-Euler temporal energy check remains separate from semi-discrete balance diagnostics; provisional test controls and the TASK-12 refinement/evidence boundary are documented.
 - [ ] #8 The delivered capability is C++-only: configuration schema, CLI execution, profile-file loading and configurable output scheduling remain with TASK-11; steady termination remains with TASK-10.
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Implementation plan and final C++ API match the agreed molecular-only transient scope; every acceptance criterion has objective verification evidence recorded before it is checked.
+- [ ] #2 Standalone no-Python Debug and Release builds and relevant existing/new C++ tests pass; record reproducible commands, build settings and results, including nonfinite failure and observer/commit edge cases.
+- [ ] #3 Document the conductance-bound derivation and save reproducible focused stability, discrete-reference temporal-order and temporal-energy evidence, including grids, controls, references and justified test tolerances; distinguish these from continuum refinement and physical validation.
+- [ ] #4 Public API documentation describes initialization/cell-average semantics, required controls, time and budget accounting, result/diagnostic availability, exception boundaries, atomic commits and observer lifetime/notification rules; include a minimal C++ usage example.
+- [ ] #5 During implementation, synchronize relevant guide and D6/D13 decision documentation with the agreed forward-Euler contract and evidence; label numerical example values provisional and avoid claiming production qualification.
+- [ ] #6 Verify that the existing strict configuration schema and runner behavior remain unchanged; document handoff boundaries for TASK-10 steady termination, TASK-11 configuration/output integration and TASK-12 broader refinement.
+- [ ] #7 Implementation notes and final summary identify changed files, verification evidence and remaining limitations; no acceptance criterion or Definition of Done item is marked complete solely from implementation intent.
+<!-- DOD:END -->
