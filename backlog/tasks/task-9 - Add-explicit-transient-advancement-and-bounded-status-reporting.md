@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 03:37'
+updated_date: '2026-10-07 03:44'
 labels: []
 milestone: m-1
 dependencies:
@@ -111,4 +111,10 @@ Scope guard: preserve guide contracts and the milestone gate. Tests establish so
 
 <!-- SECTION:NOTES:BEGIN -->
 Baseline before implementation: existing configured build/debug and build/release CTest suites each passed 5/5 tests. Those build trees predated TASK-7/TASK-8 test registration, so final verification will use freshly configured clean trees.
+
+Implemented the planned C++ scope: `Transient.h/.cpp` now provide initialization helpers, the nonuniform molecular conductance bound, required explicit controls, bounded status/failure enums, optional last-state diagnostics, synchronous observer progress, and transactional forward-Euler advancement. Added `molecular_transient_test.cpp` and CTest registration.
+
+Focused tests cover uniform/tanh/N=1 bounds, a bound-sized stretched-grid positivity check, N=1 exact discrete-ODE temporal order, separate finite-step energy identity, all initialization forms, target clipping, equal time, zero/final-attempt/exhausted budgets, time stagnation, invalid finite controls/physics/time, observer independence and post-commit exceptions, and candidate numerical rejection without state mutation.
+
+Documentation added in `docs/task-9-molecular-transient.md`; README, implementation guide, and D6/D13 decision text were synchronized. Configuration files/schema and runner source were intentionally unchanged.
 <!-- SECTION:NOTES:END -->
