@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 02:34'
+updated_date: '2026-10-07 02:40'
 labels:
   - implementation
 milestone: m-1
@@ -13,6 +13,15 @@ dependencies:
   - TASK-7
 references:
   - implementation_guide.md
+modified_files:
+  - CMakeLists.txt
+  - README.md
+  - implementation_guide.md
+  - include/channel_rans/MomentumFlux.h
+  - include/channel_rans/Diagnostics.h
+  - src/MomentumFlux.cpp
+  - src/Diagnostics.cpp
+  - tests/cpp/molecular_diagnostics_test.cpp
 ordinal: 8000
 ---
 
@@ -66,3 +75,13 @@ Authorization: this update records agreed specifications and a proposed implemen
 4. Document the discrete formulas, summation-by-parts identity, roundoff allowance, semantics, and deferred temporal diagnostics in the public headers, implementation guide, and README.
 5. Run focused and full tests plus fresh standalone Debug/Release builds, then finalize TASK-8 against objective evidence.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented public molecular operator and diagnostics APIs with checked Release-active validation, explicit face/cell/domain fields, and non-mutating evaluation. Added independent uniform, tanh, N=1, zero/constant/signed/reverse-shear, conservation, invalid-input, mismatch, and overflow tests. Documented formulas, units/locations, summation-by-parts interpretation, transient caveat, deferred temporal defects, and scale-aware roundoff allowance.
+
+TDD evidence: the initial focused target failed at link time on the intentionally missing evaluate_molecular_operator/evaluate_molecular_diagnostics definitions; after implementation, `ctest --test-dir build/task-8-tdd -R molecular_diagnostics --output-on-failure` passed. Full development build: 8/8 CTests passed. Fresh workflow: `./scripts/check_clean_builds.sh build/task-8-clean` passed 8/8 tests in both Debug and Release, including fast-math and optional-dependency checks.
+
+Limitations: this verifies the specified molecular semi-discrete algebra and software failure boundaries only. It does not implement time advancement/temporal defects, convergence policy, artifacts, turbulent or forced transport, Python solver bindings, mesh qualification, or physical-model validation.
+<!-- SECTION:NOTES:END -->
