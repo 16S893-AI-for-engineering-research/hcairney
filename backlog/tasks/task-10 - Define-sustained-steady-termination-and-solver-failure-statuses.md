@@ -1,7 +1,7 @@
 ---
 id: TASK-10
 title: Define sustained steady termination and solver failure statuses
-status: In Progress
+status: Done
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:55'
@@ -90,3 +90,9 @@ Verification (GCC 8.5.0, CMake 3.26.5):
 
 All fixture tolerances, intervals, timesteps and budgets are explicitly provisional software-verification values. Passing evidence verifies the specified discrete/software contracts only; it does not resolve D13 calibration, establish mesh adequacy, validate the physical model, assert target fit, or confer replay eligibility. TASK-11/TASK-12 and later nonlinear/production ownership remain unchanged.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented sustained molecular steady termination without changing the TASK-9 transient contract. Added caller-required controls, dedicated steady progress/status/reason/result types, optional cancellation, a reusable residual/profile interval monitor, and transactional forward-Euler advancement with exact observation boundaries, global limits, stagnation handling and convergence-before-limit precedence. Added focused monitor and end-to-end tests plus complete API/semantics documentation and guide/decision handoffs. Fresh Debug and Release builds each passed all 10 CTest tests, including molecular transient regressions; final focused steady/transient reruns passed 2/2 in both configurations, and `git diff --check` passed. Settings remain provisional verification fixtures, not D13 calibration or physical validation.
+<!-- SECTION:FINAL_SUMMARY:END -->
