@@ -1,10 +1,11 @@
 ---
 id: TASK-10
 title: Define sustained steady termination and solver failure statuses
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 04:22'
+updated_date: '2026-10-07 04:26'
 labels: []
 milestone: m-1
 dependencies:
