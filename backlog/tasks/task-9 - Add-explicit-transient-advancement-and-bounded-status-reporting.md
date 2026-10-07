@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 03:36'
+updated_date: '2026-10-07 03:37'
 labels: []
 milestone: m-1
 dependencies:
@@ -95,3 +95,20 @@ Scope guard: preserve guide contracts and the milestone gate. Tests establish so
 - [ ] #6 Verify that the existing strict configuration schema and runner behavior remain unchanged; document handoff boundaries for TASK-10 steady termination, TASK-11 configuration/output integration and TASK-12 broader refinement.
 - [ ] #7 Implementation notes and final summary identify changed files, verification evidence and remaining limitations; no acceptance criterion or Definition of Done item is marked complete solely from implementation intent.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a C++17 molecular transient API with explicit controls, bounded status/failure reporting, optional last-state diagnostics, and a synchronous borrowed-state observer contract.
+2. Add zero, analytic continuum laminar cell-average, and owned supplied-profile initialization helpers.
+3. Implement the nonuniform conductance bound and transactional forward-Euler advancement, including exact target clipping, budget/time-stagnation accounting, numerical-failure handling, and observer commit ordering.
+4. Develop focused C++ tests first for initialization and bounds, then advancement/status/observer/failure semantics, N=1 discrete-reference temporal order, monotonicity fixtures, and the separate forward-Euler temporal-energy identity.
+5. Document the derivation, API/example, provisional controls, verification evidence boundary, and TASK-10/11/12 handoffs; synchronize D6/D13 guide language without changing configuration or runner behavior.
+6. Run clean standalone no-Python Debug and Release builds/tests, inspect flags/schema/runner scope, and record objective evidence before finalizing the task.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Baseline before implementation: existing configured build/debug and build/release CTest suites each passed 5/5 tests. Those build trees predated TASK-7/TASK-8 test registration, so final verification will use freshly configured clean trees.
+<!-- SECTION:NOTES:END -->
