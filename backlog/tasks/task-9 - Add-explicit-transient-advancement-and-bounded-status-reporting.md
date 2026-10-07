@@ -1,17 +1,28 @@
 ---
 id: TASK-9
 title: Add explicit transient advancement and bounded status reporting
-status: In Progress
+status: Done
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 03:44'
+updated_date: '2026-10-07 03:45'
 labels: []
 milestone: m-1
 dependencies:
   - TASK-8
 references:
   - implementation_guide.md
+documentation:
+  - docs/task-9-molecular-transient.md
+modified_files:
+  - CMakeLists.txt
+  - DECISIONS.md
+  - README.md
+  - implementation_guide.md
+  - docs/task-9-molecular-transient.md
+  - include/channel_rans/Transient.h
+  - src/Transient.cpp
+  - tests/cpp/molecular_transient_test.cpp
 ordinal: 9000
 ---
 
@@ -75,25 +86,25 @@ Scope guard: preserve guide contracts and the milestone gate. Tests establish so
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Forward Euler uses a documented conservative bound derived from nonuniform molecular and boundary conductances, with focused uniform/stretched and single-cell stability tests and temporal-order evidence against a discrete reference.
-- [ ] #2 Caller-supplied safety factor, timestep cap and attempt budget are validated without hidden defaults; target-time clipping, equal-time requests, zero/exactly-exhausted budgets and floating-point time stagnation follow the documented contract.
-- [ ] #3 Zero, analytic laminar cell-average and structurally validated owned-profile initialization work; signed finite profiles are accepted without implicit interpolation or equilibrium claims.
-- [ ] #4 Results distinguish target attainment, invalid inputs, exhausted budgets and numerical/time-stagnation failures, report achieved time and accepted/rejected counts, and preserve the last accepted state/time with explicitly available diagnostics; no retries or false steady success.
-- [ ] #5 Optional synchronous read-only observers receive the initial valid state and each accepted state without duplicate final notifications; observer filtering does not affect the solution, borrowed-state lifetime is documented, and observer exceptions propagate after commit.
-- [ ] #6 Debug and Release tests reject nonfinite inputs/computations outside assertions and verify candidate-before-commit failure behavior; programming errors are not indiscriminately converted to numerical statuses.
-- [ ] #7 A focused forward-Euler temporal energy check remains separate from semi-discrete balance diagnostics; provisional test controls and the TASK-12 refinement/evidence boundary are documented.
-- [ ] #8 The delivered capability is C++-only: configuration schema, CLI execution, profile-file loading and configurable output scheduling remain with TASK-11; steady termination remains with TASK-10.
+- [x] #1 Forward Euler uses a documented conservative bound derived from nonuniform molecular and boundary conductances, with focused uniform/stretched and single-cell stability tests and temporal-order evidence against a discrete reference.
+- [x] #2 Caller-supplied safety factor, timestep cap and attempt budget are validated without hidden defaults; target-time clipping, equal-time requests, zero/exactly-exhausted budgets and floating-point time stagnation follow the documented contract.
+- [x] #3 Zero, analytic laminar cell-average and structurally validated owned-profile initialization work; signed finite profiles are accepted without implicit interpolation or equilibrium claims.
+- [x] #4 Results distinguish target attainment, invalid inputs, exhausted budgets and numerical/time-stagnation failures, report achieved time and accepted/rejected counts, and preserve the last accepted state/time with explicitly available diagnostics; no retries or false steady success.
+- [x] #5 Optional synchronous read-only observers receive the initial valid state and each accepted state without duplicate final notifications; observer filtering does not affect the solution, borrowed-state lifetime is documented, and observer exceptions propagate after commit.
+- [x] #6 Debug and Release tests reject nonfinite inputs/computations outside assertions and verify candidate-before-commit failure behavior; programming errors are not indiscriminately converted to numerical statuses.
+- [x] #7 A focused forward-Euler temporal energy check remains separate from semi-discrete balance diagnostics; provisional test controls and the TASK-12 refinement/evidence boundary are documented.
+- [x] #8 The delivered capability is C++-only: configuration schema, CLI execution, profile-file loading and configurable output scheduling remain with TASK-11; steady termination remains with TASK-10.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Implementation plan and final C++ API match the agreed molecular-only transient scope; every acceptance criterion has objective verification evidence recorded before it is checked.
-- [ ] #2 Standalone no-Python Debug and Release builds and relevant existing/new C++ tests pass; record reproducible commands, build settings and results, including nonfinite failure and observer/commit edge cases.
-- [ ] #3 Document the conductance-bound derivation and save reproducible focused stability, discrete-reference temporal-order and temporal-energy evidence, including grids, controls, references and justified test tolerances; distinguish these from continuum refinement and physical validation.
-- [ ] #4 Public API documentation describes initialization/cell-average semantics, required controls, time and budget accounting, result/diagnostic availability, exception boundaries, atomic commits and observer lifetime/notification rules; include a minimal C++ usage example.
-- [ ] #5 During implementation, synchronize relevant guide and D6/D13 decision documentation with the agreed forward-Euler contract and evidence; label numerical example values provisional and avoid claiming production qualification.
-- [ ] #6 Verify that the existing strict configuration schema and runner behavior remain unchanged; document handoff boundaries for TASK-10 steady termination, TASK-11 configuration/output integration and TASK-12 broader refinement.
-- [ ] #7 Implementation notes and final summary identify changed files, verification evidence and remaining limitations; no acceptance criterion or Definition of Done item is marked complete solely from implementation intent.
+- [x] #1 Implementation plan and final C++ API match the agreed molecular-only transient scope; every acceptance criterion has objective verification evidence recorded before it is checked.
+- [x] #2 Standalone no-Python Debug and Release builds and relevant existing/new C++ tests pass; record reproducible commands, build settings and results, including nonfinite failure and observer/commit edge cases.
+- [x] #3 Document the conductance-bound derivation and save reproducible focused stability, discrete-reference temporal-order and temporal-energy evidence, including grids, controls, references and justified test tolerances; distinguish these from continuum refinement and physical validation.
+- [x] #4 Public API documentation describes initialization/cell-average semantics, required controls, time and budget accounting, result/diagnostic availability, exception boundaries, atomic commits and observer lifetime/notification rules; include a minimal C++ usage example.
+- [x] #5 During implementation, synchronize relevant guide and D6/D13 decision documentation with the agreed forward-Euler contract and evidence; label numerical example values provisional and avoid claiming production qualification.
+- [x] #6 Verify that the existing strict configuration schema and runner behavior remain unchanged; document handoff boundaries for TASK-10 steady termination, TASK-11 configuration/output integration and TASK-12 broader refinement.
+- [x] #7 Implementation notes and final summary identify changed files, verification evidence and remaining limitations; no acceptance criterion or Definition of Done item is marked complete solely from implementation intent.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -117,4 +128,16 @@ Implemented the planned C++ scope: `Transient.h/.cpp` now provide initialization
 Focused tests cover uniform/tanh/N=1 bounds, a bound-sized stretched-grid positivity check, N=1 exact discrete-ODE temporal order, separate finite-step energy identity, all initialization forms, target clipping, equal time, zero/final-attempt/exhausted budgets, time stagnation, invalid finite controls/physics/time, observer independence and post-commit exceptions, and candidate numerical rejection without state mutation.
 
 Documentation added in `docs/task-9-molecular-transient.md`; README, implementation guide, and D6/D13 decision text were synchronized. Configuration files/schema and runner source were intentionally unchanged.
+
+Final objective verification (GCC 8.5.0, CMake 3.26.5, nlohmann_json 3.6.1): clean standalone configurations used `CHANNEL_RANS_BUILD_PYTHON=OFF`, `BUILD_TESTING=ON`, and `CMAKE_BUILD_TYPE=Debug`/`Release`; both `cmake --build ... -j2` builds succeeded and both complete CTest suites passed 9/9. Release transient code/tests compiled with `-O3 -DNDEBUG -std=c++17`; Debug used `-g -std=c++17`; neither command included fast-math, and the fast-math rejection test passed in both suites.
+
+Numerical evidence from the test fixtures/document: bounds are 2/3 s (uniform h=2,N=2,nu=0.5), 0.0139192219716 s minimum (tanh h=1.7,N=4,a=2,nu=0.3), and 9 s (N=1,h=3,nu=0.5). The N=1 exact discrete-reference errors are 4.69675938145e-3 and 2.32350064178e-3 under timestep halving, measured order 1.01536564179. The separate two-cell forward-Euler energy increment is -0.083975. Declared tolerances and their roundoff/truncation basis are documented.
+
+Failure/observer evidence ran identically with and without NDEBUG: invalid nonfinite inputs, initial diagnostic overflow (`nullopt` diagnostics), rejected candidate overflow (1 rejected, state/time preserved), budget and stagnation outcomes, and propagated observer exception after commit all passed. `git diff --check` passed. A scope-guard diff confirmed no changes under `configs/`, `docs/configuration-schema-v1.md`, `tools/run_solver.cpp`, bindings, or Python; both existing runner CLI tests passed in each build.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented the C++-only molecular forward-Euler transient API with explicit required controls, nonuniform conductance stability bound, zero/continuum-laminar/owned-profile initialization, transactional state/time commits, bounded statuses and failure reasons, optional last-state diagnostics, and synchronous borrowed-state observers. Added focused verification for bound behavior, first-order accuracy against an exact discrete reference, finite-step energy accounting, time/budget edges, nonfinite failures, and observer ordering. Documented the API, derivation, evidence, provisional-control boundary, and downstream handoffs; synchronized D6/D13 and the implementation guide without changing schema or runner behavior. Clean no-Python Debug and Release builds both passed 9/9 CTests.
+<!-- SECTION:FINAL_SUMMARY:END -->
