@@ -1,7 +1,7 @@
 ---
 id: TASK-7
 title: Implement half-channel geometry and cell-average state
-status: In Progress
+status: Done
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
@@ -91,3 +91,9 @@ TDD evidence: the first geometry target failed at configure because Grid.cpp was
 
 Verification: `./scripts/check_clean_builds.sh "$PWD/build/task-7-clean"` completed fresh standalone Debug and Release configure/build/test workflows. All 7 CTest tests passed in each build, including geometry/state, uniform and tanh configuration/CLI regressions, and inherited-fast-math rejection. These are geometry/software checks and do not establish mesh adequacy or physical-model validation.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented TASK-7's generated half-channel geometry and cell-average state contracts. The core now provides immutable uniform and one-sided tanh meshes with stable generation, strict representability checks, owned finite velocity cell averages, and width-weighted integration. Schema v1 now conditionally supports explicit tanh stretching while preserving explicit uniform configurations and resolved metadata. Added the provisional N=64/a=2 fixture, focused geometry/configuration/CLI regressions, and updated D4, schema, guide, and README documentation. Fresh Debug and Release workflows passed all 7 CTest tests via `./scripts/check_clean_builds.sh "$PWD/build/task-7-clean"`; this verifies software/geometry behavior, not numerical adequacy or physical-model validity.
+<!-- SECTION:FINAL_SUMMARY:END -->
