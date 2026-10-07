@@ -1,10 +1,11 @@
 ---
 id: TASK-8
 title: Implement molecular flux and discrete balance diagnostics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 02:28'
+updated_date: '2026-10-07 02:34'
 labels:
   - implementation
 milestone: m-1
@@ -59,13 +60,9 @@ Authorization: this update records agreed specifications and a proposed implemen
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Proposed plan for review; do not begin implementation until authorized.
-
-1. Re-read TASK-8, its dependency contracts, the relevant guide/decision entries, and current Grid/State/Config APIs and CMake/test conventions before implementation. On authorization, begin task execution and read the test-first workflow. Preserve the existing configuration-only runner and standalone/no-Python boundary.
-2. Design a small C++ molecular-flux/RHS API and a diagnostics result with explicit face arrays, cell arrays and domain scalars. Proposed locations are include/channel_rans/MomentumFlux.h, include/channel_rans/Diagnostics.h and matching src files; exact names remain implementation details. Use one consistent geometry/state/physics input set and avoid stale or mismatched flux diagnostics; do not introduce a general solver or closure framework.
-3. Add failing focused C++ tests and CMake registration for molecular gradients, wall/centreline conditions, positive-G RHS and momentum telescoping. Include hand-computable uniform/tanh cases, N=1, zero and signed states, and input preservation. Implement the smallest operator needed to pass these tests using TASK-7 geometry distances and checked physical inputs.
-4. Add failing tests for bulk velocity, cell residuals, face stress/reference errors, E_h and its semi-discrete rate, source work, separate wall/interior dissipation, and balance defects. Derive independent small-case expectations and verify the summation-by-parts identity on both mesh families, including reverse shear. Implement diagnostics without substituting a continuum quadrature or omitting the wall term.
-5. Add failure-path coverage for invalid parameters, mismatched sizes, nonfinite values and nonfinite arithmetic from finite inputs. Ensure evaluation is non-mutating, errors remain active in Release, and N=1 uses empty interior sums safely. Refactor common checked calculations without hiding the independently tested balance terms; document scale-aware roundoff tolerances.
-6. Document the API formulas, units and locations and add the agreed diagnostic contract/derivation to implementation_guide.md section 4.3 or a linked document. Keep temporal defects, convergence settings, runner artifacts, nonlinear/forced paths, Python binding and refinement qualification explicitly deferred. These documentation edits occur only during authorized implementation, not this planning update.
-7. Run focused tests and the supported clean standalone Debug/Release workflow (scripts/check_clean_builds.sh with a task-specific build directory), including existing configuration/CLI regressions. Record commands/results and limitations in TASK-8. Read the finalization guide, verify each criterion against evidence, and only then check items and finalize; passing software/algebraic tests does not validate the physical model.
+1. Add a public molecular operator API returning N+1 face shear/flux and N cell RHS, with runtime validation and checked finite arithmetic.
+2. Add a diagnostics API that evaluates the same operator and exposes residual, stress, bulk, momentum, and discrete energy terms with explicit units/locations.
+3. Develop focused independent C++ tests first for uniform/tanh/N=1/signed states, balance identities, input preservation, and Debug/Release failure paths; register them in CMake.
+4. Document the discrete formulas, summation-by-parts identity, roundoff allowance, semantics, and deferred temporal diagnostics in the public headers, implementation guide, and README.
+5. Run focused and full tests plus fresh standalone Debug/Release builds, then finalize TASK-8 against objective evidence.
 <!-- SECTION:PLAN:END -->
