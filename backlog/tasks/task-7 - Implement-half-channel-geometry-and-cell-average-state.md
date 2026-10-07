@@ -5,13 +5,28 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 01:48'
+updated_date: '2026-10-07 01:49'
 labels: []
 milestone: m-1
 dependencies:
   - TASK-3
 references:
   - implementation_guide.md
+modified_files:
+  - CMakeLists.txt
+  - DECISIONS.md
+  - README.md
+  - configs/provisional_tanh_n64_a2.json
+  - docs/configuration-schema-v1.md
+  - implementation_guide.md
+  - include/channel_rans/Config.h
+  - include/channel_rans/Grid.h
+  - include/channel_rans/State.h
+  - src/Config.cpp
+  - src/Grid.cpp
+  - src/State.cpp
+  - tests/cpp/configuration_test.cpp
+  - tests/cpp/geometry_state_test.cpp
 ordinal: 7000
 ---
 
@@ -38,21 +53,21 @@ Scope guard: preserve guide contracts and this milestone gate. Boundary flux for
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Generated uniform and one-sided tanh meshes follow the documented mappings and provide N+1 strictly increasing finite faces spanning [0,h], N face-midpoint centres, positive widths, and positive interior centre-to-centre and boundary centre-to-face distances. Geometry is immutable after construction and has no periodic indexing or wraparound coupling.
-- [ ] #2 Tanh construction requires finite stretching_parameter > 0; uniform is the explicit choice for zero stretching. Invalid h or N, nonfinite geometry, collapsed cells and invalid distances fail clearly without silent parameter clamping or mesh repair. No arbitrary scientific upper bound on stretching is introduced.
-- [ ] #3 The public geometry API supports generated families only, with no arbitrary-face-coordinate input. Owned cell-average velocity state rejects mismatched array lengths and nonfinite values at its validation boundaries.
-- [ ] #4 Width-weighted integration of a finite constant field equals h times that constant within a documented floating-point tolerance on both families; state values are treated as cell averages, not point samples.
-- [ ] #5 Configuration schema v1 is deliberately extended: uniform requires explicit kind and cell_count and rejects stretching_parameter; tanh requires explicit kind, cell_count and finite positive stretching_parameter. Missing, unknown and inappropriate fields fail; existing uniform configurations remain supported without implicit defaults. Serialization and resolved metadata preserve the selected mesh settings.
-- [ ] #6 A checked-in explicit tanh example uses N=64 and a=2 and is labelled provisional, not numerically qualified. Documented refinement holds h and a fixed and doubles N through 64, 128, 256, 512, ...; tests establish reproducibility and nested faces within floating-point tolerance for both families without claiming solution adequacy.
+- [x] #1 Generated uniform and one-sided tanh meshes follow the documented mappings and provide N+1 strictly increasing finite faces spanning [0,h], N face-midpoint centres, positive widths, and positive interior centre-to-centre and boundary centre-to-face distances. Geometry is immutable after construction and has no periodic indexing or wraparound coupling.
+- [x] #2 Tanh construction requires finite stretching_parameter > 0; uniform is the explicit choice for zero stretching. Invalid h or N, nonfinite geometry, collapsed cells and invalid distances fail clearly without silent parameter clamping or mesh repair. No arbitrary scientific upper bound on stretching is introduced.
+- [x] #3 The public geometry API supports generated families only, with no arbitrary-face-coordinate input. Owned cell-average velocity state rejects mismatched array lengths and nonfinite values at its validation boundaries.
+- [x] #4 Width-weighted integration of a finite constant field equals h times that constant within a documented floating-point tolerance on both families; state values are treated as cell averages, not point samples.
+- [x] #5 Configuration schema v1 is deliberately extended: uniform requires explicit kind and cell_count and rejects stretching_parameter; tanh requires explicit kind, cell_count and finite positive stretching_parameter. Missing, unknown and inappropriate fields fail; existing uniform configurations remain supported without implicit defaults. Serialization and resolved metadata preserve the selected mesh settings.
+- [x] #6 A checked-in explicit tanh example uses N=64 and a=2 and is labelled provisional, not numerically qualified. Documented refinement holds h and a fixed and doubles N through 64, 128, 256, 512, ...; tests establish reproducibility and nested faces within floating-point tolerance for both families without claiming solution adequacy.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Focused geometry/state and configuration tests cover the acceptance criteria, including N=1, representative uniform/tanh meshes, small positive stretching, rejected zero/negative/nonfinite stretching, invalid dimensions/counts, representability failures, mismatched arrays and nonfinite state; checks remain effective in Release builds.
-- [ ] #2 Existing configuration/CLI regression tests and the added C++ tests pass in the supported Debug and Release test workflows; task implementation notes record commands and results without claiming physical-model validation.
-- [ ] #3 DECISIONS.md D4 is updated with the selected mapping, provisional N=64/a=2 and fixed-parameter refinement sequence; remaining adequacy decisions stay assigned to TASK-12, TASK-16 and TASK-18.
-- [ ] #4 docs/configuration-schema-v1.md is updated to describe the deliberate compatible extension, exact grid fields, conditional requirements, validation, serialization and lack of implicit defaults. implementation_guide.md Sections 4.1 and Phase 1 are updated or cross-referenced to these choices without changing fixed numerical contracts.
-- [ ] #5 An explicit provisional tanh example is added under configs/ while retaining the existing uniform Phase-0 fixture. Geometry/state API conventions and reproducible refinement instructions are documented, including cell-average semantics, no arbitrary-face input and no numerical-adequacy claim.
+- [x] #1 Focused geometry/state and configuration tests cover the acceptance criteria, including N=1, representative uniform/tanh meshes, small positive stretching, rejected zero/negative/nonfinite stretching, invalid dimensions/counts, representability failures, mismatched arrays and nonfinite state; checks remain effective in Release builds.
+- [x] #2 Existing configuration/CLI regression tests and the added C++ tests pass in the supported Debug and Release test workflows; task implementation notes record commands and results without claiming physical-model validation.
+- [x] #3 DECISIONS.md D4 is updated with the selected mapping, provisional N=64/a=2 and fixed-parameter refinement sequence; remaining adequacy decisions stay assigned to TASK-12, TASK-16 and TASK-18.
+- [x] #4 docs/configuration-schema-v1.md is updated to describe the deliberate compatible extension, exact grid fields, conditional requirements, validation, serialization and lack of implicit defaults. implementation_guide.md Sections 4.1 and Phase 1 are updated or cross-referenced to these choices without changing fixed numerical contracts.
+- [x] #5 An explicit provisional tanh example is added under configs/ while retaining the existing uniform Phase-0 fixture. Geometry/state API conventions and reproducible refinement instructions are documented, including cell-average semantics, no arbitrary-face input and no numerical-adequacy claim.
 <!-- DOD:END -->
 
 ## Implementation Plan
