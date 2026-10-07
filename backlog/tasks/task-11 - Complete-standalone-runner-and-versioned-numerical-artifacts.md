@@ -77,4 +77,6 @@ Scope guard: preserve the guide contracts and this milestone gate. TASK-12 owns 
 
 <!-- SECTION:NOTES:BEGIN -->
 Planning-only update: user approved accepted-state sampling, zero/laminar initialization without profile import, compatible configuration-v1 extension, no overwrite, and the operational defaults recorded above. Removed the resolved decision-needed label. Task remains To Do; no source changes, implementation, verification runs, or checklist completion are claimed.
+
+Implementation started after user authorization. Existing seven-step plan retained; using existing solver observers and initialization helpers, with focused test-first slices and Debug/Release checks.
 <!-- SECTION:NOTES:END -->
