@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@1hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-07 01:40'
+updated_date: '2026-10-07 01:48'
 labels: []
 milestone: m-1
 dependencies:
@@ -66,3 +66,13 @@ Scope guard: preserve guide contracts and this milestone gate. Boundary flux for
 6. During implementation, update DECISIONS.md D4, docs/configuration-schema-v1.md and implementation_guide.md Sections 4.1/Phase 1 (or appropriate cross-references). Record the exact mapping, field names, API conventions, generated-only scope, provisional example and refinement recipe. Keep adequacy thresholds and production qualification explicitly deferred to their owner tasks. These documentation/configuration changes are required later, not authorized by the present planning-only request.
 7. Run the supported Debug and Release builds/tests, including existing configuration and CLI regressions. Record commands/results and any limitations in the task. Review acceptance criteria and Definition of Done against evidence before checking items or finalizing; do not infer physical-model validity from test success.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented generated immutable uniform/tanh half-channel geometry and owned validated cell-average velocity state with checked width-weighted integration. Added strict conditional schema-v1 tanh configuration support, resolved metadata serialization, provisional N=64/a=2 configuration, C++/CLI tests, and D4/schema/guide/README documentation.
+
+TDD evidence: the first geometry target failed at configure because Grid.cpp was absent; after the initial implementation, the focused test exposed a face-midpoint expression mismatch, which was corrected before the test passed. The configuration test then failed to compile because GridConfig lacked stretching_parameter; the schema implementation made it pass.
+
+Verification: `./scripts/check_clean_builds.sh "$PWD/build/task-7-clean"` completed fresh standalone Debug and Release configure/build/test workflows. All 7 CTest tests passed in each build, including geometry/state, uniform and tanh configuration/CLI regressions, and inherited-fast-math rejection. These are geometry/software checks and do not establish mesh adequacy or physical-model validation.
+<!-- SECTION:NOTES:END -->
