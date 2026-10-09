@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 15:18'
+updated_date: '2026-10-09 15:27'
 labels: []
 milestone: m-1
 dependencies:
@@ -27,7 +27,7 @@ Establish reproducible molecular steady/transient verification evidence, measure
 A dedicated C++ verification executable uses the existing solver APIs and produces raw machine-readable evidence. A separate Python post-processing script consumes that saved evidence to compute study summaries, plots, and a review report without rerunning the solver. Do not add runner initialization modes, profile import, or a production artifact-schema extension solely for this study. Existing runner steady cases remain part of integration evidence.
 
 ## Agreed study protocol
-- Canonical dimensional case: h=1 m, nu=1 m^2/s, G=1 m/s^2. Meshes: uniform and one-sided tanh with fixed a=2, each at N=64,128,256,512. Extend only if trends are inconclusive and after runtime review; conclusions apply only to the tested cases.
+- Canonical dimensional case: h=1 m, nu=1 m^2/s, G=1 m/s^2. Meshes: uniform and one-sided tanh with fixed a=2, each at N=8,16,32,64 (user-approved runtime revision; replaces N=64,128,256,512). Extend only if trends are inconclusive and after runtime review; conclusions apply only to the tested cases.
 - Steady runs start from zero. Compare against independently evaluated analytic laminar cell averages and Ub=G*h^2/(3*nu).
 - Transient initial condition: exact cell averages of U_lam(y)+A*sin(pi*y/(2*h)), with A=0.1*G*h^2/nu. Run an unperturbed analytic-laminar companion on the same mesh and identical timestep sequence. Compare full solutions with analytic cell averages; use the paired difference to remove numerical adjustment of the laminar base when measuring perturbation decay.
 - Let tau=nu*t/h^2. Compare transient profiles at tau=0.1,0.2,0.4; save denser amplitude evidence through tau=0.4. Measure amplitude by volume-weighted projection of the paired difference onto the cell-average sine mode; fit decay on the fixed interval tau in [0.1,0.4], against lambda=nu*(pi/(2*h))^2. Retain shape errors as well as amplitude/rate errors.
@@ -70,16 +70,12 @@ Present the evidence and proposed conclusions to the user before adopting calibr
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Inspect the current molecular solver, geometry, diagnostics, runner artifacts and test/build conventions. Preserve existing numerical contracts. Define a study-specific raw-evidence schema and stable case identifiers; ensure all Python-derived metrics and plots can be reconstructed from saved data without rerunning C++.
-2. Add a dedicated C++ verification target using existing solver APIs. Implement independently checked analytic cell-average references and exact cell-average sine initialization, zero-start steady cases, paired transient cases with identical timestep sequences, and raw state/operator/balance/provenance output with explicit completion and failure status. Exercise existing runner steady output as integration evidence without expanding its schema.
-3. Add focused tests for reference formulas, paired stepping, raw-output integrity and the distinct semi-discrete/finite-step identities. Run a small timing pilot; record finite budgets, exact timestep levels/caps, initial residual/profile tolerances, dense sampling schedule, and near-zero policy before the full sweep. Seek review before material protocol or scope changes.
-4. Implement a separate Python post-processing script with validated input/completeness checks, analytic comparisons, normalized norms, paired sine projection/fitting, timestep-difference error estimates, measured orders and balance decomposition. Test calculations on independent fixtures, including incomplete runs and roundoff-dominated cases.
-5. Execute fixed-mesh temporal refinement, then temporally resolved mesh refinement and tightened steady studies for both mesh families at N=64,128,256,512. Enforce the 5% contamination protocol; retain actual controls, failed cases and computational costs. Investigate unexpected trends and review runtime before extending refinement.
-6. Generate review plots, summary CSVs and a report from raw evidence only. Show near-wall/profile errors, mesh/time trends, analytic exponential comparisons, decay-rate errors and all balance categories. Propose provisional controls and separate regression allowances with supporting tightening evidence, not application-level accuracy targets.
-7. Pause for user review of the outputs and proposed conclusions. Do not adopt calibrated tolerances, update D4/D13 conclusions or close the task before explicit approval. Record requested investigations or approved protocol changes and regenerate evidence as needed.
-8. After approval, establish the small routine regression subset, retain the full reproducible sweep separately, document generation/post-processing and artifact retention, update case-limited D4/D13 findings, run relevant Debug/Release and Python checks, and finalize against verified acceptance criteria and Definition of Done.
-
-Runtime gate after step 3: retain pilot cost evidence and complete uniform-N64 regression subset; do not start the full expensive sweep until user reviews the pilot-derived aggregate budget. Full sweep and calibrated conclusions remain pending, not qualified by the subset.
+1. Record the user-approved mesh revision to uniform/tanh a=2 at N=8,16,32,64; preserve all other numerical and 5% separation contracts.
+2. Update generation/analysis mesh declarations and completeness checks with focused tests; rerun Debug/Release regressions.
+3. Run a fresh eight-mesh timing pilot and declare finite pilot-derived step/wall budgets before dispatching all 56 revised cases.
+4. Run offline analysis, investigate measured orders and separation failures, and add timestep halvings under the existing protocol if needed. Do not extend meshes without user review.
+5. Retain raw states/provenance, summary CSVs, readable plots and a review report; propose case-limited controls and separately justified regression allowances.
+6. Request explicit user review of the revised full evidence before adopting calibration, updating D4/D13, checking approval-dependent items or marking Done.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -88,6 +84,8 @@ Runtime gate after step 3: retain pilot cost evidence and complete uniform-N64 r
 Implemented study-only verification executable and offline analysis under development. Release timing pilot (1000 steps per mesh, saved in runs/task-12/pilot) estimates tanh N512 cap=1.10238e-8 s, paired tau=.4 level-0 cost ~1.71 h and steady tau=15 upper-bound cost ~32.11 h. Full 56-case sweep is deferred for explicit runtime review; no mesh, operator, controls, or cases silently changed. Completing small regression subset and review report before requesting runtime/evidence review.
 
 Runtime/evidence review checkpoint: dedicated verify_molecular C++ target, immutable raw-study JSON, pilot-derived dispatch budgets/source archives, offline NumPy/Matplotlib analysis and review CSVs/plots implemented. Current active-clock pilot supersedes the first overlapping-clock pilot: use runs/task-12/pilot-v2 only. Full 56-case estimate is 173.49 h; summed finite case wall budgets 694.42 h; default runtime gate refused launch before creating runs/task-12/full. Seven uniform-N64 subset cases succeeded; estimated principal transient temporal contamination below 0.93%, observed same-mesh order ~1.00004; steady tightening/window/timestep comparisons below 5%. Increasing continuum decay-rate error with halving was investigated as spatial/Euler bias cancellation, documented without threshold changes. These results do NOT qualify spatial refinement or tanh cases. Review docs/task-12-molecular-study.md and docs/task-12/{subset,pilot}/review.md; local raw states/histories and exact source/executable snapshots retained under ignored runs/task-12. Debug and Release CTest: 14/14 each; Python study tests 8/8; existing plotting tests 5/5; git diff --check clean. Full sweep, evidence-derived controls/regression proposals, D4/D13 adoption and completion remain pending explicit user runtime/evidence review; no acceptance criteria or DoD items checked.
+
+User explicitly approved replacing N=64,128,256,512 with N=8,16,32,64 and performing the revised sweep. Both mesh families, tanh a=2, physics, paired runs, time-halving/tightening studies and 5% separation requirement are unchanged. Approval is for protocol/runtime revision, not approval of evidence or calibration.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
