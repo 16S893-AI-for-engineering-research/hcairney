@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 17:13'
+updated_date: '2026-10-09 17:18'
 labels: []
 milestone: m-2
 dependencies:
@@ -61,4 +61,6 @@ Scope guard: no nonlinear flux, timestep changes, evolving closure diagnostics, 
 
 <!-- SECTION:NOTES:BEGIN -->
 Planning approval: the user accepted the reviewed recommendations and tests and requested acceptance criteria, Definition of Done and an implementation plan only. No implementation has started; status remains To Do. The former decision-needed label is removed because the task-local choices are approved; their documentation and verification remain implementation work.
+
+Implementation complete. Verification: cmake -S . -B build/task-13-debug -DCMAKE_BUILD_TYPE=Debug -DCHANNEL_RANS_BUILD_PYTHON=OFF; cmake -S . -B build/task-13-release -DCMAKE_BUILD_TYPE=Release -DCHANNEL_RANS_BUILD_PYTHON=OFF; cmake --build build/task-13-{debug,release} -j4 (each separately); ctest --test-dir build/task-13-debug --output-on-failure and ctest --test-dir build/task-13-release --output-on-failure: 17/17 passed each, including coefficient, configuration, runner, molecular regression/transient/steady and CLI. Python fixture dry-run script compared resolved_configuration exactly to all four JSON fixtures; 4/4 passed with no output directory. git diff --check passed. AC 1-6: channel_rans.coefficient covers N-entry fields, zero/constant/reference parity, uniform/tanh/one-cell weights/boundaries, mutation/velocity persistence, rejected replacement, negative/nonfinite/wrong-size and mixing-length overflow; both build modes pass. AC 7: channel_rans.configuration covers round-trips, required/inapplicable/unknown fields, invalid parameter/vector cases; old laminar inputs pass. AC 8-9: runner_integration covers dry-run metadata, zero-C non-laminar rejection without output, overflow before artifact, and unchanged laminar execution; CLI fixtures pass. D2/D3/D5 and schema/API documentation updated. Handoff TASK-14: representation and config are ready; nonlinear flux, explicit-stage closure refresh, stability controls and evolving closure diagnostics remain deferred. TASK-15/16 own independent references, high-Re selection and physical refinement; software tests are not physical qualification.
 <!-- SECTION:NOTES:END -->
