@@ -1,10 +1,11 @@
 ---
 id: TASK-12
 title: Establish laminar and transient refinement evidence
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 14:57'
+updated_date: '2026-10-09 15:00'
 labels: []
 milestone: m-1
 dependencies:
