@@ -1,7 +1,7 @@
 ---
 id: TASK-16
 title: Verify nonlinear refinement and wall-law diagnostics
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
@@ -49,13 +49,13 @@ Implementation and study completed; the user reviewed the velocity control-separ
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All study PDE solves use the existing run_solver explicit steady path with fixed coefficients, zero initial velocity, dimensional inputs and finite budgets recorded in independently rerunnable configurations; scripts organise runs and analysis without a separate nonlinear verification executable.
-- [ ] #2 A documented timing pilot determines feasible mesh levels and budgets, beginning the high-Re case at tanh N=64, a=4; the final matrix and any changes from the proposed 22-24-solve programme are recorded, and failed or incomplete attempts are not treated as converged evidence.
-- [ ] #3 At Re_tau=180, constant C=0.4 and van Driest cases on uniform and fixed-stretching tanh refinement sequences show credible convergence toward independent reference cell averages. Report volume-weighted RMS/max wall-unit velocity errors, bulk error, observed refinement trends and normalized total-stress error against G(h-y), without imposing an unverified universal order.
-- [ ] #4 TASK-15 references are regenerated and their uncertainty checked on the actual solver meshes. Reference uncertainty is below 1% of the assessed RMS, maximum and bulk velocity-error metrics; tighter stopping and smaller-effective-timestep repeats demonstrate less than 5% contamination of the corresponding nonzero velocity continuum-error metrics, with any roundoff limits or required extra checks explicitly documented. Normalized total-stress error remains a reported steady-balance diagnostic without a separate relative-contamination acceptance condition or newly adopted absolute stress threshold. Accepted PDE solves still meet sustained momentum-residual and velocity-change convergence requirements.
-- [ ] #5 One representative built-in van Driest solve agrees with an otherwise identical prescribed-sample solve to a justified numerical allowance. Its sampled-oracle continuum error and same-path parity discrepancy are separately labelled and reported; parity is not presented as zero continuum error or reward-system verification.
-- [ ] #6 At Re_tau=10000, a separate post-processing script reads saved solver outputs and metadata and generates reproducible solver-based plots, without rerunning solves or embedding plotting in run_solver, generate_reference or the study orchestration script. The plots show near-wall U_plus against y_plus and U_plus=y_plus, plus logarithmic-region velocity and y_plus*dU_plus/dy_plus against 1/kappa using solver face shear at stated locations. Visual inspection records coverage, selected viewing regions, agreement and limitations; no quantitative wall-law acceptance threshold or independently imposed log intercept is used.
-- [ ] #7 The study saves configurations, reference provenance/uncertainty, convergence statuses, timings, error tables, refinement plots and visual-inspection conclusions. Results are synthetic numerical evidence only; no new nonlinear routine regression suite or frozen baseline is introduced.
+- [x] #1 All study PDE solves use the existing run_solver explicit steady path with fixed coefficients, zero initial velocity, dimensional inputs and finite budgets recorded in independently rerunnable configurations; scripts organise runs and analysis without a separate nonlinear verification executable.
+- [x] #2 A documented timing pilot determines feasible mesh levels and budgets, beginning the high-Re case at tanh N=64, a=4; the final matrix and any changes from the proposed 22-24-solve programme are recorded, and failed or incomplete attempts are not treated as converged evidence.
+- [x] #3 At Re_tau=180, constant C=0.4 and van Driest cases on uniform and fixed-stretching tanh refinement sequences show credible convergence toward independent reference cell averages. Report volume-weighted RMS/max wall-unit velocity errors, bulk error, observed refinement trends and normalized total-stress error against G(h-y), without imposing an unverified universal order.
+- [x] #4 TASK-15 references are regenerated and their uncertainty checked on the actual solver meshes. Reference uncertainty is below 1% of the assessed RMS, maximum and bulk velocity-error metrics; tighter stopping and smaller-effective-timestep repeats demonstrate less than 5% contamination of the corresponding nonzero velocity continuum-error metrics, with any roundoff limits or required extra checks explicitly documented. Normalized total-stress error remains a reported steady-balance diagnostic without a separate relative-contamination acceptance condition or newly adopted absolute stress threshold. Accepted PDE solves still meet sustained momentum-residual and velocity-change convergence requirements.
+- [x] #5 One representative built-in van Driest solve agrees with an otherwise identical prescribed-sample solve to a justified numerical allowance. Its sampled-oracle continuum error and same-path parity discrepancy are separately labelled and reported; parity is not presented as zero continuum error or reward-system verification.
+- [x] #6 At Re_tau=10000, a separate post-processing script reads saved solver outputs and metadata and generates reproducible solver-based plots, without rerunning solves or embedding plotting in run_solver, generate_reference or the study orchestration script. The plots show near-wall U_plus against y_plus and U_plus=y_plus, plus logarithmic-region velocity and y_plus*dU_plus/dy_plus against 1/kappa using solver face shear at stated locations. Visual inspection records coverage, selected viewing regions, agreement and limitations; no quantitative wall-law acceptance threshold or independently imposed log intercept is used.
+- [x] #7 The study saves configurations, reference provenance/uncertainty, convergence statuses, timings, error tables, refinement plots and visual-inspection conclusions. Results are synthetic numerical evidence only; no new nonlinear routine regression suite or frozen baseline is introduced.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -65,7 +65,7 @@ Implementation and study completed; the user reviewed the velocity control-separ
 - [x] #3 Commands and saved configurations reproduce individual run_solver and generate_reference runs and regenerate analysis/plots; point-versus-cell-average conventions and any face-shear artifact change are documented.
 - [x] #4 Relevant existing Debug/Release checks, including laminar regression coverage, pass after implementation; any newly changed script/output behaviour receives focused correctness checks, without adding nonlinear numerical-baseline regression tests. Record commands and results.
 - [x] #5 During implementation, update DECISIONS.md and relevant study/runner documentation to reflect approved synthetic cases, evidence-qualified settings and visual-only wall-law assessment. Do not adopt physical-fit thresholds or production defaults.
-- [ ] #6 Present the completed study and remaining limitations for user review before closing TASK-16; do not declare numerical convergence, adequate resolution or physical validity solely from a successful process exit.
+- [x] #6 Present the completed study and remaining limitations for user review before closing TASK-16; do not declare numerical convergence, adequate resolution or physical validity solely from a successful process exit.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -111,4 +111,16 @@ created: 2026-10-09 22:02
 ---
 Ready for review of saved study. AC4 remains open: velocity/reference budgets pass, but stress is remaining steady imbalance with zero ideal discrete-equilibrium continuum error, so tighter stopping changes the nonzero diagnostic about 99%, not <5%. Should this stress diagnostic be assessed as an absolute steady-balance check rather than a relative nonzero continuum-error separation requirement? No criterion change, roundoff waiver or task closure has been made.
 ---
+
+author: @pi
+created: 2026-10-09 22:32
+---
+User approved the velocity-only control-separation requirement and task closure following review. Revised criteria are satisfied by the existing saved study; no separate absolute stress limit was adopted and no solver reruns were necessary.
+---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed the user-reviewed 22-solve explicit nonlinear study with independent cell-average quadrature references, finite-budget timing/failure records, separate offline wall-law plots and documented visual limitations. All four Re180 velocity refinement sequences decrease toward the continuum reference. Maximum reference uncertainty/error fraction is 1.580e-9; velocity stopping/timestep contamination is at most 0.002255%/0.000002568%, below 5%. Prescribed parity is zero while continuum error remains nonzero. User approved revising AC4 to apply the 5% gate to RMS/max/bulk velocity errors only; total stress remains a reported balance diagnostic, with sustained residual/profile convergence still required and no new absolute stress threshold. Existing saved evidence satisfies the revised criteria without solver reruns. Debug and Release each passed 21/21 CTests after the acceptance update. Report: docs/task-16-nonlinear-study.md. No production defaults, nonlinear numerical baselines or physical-validation claims adopted.
+<!-- SECTION:FINAL_SUMMARY:END -->
