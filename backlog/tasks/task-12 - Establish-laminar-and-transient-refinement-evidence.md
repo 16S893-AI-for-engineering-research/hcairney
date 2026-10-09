@@ -5,13 +5,14 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 15:08'
+updated_date: '2026-10-09 15:18'
 labels: []
 milestone: m-1
 dependencies:
   - TASK-11
 references:
   - implementation_guide.md
+  - docs/task-12-molecular-study.md
 ordinal: 12000
 ---
 
@@ -85,4 +86,16 @@ Runtime gate after step 3: retain pilot cost evidence and complete uniform-N64 r
 
 <!-- SECTION:NOTES:BEGIN -->
 Implemented study-only verification executable and offline analysis under development. Release timing pilot (1000 steps per mesh, saved in runs/task-12/pilot) estimates tanh N512 cap=1.10238e-8 s, paired tau=.4 level-0 cost ~1.71 h and steady tau=15 upper-bound cost ~32.11 h. Full 56-case sweep is deferred for explicit runtime review; no mesh, operator, controls, or cases silently changed. Completing small regression subset and review report before requesting runtime/evidence review.
+
+Runtime/evidence review checkpoint: dedicated verify_molecular C++ target, immutable raw-study JSON, pilot-derived dispatch budgets/source archives, offline NumPy/Matplotlib analysis and review CSVs/plots implemented. Current active-clock pilot supersedes the first overlapping-clock pilot: use runs/task-12/pilot-v2 only. Full 56-case estimate is 173.49 h; summed finite case wall budgets 694.42 h; default runtime gate refused launch before creating runs/task-12/full. Seven uniform-N64 subset cases succeeded; estimated principal transient temporal contamination below 0.93%, observed same-mesh order ~1.00004; steady tightening/window/timestep comparisons below 5%. Increasing continuum decay-rate error with halving was investigated as spatial/Euler bias cancellation, documented without threshold changes. These results do NOT qualify spatial refinement or tanh cases. Review docs/task-12-molecular-study.md and docs/task-12/{subset,pilot}/review.md; local raw states/histories and exact source/executable snapshots retained under ignored runs/task-12. Debug and Release CTest: 14/14 each; Python study tests 8/8; existing plotting tests 5/5; git diff --check clean. Full sweep, evidence-derived controls/regression proposals, D4/D13 adoption and completion remain pending explicit user runtime/evidence review; no acceptance criteria or DoD items checked.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @pi
+created: 2026-10-09 15:18
+---
+Please review the pilot/subset evidence and approve the runtime budget or request investigation of scope-preserving cost reductions before the full sweep. Full evidence approval will still be requested before adopting calibration or marking Done.
+---
+<!-- COMMENTS:END -->
