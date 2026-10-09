@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 19:54'
+updated_date: '2026-10-09 20:09'
 labels: []
 milestone: m-2
 dependencies:
@@ -59,21 +59,19 @@ Scope guard: preserve guide contracts and the milestone gate. Passing synthetic 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. During implementation, review existing geometry, units, configuration and artifact utilities; define an isolated reference module and strict versioned reference configuration/artifact formats. Preserve the approved independence boundary and no-Python build.
-2. Add failing focused tests for the stable shear root, zero-C/centreline limits, continuous reference modes and invalid inputs; implement these independently of solver closure/flux code.
-3. Add analytic cell-average/bulk tests on uniform, tanh and single-cell meshes. Implement normalized adaptive Gauss-Kronrod integration, weighted cell-average projection, accumulated error accounting, explicit tolerances and bounded failure reporting.
-4. Implement generate_reference with reference-only configuration validation, required velocity/metadata output and separately requested diagnostics. Add CLI tests for reproducibility, schemas, missing/invalid inputs and integration failure without success-marked artifacts.
-5. Add the approved laminar and two nonlinear case fixtures. Run tolerance tightening (1e-10 then 1e-12) and independent subdivision refinement, document cell-average uncertainty and integration work, and qualify settings from evidence rather than making trial numbers hidden defaults.
-6. Record a reference qualification report and TASK-16 handoff; document the candidate high-Re overlap interval without declaring its final acceptance threshold. Explain how later solver comparisons must keep reference uncertainty below the proposed 1% budget.
-7. Update CLI/schema documentation and DECISIONS.md for the approved and evidence-qualified choices. Run standalone Debug/Release tests and record results before checking acceptance criteria or Definition of Done.
-
-Planning-only update approved by the user. Do not begin implementation until separately requested; retain To Do status.
-
-Execution confirmed: isolate Reference.cpp from solver closure/flux/advancement, use existing geometry only, and test through C++ plus CMake CLI checks. Retain the approved seven-step plan.
+1. Review geometry, units and artifact conventions; define an isolated reference target and strict reference-only formats.
+2. Test and implement independent continuous coefficient and stable shear roots, including analytic/invalid limits.
+3. Test and implement normalized adaptive Gauss-Kronrod integration and weighted cell-average projection with accumulated error estimates and finite work limits.
+4. Replace generate_reference scaffold with strict configuration, separated velocity/metadata, optional face-point diagnostics and failure/reproducibility tests.
+5. Add approved dimensional fixtures and run 1e-10 to 1e-12 tightening plus two/four initial-subdivision checks on uniform/tanh and single-cell meshes.
+6. Record reference qualification evidence and TASK-16 handoff, retaining the candidate overlap interval and later 1% uncertainty requirement.
+7. Update CLI/schema documentation and D1/D2/D3/D13; verify standalone no-Python Debug/Release generation and all relevant Debug/Release tests.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 User approved the synthetic cases, integration approach, independence boundary, cell-average method, and reference-specific configuration/output contract in conversation. This update records the decisions and implementation plan only; source files and DECISIONS.md are intentionally unchanged. Integration tolerance qualification remains evidence-dependent.
+
+User requested implementation, superseding the earlier planning-only hold. Implemented isolated channel_rans_reference (Reference.cpp + Grid.cpp only), adaptive Gauss 7/Kronrod 15, independent continuous roots/coefficient, weighted averages, accumulated error enforcement, strict generate_reference CLI, finite work limits, separate artifacts and opt-in point diagnostics. Added qualify_reference and four dimensional fixtures. Initial missing-API test failed then passed; a dimensional-output overflow test also reproduced success-marked infinity in the pre-fix binary and now rejects it before any output. No scope expansion or solver changes.
 <!-- SECTION:NOTES:END -->
