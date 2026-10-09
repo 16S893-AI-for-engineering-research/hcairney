@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 15:47'
+updated_date: '2026-10-09 16:31'
 labels: []
 milestone: m-1
 dependencies:
@@ -76,6 +76,8 @@ Present the evidence and proposed conclusions to the user before adopting calibr
 4. Run offline analysis, investigate measured orders and separation failures, and add timestep halvings under the existing protocol if needed. Do not extend meshes without user review.
 5. Retain raw states/provenance, summary CSVs, readable plots and a review report; propose case-limited controls and separately justified regression allowances.
 6. Request explicit user review of the revised full evidence before adopting calibration, updating D4/D13, checking approval-dependent items or marking Done.
+
+7. After explicit approval: freeze the exact 96 approved case-specific allowances and routine N8 case controls, add an executable regression check with failure/completeness coverage, document adopted molecular-only D4/D13 findings and accepted transient limitation, rerun Debug/Release and Python checks, then record approval and finalize task 12.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -90,6 +92,8 @@ User explicitly approved replacing N=64,128,256,512 with N=8,16,32,64 and perfor
 Fresh revised eight-mesh Release pilot retained at runs/task-12/revised-pilot: projected full-sweep solve/audit cost 0.36 h (~22 min), summed finite wall budgets 1.93 h. Declared aggregate gate=2 h before launch. Per-case attempt/wall formulas and all controls unchanged; 56 cases at N8/16/32/64. These budgets and commands are documented in docs/task-12-molecular-study.md; revised-full manifest is persisted before dispatch.
 
 Revised full sweep completed: 56/56 successful study cases at uniform/tanh a=2 N8/16/32/64, no invalid/incomplete/budget-exhausted cases. Full manifest dispatch_complete; saved source archives, executable copies and raw SHA256 records verified for full/pilot/Debug subset. Actual active solve/audit work including both companions=572.25 s (9.54 min). Temporal separation 72/72 pass, maximum contamination .9202%; steady tightening/window/timestep separation 72/72 pass, maximum .004303%; spatial principal gates 96/96 pass. Temporal orders .996639–1.004693; finest principal spatial orders ~1.98–2.00; N64 decay relative errors 4.01607e-5 uniform and 2.74356e-4 tanh. Semi-discrete balance defects below 9.2e-17 and corrected Euler energy defect below 2.9e-17 versus uncorrected 2.17e-6. Investigated coarse tanh tau=.1 first-cell nonmonotonicity: signed base/paired cancellation at N16 explains smaller full error than N32; near_wall_decomposition.csv preserves all components. No first-cell asymptotic-order claim or automatic mesh extension. Uniform shape orders remain roundoff-limited and unresolved; continuum rate time-refinement cancellation documented. Candidate controls/96 case-specific regression allowances are proposed only in proposals.csv, not adopted. Cheap N8 two-family Debug regression (14 cases) succeeded; all 24 compared principal metrics lie within candidate sensitivity allowances, remaining 72 metrics explicitly not_run in cross_build.csv. Offline full-report regeneration byte-identical; Debug/Release CTest 14/14 each; focused Python study tests 12/12; plotting tests 5/5; git diff --check clean. Evidence docs/task-12/revised-full/review.md; commands/schema/limits docs/task-12-molecular-study.md; raw data runs/task-12/revised-{full,pilot,debug-regression}. Technical AC and DoD evidence recorded; DoD4/5 and task completion remain pending explicit user evidence/calibration approval. D4/D13 unchanged.
+
+Explicit user evidence/calibration approval received: user accepted the near-wall transient limitation given the emphasis on converged profiles, approved the proposed molecular controls, exact case-specific regression allowances and molecular-only D4/D13 conclusions, and instructed documentation update and task completion. No production mesh, physical target threshold, nonlinear qualification or universal default was approved.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -105,5 +109,11 @@ author: @pi
 created: 2026-10-09 15:47
 ---
 Revised evidence is ready for your review: docs/task-12/revised-full/review.md and proposals.csv. Please assess proposed case-limited controls/allowances and the coarse tanh first-cell cancellation limitation (near_wall_decomposition.csv). No calibration or D4/D13 adoption, further mesh extension, or task closure will occur without explicit approval.
+---
+
+author: @pi
+created: 2026-10-09 16:31
+---
+User approval: "yes that sounds good, go ahead and update the relevant documentation and complete the task" approves the preceding proposed molecular controls and exact case-specific allowances, with the accepted transient near-wall limitation. Proceeding with adoption and final verification; no production/physical adequacy claim.
 ---
 <!-- COMMENTS:END -->
