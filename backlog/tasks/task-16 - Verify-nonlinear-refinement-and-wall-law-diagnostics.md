@@ -1,10 +1,11 @@
 ---
 id: TASK-16
 title: Verify nonlinear refinement and wall-law diagnostics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 21:11'
+updated_date: '2026-10-09 21:13'
 labels:
   - decision-needed
 milestone: m-2
@@ -80,6 +81,8 @@ Planning proposal for user review. Do not begin implementation or study executio
 6. Repeat one representative van Driest case through explicit prescribed coefficient samples with otherwise identical inputs. Compare with the matching built-in run, report the same-path parity discrepancy separately from both runs' continuum errors, and document a justified parity allowance. Do not add reward machinery or permanent nonlinear regression baselines.
 7. Complete the Re_tau=10000 tanh N=64, a=4 steady run and any pilot-approved finer runs. Use a separate post-processing script to read saved solver outputs and metadata and generate solver-based sublayer, semilog velocity and logarithmic-slope plots with stated cell/face sampling conventions. Keep plotting out of run_solver, generate_reference and the study orchestration script, and document a command that regenerates plots without rerunning solves. Inspect candidate regions and document resolution, observed behaviour and limitations; do not fit an independent intercept or introduce a numerical wall-law gate.
 8. Assemble the reproducible report, configurations, tables, plots and commands. Update relevant documentation and DECISIONS.md during implementation, distinguishing proposals from measured settings and retaining explicit scope exclusions. Run relevant existing Debug/Release tests and focused checks for changed script/output behaviour. Present results for review before final acceptance or closure.
+
+User approved implementation on 2026-10-09. Execute the recorded eight-step plan; first inspect existing artifacts and run bounded pilots. Face shear can be recovered directly from saved total flux divided by nu plus saved face eddy viscosity, avoiding an artifact schema change.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
