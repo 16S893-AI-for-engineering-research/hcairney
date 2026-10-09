@@ -1,10 +1,11 @@
 ---
 id: TASK-15
 title: Build independent steady quadrature references
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 19:46'
+updated_date: '2026-10-09 19:54'
 labels: []
 milestone: m-2
 dependencies:
@@ -67,6 +68,8 @@ Scope guard: preserve guide contracts and the milestone gate. Passing synthetic 
 7. Update CLI/schema documentation and DECISIONS.md for the approved and evidence-qualified choices. Run standalone Debug/Release tests and record results before checking acceptance criteria or Definition of Done.
 
 Planning-only update approved by the user. Do not begin implementation until separately requested; retain To Do status.
+
+Execution confirmed: isolate Reference.cpp from solver closure/flux/advancement, use existing geometry only, and test through C++ plus CMake CLI checks. Retain the approved seven-step plan.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
