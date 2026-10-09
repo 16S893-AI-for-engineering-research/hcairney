@@ -4,7 +4,7 @@ title: Verify nonlinear refinement and wall-law diagnostics
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 20:10'
+updated_date: '2026-10-09 20:58'
 labels:
   - decision-needed
 milestone: m-2
@@ -13,30 +13,79 @@ dependencies:
   - TASK-15
 references:
   - implementation_guide.md
+  - DECISIONS.md
+  - docs/task-15-reference-qualification.md
+  - docs/reference-schema-v1.md
 ordinal: 16000
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Source: implementation_guide.md, Sections 2.4; 5.3; 7 Phase 4.
+Source: implementation_guide.md, Sections 2.4, 5.3 and Phase 4; DECISIONS.md D2/D4/D13; TASK-15 reference handoff.
 
-Synthetic verification checks numerics, not physical coefficient recoverability.
+Agreed scope
+- Quantitative nonlinear refinement at Re_tau=180; visual near-wall/logarithmic-law diagnostics at Re_tau=10000. Use h=1 m, G=1 m/s^2, nu=1/Re_tau m^2/s, and derive wall scales from those dimensional inputs.
+- Re_tau=180: constant physical C=0.4 and van Driest (kappa=0.4, A_plus=26, outer_model=none), on uniform and fixed-stretching tanh meshes. Compare converged PDE cell averages with independent TASK-15 continuum references. No assumed universal convergence order.
+- Re_tau=10000: van Driest only, beginning with tanh N=64, a=4. Inspect solver U_plus against the viscous-sublayer guide U_plus=y_plus, and logarithmic-region velocity/slope plots against slope 1/kappa. Candidate viewing regions are 0<y_plus<=1 and 100<=y_plus<=300; document coverage and observations rather than impose numerical wall-law pass/fail thresholds. No independent log intercept or whole-channel log-law target. Finer high-Re meshes depend on timing; a full high-Re continuum-error study is not required.
+- All PDE cases are unforced, fixed-coefficient, zero-initial-velocity runs to sustained steady convergence with the existing explicit solver. Use run_solver with saved configurations, organised by a study script; use generate_reference independently and an analysis/plotting script. Do not add a verify_nonlinear executable or duplicate solver logic. A small documented export of existing face shear may be added if needed for slope plots.
+- Keep continuum error distinct from same-path parity discrepancy. Repeat one built-in van Driest case with identical explicitly prescribed C_i samples. Report its error against the continuum reference as the sampled-oracle error, and separately report its discrepancy from the built-in run. Parity does not establish continuum accuracy or reward correctness.
+- Quantitative metrics: volume-weighted RMS and maximum velocity error in wall units, bulk-velocity error, and maximum face total-stress error normalized by Gh (not by local stress, which vanishes at the centreline). Reference uncertainty must be below 1% of the smallest assessed solver error; timestep/stopping contamination should be below 5% of the corresponding nonzero continuum-error metrics, demonstrated by control tightening. Establish actual controls from evidence rather than inheriting molecular values. Explain roundoff-limited metrics instead of forming meaningless ratios.
+- Run a bounded timing pilot before committing the full matrix and budgets. Preserve failed/incomplete attempts and never count them as steady solutions. If cost prevents the required evidence, seek review rather than silently weaken the study or introduce implicit solves.
 
-Open decisions / blockers: D2 high-Re case/overlap interval and D13 quantitative thresholds must be selected from reference/refinement evidence; no independently imposed log intercept.
+Proposed solve matrix for plan review (not qualified settings)
+- Re_tau=180: 2 coefficient cases x 2 mesh families (uniform; tanh a=2) x N=32,64,128 = 12 main solves.
+- On the finest mesh of each case/family, repeat separately with tighter stopping tolerances and a smaller effective timestep = 8 initial control-check solves. Extend checks if error separation remains unclear.
+- One additional prescribed-sample parity solve, compared with an existing built-in van Driest run.
+- Re_tau=10000: tanh a=4, N=64 initially; optionally N=128 and N=256 after timing review = 1-3 completed solves.
+- Total starting programme: 22-24 completed solves, excluding short timing attempts, further evidence-driven checks, and independent reference generation. Moderate-Re counts and additional high-Re meshes remain pilot-dependent.
 
-Scope guard: preserve the guide contracts and this milestone gate. Add focused tests for the stated behavior; test success is not physical-model validation.
+Explicit exclusions
+No new nonlinear routine regression suite or frozen numerical baselines; retain the existing laminar regression coverage and accept its limited protection of nonlinear behaviour. No repeat laminar qualification study, separate transient-accuracy study, implicit solver, DNS comparison, reward/learning work, physical-fit threshold, production-mesh adoption, or physical-model-validation claim.
+
+Planning only: leave To Do and await user review/approval of the implementation plan before coding or executing the study. TASK-14 and TASK-15 dependencies remain unchanged. Final study controls and conclusions require evidence and review; no numerical wall-law threshold remains to be selected.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 PDE solutions approach independent reference cell averages on documented meshes and total stress approaches G(h-y).
-- [ ] #2 Near-wall U_plus and high-Re overlap logarithmic-slope checks use justified regions, not a whole-channel log-law target.
-- [ ] #3 Continuum error and same-path sampled-oracle error are reported separately with reproducible diagnostic plots.
+- [ ] #1 All study PDE solves use the existing run_solver explicit steady path with fixed coefficients, zero initial velocity, dimensional inputs and finite budgets recorded in independently rerunnable configurations; scripts organise runs and analysis without a separate nonlinear verification executable.
+- [ ] #2 A documented timing pilot determines feasible mesh levels and budgets, beginning the high-Re case at tanh N=64, a=4; the final matrix and any changes from the proposed 22-24-solve programme are recorded, and failed or incomplete attempts are not treated as converged evidence.
+- [ ] #3 At Re_tau=180, constant C=0.4 and van Driest cases on uniform and fixed-stretching tanh refinement sequences show credible convergence toward independent reference cell averages. Report volume-weighted RMS/max wall-unit velocity errors, bulk error, observed refinement trends and normalized total-stress error against G(h-y), without imposing an unverified universal order.
+- [ ] #4 TASK-15 references are regenerated and their uncertainty checked on the actual solver meshes. Reference uncertainty is below 1% of the smallest assessed solver error; tighter stopping and smaller-effective-timestep repeats demonstrate less than 5% contamination of the assessed nonzero continuum-error metrics, with any roundoff limits or required extra checks explicitly documented.
+- [ ] #5 One representative built-in van Driest solve agrees with an otherwise identical prescribed-sample solve to a justified numerical allowance. Its sampled-oracle continuum error and same-path parity discrepancy are separately labelled and reported; parity is not presented as zero continuum error or reward-system verification.
+- [ ] #6 At Re_tau=10000, reproducible solver-based plots show near-wall U_plus against y_plus and U_plus=y_plus, plus logarithmic-region velocity and y_plus*dU_plus/dy_plus against 1/kappa using solver face shear at stated locations. Visual inspection records coverage, selected viewing regions, agreement and limitations; no quantitative wall-law acceptance threshold or independently imposed log intercept is used.
+- [ ] #7 The study saves configurations, reference provenance/uncertainty, convergence statuses, timings, error tables, refinement plots and visual-inspection conclusions. Results are synthetic numerical evidence only; no new nonlinear routine regression suite or frozen baseline is introduced.
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 The user-reviewed implementation plan, timing pilot, final solve matrix and explicit finite budgets are recorded; proposed settings are distinguished from evidence-qualified controls.
+- [ ] #2 A reproducible study report includes the quantitative Re_tau=180 findings, control/uncertainty checks, sampled-oracle/parity distinction, high-Re plots and recorded visual inspection, including limitations and failed attempts.
+- [ ] #3 Commands and saved configurations reproduce individual run_solver and generate_reference runs and regenerate analysis/plots; point-versus-cell-average conventions and any face-shear artifact change are documented.
+- [ ] #4 Relevant existing Debug/Release checks, including laminar regression coverage, pass after implementation; any newly changed script/output behaviour receives focused correctness checks, without adding nonlinear numerical-baseline regression tests. Record commands and results.
+- [ ] #5 During implementation, update DECISIONS.md and relevant study/runner documentation to reflect approved synthetic cases, evidence-qualified settings and visual-only wall-law assessment. Do not adopt physical-fit thresholds or production defaults.
+- [ ] #6 Present the completed study and remaining limitations for user review before closing TASK-16; do not declare numerical convergence, adequate resolution or physical validity solely from a successful process exit.
+<!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Planning proposal for user review. Do not begin implementation or study execution until separately approved; retain To Do status.
+
+1. Review the completed TASK-15 handoff, qualified reference controls and uncertainty allowances, existing run_solver configuration/artifact support, and current analysis utilities. Confirm the shared nonlinear solver path and identify whether a small face-shear export is necessary. Preserve independent reference construction and existing artifact compatibility.
+2. Add a study orchestration script that writes explicit case configurations and runs run_solver/generate_reference as separate processes. Record build/configuration provenance, wall-clock timings, solver statuses and finite budgets; retain incomplete attempts. Do not implement a new solver executable. Add only the focused script/output correctness checks needed for new code, not a nonlinear baseline regression suite.
+3. Run short bounded timing pilots for representative Re_tau=180 cases and the Re_tau=10000 tanh N=64, a=4 case. Review feasibility of the proposed moderate-Re N=32,64,128 sequences, optional high-Re N=128/256 and full-run budgets. Document adjustments and seek approval for material scope/sequencing changes; do not borrow molecular controls as qualified nonlinear defaults.
+4. Generate independent constant-C and van Driest continuum references on every chosen Re_tau=180 solver mesh. Repeat integration tightening/subdivision checks as required by TASK-15, record uncertainty, and check the 1% budget against measured solver errors once available.
+5. Execute the 12 proposed Re_tau=180 main solves (or reviewed pilot-adjusted matrix). Save volume-weighted RMS/max velocity, bulk and normalized stress errors and observed refinement trends. Repeat each finest case/family separately with tighter stopping and smaller effective timesteps (8 initial additional solves), confirming the timestep reduction actually changes accepted steps. Extend checks where needed to establish the 5% contamination budget; qualify controls from evidence, not a presumed convergence order.
+6. Repeat one representative van Driest case through explicit prescribed coefficient samples with otherwise identical inputs. Compare with the matching built-in run, report the same-path parity discrepancy separately from both runs' continuum errors, and document a justified parity allowance. Do not add reward machinery or permanent nonlinear regression baselines.
+7. Complete the Re_tau=10000 tanh N=64, a=4 steady run and any pilot-approved finer runs. Generate solver-based sublayer, semilog velocity and logarithmic-slope plots with stated cell/face sampling conventions. Inspect candidate regions and document resolution, observed behaviour and limitations; do not fit an independent intercept or introduce a numerical wall-law gate.
+8. Assemble the reproducible report, configurations, tables, plots and commands. Update relevant documentation and DECISIONS.md during implementation, distinguishing proposals from measured settings and retaining explicit scope exclusions. Run relevant existing Debug/Release tests and focused checks for changed script/output behaviour. Present results for review before final acceptance or closure.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-15 handoff: docs/task-15-reference-qualification.md and docs/reference-schema-v1.md describe independent reference artifacts under docs/task-15/{laminar,constant,van_driest_re180,van_driest_re10000}/. Approved nonlinear cases derive Re_tau=180/10000 from h=1, G=1, nu=1/Re_tau, with kappa=0.4, A_plus=26, outer_model=none. Qualified reference controls for uniform/tanh a=2 N=1,8,64: absolute/relative 1e-12, two initial subdivisions, max evaluations 1000000 and visited intervals 100000; tightening and four-subdivision evidence saved in Debug/Release CSVs. Working U_plus uncertainty allowances: 1e-13 laminar, 3e-12 constant Re180, 4e-12 van Driest Re180, 1e-11 van Driest Re10000 (estimates, not rigorous bounds). Reproject and requalify on each solver mesh; require reference uncertainty below 1% of the smallest solver error assessed, tightening further if needed. Candidate high-Re overlap 100<=y_plus<=300 remains unaccepted; TASK-16 owns interval/threshold decisions and separate continuum vs sampled-oracle reporting. No production mesh/solver setting adopted and no TASK-16 implementation started.
+
+Planning-only scope update following user discussion: quantitative refinement is limited to Re_tau=180; high-Re wall-law assessment is visual, with no numerical interval/slope acceptance threshold. This supersedes the earlier TASK-15 handoff statement that TASK-16 must select wall-law thresholds, while preserving its reference uncertainty requirements. Use existing run_solver plus orchestration/analysis scripts and independent generate_reference; no verify_nonlinear executable and no new nonlinear routine regression suite. The 22-24-solve matrix is a proposed starting programme, subject to timing and plan review. Source code and decision-register contents are unchanged by this task update. TASK-15 is now Done; leave TASK-16 To Do pending implementation-plan approval.
 <!-- SECTION:NOTES:END -->
