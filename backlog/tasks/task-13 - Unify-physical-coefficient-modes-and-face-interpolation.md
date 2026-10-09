@@ -1,10 +1,11 @@
 ---
 id: TASK-13
 title: Unify physical coefficient modes and face interpolation
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 17:06'
+updated_date: '2026-10-09 17:12'
 labels: []
 milestone: m-2
 dependencies:
