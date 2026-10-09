@@ -1,11 +1,11 @@
 ---
 id: TASK-12
 title: Establish laminar and transient refinement evidence
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 16:31'
+updated_date: '2026-10-09 16:47'
 labels: []
 milestone: m-1
 dependencies:
@@ -13,6 +13,9 @@ dependencies:
 references:
   - implementation_guide.md
   - docs/task-12-molecular-study.md
+  - DECISIONS.md
+  - docs/task-12/molecular-regression-v1.csv
+  - docs/task-12/molecular-regression-policy-v1.json
 ordinal: 12000
 ---
 
@@ -63,21 +66,20 @@ Present the evidence and proposed conclusions to the user before adopting calibr
 - [x] #1 Document exact generation and Python post-processing commands, raw-evidence schema/units/completion semantics, predeclared sweep settings, pilot-derived budgets, and the committed-summary versus regenerated-raw-artifact policy. Raw profiles/histories remain available for user review.
 - [x] #2 Focused C++ and Python tests cover reference cell averaging, metrics/error-order calculations, paired-run alignment, balance accounting, and invalid/incomplete evidence handling; relevant existing tests and the small regression subset pass in the applicable Debug/Release workflows. Keep the full sweep separately runnable.
 - [x] #3 Run the full declared study and retain reproducible summary CSVs and the review report with links to plots and raw evidence; investigate inconclusive trends and record any user-approved protocol changes.
-- [ ] #4 Obtain and record explicit user review/approval of the evidence and proposed calibration before adopting regression tolerances, updating D4/D13 conclusions, or moving this task to Done.
-- [ ] #5 After approval, document case-limited provisional D4/D13 findings, final molecular controls and evidence-derived regression allowances, remaining nonlinear/production work, and verification results; keep the implementation plan aligned with the delivered study.
+- [x] #4 Obtain and record explicit user review/approval of the evidence and proposed calibration before adopting regression tolerances, updating D4/D13 conclusions, or moving this task to Done.
+- [x] #5 After approval, document case-limited provisional D4/D13 findings, final molecular controls and evidence-derived regression allowances, remaining nonlinear/production work, and verification results; keep the implementation plan aligned with the delivered study.
 <!-- DOD:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Record the user-approved mesh revision to uniform/tanh a=2 at N=8,16,32,64; preserve all other numerical and 5% separation contracts.
-2. Update generation/analysis mesh declarations and completeness checks with focused tests; rerun Debug/Release regressions.
-3. Run a fresh eight-mesh timing pilot and declare finite pilot-derived step/wall budgets before dispatching all 56 revised cases.
-4. Run offline analysis, investigate measured orders and separation failures, and add timestep halvings under the existing protocol if needed. Do not extend meshes without user review.
-5. Retain raw states/provenance, summary CSVs, readable plots and a review report; propose case-limited controls and separately justified regression allowances.
-6. Request explicit user review of the revised full evidence before adopting calibration, updating D4/D13, checking approval-dependent items or marking Done.
-
-7. After explicit approval: freeze the exact 96 approved case-specific allowances and routine N8 case controls, add an executable regression check with failure/completeness coverage, document adopted molecular-only D4/D13 findings and accepted transient limitation, rerun Debug/Release and Python checks, then record approval and finalize task 12.
+1. Delivered the dedicated C++ verification executable, raw schema/provenance, paired transients, steady sensitivity variants and independent offline analysis while preserving the numerical contracts.
+2. Recorded the user-approved mesh revision to uniform/tanh a=2 at N=8,16,32,64 and pilot-derived finite budgets; completed all 56 declared cases.
+3. Verified temporal/stopping separation, measured spatial/decay orders, balance categories and accepted limitations; retained full raw evidence, reproducible CSVs and readable plots.
+4. Obtained explicit user review: near-wall transient cancellation limitation accepted; molecular controls and exact case-specific allowances approved without production/physical-accuracy claims.
+5. Froze all 96 exact adopted allowances and provenance/policy; implemented the cheap N8 two-family 14-case routine regression with 24 metrics, 18 temporal and 18 steady separation checks and invalid/missing/regressed-evidence rejection.
+6. Updated D4/D13, relevant guide/README/script documentation and the study approval record; left nonlinear, production, target-uncertainty and physical-fit thresholds open.
+7. Completed final Debug/Release, focused Python, plotting and raw/source/baseline integrity verification; all acceptance criteria and Definition of Done verified, then closed task 12 after approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -94,6 +96,8 @@ Fresh revised eight-mesh Release pilot retained at runs/task-12/revised-pilot: p
 Revised full sweep completed: 56/56 successful study cases at uniform/tanh a=2 N8/16/32/64, no invalid/incomplete/budget-exhausted cases. Full manifest dispatch_complete; saved source archives, executable copies and raw SHA256 records verified for full/pilot/Debug subset. Actual active solve/audit work including both companions=572.25 s (9.54 min). Temporal separation 72/72 pass, maximum contamination .9202%; steady tightening/window/timestep separation 72/72 pass, maximum .004303%; spatial principal gates 96/96 pass. Temporal orders .996639–1.004693; finest principal spatial orders ~1.98–2.00; N64 decay relative errors 4.01607e-5 uniform and 2.74356e-4 tanh. Semi-discrete balance defects below 9.2e-17 and corrected Euler energy defect below 2.9e-17 versus uncorrected 2.17e-6. Investigated coarse tanh tau=.1 first-cell nonmonotonicity: signed base/paired cancellation at N16 explains smaller full error than N32; near_wall_decomposition.csv preserves all components. No first-cell asymptotic-order claim or automatic mesh extension. Uniform shape orders remain roundoff-limited and unresolved; continuum rate time-refinement cancellation documented. Candidate controls/96 case-specific regression allowances are proposed only in proposals.csv, not adopted. Cheap N8 two-family Debug regression (14 cases) succeeded; all 24 compared principal metrics lie within candidate sensitivity allowances, remaining 72 metrics explicitly not_run in cross_build.csv. Offline full-report regeneration byte-identical; Debug/Release CTest 14/14 each; focused Python study tests 12/12; plotting tests 5/5; git diff --check clean. Evidence docs/task-12/revised-full/review.md; commands/schema/limits docs/task-12-molecular-study.md; raw data runs/task-12/revised-{full,pilot,debug-regression}. Technical AC and DoD evidence recorded; DoD4/5 and task completion remain pending explicit user evidence/calibration approval. D4/D13 unchanged.
 
 Explicit user evidence/calibration approval received: user accepted the near-wall transient limitation given the emphasis on converged profiles, approved the proposed molecular controls, exact case-specific regression allowances and molecular-only D4/D13 conclusions, and instructed documentation update and task completion. No production mesh, physical target threshold, nonlinear qualification or universal default was approved.
+
+Post-approval adoption and finalization: updated DECISIONS.md D4/D13 with case-limited molecular findings/controls and retained open nonlinear/production/target/action-sensitivity work; documented user acceptance of the transient first-cell cancellation limitation. Frozen molecular-regression-v1.csv contains all 96 exact reviewed numerical baselines/uncertainties/allowances unchanged; policy JSON pins its hash, original evidence/build provenance and 14 routine case controls/finite budgets. No universal/core defaults or example configurations changed. Added standard-library-only check_molecular_regression.py and CTest fresh N8 two-family regression: 14 cases, 24 adopted metric checks, 18 temporal and 18 steady separation checks plus completion/control/geometry/pairing/balance checks. Missing/incomplete/nonfinite/wrong-control/pilot/regressed-profile evidence and edited-baseline recalibration are rejected; temporary failures retained. Final tests: Debug CTest 16/16, Release CTest 16/16, Python analysis 12/12, checker contract 4/4, existing plotting 5/5; offline checks pass on saved full/Debug evidence; git diff --check clean. Full raw/source/executable hashes remain intact and all 96 adopted values match original reviewed proposals exactly. Approved full study remains 56/56 successes, maximum temporal/stopping contamination .9202%/.004303%, measured principal finest orders ~1.98–2.00, active solve/audit cost 572.25 s. Documentation and regenerated reports distinguish computational proposals from authoritative frozen calibration. No additional mesh extension, physical-model validation, production-mesh claim or downstream task implementation.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -116,4 +120,20 @@ created: 2026-10-09 16:31
 ---
 User approval: "yes that sounds good, go ahead and update the relevant documentation and complete the task" approves the preceding proposed molecular controls and exact case-specific allowances, with the accepted transient near-wall limitation. Proceeding with adoption and final verification; no production/physical adequacy claim.
 ---
+
+author: @pi
+created: 2026-10-09 16:47
+---
+Finalized after explicit user approval. Exact adopted allowances are frozen; D4/D13 resolve only the declared molecular case. Final tests and provenance checks passed. TASK-12 is Done; no production/physical-accuracy qualification or downstream work was implied.
+---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed user-reviewed molecular refinement/calibration for uniform and tanh a=2 meshes at N=8,16,32,64: 56/56 successful steady/paired-transient cases, with temporal/stopping error separated below 5%, measured orders, decay/shape evidence and distinct balance categories. Evidence/report: docs/task-12/revised-full/review.md; commands/schema/approval/limits: docs/task-12-molecular-study.md; local raw/provenance: runs/task-12/revised-{full,pilot,debug-regression}.
+
+Recorded explicit user evidence/calibration approval and acceptance of coarse transient near-wall cancellation. Adopted molecular-only D4/D13 controls and froze the exact 96 case-specific allowances; production/nonlinear/physical-target choices remain unresolved. Added standalone-library-compatible routine N8 regression against frozen approved baselines, with failure/completeness and no-recalibration checks.
+
+Final verification: Debug and Release CTest 16/16 each; focused Python analysis/checker tests 12/12 and 4/4; plotting 5/5; saved regression checks and source/executable/raw/baseline integrity passed; git diff --check clean. All AC and DoD verified; task closed only after user approval.
+<!-- SECTION:FINAL_SUMMARY:END -->
