@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 18:19'
+updated_date: '2026-10-09 18:28'
 labels:
   - decision-needed
 milestone: m-2
@@ -56,5 +56,13 @@ Scope guard: broad nonlinear reference/mesh qualification belongs to TASK-16; ba
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Keep v1 artifact columns: molecular_flux column will be renamed only in a versioned schema; for v1 preserve column name for C=0 and add a new v2 face-stress column for nonlinear runs. 2. Add shared coefficient-aware flux/diagnostics/bound, with molecular wrappers. 3. Reuse transient and steady loops with fixed coefficient input and refreshed bound; validate candidates before commit. 4. Enable runner modes, add focused numerical tests and stress evidence; run Debug and Release checks; document case limits.
+1. Preserve laminar v1 artifacts; publish a v2 face schema for non-laminar runs with total flux and face eddy viscosity. 2. Add shared coefficient-aware flux, diagnostics and derivative bound, retaining molecular wrappers. 3. Reuse transient and steady loops with fixed coefficient input, refreshed bound and candidate validation before commit; do not retry or alter C. 4. Enable runner modes and add independent algebraic, timestep, steady, budget, rollback, temporal-reduction and runner tests. 5. Run Debug/Release regression suites and document local evidence, schema compatibility and limits.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation now delivered (the last sentence in the historical description predates this work). AC 1/2/4: tests/cpp/nonlinear_transport_test.cpp independently evaluates flux, wall/centreline, signed shear, zero/variable/constant C, uniform/tanh/single-cell bounds and refresh. AC 3/5: same test exercises zero-shear large-C starts, candidate rollback, budgets, stagnation and cap reduction; docs/task-14-nonlinear-explicit.md gives controls, results and limitations. AC 6: independent momentum/dissipation/pressure-work/Euler-energy identity assertions. AC 7: same test verifies K=2 complete steady windows, elapsed limit; tests/runner_integration.py verifies public steady output. AC 8: runner integration verifies all four modes, v1/v2 schema and nonlinear two-cell flux parity; molecular regression unchanged. No new acceptance safeguard, retries, clipping or production default.
+
+Validation: cmake -S . -B build/task14-debug -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON; cmake --build build/task14-debug -j4; ctest --test-dir build/task14-debug --output-on-failure -j4: 18/18 pass (21.86 s). Repeat with build/task14-release and Release: 18/18 pass (2.88 s). GCC C++17 Linux; example configs/nonlinear_fixed_time.json exited 0 in a fresh /tmp output; git diff --check clean. Reduction values and bounded failure cases are recorded in docs/task-14-nonlinear-explicit.md; not a physical validation.
+<!-- SECTION:NOTES:END -->
