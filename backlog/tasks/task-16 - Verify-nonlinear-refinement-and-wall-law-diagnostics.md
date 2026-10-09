@@ -4,6 +4,7 @@ title: Verify nonlinear refinement and wall-law diagnostics
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:55'
+updated_date: '2026-10-09 20:10'
 labels:
   - decision-needed
 milestone: m-2
@@ -33,3 +34,9 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 - [ ] #2 Near-wall U_plus and high-Re overlap logarithmic-slope checks use justified regions, not a whole-channel log-law target.
 - [ ] #3 Continuum error and same-path sampled-oracle error are reported separately with reproducible diagnostic plots.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-15 handoff: docs/task-15-reference-qualification.md and docs/reference-schema-v1.md describe independent reference artifacts under docs/task-15/{laminar,constant,van_driest_re180,van_driest_re10000}/. Approved nonlinear cases derive Re_tau=180/10000 from h=1, G=1, nu=1/Re_tau, with kappa=0.4, A_plus=26, outer_model=none. Qualified reference controls for uniform/tanh a=2 N=1,8,64: absolute/relative 1e-12, two initial subdivisions, max evaluations 1000000 and visited intervals 100000; tightening and four-subdivision evidence saved in Debug/Release CSVs. Working U_plus uncertainty allowances: 1e-13 laminar, 3e-12 constant Re180, 4e-12 van Driest Re180, 1e-11 van Driest Re10000 (estimates, not rigorous bounds). Reproject and requalify on each solver mesh; require reference uncertainty below 1% of the smallest solver error assessed, tightening further if needed. Candidate high-Re overlap 100<=y_plus<=300 remains unaccepted; TASK-16 owns interval/threshold decisions and separate continuum vs sampled-oracle reporting. No production mesh/solver setting adopted and no TASK-16 implementation started.
+<!-- SECTION:NOTES:END -->
