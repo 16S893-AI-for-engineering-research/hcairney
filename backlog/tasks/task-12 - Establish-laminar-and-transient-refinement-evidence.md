@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 15:00'
+updated_date: '2026-10-09 15:08'
 labels: []
 milestone: m-1
 dependencies:
@@ -77,4 +77,12 @@ Present the evidence and proposed conclusions to the user before adopting calibr
 6. Generate review plots, summary CSVs and a report from raw evidence only. Show near-wall/profile errors, mesh/time trends, analytic exponential comparisons, decay-rate errors and all balance categories. Propose provisional controls and separate regression allowances with supporting tightening evidence, not application-level accuracy targets.
 7. Pause for user review of the outputs and proposed conclusions. Do not adopt calibrated tolerances, update D4/D13 conclusions or close the task before explicit approval. Record requested investigations or approved protocol changes and regenerate evidence as needed.
 8. After approval, establish the small routine regression subset, retain the full reproducible sweep separately, document generation/post-processing and artifact retention, update case-limited D4/D13 findings, run relevant Debug/Release and Python checks, and finalize against verified acceptance criteria and Definition of Done.
+
+Runtime gate after step 3: retain pilot cost evidence and complete uniform-N64 regression subset; do not start the full expensive sweep until user reviews the pilot-derived aggregate budget. Full sweep and calibrated conclusions remain pending, not qualified by the subset.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented study-only verification executable and offline analysis under development. Release timing pilot (1000 steps per mesh, saved in runs/task-12/pilot) estimates tanh N512 cap=1.10238e-8 s, paired tau=.4 level-0 cost ~1.71 h and steady tau=15 upper-bound cost ~32.11 h. Full 56-case sweep is deferred for explicit runtime review; no mesh, operator, controls, or cases silently changed. Completing small regression subset and review report before requesting runtime/evidence review.
+<!-- SECTION:NOTES:END -->
