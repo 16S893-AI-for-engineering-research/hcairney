@@ -1,11 +1,11 @@
 ---
 id: TASK-14
 title: Add nonlinear transport and explicit-stage closure refresh
-status: In Progress
+status: Done
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 18:28'
+updated_date: '2026-10-09 18:29'
 labels:
   - decision-needed
 milestone: m-2
