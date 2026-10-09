@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 17:12'
+updated_date: '2026-10-09 17:13'
 labels: []
 milestone: m-2
 dependencies:
@@ -52,14 +52,9 @@ Scope guard: no nonlinear flux, timestep changes, evolving closure diagnostics, 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Recheck current geometry, state ownership, configuration serialization, runner validation and test conventions before implementation. Retain the approved scope and preserve existing laminar behaviour.
-2. Add focused coefficient tests for zero/constant/prescribed parity, stretched-grid distance weighting, nearest-cell boundary values and the one-cell case. Implement a small owned coefficient-field component and one shared face-C/ell evaluation path; do not introduce a solver or callback framework.
-3. Test and implement validate-before-commit replacement, caller-storage independence and persistence across velocity changes/evaluations. Cover negative, nonfinite, wrong-size and overflow inputs in Debug and Release; reject failures without clipping or altering accepted data.
-4. Add the explicit midpoint-sampled van Driest constructor with stable near-wall evaluation and derived fixed wall scales. Test its formula and exact shared-path agreement with an identical prescribed vector. Use explicit kappa=0.4, A_plus=26, outer_model="none" verification fixtures; keep the later continuum reference independent.
-5. Extend strict configuration v1 parsing and serialization for the four modes, selecting and documenting exact field names. Require finite nonnegative constant/prescribed C and finite positive reference parameters; reject missing, unknown or inapplicable fields and unsupported outer models. Add complete round-trip and invalid-configuration tests.
-6. Extend dry-run validation and metadata for coefficient location, sampling, interpolation, boundaries and reference parameters. Add a runner guard that rejects all non-laminar execution before output creation; test this and no-artifact dry runs. Keep molecular execution and numerical CSV formats unchanged.
-7. Record approved D2/D3/D5 choices in DECISIONS.md and update configuration/API documentation and fixtures. Distinguish selected verification constants from unqualified physical-model or high-Re claims.
-8. Run focused and relevant regression suites in Debug and Release, record commands/results, and verify each criterion before checking it. Document the interface handoff to TASK-14 and the independent-reference/refinement work retained by TASK-15/TASK-16.
+1. Preserve molecular solver and existing configuration. Add owned cell-C field with shared checked face-C/ell path and midpoint van Driest sampling.
+2. Extend strict v1 closure parsing, serialization and metadata, add non-laminar execution guard.
+3. Add unit, CLI and fixture coverage; update D2/D3/D5 and API/schema docs; verify Debug and Release.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
