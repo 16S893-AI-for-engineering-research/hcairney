@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 20:09'
+updated_date: '2026-10-09 20:10'
 labels: []
 milestone: m-2
 dependencies:
@@ -74,4 +74,6 @@ Scope guard: preserve guide contracts and the milestone gate. Passing synthetic 
 User approved the synthetic cases, integration approach, independence boundary, cell-average method, and reference-specific configuration/output contract in conversation. This update records the decisions and implementation plan only; source files and DECISIONS.md are intentionally unchanged. Integration tolerance qualification remains evidence-dependent.
 
 User requested implementation, superseding the earlier planning-only hold. Implemented isolated channel_rans_reference (Reference.cpp + Grid.cpp only), adaptive Gauss 7/Kronrod 15, independent continuous roots/coefficient, weighted averages, accumulated error enforcement, strict generate_reference CLI, finite work limits, separate artifacts and opt-in point diagnostics. Added qualify_reference and four dimensional fixtures. Initial missing-API test failed then passed; a dimensional-output overflow test also reproduced success-marked infinity in the pre-fix binary and now rejects it before any output. No scope expansion or solver changes.
+
+Verification: baseline build/task14-debug CTest 18/18 passed. Fresh task15-debug and task15-release builds (CHANNEL_RANS_BUILD_PYTHON=OFF) each passed all 20/20 CTests; focused tests cover analytic/root/cell-average/configuration/artifact/failure behavior. Final added scale/coefficient checks passed as standalone Debug/Release C++ executables. Separate BUILD_TESTING=OFF task15-no-python-Debug/Release builds disabled Python/Python3/pybind11 discovery, built and ran final generate_reference and qualify_reference successfully; reports match saved Debug/Release CSVs byte-for-byte. Commands and results are documented in docs/task-15-reference-qualification.md. git diff --check passed. 72 projection computations qualify explicit 1e-12/two-subdivision settings on the tested cases/meshes only; maximum high-Re accumulated estimate is 4.66e-12 U_plus and working allowance 1e-11. README/schema/report and D1/D2/D3/D13 updated; TASK-16 handoff recorded without starting its work.
 <!-- SECTION:NOTES:END -->
