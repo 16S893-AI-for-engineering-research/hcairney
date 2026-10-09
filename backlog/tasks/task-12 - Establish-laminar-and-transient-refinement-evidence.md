@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 15:27'
+updated_date: '2026-10-09 15:29'
 labels: []
 milestone: m-1
 dependencies:
@@ -86,6 +86,8 @@ Implemented study-only verification executable and offline analysis under develo
 Runtime/evidence review checkpoint: dedicated verify_molecular C++ target, immutable raw-study JSON, pilot-derived dispatch budgets/source archives, offline NumPy/Matplotlib analysis and review CSVs/plots implemented. Current active-clock pilot supersedes the first overlapping-clock pilot: use runs/task-12/pilot-v2 only. Full 56-case estimate is 173.49 h; summed finite case wall budgets 694.42 h; default runtime gate refused launch before creating runs/task-12/full. Seven uniform-N64 subset cases succeeded; estimated principal transient temporal contamination below 0.93%, observed same-mesh order ~1.00004; steady tightening/window/timestep comparisons below 5%. Increasing continuum decay-rate error with halving was investigated as spatial/Euler bias cancellation, documented without threshold changes. These results do NOT qualify spatial refinement or tanh cases. Review docs/task-12-molecular-study.md and docs/task-12/{subset,pilot}/review.md; local raw states/histories and exact source/executable snapshots retained under ignored runs/task-12. Debug and Release CTest: 14/14 each; Python study tests 8/8; existing plotting tests 5/5; git diff --check clean. Full sweep, evidence-derived controls/regression proposals, D4/D13 adoption and completion remain pending explicit user runtime/evidence review; no acceptance criteria or DoD items checked.
 
 User explicitly approved replacing N=64,128,256,512 with N=8,16,32,64 and performing the revised sweep. Both mesh families, tanh a=2, physics, paired runs, time-halving/tightening studies and 5% separation requirement are unchanged. Approval is for protocol/runtime revision, not approval of evidence or calibration.
+
+Fresh revised eight-mesh Release pilot retained at runs/task-12/revised-pilot: projected full-sweep solve/audit cost 0.36 h (~22 min), summed finite wall budgets 1.93 h. Declared aggregate gate=2 h before launch. Per-case attempt/wall formulas and all controls unchanged; 56 cases at N8/16/32/64. These budgets and commands are documented in docs/task-12-molecular-study.md; revised-full manifest is persisted before dispatch.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
