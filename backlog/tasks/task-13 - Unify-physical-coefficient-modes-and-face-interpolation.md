@@ -1,7 +1,7 @@
 ---
 id: TASK-13
 title: Unify physical coefficient modes and face interpolation
-status: In Progress
+status: Done
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:55'
@@ -42,11 +42,11 @@ Scope guard: no nonlinear flux, timestep changes, evolving closure diagnostics, 
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Every acceptance criterion is backed by recorded test commands and results; criteria remain unchecked until that evidence exists.
-- [ ] #2 Focused coefficient/configuration/runner tests pass in Debug and Release, including invalid/nonfinite and overflow cases, and relevant existing molecular and runner regression tests remain passing.
-- [ ] #3 DECISIONS.md D2/D3/D5 and configuration/API documentation record the approved choices, exact field names, boundary and ownership rules, and temporary execution restriction, without claiming high-Re or physical-model qualification.
-- [ ] #4 Explicit configuration fixtures and metadata round-trip coverage are provided for all four modes; no implicit reference defaults or incompatible numerical CSV changes are introduced.
-- [ ] #5 Implementation notes summarize verification evidence and the TASK-14 handoff: coefficient representation is complete, while nonlinear flow integration, stage refresh, stability controls and evolving diagnostics remain deferred. The plan matches the delivered scope.
+- [x] #1 Every acceptance criterion is backed by recorded test commands and results; criteria remain unchecked until that evidence exists.
+- [x] #2 Focused coefficient/configuration/runner tests pass in Debug and Release, including invalid/nonfinite and overflow cases, and relevant existing molecular and runner regression tests remain passing.
+- [x] #3 DECISIONS.md D2/D3/D5 and configuration/API documentation record the approved choices, exact field names, boundary and ownership rules, and temporary execution restriction, without claiming high-Re or physical-model qualification.
+- [x] #4 Explicit configuration fixtures and metadata round-trip coverage are provided for all four modes; no implicit reference defaults or incompatible numerical CSV changes are introduced.
+- [x] #5 Implementation notes summarize verification evidence and the TASK-14 handoff: coefficient representation is complete, while nonlinear flow integration, stage refresh, stability controls and evolving diagnostics remain deferred. The plan matches the delivered scope.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -64,3 +64,9 @@ Planning approval: the user accepted the reviewed recommendations and tests and 
 
 Implementation complete. Verification: cmake -S . -B build/task-13-debug -DCMAKE_BUILD_TYPE=Debug -DCHANNEL_RANS_BUILD_PYTHON=OFF; cmake -S . -B build/task-13-release -DCMAKE_BUILD_TYPE=Release -DCHANNEL_RANS_BUILD_PYTHON=OFF; cmake --build build/task-13-{debug,release} -j4 (each separately); ctest --test-dir build/task-13-debug --output-on-failure and ctest --test-dir build/task-13-release --output-on-failure: 17/17 passed each, including coefficient, configuration, runner, molecular regression/transient/steady and CLI. Python fixture dry-run script compared resolved_configuration exactly to all four JSON fixtures; 4/4 passed with no output directory. git diff --check passed. AC 1-6: channel_rans.coefficient covers N-entry fields, zero/constant/reference parity, uniform/tanh/one-cell weights/boundaries, mutation/velocity persistence, rejected replacement, negative/nonfinite/wrong-size and mixing-length overflow; both build modes pass. AC 7: channel_rans.configuration covers round-trips, required/inapplicable/unknown fields, invalid parameter/vector cases; old laminar inputs pass. AC 8-9: runner_integration covers dry-run metadata, zero-C non-laminar rejection without output, overflow before artifact, and unchanged laminar execution; CLI fixtures pass. D2/D3/D5 and schema/API documentation updated. Handoff TASK-14: representation and config are ready; nonlinear flux, explicit-stage closure refresh, stability controls and evolving closure diagnostics remain deferred. TASK-15/16 own independent references, high-Re selection and physical refinement; software tests are not physical qualification.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented owned four-mode coefficient representation, shared distance-weighted face mixing lengths, strict v1 configuration and dry-run metadata; non-laminar execution remains blocked pending TASK-14. Debug and Release full CTest suites pass (17/17 each); four explicit fixture dry runs round-trip without artifacts.
+<!-- SECTION:FINAL_SUMMARY:END -->
