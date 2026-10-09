@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-09 21:16'
+updated_date: '2026-10-09 22:02'
 labels:
   - decision-needed
 milestone: m-2
@@ -49,22 +49,22 @@ Planning only: leave To Do and await user review/approval of the implementation 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All study PDE solves use the existing run_solver explicit steady path with fixed coefficients, zero initial velocity, dimensional inputs and finite budgets recorded in independently rerunnable configurations; scripts organise runs and analysis without a separate nonlinear verification executable.
-- [ ] #2 A documented timing pilot determines feasible mesh levels and budgets, beginning the high-Re case at tanh N=64, a=4; the final matrix and any changes from the proposed 22-24-solve programme are recorded, and failed or incomplete attempts are not treated as converged evidence.
-- [ ] #3 At Re_tau=180, constant C=0.4 and van Driest cases on uniform and fixed-stretching tanh refinement sequences show credible convergence toward independent reference cell averages. Report volume-weighted RMS/max wall-unit velocity errors, bulk error, observed refinement trends and normalized total-stress error against G(h-y), without imposing an unverified universal order.
+- [x] #1 All study PDE solves use the existing run_solver explicit steady path with fixed coefficients, zero initial velocity, dimensional inputs and finite budgets recorded in independently rerunnable configurations; scripts organise runs and analysis without a separate nonlinear verification executable.
+- [x] #2 A documented timing pilot determines feasible mesh levels and budgets, beginning the high-Re case at tanh N=64, a=4; the final matrix and any changes from the proposed 22-24-solve programme are recorded, and failed or incomplete attempts are not treated as converged evidence.
+- [x] #3 At Re_tau=180, constant C=0.4 and van Driest cases on uniform and fixed-stretching tanh refinement sequences show credible convergence toward independent reference cell averages. Report volume-weighted RMS/max wall-unit velocity errors, bulk error, observed refinement trends and normalized total-stress error against G(h-y), without imposing an unverified universal order.
 - [ ] #4 TASK-15 references are regenerated and their uncertainty checked on the actual solver meshes. Reference uncertainty is below 1% of the smallest assessed solver error; tighter stopping and smaller-effective-timestep repeats demonstrate less than 5% contamination of the assessed nonzero continuum-error metrics, with any roundoff limits or required extra checks explicitly documented.
-- [ ] #5 One representative built-in van Driest solve agrees with an otherwise identical prescribed-sample solve to a justified numerical allowance. Its sampled-oracle continuum error and same-path parity discrepancy are separately labelled and reported; parity is not presented as zero continuum error or reward-system verification.
-- [ ] #6 At Re_tau=10000, a separate post-processing script reads saved solver outputs and metadata and generates reproducible solver-based plots, without rerunning solves or embedding plotting in run_solver, generate_reference or the study orchestration script. The plots show near-wall U_plus against y_plus and U_plus=y_plus, plus logarithmic-region velocity and y_plus*dU_plus/dy_plus against 1/kappa using solver face shear at stated locations. Visual inspection records coverage, selected viewing regions, agreement and limitations; no quantitative wall-law acceptance threshold or independently imposed log intercept is used.
-- [ ] #7 The study saves configurations, reference provenance/uncertainty, convergence statuses, timings, error tables, refinement plots and visual-inspection conclusions. Results are synthetic numerical evidence only; no new nonlinear routine regression suite or frozen baseline is introduced.
+- [x] #5 One representative built-in van Driest solve agrees with an otherwise identical prescribed-sample solve to a justified numerical allowance. Its sampled-oracle continuum error and same-path parity discrepancy are separately labelled and reported; parity is not presented as zero continuum error or reward-system verification.
+- [x] #6 At Re_tau=10000, a separate post-processing script reads saved solver outputs and metadata and generates reproducible solver-based plots, without rerunning solves or embedding plotting in run_solver, generate_reference or the study orchestration script. The plots show near-wall U_plus against y_plus and U_plus=y_plus, plus logarithmic-region velocity and y_plus*dU_plus/dy_plus against 1/kappa using solver face shear at stated locations. Visual inspection records coverage, selected viewing regions, agreement and limitations; no quantitative wall-law acceptance threshold or independently imposed log intercept is used.
+- [x] #7 The study saves configurations, reference provenance/uncertainty, convergence statuses, timings, error tables, refinement plots and visual-inspection conclusions. Results are synthetic numerical evidence only; no new nonlinear routine regression suite or frozen baseline is introduced.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The user-reviewed implementation plan, timing pilot, final solve matrix and explicit finite budgets are recorded; proposed settings are distinguished from evidence-qualified controls.
-- [ ] #2 A reproducible study report includes the quantitative Re_tau=180 findings, control/uncertainty checks, sampled-oracle/parity distinction, high-Re plots and recorded visual inspection, including limitations and failed attempts.
-- [ ] #3 Commands and saved configurations reproduce individual run_solver and generate_reference runs and regenerate analysis/plots; point-versus-cell-average conventions and any face-shear artifact change are documented.
-- [ ] #4 Relevant existing Debug/Release checks, including laminar regression coverage, pass after implementation; any newly changed script/output behaviour receives focused correctness checks, without adding nonlinear numerical-baseline regression tests. Record commands and results.
-- [ ] #5 During implementation, update DECISIONS.md and relevant study/runner documentation to reflect approved synthetic cases, evidence-qualified settings and visual-only wall-law assessment. Do not adopt physical-fit thresholds or production defaults.
+- [x] #1 The user-reviewed implementation plan, timing pilot, final solve matrix and explicit finite budgets are recorded; proposed settings are distinguished from evidence-qualified controls.
+- [x] #2 A reproducible study report includes the quantitative Re_tau=180 findings, control/uncertainty checks, sampled-oracle/parity distinction, high-Re plots and recorded visual inspection, including limitations and failed attempts.
+- [x] #3 Commands and saved configurations reproduce individual run_solver and generate_reference runs and regenerate analysis/plots; point-versus-cell-average conventions and any face-shear artifact change are documented.
+- [x] #4 Relevant existing Debug/Release checks, including laminar regression coverage, pass after implementation; any newly changed script/output behaviour receives focused correctness checks, without adding nonlinear numerical-baseline regression tests. Record commands and results.
+- [x] #5 During implementation, update DECISIONS.md and relevant study/runner documentation to reflect approved synthetic cases, evidence-qualified settings and visual-only wall-law assessment. Do not adopt physical-fit thresholds or production defaults.
 - [ ] #6 Present the completed study and remaining limitations for user review before closing TASK-16; do not declare numerical convergence, adequate resolution or physical validity solely from a successful process exit.
 <!-- DOD:END -->
 
@@ -83,6 +83,8 @@ Planning proposal for user review. Do not begin implementation or study executio
 8. Assemble the reproducible report, configurations, tables, plots and commands. Update relevant documentation and DECISIONS.md during implementation, distinguishing proposals from measured settings and retaining explicit scope exclusions. Run relevant existing Debug/Release tests and focused checks for changed script/output behaviour. Present results for review before final acceptance or closure.
 
 User approved implementation on 2026-10-09. Execute the recorded eight-step plan; first inspect existing artifacts and run bounded pilots. Face shear can be recovered directly from saved total flux divided by nu plus saved face eddy viscosity, avoiding an artifact schema change.
+
+Final execution: retained the proposed 22 completed solves and all Re180 meshes. No optional high-Re refinements. Initial high-Re attempt exhausted 20 million steps; measured cost justified a separate zero-start retry with 40 million attempts/600 wall seconds, same 500 simulated-second limit and controls. One harness-interrupted control was preserved and separately retried. Existing v2 artifacts recover face shear via total_flux/(nu+eddy_viscosity), so no C++ or schema change was required. Literal stress relative-contamination requirement remains unqualified and is submitted for review rather than waived.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -95,4 +97,16 @@ Planning-only scope update following user discussion: quantitative refinement is
 User clarification: wall-law diagnostic plots must be generated by a separate post-processing script from saved solver outputs and metadata, with a documented standalone command and no need to rerun solves. Plotting stays outside the solver, reference generator and study orchestration script. Description, plan step 7 and acceptance criterion 6 updated; task remains To Do and no implementation was started.
 
 Timing pilot saved under docs/task-16/pilot: Re180 tanh a2 N128 constant advanced t=5 in 2.07s/153515 steps, van Driest in 2.52s/153380 steps; high Re10000 tanh a4 N64 used 200000 steps in 2.22s, reaching t=2.173. All statuses budget-exhausted, excluded from steady evidence. Proceed with proposed minimum 22 completed solves (12 main, 8 controls, 1 parity, 1 high); no optional high-Re refinements. Trial explicit controls safety=0.4, cap=1s, tolerances=1e-8, observations=1s and 3 consecutive intervals; controls separately tighten tolerances to 1e-10 or halve safety/cap. Finite full budgets t=500s, 20 million attempts, 300s wall per process. These remain trial controls pending measured evidence.
+
+Implemented scripts/nonlinear_study.py, separate scripts/plot_nonlinear_study.py and six focused offline script checks (no nonlinear solver numerical-baseline regression). Completed 22 steady solves and 24 reference CLI runs on actual meshes; pilot/budget failures and interrupted output preserved under docs/task-16. All Re180 velocity errors decrease under refinement. Maximum reference uncertainty/error fraction 1.580e-9; stopping velocity contamination 0.002255%, timestep 0.000002568%, actual step ratios about 2. Prescribed parity is zero in saved values while sampled-oracle RMS continuum error is 0.003320358 U+. High Re64 retry converged at t=322/29,637,989 steps in 257s; separate saved-output plots show one sublayer cell and nine log-region cells/eight faces, slopes 2.493 to 2.454 versus guide 2.5. Report: docs/task-16-nonlinear-study.md; full CSV/JSON/PDF/PNG evidence under docs/task-16/study. Updated DECISIONS.md, runner artifact and script docs, and superseded TASK-15 threshold handoff. Debug and Release each passed 21/21 CTests, including unchanged laminar regression; six script tests also passed in plotting environment; git diff --check passed. Stress diagnostic changes 99% under tighter stopping and is not demonstrated roundoff-limited. Its exact ideal discrete-equilibrium continuum error is zero; literal 5% stress-contamination criterion is NOT met. Leave AC4 and task open for user review; no production defaults or physical-validity claims.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @pi
+created: 2026-10-09 22:02
+---
+Ready for review of saved study. AC4 remains open: velocity/reference budgets pass, but stress is remaining steady imbalance with zero ideal discrete-equilibrium continuum error, so tighter stopping changes the nonzero diagnostic about 99%, not <5%. Should this stress diagnostic be assessed as an absolute steady-balance check rather than a relative nonzero continuum-error separation requirement? No criterion change, roundoff waiver or task closure has been made.
+---
+<!-- COMMENTS:END -->
