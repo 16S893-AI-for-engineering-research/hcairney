@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 18:25'
+updated_date: '2026-10-10 18:26'
 labels: []
 milestone: m-3
 dependencies:
@@ -61,6 +61,8 @@ Scope guard: this task owns import/projection and focused verification, not rewa
 4. Save reproducible target records and metadata, including actual mesh faces, fixed scales, hashes, processing/method version, projection identity and unknown uncertainty with deterministic reward use.
 5. Add focused tests for constant/linear and known piecewise-linear profiles, cells spanning DNS knots, face/point coincidences, malformed/nonfinite/unordered input, coverage gaps, wall/centreline behavior, whole-profile integral preservation and repeatability/identity changes.
 6. Generate and audit the initial N64/tanh a2 Re550 projection and a changed-mesh projection. Document usage and outputs, update D2/guide as needed, and record verification evidence before checking criteria or closing the task.
+
+Implementation detail: obtain validated actual faces through run_solver --dry-run, adding geometry to its read-only output via the existing shared C++ mesh constructor. Use a standard-library Python script and unittest fixtures; no duplicated mesh formula or Python binding dependency.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
