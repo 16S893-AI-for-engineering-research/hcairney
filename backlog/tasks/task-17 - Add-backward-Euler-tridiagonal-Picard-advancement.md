@@ -1,19 +1,20 @@
 ---
 id: TASK-17
 title: Add backward-Euler tridiagonal Picard advancement
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
 updated_date: '2026-10-10 03:38'
-labels:
-  - decision-needed
+labels: []
 milestone: m-2
 dependencies:
   - TASK-16
 references:
   - implementation_guide.md
   - DECISIONS.md
+documentation:
+  - docs/task-17-implicit.md
 ordinal: 17000
 ---
 
@@ -63,7 +64,7 @@ User-approved boundary revision: for remaining time r to the earliest target/obs
 - [x] #3 Relevant existing and new tests pass in Debug and Release, including explicit/laminar regression coverage and runner configuration/output checks; commands and results are recorded without claiming physical validation.
 - [x] #4 DECISIONS.md D6/D13 and relevant solver/runner documentation describe the approved algorithm, exact controller/retry/limit semantics and separate step/steady residuals. Required trial controls are clearly distinguished from evidence-qualified production values; any artifact-schema change is documented.
 - [x] #5 Reproducible example configurations exercise implicit steady and transient modes, saved diagnostics and bounded failure reporting. A handoff identifies TASK-18 qualification needs and measured limitations without duplicating its full study or adopting production settings.
-- [ ] #6 Implementation evidence and remaining limitations are presented for user review before task closure; no acceptance criterion is checked solely because code exists or a process exits successfully.
+- [x] #6 Implementation evidence and remaining limitations are presented for user review before task closure; no acceptance criterion is checked solely because code exists or a process exits successfully.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -102,10 +103,12 @@ Shared-operator BE/Picard API and runner integration implemented. Baseline Debug
 Verification complete: Debug and Release each passed 23/23 CTests; logs saved in docs/task-17/checks-{debug,release}.txt. New implicit C++ test independently checks scalar/dense molecular systems and constitutive nonlinear residuals; real CLI tests exercise all four modes, strict controls, both termination modes and accepted-versus-failed artifact reporting. Release examples saved under docs/task-17/{transient,steady,failure}: transient t=0.1 with 7 accepted/238 iterations; steady t=8.25 with 132 accepted/2799 iterations; bounded failure 0 accepted/1 rejected/1 iteration. Existing explicit metadata shape and CSV versions preserved via documented additive implicit metadata. D6/D13 and runner/configuration documentation updated. No broad TASK-18 study, production-setting adoption or physical validation claimed. Optional Python bindings were not rebuilt; no binding API changed. All acceptance checks are supported by the focused tests, saved examples and documented contracts. Leave In Progress for required user review before closure (DoD 6).
 
 Approved boundary revision implemented test-first. Baseline implicit checks passed; new/updated tests then failed for the intended missing balancing behavior. The shared loop now chooses remaining, remaining/2, or the nominal request according to the approved three-branch rule, using subtraction to avoid doubling overflow. Focused Debug checks pass for exact branch/equality cases, independent scalar updates, decimal target/observation/elapsed boundaries, nominal retention/growth, balanced-step budget stops, rollback, actual-dt retry reduction, successful recovery and genuinely tiny-interval failure. Decimal example controls restored; no full-residual tolerance, model coefficient, explicit behavior or artifact schema changed.
+
+Final approved revision verified: Debug and Release each passed 24/24 CTests, including the new implicit_boundary suite plus existing explicit/laminar regressions. Final logs saved as docs/task-17/checks-boundary-{debug,release}.txt. Final Release examples saved in separate docs/task-17/balanced-{transient,steady,failure} directories, preserving earlier artifacts: decimal transient lands exactly at 0.1 s with 11 accepted/0 rejected/374 iterations; decimal steady qualifies at 8.0 s with 191 accepted/0 rejected/4051 iterations; intentional failure preserves t=0 with 1 rejected/1 iteration. D6/D13, API comments and solver/artifact documentation record the exact approved three-branch rule, unchanged residual/controller/retry semantics and remaining genuine tiny-interval precision limits. git diff --check passed. No new blocker arose. The user reviewed previous evidence and remaining limitations, approved the boundary fix, and explicitly requested closure after implementation/checks; DoD 6 is now satisfied. Broad qualification stays with TASK-18; no production values or physical-validation claim adopted.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Implemented fixed-C unforced backward Euler/Picard transient and sustained steady paths through run_solver, sharing closure/flux/diagnostics and the steady monitor with explicit mode. Added full nonlinear residual acceptance, fixed relaxation, tridiagonal solves, bounded retries/work, rollback, exact boundaries, controller/limit precedence and separate failed-attempt diagnostics. Strict required controls and trial examples are documented. Debug and Release passed 23/23 CTests; saved logs/examples and TASK-18 precision/qualification handoff are in docs/task-17-implicit.md. Tiny decimal boundary remainders may fail at the binary64 residual floor; no false success, tolerance loosening or unreviewed time snapping was introduced. Ready for user review; task remains In Progress pending required review before closure.
+Completed user-approved fixed-C backward Euler/Picard transient and sustained steady advancement through run_solver, preserving explicit mode and sharing spatial operators/diagnostics. Full nonlinear step-residual acceptance, fixed relaxation, tridiagonal solves, bounded work/retries, rollback, exact boundaries and separate failed-attempt reporting are verified. Added approved preventive boundary balancing: remaining if remaining<=request, half remaining if request<remaining<2*request, otherwise request. Every step remains fully validated/budgeted; nominal requests and actual-dt retry reductions are preserved. Debug and Release each passed 24/24 CTests; independent scalar/dense and nonlinear checks, decimal boundary regressions, real CLI tests and saved examples are documented in docs/task-17-implicit.md. Self-created decimal tails are resolved; genuinely tiny requested intervals/repeated reductions retain honest bounded failures. TASK-18 owns broad production/precision qualification. User review and closure authorization recorded; TASK-17 Done.
 <!-- SECTION:FINAL_SUMMARY:END -->
