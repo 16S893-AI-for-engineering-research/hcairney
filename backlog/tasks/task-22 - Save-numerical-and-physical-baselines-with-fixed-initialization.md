@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 19:57'
+updated_date: '2026-10-10 20:06'
 labels: []
 milestone: m-3
 dependencies:
@@ -74,4 +74,8 @@ Implementation detail: use a standard-library package reader returning a fresh o
 User approved the physical Re550/N64 three-mode baselines, existing Re180 synthetic checks, TASK-18-based trial controls with new physical tighter-control qualification, and a versioned hashed package with focused tests. Requested this task-only planning update; implementation has not started. Exact file layout is delegated to implementation. Physical-fit thresholds remain TASK-24 work.
 
 Current user request authorizes implementation of the previously approved scope. Starting implementation; prior task-only restriction applied to the earlier planning request.
+
+Delivered scripts/baselines.py (exclusive versioned publication and fresh owned initialization reads), scripts/check_baseline_study.py (offline exact-control/sustained qualification, shared physical scoring, synthetic comparisons and file-hash verification), focused tests registered in CTest, docs/task-22-baselines.md and DECISIONS/README/implementation guide updates. Pre-run docs/task-22/manifest.json declares dt40/relaxation0.7, main 1e-8 steady/profile and 1e-9 Picard, tenfold tighter repeats, 2e-7 U+ RMS/max/bulk limits, 20000 attempts/100 Picard/12 retries/30 wall seconds. Before execution selected 10000 simulated seconds from the ~222 s laminar diffusion timescale rather than assuming TASK-18 1000 s covers Re550. All six physical runs pass sustained convergence (three intervals) and tightening; maximum difference 5.398754865e-8 U+ (laminar). No unsuccessful attempts or relaxed requirements. All process/configuration/profile/convergence artifacts retained under docs/task-22/physical; evidence.json hashes 269 files and separately labels all shared DNS scores, six reused Re180 continuous-reference comparisons, oracle self checks and exact prescribed-sample parity. Package identity sha256:25c921b33c74993f22132dc442fc2b5cb3b65c18548054eead41896a14619d21 publishes only unforced Re550 C=0.4. Tests prove exclusive round-trip, corruption/incompatibility rejection, sustained/declared-control enforcement, changed evidence rejection and fresh initialization after a preceding oracle state. Source changes do not add solver lifecycle support.
+
+Verification: python3 -m unittest discover -s tests -p test_baselines.py: 7/7 passed (initial missing API red, then exact-controls missing API red before implementation). Pre-work implicit study suite: 5/5 passed. Fresh standalone Release and Debug configure/build plus ctest --test-dir build/task22-{release,debug} --output-on-failure -j4: 28/28 each, logs docs/task-22/checks-{release,debug}.txt. build/task-4-dev-venv/bin/python -m pytest tests/python/test_rewards.py -q: 9/9 passed. Offline baseline reanalysis completed; python3 scripts/check_baseline_study.py --verify docs/task-22/evidence.json passed. TASK-19 raw-target audit passed unchanged source hashes. git diff --check passed. Report records commands, package/hash coverage, compatibility rules, numerical and physical limitations. Later solver/lifecycle wiring stays TASK-29 and related tasks; sensitivity/bounds TASK-23, physical-fit gates TASK-24. No physical validation, physical mesh independence or attainable DNS fitting claim.
 <!-- SECTION:NOTES:END -->
