@@ -1,11 +1,11 @@
 ---
 id: TASK-23
 title: Calibrate action bounds and numerical sensitivity
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 20:34'
+updated_date: '2026-10-10 20:40'
 labels: []
 milestone: m-3
 dependencies:
@@ -38,22 +38,22 @@ This request authorizes Backlog planning updates only: no source or project-docu
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All 36 planned study entries are accounted for: baseline and eight regional +/-0.1 fields on Re550/tanh a=2 N64 and N128, each with standard and tighter controls. Compatible reused TASK-22 N64 baseline entries identify their artifacts and settings; all new attempts retain configurations, coefficient arrays, profiles and sustained convergence diagnostics.
-- [ ] #2 The four approved bands and physical-coordinate cell-average perturbation rule are used on both meshes. Focused checks verify band boundaries, boundary-crossing fractions, field bounds and absence of mesh-dependent band reassignment.
-- [ ] #3 Every perturbed run is independently initialized from the qualified saved unforced C=0.4 profile for its own mesh. N128 baseline standard/tight qualification and the saved profile identity are retained; no previous perturbed equilibrium is reused.
-- [ ] #4 For all eight perturbations, saved evidence quantifies full-profile and bulk-velocity response relative to the same-mesh baseline, standard/tight stopping differences, and N64/N128 differences in profiles and responses using a documented common comparison representation. Weak responses are reported explicitly; two meshes do not establish mesh independence or an observed convergence order.
-- [ ] #5 Comparison rules, sustained convergence controls and finite budgets are recorded before new runs. Evidence supports the final controls for the approved fixed coefficient fields and assesses response size against stopping and refinement differences. Failures or unresolved response/error separation trigger review and remain visible rather than silently relaxing requirements.
-- [ ] #6 D9 handoff records provisional C_max=1, direct C=clip(C_raw,0,1), exact endpoints, ordinary zero gradients outside bounds, no hidden solver action modification, and later saturation monitoring/review. No bound sweep or physical representability guarantee is claimed; actor-map implementation remains TASK-27.
-- [ ] #7 A reproducible evidence report separates solver error, two-mesh differences, unknown uncertainty in the physical mean target and model/bound limitations. D13 controls and limitations are handed off to TASK-24 without setting physical-fit success or coefficient-recovery thresholds.
+- [x] #1 All 36 planned study entries are accounted for: baseline and eight regional +/-0.1 fields on Re550/tanh a=2 N64 and N128, each with standard and tighter controls. Compatible reused TASK-22 N64 baseline entries identify their artifacts and settings; all new attempts retain configurations, coefficient arrays, profiles and sustained convergence diagnostics.
+- [x] #2 The four approved bands and physical-coordinate cell-average perturbation rule are used on both meshes. Focused checks verify band boundaries, boundary-crossing fractions, field bounds and absence of mesh-dependent band reassignment.
+- [x] #3 Every perturbed run is independently initialized from the qualified saved unforced C=0.4 profile for its own mesh. N128 baseline standard/tight qualification and the saved profile identity are retained; no previous perturbed equilibrium is reused.
+- [x] #4 For all eight perturbations, saved evidence quantifies full-profile and bulk-velocity response relative to the same-mesh baseline, standard/tight stopping differences, and N64/N128 differences in profiles and responses using a documented common comparison representation. Weak responses are reported explicitly; two meshes do not establish mesh independence or an observed convergence order.
+- [x] #5 Comparison rules, sustained convergence controls and finite budgets are recorded before new runs. Evidence supports the final controls for the approved fixed coefficient fields and assesses response size against stopping and refinement differences. Failures or unresolved response/error separation trigger review and remain visible rather than silently relaxing requirements.
+- [x] #6 D9 handoff records provisional C_max=1, direct C=clip(C_raw,0,1), exact endpoints, ordinary zero gradients outside bounds, no hidden solver action modification, and later saturation monitoring/review. No bound sweep or physical representability guarantee is claimed; actor-map implementation remains TASK-27.
+- [x] #7 A reproducible evidence report separates solver error, two-mesh differences, unknown uncertainty in the physical mean target and model/bound limitations. D13 controls and limitations are handed off to TASK-24 without setting physical-fit success or coefficient-recovery thresholds.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Relevant automated tests pass with commands and outcomes recorded, including perturbation construction, cross-mesh comparison, artifact compatibility and independent fixed initialization.
-- [ ] #2 Run manifest, resolved settings, field/profile identities, reused-artifact provenance, all successful artifacts and failed attempts are retained and linked from the evidence report; planned entries and actual new attempts are counted separately.
-- [ ] #3 Reproduction commands, common-mesh comparison method, numerical comparison rules and finite budgets are documented; no silent tolerance or budget relaxation is used.
-- [ ] #4 During later authorized implementation, update D9/D13 and relevant project documentation to reflect the chosen direct bound, measured sensitivity/refinement evidence, qualified controls and explicit limitations. No documentation edits are authorized by the current planning request.
-- [ ] #5 Acceptance criteria are checked only against saved evidence; implementation notes and final handoff match the delivered study, distinguish provisional choices from measured findings, and identify TASK-27 mapping and TASK-24 fit-threshold responsibilities.
+- [x] #1 Relevant automated tests pass with commands and outcomes recorded, including perturbation construction, cross-mesh comparison, artifact compatibility and independent fixed initialization.
+- [x] #2 Run manifest, resolved settings, field/profile identities, reused-artifact provenance, all successful artifacts and failed attempts are retained and linked from the evidence report; planned entries and actual new attempts are counted separately.
+- [x] #3 Reproduction commands, common-mesh comparison method, numerical comparison rules and finite budgets are documented; no silent tolerance or budget relaxation is used.
+- [x] #4 During later authorized implementation, update D9/D13 and relevant project documentation to reflect the chosen direct bound, measured sensitivity/refinement evidence, qualified controls and explicit limitations. No documentation edits are authorized by the current planning request.
+- [x] #5 Acceptance criteria are checked only against saved evidence; implementation notes and final handoff match the delivered study, distinguish provisional choices from measured findings, and identify TASK-27 mapping and TASK-24 fit-threshold responsibilities.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,4 +75,14 @@ User approved C_max=1 with direct clipping, four regional +/-0.1 coefficient per
 User authorized implementation and study execution in this conversation: go ahead and complete backlog task 23. Earlier planning-only restriction is superseded; approved study scope remains unchanged.
 
 Executed the predeclared study without changes: 36 entries accounted for, 2 compatible TASK-22 N64 baseline entries reused, 34 new solves (2 zero-start N128 baselines plus 32 independently initialized perturbations), no failures or added investigations. N128 tight comparison passed before baseline publication. All stopping and response/refinement separation rules pass. Driver snapshot and complete attempt artifacts are retained. Focused suite currently passes 5 tests; evidence report retains full union-partition arrays, signed bulk responses, controls and identities.
+
+Final verification: 36/36 entries, 2 reused TASK-22 N64 baselines and exactly 34 new study attempts; 32 perturbations independently initialized from mesh-specific saved ordinary C=0.4 profiles. No failed study attempts or unresolved comparison flags. Largest full-profile ordinary/tight difference 4.9557e-11 U+; maximum stopping/response fraction 3.124e-10; maximum RMS/bulk N64/N128 response-difference fraction 1.8853%. Fixed provisional C_max=1/direct clipping is recorded in D9; measured controls and limits in D13. TASK-27 retains map implementation and TASK-24 retains physical-fit gates.
+Validation commands: ctest --test-dir build/task23-debug --output-on-failure -j4 and Release equivalent: 29/29 each. Five focused tests are registered in CTest and use the actual build runner. SENSITIVITY_SOLVER=build/task23-release/run_solver build/task-4-dev-venv/bin/python -m unittest discover -s tests -p test_*.py: 53/53. Bare python3 discovery initially lacked NumPy for two unrelated suites; output retained, existing dependency-complete environment passed. Both TASK-23 and TASK-22 read-only evidence hash verification pass; git diff --check passes.
+Evidence: docs/task-23-action-sensitivity.md, docs/task-23/evidence.json, predeclared manifest, study provenance/compile settings, original executed driver snapshot, first-analysis report and all 34 attempt folders. The original executable hash is recorded but binary bytes are not bundled; later rebuilt provenance differs, and bitwise binary reproducibility is not claimed. No physical-model validation, mesh-independence/order claim, target-uncertainty estimate or physical representability guarantee is made. The user authorization at the start of this conversation superseded the earlier task-only planning restriction.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed approved 36-entry Re550 regional sensitivity study: 2 compatible N64 baseline entries reused, 34 new solves, no failures or tolerance/budget relaxation. Added strict supplied-cell-average runner initialization, qualified/published N128 baseline, and retained independently initialized perturbations plus conservative full-profile/response comparisons. Saved evidence passes stopping/refinement separation rules. D9/D13 and reproduction documentation updated; provisional direct clipping at C_max=1 is not a representability guarantee. Verified 29/29 Debug and Release CTests, 53/53 Python checks, evidence hashes and clean diff formatting. TASK-24 owns fit thresholds; TASK-27 owns actor-map implementation.
+<!-- SECTION:FINAL_SUMMARY:END -->
