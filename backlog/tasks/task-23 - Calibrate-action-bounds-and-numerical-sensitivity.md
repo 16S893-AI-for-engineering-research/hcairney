@@ -1,10 +1,11 @@
 ---
 id: TASK-23
 title: Calibrate action bounds and numerical sensitivity
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 20:13'
+updated_date: '2026-10-10 20:29'
 labels: []
 milestone: m-3
 dependencies:
@@ -75,4 +76,6 @@ Planning only at present: do not edit source or project documentation or execute
 
 <!-- SECTION:NOTES:BEGIN -->
 User approved C_max=1 with direct clipping, four regional +/-0.1 coefficient perturbations, N64/N128 comparisons for every case, and standard/tight repeats for all nine fields per mesh (36 planned entries; 34 new solves if compatible TASK-22 N64 baseline results are reused). Current authorization is task-only planning; status remains To Do and no implementation, source/documentation edits or runs are authorized.
+
+User authorized implementation and study execution in this conversation: go ahead and complete backlog task 23. Earlier planning-only restriction is superseded; approved study scope remains unchanged.
 <!-- SECTION:NOTES:END -->
