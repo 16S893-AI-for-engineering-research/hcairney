@@ -1,10 +1,11 @@
 ---
 id: TASK-22
 title: Save numerical and physical baselines with fixed initialization
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 19:54'
+updated_date: '2026-10-10 19:56'
 labels: []
 milestone: m-3
 dependencies:
@@ -69,4 +70,6 @@ This update records approved scope and a future implementation plan only; no sou
 
 <!-- SECTION:NOTES:BEGIN -->
 User approved the physical Re550/N64 three-mode baselines, existing Re180 synthetic checks, TASK-18-based trial controls with new physical tighter-control qualification, and a versioned hashed package with focused tests. Requested this task-only planning update; implementation has not started. Exact file layout is delegated to implementation. Physical-fit thresholds remain TASK-24 work.
+
+Current user request authorizes implementation of the previously approved scope. Starting implementation; prior task-only restriction applied to the earlier planning request.
 <!-- SECTION:NOTES:END -->
