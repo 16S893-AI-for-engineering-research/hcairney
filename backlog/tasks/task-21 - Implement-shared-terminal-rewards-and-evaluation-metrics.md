@@ -1,10 +1,11 @@
 ---
 id: TASK-21
 title: Implement shared terminal rewards and evaluation metrics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 18:51'
+updated_date: '2026-10-10 18:54'
 labels: []
 milestone: m-3
 dependencies:
