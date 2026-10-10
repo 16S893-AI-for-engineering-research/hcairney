@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 22:01'
+updated_date: '2026-10-10 22:06'
 labels:
   - decision-needed
 milestone: m-4
@@ -60,6 +60,12 @@ Scope guard: update the guide and D8 to reflect the approved coordinate choices 
 4. Publish the initial log1p(y_plus)-only example and schema reference; reconcile guide Section 6.1 and D8.
 5. Run focused and existing Python tests, record limits/deferred choices, and finalize against verification evidence.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented strict versioned configuration, null unresolved choices, separate actor/critic coordinate builders, canonical case/mesh hashes and TASK-21 projection validation. Test-first coordinate API red/green recorded; focused tests currently pass. Solver settings and initialization remain content-addressed references resolved by the later lifecycle; no action mapping, records, networks, replay or training implementation. Initial baseline rewards tests: 9 passed. Environment discovery: default Python lacks pytest; task25 venv lacks torch; old task4 editable install redirects to a stale extension. Full suite passed with a temporary source package plus existing TASK-25 Release extension and task4 dependency path: 166 passed (one existing CUDA-driver warning). No production settings calibrated.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
