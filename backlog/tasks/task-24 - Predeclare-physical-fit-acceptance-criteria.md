@@ -1,11 +1,13 @@
 ---
 id: TASK-24
 title: Predeclare physical-fit acceptance criteria
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
+updated_date: '2026-10-10 20:56'
 labels:
-  - decision-needed
+  - documentation
 milestone: m-3
 dependencies:
   - TASK-23
@@ -19,16 +21,24 @@ ordinal: 24000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Source: implementation_guide.md, Sections 7 Phase 6; 9.
 
-Learning results must not determine their own success thresholds.
+User-approved qualification: treat the supplied DNS mean profile as fixed ground truth for this project, without target-uncertainty weighting or an uncertainty blocker. A converged learned profile with lower common E_volume than the matching undamped C=kappa baseline is progress; lower E_volume than the matching van-Driest baseline is ideal, not mandatory. No additional absolute-accuracy or percentage-improvement threshold is required.
 
-Open decisions / blockers: D10/D13 physical thresholds and the definition of meaningful improvement remain open pending evidence; seed counts and study budgets belong to the study-design task.
+Document this qualification before physical learning. Comparisons use identical case, mesh, target and scoring, unperturbed reconverged profiles, qualified convergence controls and improvements distinguishable from numerical stopping error. Report secondary spatial/absolute metrics and failures. TASK-23 provides numerical evidence; study-design tasks own seed counts, budgets and study-level reporting.
 
-Scope guard: preserve the guide contracts and this milestone gate. Add focused tests for the stated behavior; test success is not physical-model validation.
+This is a documentation/decision task, not a new study or evaluator implementation. It does not require coefficient recovery, exact local sensitivity or establish transfer/general physical validity.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Whole-profile accuracy/improvement and reliable-convergence criteria are versioned before physical learning, justified by sensitivity, numerical error and target uncertainty.
-- [ ] #2 Criteria use common E_volume with secondary spatial/absolute metrics; coefficient recovery and exact local sensitivity are not requirements.
-- [ ] #3 Unavailable uncertainty or unresolved accuracy thresholds are explicit blockers, not invented constants.
+- [ ] #1 Versioned documentation declares DNS as project ground truth, progress as lower E_volume than matching C=kappa, and the ideal outcome as lower E_volume than matching van Driest, before physical learning; no invented absolute or percentage threshold or target-uncertainty blocker.
+- [ ] #2 Documentation specifies common E_volume, matching case/mesh/target/scoring, unperturbed reconverged profiles, qualified sustained convergence and numerical stopping-error checks; secondary spatial/absolute metrics and failures are reported.
+- [ ] #3 The implementation guide and baseline/sensitivity handoffs consistently reference the agreed qualification and its limits; coefficient recovery, exact local sensitivity, learner implementation, seed counts and study budgets remain outside scope.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review completed TASK-22/23 evidence and existing guide contracts.
+2. Publish version-1 baseline-relative qualification and convergence/comparison rules; align guide and baseline/sensitivity handoffs.
+3. Verify evidence hashes, document consistency and diff formatting; record results and complete TASK-24.
+<!-- SECTION:PLAN:END -->
