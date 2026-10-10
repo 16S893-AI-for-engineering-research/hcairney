@@ -1,10 +1,11 @@
 ---
 id: TASK-25
 title: Expose prescribed-field steady solves through the Python binding
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 21:23'
+updated_date: '2026-10-10 21:25'
 labels:
   - implementation
 milestone: m-4
