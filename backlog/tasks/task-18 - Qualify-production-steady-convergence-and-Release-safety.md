@@ -4,7 +4,7 @@ title: Qualify production steady convergence and Release safety
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 04:12'
+updated_date: '2026-10-10 04:14'
 labels:
   - decision-needed
 milestone: m-2
@@ -45,6 +45,13 @@ Remaining numerical choices: declare the large-C value, profile comparison allow
 - [ ] #6 Tightening nonlinear/steady tolerances stabilizes profiles; tiny steps cannot pass falsely and retry exhaustion is observable. Failures and incomplete runs are excluded from successful steady evidence. Profile allowances and finite budgets are explicit, and are not silently relaxed to obtain favourable results.
 - [ ] #7 Integrated Debug and Release tests reject nonfinite states/actions/residuals and inspect actual compile flags.
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Identify and document a reasonable set of production settings for reliable zero-start steady solves within the declared case range, supported by final-profile agreement, sustained convergence, measured wall-clock cost and finite work/retry budgets. Explain why these settings offer a practical accuracy/reliability/cost trade-off; no claim of a globally optimal setting is required.
+- [ ] #2 Publish an auditable experiment history covering the progressive numerical-setting trials: exact configurations and commands, build/executable identity, outcomes and failures, timing/work measurements, and the evidence and rationale behind each change of ranges and the final settings selection. Preserve all attempts and provide replay instructions plus separate offline analysis instructions.
+- [ ] #3 Document checks of the recommended settings against TASK-16 steady profiles and the separate large constant-C stress case, including repeated timing results, known failure limits and any case-specific overrides. State the supported zero-start case range and exclusions; unsupported cases must not inherit an unqualified production recommendation.
+<!-- DOD:END -->
 
 ## Implementation Plan
 
