@@ -1,10 +1,11 @@
 ---
 id: TASK-17
 title: Add backward-Euler tridiagonal Picard advancement
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 02:54'
+updated_date: '2026-10-10 03:03'
 labels:
   - decision-needed
 milestone: m-2
@@ -76,6 +77,8 @@ Proposed implementation plan for user review. Design is agreed; implementation i
 6. Connect implicit transient advancement and steady solving to the existing observers, cancellation behavior, exact time boundaries and sustained steady monitor. Test endpoint/observation landing, accepted-state notifications, success on the final permitted attempt, simultaneous cancellation/time/global-budget/retry/stagnation ordering, and separation of step convergence from equilibrium, including tiny-step and partial-window cases.
 7. Integrate backward_euler mode into run_solver configuration parsing, dispatch and artifacts. Save all controls and work/residual/failure information with clear accepted-versus-failed-state labeling; add parser, runner and output checks plus reproducible small steady/transient/failure examples. Preserve explicit mode and existing artifacts where possible; document any required schema change.
 8. Run relevant Debug/Release suites, including existing explicit/laminar tests, and record evidence. Update D6/D13 and solver/runner documentation during implementation to reflect approved behavior, not unqualified production constants. Prepare the TASK-18 handoff for broad method agreement, timestep/tolerance refinement, stress tests and cost-to-equilibrium assessment. Present results and limitations for review before closure.
+
+User approved implementation on 2026-10-10 by asking to go ahead. Execute the eight recorded steps; use a separate implicit API with shared spatial operators and sustained monitor, preserving explicit interfaces.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -84,4 +87,6 @@ Proposed implementation plan for user review. Design is agreed; implementation i
 Planning update following user discussion: approved backward-Euler/Picard steady-oriented advancement with simple iteration-count step growth and bounded reduction/retry, separate step/steady convergence checks, fixed configurable relaxation and explicit finite controls. Acceptance criteria and Definition of Done expanded; proposed implementation plan awaits user review. No implementation or qualification run authorized by this update; TASK-16 dependency and To Do status retained. Numerical constants remain evidence-dependent, with production qualification owned by TASK-18.
 
 User-requested task-only update following readiness review and solver discussion: explain why velocity-dependent viscosity requires Picard consistency checks, while a molecular solve with relaxation 1 can finish in one iteration. Remove the previously required configurable minimum timestep and minimum-step failure; retry/global budgets and time-stagnation checks remain. Record time-boundary clipping terminology, preserve the nominal request under clipping alone, reduce retries from the actual failed dt, and record completed-success/cancellation/time/global-budget/retry/stagnation precedence. This supersedes the earlier minimum-step proposal, including its below-minimum boundary exception. TASK-16 is Done and its dependency is retained. Description, acceptance criteria and proposed plan are aligned; no source or decision-register edits, studies, criterion completion or implementation authorization are part of this update. Exact configuration/result field names and any artifact-schema change remain implementation-contract work; production qualification stays with TASK-18.
+
+Implementation authorized by current user request; TASK-16 completed and handoff reviewed.
 <!-- SECTION:NOTES:END -->
