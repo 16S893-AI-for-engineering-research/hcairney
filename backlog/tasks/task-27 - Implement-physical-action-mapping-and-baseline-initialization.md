@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 22:29'
+updated_date: '2026-10-10 22:31'
 labels: []
 milestone: m-4
 dependencies:
@@ -62,7 +62,15 @@ Scope guard: implement only the reusable map, baseline-head initialization helpe
 6. Run focused and relevant existing Python tests, record commands/results and limits, then verify acceptance criteria and Definition of Done against evidence.
 
 Execution detail: share action-map field validation with Experiment; retain null for incomplete inspection, reject zero as superseded, and require one for the executable map. Use explicit CPU float64 tensors and scalar nn.Linear heads; preserve optional PyTorch imports outside experiment schemas.
+
+Blocker: resolve actual torch.clamp endpoint behavior versus approved derivative before completing remaining fixtures and documentation. Do not add a custom backward or silently change the approved contract.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation paused on a verified contract conflict: installed torch 2.14.1+cu130 gives clamp local gradients [0,1,0] at raw [0,0.4,1], not approved [1,1,1]. Reproduced in a fresh Python process with plain torch.clamp(x,min=0,max=1). No workaround or test weakening applied. Partial actions.py and shared schema validation are present; endpoint test remains intentionally failing. User decision required before proceeding: revise endpoint contract to standard installed behavior or authorize a compatible PyTorch version. No criteria checked and no completion claimed. Commands use /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python. Initial regression: 114 passed, 54 failed due to stale extension lacking Solver; rebuilt editable Release extension with pip install --no-deps --no-build-isolation -e . --config-settings=cmake.build-type=Release. Focused action/schema run: 74 passed, 1 endpoint failure. Documentation reconciliation and remaining focused fixtures deferred pending decision.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
