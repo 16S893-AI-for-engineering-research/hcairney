@@ -1,11 +1,11 @@
 ---
 id: TASK-20
 title: Import and conservatively project physical velocity targets
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 18:26'
+updated_date: '2026-10-10 18:33'
 labels: []
 milestone: m-3
 dependencies:
@@ -14,6 +14,7 @@ dependencies:
 references:
   - implementation_guide.md
   - docs/task-19-physical-target.md
+  - docs/task-20-physical-target-projection.md
 ordinal: 20000
 ---
 
@@ -37,19 +38,19 @@ Scope guard: this task owns import/projection and focused verification, not rewa
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The importer validates finite data, strictly increasing coordinates, declared units and fixed-scale consistency, and full wall-to-centreline coverage against the selected TASK-19 profile; malformed input or coverage gaps fail without extrapolation.
-- [ ] #2 Cell-average targets use linear face interpolation and trapezoidal integration including every interior DNS knot, divided by cell width; analytic fixtures and an interior-knot case demonstrate correct integration and preservation of the reconstructed profile integral across meshes.
-- [ ] #3 Raw files remain unchanged; processing records the approved wall-zero correction, preserves the supplied centreline velocity and applies no target gradient constraint, wall-law extrapolation, fitted velocity/friction scaling, coefficient inversion, synthetic replacement or reference damping.
-- [ ] #4 A runnable script accepts a solver mesh configuration and saves finite cell-average velocity targets, actual cell faces, units/scales, raw and processed hashes, processing/schema version and interpolation/boundary policy; mesh or processing changes yield a new identified projection and repeated identical inputs reproduce the target records.
-- [ ] #5 Target metadata explicitly records mean uncertainty as unknown and deterministic use without uncertainty weighting or perturbations; .std remains supporting data and is not interpreted as mean confidence intervals or zero physical uncertainty.
+- [x] #1 The importer validates finite data, strictly increasing coordinates, declared units and fixed-scale consistency, and full wall-to-centreline coverage against the selected TASK-19 profile; malformed input or coverage gaps fail without extrapolation.
+- [x] #2 Cell-average targets use linear face interpolation and trapezoidal integration including every interior DNS knot, divided by cell width; analytic fixtures and an interior-knot case demonstrate correct integration and preservation of the reconstructed profile integral across meshes.
+- [x] #3 Raw files remain unchanged; processing records the approved wall-zero correction, preserves the supplied centreline velocity and applies no target gradient constraint, wall-law extrapolation, fitted velocity/friction scaling, coefficient inversion, synthetic replacement or reference damping.
+- [x] #4 A runnable script accepts a solver mesh configuration and saves finite cell-average velocity targets, actual cell faces, units/scales, raw and processed hashes, processing/schema version and interpolation/boundary policy; mesh or processing changes yield a new identified projection and repeated identical inputs reproduce the target records.
+- [x] #5 Target metadata explicitly records mean uncertainty as unknown and deterministic use without uncertainty weighting or perturbations; .std remains supporting data and is not interpreted as mean confidence intervals or zero physical uncertainty.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Focused automated tests pass for analytic integration, interior knots, invalid inputs, boundary handling, integral preservation and artifact reproducibility/identity changes; verification commands and results are recorded in the task.
-- [ ] #2 The selected Re550 target is generated for the initial N64/tanh a2 solver mesh, and a changed-mesh example demonstrates a distinct identified projection without modifying raw data.
-- [ ] #3 Script usage, output format, interpolation/integration method, wall correction, centreline handling and uncertainty/use-condition limitations are documented; D2 and the guide are updated to reflect the approved method where needed.
-- [ ] #4 Implementation notes record evidence against every acceptance criterion; the implementation plan matches the delivered work, with no unsupported physical-accuracy or model-validation claims.
+- [x] #1 Focused automated tests pass for analytic integration, interior knots, invalid inputs, boundary handling, integral preservation and artifact reproducibility/identity changes; verification commands and results are recorded in the task.
+- [x] #2 The selected Re550 target is generated for the initial N64/tanh a2 solver mesh, and a changed-mesh example demonstrates a distinct identified projection without modifying raw data.
+- [x] #3 Script usage, output format, interpolation/integration method, wall correction, centreline handling and uncertainty/use-condition limitations are documented; D2 and the guide are updated to reflect the approved method where needed.
+- [x] #4 Implementation notes record evidence against every acceptance criterion; the implementation plan matches the delivered work, with no unsupported physical-accuracy or model-validation claims.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,5 +69,21 @@ Implementation detail: obtain validated actual faces through run_solver --dry-ru
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Planning-only update from the user-approved conversation: linear interpolation plus segmented trapezoidal cell integration replaces the earlier cubic proposal; no target centreline slope constraint; unknown mean uncertainty with deterministic unweighted target use; mesh-specific target-generation script and reproducible records. No source edits or implementation performed. Task remains To Do.
+Implemented scripts/project_physical_target.py with strict selected-file hashes and source-unit/shape/finite/coordinate/coverage checks. Added actual read-only geometry to run_solver --dry-run using Runner geometry_for; no Python mesh formula or binding dependency. Added N64/N128 physical-scale configuration-only examples and CTest integration.
+
+Verification: configured/built build/task20-release (Release) and build/task20-debug (Debug), Python binding OFF; ctest --test-dir <build> --output-on-failure -j4 passed 27/27 in each. RUN_SOLVER=build/task20-release/run_solver python3 -m unittest discover -s tests -p test_physical_target.py passed all 6 methods. python3 scripts/check_task19_target.py passed with every TASK-19 source hash unchanged. git diff --check passed. Test-first evidence: triangular interior-knot test initially failed for missing script, then passed; later importer/artifact tests initially failed for missing APIs, then passed.
+
+AC1: focused tests reject nonfinite/unordered data, missing endpoints, malformed selected input, changed units/boundaries, negative supporting deviations, wrong physical scales and strict config errors; invalid CLI inputs create no artifact. Printed y+ consistency uses the TASK-19 rounding allowance; exact selected source hashes are enforced.
+AC2: constant/linear analytic fixtures and triangular interior-knot case verify segmented linear integration, including point/face coincidences. Both actual N64/N128 meshes preserve the real reconstructed integral, 18.4008112110446 m^2/s (zero observed difference), within the declared roundoff test allowance.
+AC3: raw-byte preservation tests and independent raw audit pass. Processed wall is zero with raw 4.0627540e-08 recorded; centreline remains 20.990166. Last-segment test retains supplied slope, not a zero-slope constraint. Only fixed scales and velocity integration enter targets; no coefficient inversion, synthetic replacement, fitted scaling, extrapolation or damping.
+AC4: runnable CLI obtains actual C++ faces, saves finite cell averages and versioned units/scales/policies/hashes. Repeated CLI inputs yield byte-identical files; changed N128 mesh or processing version yields a distinct projection ID. Existing outputs are rejected unchanged. Generated runs/task20/re550_n64_a2.json and runs/task20/re550_n128_a2.json (local ignored artifacts, no additional redistribution). IDs respectively sha256:5c6a7b3f12ef08186d47145f2ff1dd24c8773203bd2b1d837a2f05a604ea4eeb and sha256:c55baf602a9d186a31146f824e9144edd8859bb9b138b22e58ed30d87245e2d1. Shared processed-profile hash: 72f878f93c550c48303af5adb7dc6ac74d3105edb31d025011c5a867efbc6a0d.
+AC5: generated metadata states unknown mean uncertainty, fixed deterministic use, no weighting/perturbations, and supporting-only .std (not confidence intervals or zero physical uncertainty). Unknown redistribution permission is retained.
+
+Documentation: docs/task-20-physical-target-projection.md records usage, schema/hash encoding, methods, boundaries, examples and verification; scripts/README.md, DECISIONS.md D2 and implementation_guide.md are updated. Original six-step plan plus dry-run mesh implementation detail matches delivery. No rewards, baseline solves, fitting, mesh-accuracy qualification or physical-model validation were performed or claimed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented and documented reproducible Re550 point-profile import and conservative piecewise-linear cell averaging using actual solver mesh faces. Generated distinct N64/tanh a2 and N128 projections with unchanged raw data, fixed physical scales, versioned hashes and explicit boundary/unknown-uncertainty policies. Six focused test methods and all 27 CTest checks pass in both Debug and Release; independent TASK-19 audit and diff checks pass. Integral preservation is software verification, not physical-model validation.
+<!-- SECTION:FINAL_SUMMARY:END -->
