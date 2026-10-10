@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 18:54'
+updated_date: '2026-10-10 18:55'
 labels: []
 milestone: m-3
 dependencies:
@@ -51,14 +51,11 @@ Scope guard: preserve the guide contracts and milestone gate. Focused tests veri
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Review the delivered TASK-20 target format, mesh/scales and identities, solver result/status artifacts, Python packaging and existing test/report conventions. Keep TASK-21 interfaces separate from later lifecycle record schemas.
-2. Implement target preparation in a shared Python/NumPy module with strict validation, owned read-only data, fixed denominator and geometry-derived volume/equal-cell weights.
-3. Implement score_evaluation for the full prescribed realization set, distinguishing rejected failed/incomplete evaluations from malformed-input exceptions. Calculate the mean profile first, then all four metrics, individual-profile diagnostics and documented profile-spread diagnostics.
-4. Implement terminal_returns separately: local -e_i^2 or a shared global negative metric; require explicit global weighting, reject irrelevant local weighting, and refuse rejected scores. Keep replay sampling and all learner machinery outside this module.
-5. Add a separate optional JSON report writer and runnable inspection script with concise terminal summary. Reuse scoring results rather than duplicating formulas; include identities, counts, settings, cell calculations and ensemble diagnostics, and explicit null accepted scores for rejected evaluations.
-6. Add focused calculation, ensemble, validation, ownership and reporting tests, including unequal-width hand calculations, unit-floor boundaries, opposing-error cancellation and reporting invariance. Exercise an inspection example with the delivered TASK-20 target and compatible saved valid profile.
-7. During implementation, document the interface and inspection usage, clarify the guide absolute-volume formula as sum((Delta_y_i/h)*delta_i_plus^2), and update D10 only where needed. These source/documentation edits are future task work, not part of this planning update.
-8. Run focused tests and inspection checks, record commands/results and criterion-by-criterion evidence, and review the delivered plan before checking criteria or closing the task.
+1. Deliver the approved Python-only target preparation, complete-ensemble scoring and separate terminal return API using strict NumPy inputs and owned read-only outputs. Validate TASK-20 content identities and physical scales. Make package extension access lazy so scoring works without a built solver extension.
+2. Use test-first hand calculations, then add routing, ensemble cancellation/completeness, malformed input, ownership and report checks.
+3. Add separate reporting and a saved-profile inspection CLI with explicit success/status and exact mesh checks; demonstrate against a TASK-20 projection and compatible saved steady profile. No orchestration or learner features.
+4. Document interfaces, diagnostics and usage; clarify absolute-volume weights in the guide and D10.
+5. Run focused and available regression checks, record criterion evidence and finalize.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
