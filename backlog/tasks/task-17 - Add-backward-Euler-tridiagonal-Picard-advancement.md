@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 03:16'
+updated_date: '2026-10-10 03:32'
 labels:
   - decision-needed
 milestone: m-2
@@ -79,6 +79,11 @@ Proposed implementation plan for user review. Design is agreed; implementation i
 8. Run relevant Debug/Release suites, including existing explicit/laminar tests, and record evidence. Update D6/D13 and solver/runner documentation during implementation to reflect approved behavior, not unqualified production constants. Prepare the TASK-18 handoff for broad method agreement, timestep/tolerance refinement, stress tests and cost-to-equilibrium assessment. Present results and limitations for review before closure.
 
 User approved implementation on 2026-10-10 by asking to go ahead. Execute the eight recorded steps; use a separate implicit API with shared spatial operators and sustained monitor, preserving explicit interfaces.
+
+User-approved completion revision: implement balanced boundary steps without changing the equation or residual acceptance.
+9. Add failing regressions for decimal target/observation/elapsed boundaries and the three-branch dt rule, nominal controller retention/growth, rejection reduction, rollback and global budget accounting.
+10. Select remaining when remaining<=request; remaining/2 when request<remaining<2*request; otherwise request. Apply to the earliest required time boundary, preserve nominal requests and existing retry/limit semantics, and use an overflow-safe comparison.
+11. Update API/decision/runner documentation and measured boundary evidence, rerun Debug/Release suites and trial examples, and close TASK-17 as requested unless a new issue arises.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
