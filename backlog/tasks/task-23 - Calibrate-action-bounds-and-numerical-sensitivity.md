@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 20:30'
+updated_date: '2026-10-10 20:34'
 labels: []
 milestone: m-3
 dependencies:
@@ -73,4 +73,6 @@ This request authorizes Backlog planning updates only: no source or project-docu
 User approved C_max=1 with direct clipping, four regional +/-0.1 coefficient perturbations, N64/N128 comparisons for every case, and standard/tight repeats for all nine fields per mesh (36 planned entries; 34 new solves if compatible TASK-22 N64 baseline results are reused). Current authorization is task-only planning; status remains To Do and no implementation, source/documentation edits or runs are authorized.
 
 User authorized implementation and study execution in this conversation: go ahead and complete backlog task 23. Earlier planning-only restriction is superseded; approved study scope remains unchanged.
+
+Executed the predeclared study without changes: 36 entries accounted for, 2 compatible TASK-22 N64 baseline entries reused, 34 new solves (2 zero-start N128 baselines plus 32 independently initialized perturbations), no failures or added investigations. N128 tight comparison passed before baseline publication. All stopping and response/refinement separation rules pass. Driver snapshot and complete attempt artifacts are retained. Focused suite currently passes 5 tests; evidence report retains full union-partition arrays, signed bulk responses, controls and identities.
 <!-- SECTION:NOTES:END -->
