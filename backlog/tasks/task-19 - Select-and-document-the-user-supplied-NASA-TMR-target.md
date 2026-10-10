@@ -1,9 +1,11 @@
 ---
 id: TASK-19
 title: Select and document the user-supplied NASA TMR target
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-05 21:55'
+updated_date: '2026-10-10 17:56'
 labels:
   - decision-needed
 milestone: m-3
@@ -32,3 +34,11 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 - [ ] #2 Units, wall/centreline coverage, point versus average representation and uncertainty are documented with consistent h, nu, G and Re_tau.
 - [ ] #3 Missing information remains an explicit blocker; no fitted friction scaling or silent synthetic substitute is accepted.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Record the approved Re550 target, authoritative centreline Reynolds number, scales, boundary policy and uncertainty limitations.
+2. Check raw data and save reproducible hash/coordinate/mesh evidence without implementing task 20.
+3. Update D2 and the guide, verify documentation and acceptance criteria, then close task 19.
+<!-- SECTION:PLAN:END -->
