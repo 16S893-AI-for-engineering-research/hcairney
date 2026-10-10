@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 03:03'
+updated_date: '2026-10-10 03:12'
 labels:
   - decision-needed
 milestone: m-2
@@ -89,4 +89,6 @@ Planning update following user discussion: approved backward-Euler/Picard steady
 User-requested task-only update following readiness review and solver discussion: explain why velocity-dependent viscosity requires Picard consistency checks, while a molecular solve with relaxation 1 can finish in one iteration. Remove the previously required configurable minimum timestep and minimum-step failure; retry/global budgets and time-stagnation checks remain. Record time-boundary clipping terminology, preserve the nominal request under clipping alone, reduce retries from the actual failed dt, and record completed-success/cancellation/time/global-budget/retry/stagnation precedence. This supersedes the earlier minimum-step proposal, including its below-minimum boundary exception. TASK-16 is Done and its dependency is retained. Description, acceptance criteria and proposed plan are aligned; no source or decision-register edits, studies, criterion completion or implementation authorization are part of this update. Exact configuration/result field names and any artifact-schema change remain implementation-contract work; production qualification stays with TASK-18.
 
 Implementation authorized by current user request; TASK-16 completed and handoff reviewed.
+
+Shared-operator BE/Picard API and runner integration implemented. Baseline Debug 21/21 passed. Initial scalar test failed at the intended missing API, then passed with the independent BE formula. Focused tests cover independent dense molecular comparisons, signed nonlinear shear, relaxation, rollback/recovery, failed work accounting, nominal/actual controller rules, limit precedence and strict runner/parser/artifact contracts. Decimal fixed-cap examples exposed tiny final clipping remainders below attainable binary64 full-residual accuracy. Runnable examples now use explicit binary-representable caps/observation intervals; acceptance was not loosened, and a focused regression requires honest bounded failure for a tiny remainder. This limitation is handed to TASK-18 rather than introducing time snapping or changing the equation.
 <!-- SECTION:NOTES:END -->
