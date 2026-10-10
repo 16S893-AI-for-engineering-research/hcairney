@@ -64,6 +64,8 @@ Remaining numerical choices: declare the large-C value, profile comparison allow
 5. Apply selected settings to the TASK-16 physical-case comparison matrix and a separately declared large constant-C stress test on Re180/N64/tanh a=2. All runs independently start from zero velocity; reference/control repeats do not automatically require duplicating the entire TASK-16 control matrix.
 6. Verify honest tiny-step/retry/budget failures and nonfinite rejection in Debug and Release; inspect and archive actual compiler flags.
 7. Publish replay commands/manifests and offline analysis instructions, measured comparisons, progressive-search history, case-limited zero-start recommendations, finite budgets and known limitations. No transient-accuracy or physical-model-validation claim.
+
+Execution detail: predeclare maximum/RMS/bulk profile allowance 2e-6 U+ against matching TASK-16 steady artifacts, and 2e-7 U+ against a tightened implicit control (all three metrics). Constant stress case C=4 (10x TASK-16 constant). Per-attempt limits initially 500 simulated seconds, 20000 attempts, 100 Picard iterations, 12 retries, 30 wall seconds; at most 150 study attempts. Tight controls use residual/profile 1e-10 and Picard 1e-11, with a further tightening test; unattainable tolerances remain recorded failures. Serial repeated timing of finalists; no solver acceptance changes. Implement immutable manifest-driven orchestration and separate offline analysis with real-CLI tests; archive compile commands and full Debug/Release test logs.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
