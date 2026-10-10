@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 03:32'
+updated_date: '2026-10-10 03:36'
 labels:
   - decision-needed
 milestone: m-2
@@ -98,6 +98,8 @@ Implementation authorized by current user request; TASK-16 completed and handoff
 Shared-operator BE/Picard API and runner integration implemented. Baseline Debug 21/21 passed. Initial scalar test failed at the intended missing API, then passed with the independent BE formula. Focused tests cover independent dense molecular comparisons, signed nonlinear shear, relaxation, rollback/recovery, failed work accounting, nominal/actual controller rules, limit precedence and strict runner/parser/artifact contracts. Decimal fixed-cap examples exposed tiny final clipping remainders below attainable binary64 full-residual accuracy. Runnable examples now use explicit binary-representable caps/observation intervals; acceptance was not loosened, and a focused regression requires honest bounded failure for a tiny remainder. This limitation is handed to TASK-18 rather than introducing time snapping or changing the equation.
 
 Verification complete: Debug and Release each passed 23/23 CTests; logs saved in docs/task-17/checks-{debug,release}.txt. New implicit C++ test independently checks scalar/dense molecular systems and constitutive nonlinear residuals; real CLI tests exercise all four modes, strict controls, both termination modes and accepted-versus-failed artifact reporting. Release examples saved under docs/task-17/{transient,steady,failure}: transient t=0.1 with 7 accepted/238 iterations; steady t=8.25 with 132 accepted/2799 iterations; bounded failure 0 accepted/1 rejected/1 iteration. Existing explicit metadata shape and CSV versions preserved via documented additive implicit metadata. D6/D13 and runner/configuration documentation updated. No broad TASK-18 study, production-setting adoption or physical validation claimed. Optional Python bindings were not rebuilt; no binding API changed. All acceptance checks are supported by the focused tests, saved examples and documented contracts. Leave In Progress for required user review before closure (DoD 6).
+
+Approved boundary revision implemented test-first. Baseline implicit checks passed; new/updated tests then failed for the intended missing balancing behavior. The shared loop now chooses remaining, remaining/2, or the nominal request according to the approved three-branch rule, using subtraction to avoid doubling overflow. Focused Debug checks pass for exact branch/equality cases, independent scalar updates, decimal target/observation/elapsed boundaries, nominal retention/growth, balanced-step budget stops, rollback, actual-dt retry reduction, successful recovery and genuinely tiny-interval failure. Decimal example controls restored; no full-residual tolerance, model coefficient, explicit behavior or artifact schema changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
