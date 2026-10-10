@@ -1,10 +1,11 @@
 ---
 id: TASK-27
 title: Implement physical action mapping and baseline initialization
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 22:13'
+updated_date: '2026-10-10 22:29'
 labels: []
 milestone: m-4
 dependencies:
@@ -59,6 +60,8 @@ Scope guard: implement only the reusable map, baseline-head initialization helpe
 4. Write tests for the baseline head helper and a small multilayer fixture: constant C=0.4 on varied inputs, initial output-layer gradients, initial zero earlier-layer gradients, and restored earlier-layer paths with controlled nonzero head weights. Implement zero-weight/0.4-bias initialization without selecting a production architecture.
 5. Document the component and artificial-loss example; reconcile guide Section 6.1 and D9 with the approved decisions. Full-network use and solver lifecycle integration remain later tasks.
 6. Run focused and relevant existing Python tests, record commands/results and limits, then verify acceptance criteria and Definition of Done against evidence.
+
+Execution detail: share action-map field validation with Experiment; retain null for incomplete inspection, reject zero as superseded, and require one for the executable map. Use explicit CPU float64 tensors and scalar nn.Linear heads; preserve optional PyTorch imports outside experiment schemas.
 <!-- SECTION:PLAN:END -->
 
 ## Comments
