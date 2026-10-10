@@ -1,10 +1,11 @@
 ---
 id: TASK-20
 title: Import and conservatively project physical velocity targets
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 18:24'
+updated_date: '2026-10-10 18:25'
 labels: []
 milestone: m-3
 dependencies:
