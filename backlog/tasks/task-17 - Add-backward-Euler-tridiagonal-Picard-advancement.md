@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 03:36'
+updated_date: '2026-10-10 03:38'
 labels:
   - decision-needed
 milestone: m-2
@@ -39,7 +39,9 @@ Agreed design
 Ownership and exclusions
 TASK-17 implements the method and focused correctness tests. TASK-18 owns broad explicit/implicit steady agreement, transient refinement, nonlinear-tolerance sensitivity, clustered-grid/large-coefficient stress studies and production qualification. Picard tolerances, relaxation, step sizes/factors/thresholds and work budgets require evidence; this task must not adopt universal production settings. No new solver executable, flow-dependent callbacks, manufactured forcing, Newton/accelerated iteration, automatic relaxation tuning, physical-fit work or physical-model-validation claim.
 
-Planning only: retain To Do and the TASK-16 dependency. TASK-16 is now Done; its explicit-only study supplies comparison cases, controls and timing evidence in docs/task-16-nonlinear-study.md. The user requested this task-only update to record the discussion, including removal of the configurable minimum step. No source edits or studies are authorized yet; implementation-plan approval remains required before implementation.
+Implementation and the boundary-balancing revision were authorized by the user. TASK-16 is complete; its explicit-only study supplies comparison cases, controls and timing evidence in docs/task-16-nonlinear-study.md. The user reviewed the implementation evidence, approved the preventive boundary rule and requested closure after verification. TASK-18 retains ownership of broad production qualification.
+
+User-approved boundary revision: for remaining time r to the earliest target/observation/elapsed boundary and nominal request q, actual dt is r when r<=q, r/2 when q<r<2q, otherwise q. Clipping/balancing alone preserves the nominal request and cannot enlarge a step beyond it. Each attempted step remains budgeted and must pass the unchanged full BE residual; rejection reduces from the actual attempted dt. No time snapping, minimum-step setting or tolerance loosening is introduced. Output sampling times do not create solver boundaries.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -67,7 +69,7 @@ Planning only: retain To Do and the TASK-16 dependency. TASK-16 is now Done; its
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Proposed implementation plan for user review. Design is agreed; implementation is not yet authorized. Keep To Do pending implementation-plan approval; TASK-16 is now Done. This update authorizes task documentation only, not source edits or studies.
+User-approved implementation plan, completed with the separately approved boundary-balancing revision below. TASK-16 was complete before implementation. All controls remain explicit trials; TASK-18 owns broad qualification.
 
 1. Review the completed TASK-16 handoff and current solver/configuration/artifact contracts. Inspect shared closure/flux operators, explicit advancement, sustained steady monitoring and existing tests. Record suitable comparison fixtures without repeating TASK-16 or broad TASK-18 qualification.
 2. Specify the implicit control/result interfaces and strict run_solver configuration fields. Document residual normalization, fixed relaxation, controller rule, finite budgets, retry accounting, failure categories, the absence of a minimum-step setting, time-boundary clipping, retry reduction from actual attempted dt, and the agreed success/cancellation/time/global-budget/retry/stagnation precedence. Preserve explicit configuration compatibility and existing steady-monitor semantics. Select explicit test-only controls; seek review for any material departure from the agreed design.
