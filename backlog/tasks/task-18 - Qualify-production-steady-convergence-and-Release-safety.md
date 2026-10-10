@@ -4,7 +4,7 @@ title: Qualify production steady convergence and Release safety
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 04:09'
+updated_date: '2026-10-10 04:12'
 labels:
   - decision-needed
 milestone: m-2
@@ -20,22 +20,43 @@ ordinal: 18000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Source: implementation_guide.md, Sections 4.3–4.4; 7 Phase 5, narrowed by user scope review.
 
-Qualify the implicit solver for steady use by repeating TASK-16 physical cases and comparing resulting steady profiles with the saved explicit evidence. Study numerical-setting effects on cost and convergence using Re_tau=180, N=64, tanh mesh, including a large-coefficient stress case.
+Objective: qualify reliable sustained steady convergence with a stable final velocity profile while minimizing measured wall-clock time. Repeat TASK-16 physical cases with the implicit solver and compare against saved explicit steady profiles on matching meshes and coefficient fields.
 
-User-approved scope revision: transient accuracy and transient timestep refinement are not required for TASK-18. This task makes steady-only, case-limited claims; it does not qualify transient accuracy. Retain Debug/Release safety, honest bounded failures, and protection against false steady convergence.
+Main progressive settings study: van Driest, Re_tau=180, N=64, tanh a=2, using the TASK-16 physical parameters. A separate large, constant-C test on the same Re180/N64/tanh mesh probes robustness; constant C is not the main sweep case.
 
-Open decisions: exact sweep values, large-C value/field, comparison allowances and finite budgets remain to be agreed or derived from pilot evidence. D13 settings are evidence-derived; later tasks relate numerical uncertainty to physical uncertainty/action sensitivity.
+Every solve starts independently from zero velocity in every cell, including comparison runs, pilots, settings sweeps, timing repeats and stress tests. Coefficient fields are fixed throughout each solve. No warm starts or reuse of a previous converged state. Recommendations are qualified for zero-start solves only.
 
-Scope guard: preserve solver acceptance contracts. Test success is not physical-model validation.
+The user authorizes progressive, evidence-guided selection and refinement of numerical sweep ranges. Try bounded pilot settings, inspect accuracy/convergence/cost, and use recorded results to choose subsequent trials. This exploration must be auditable and reproducible, not an undocumented manual search.
+
+Implement scripts that write explicit configurations and invoke the standalone run_solver executable. Use a separate offline analysis script, following the nonlinear verification example; analysis must not launch solves. Save all attempts, including failures, with commands, configurations, executable/build identity, timings and solver outputs. Record why each successive batch changes settings and which earlier results informed it.
+
+Scope: steady-only, case-limited qualification. Transient accuracy/refinement, warm-start performance and other-initial-condition studies are excluded. Retain Debug/Release safety, bounded honest failures and protection against false steady convergence. No hidden tolerance loosening or changes to solver acceptance contracts.
+
+Remaining numerical choices: declare the large-C value, profile comparison allowances and finite budgets. Sweep ranges may be selected from collected evidence without repeated user selection. Establish the accuracy requirement before ranking settings; do not weaken it to favour a faster run. D13 numerical uncertainty will be related to physical uncertainty/action sensitivity in later tasks. Passing tests is not physical-model validation.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Implicit repeats of TASK-16 physical cases demonstrate steady-profile agreement with the saved explicit results on matching meshes, coefficients and initialization, using documented velocity comparison allowances and reporting residual/stress diagnostics. Transient refinement is explicitly out of scope.
-- [ ] #2 A reproducible Re_tau=180, N=64 tanh-mesh study, including a declared large-coefficient case, measures how implicit numerical settings affect steady-profile sensitivity, convergence/failure behaviour and cost; it records settings, finite budgets, accepted/rejected steps, nonlinear work and wall time, and supports case-limited recommendations.
-- [ ] #3 Tightening nonlinear/steady tolerances stabilizes profiles; tiny steps cannot pass falsely and retry exhaustion is observable, with failed attempts preserved and excluded from successful steady evidence.
-- [ ] #4 Integrated Debug and Release tests reject nonfinite states/actions/residuals and inspect actual compile flags.
+- [ ] #1 Implicit repeats of TASK-16 physical cases demonstrate steady-profile agreement with saved explicit results on matching meshes and coefficient fields, with independent zero-velocity initialization, documented velocity comparison allowances and residual/stress diagnostics. Transient refinement is explicitly out of scope.
+- [ ] #2 A progressive van Driest Re_tau=180, N=64, tanh a=2 settings study and a separate declared large constant-C stress test measure profile sensitivity, convergence/failure behaviour and cost. Every attempt starts from zero velocity with fixed coefficients; case-limited recommendations minimize measured wall-clock cost subject to reliable sustained steady convergence and the declared profile-agreement requirement.
+- [ ] #3 Study scripts invoke run_solver through explicit saved configurations and commands; a separate offline script regenerates comparison tables and cost/convergence summaries without executing solves. Tests cover study orchestration and analysis, including rejection of incomplete/non-steady evidence.
+- [ ] #4 Each progressive batch records trial settings, finite budgets, the prior evidence and rationale for choosing/refining ranges, and unique attempt identifiers. Preserve exact commands/configurations, executable hash/build provenance, stdout/stderr, wall time, statuses, solver outputs, accepted/rejected steps and nonlinear iterations. Failed/interrupted attempts remain visible; retries never overwrite earlier attempts. Saved manifests/configurations allow replay of the actual study independently of the exploratory decisions.
+- [ ] #5 Promising configurations receive repeated serial timing trials under consistent build/environment and output settings; report timing variability alongside accuracy and failures. Do not rank premature or inaccurate results as improvements, or claim explicit/implicit speedup from incomparable timings.
+- [ ] #6 Tightening nonlinear/steady tolerances stabilizes profiles; tiny steps cannot pass falsely and retry exhaustion is observable. Failures and incomplete runs are excluded from successful steady evidence. Profile allowances and finite budgets are explicit, and are not silently relaxed to obtain favourable results.
+- [ ] #7 Integrated Debug and Release tests reject nonfinite states/actions/residuals and inspect actual compile flags.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Implement a transparent run_solver study driver and a separate offline analysis script, with focused tests and immutable per-attempt records. Declare initial bounded pilot configurations, comparison policy and study budgets before running them.
+2. Establish a tightly converged zero-start van Driest Re180/N64/tanh a=2 comparison profile; check against saved TASK-16 explicit evidence and further tolerance tightening.
+3. Progressively explore timestep/relaxation settings, then iteration tolerance/limits, growth/retry controls and steady stopping settings. Begin with isolated changes and then promising combinations. Before each batch save its manifest, rationale and links to preceding evidence; after it save all outcomes and analysis. Select subsequent ranges from results rather than executing an unnecessarily large fixed Cartesian sweep.
+4. Repeat promising configurations serially to assess wall-time variability and reliability at comparable final-profile accuracy. Preserve failures and quantify work as well as elapsed wall time.
+5. Apply selected settings to the TASK-16 physical-case comparison matrix and a separately declared large constant-C stress test on Re180/N64/tanh a=2. All runs independently start from zero velocity; reference/control repeats do not automatically require duplicating the entire TASK-16 control matrix.
+6. Verify honest tiny-step/retry/budget failures and nonfinite rejection in Debug and Release; inspect and archive actual compiler flags.
+7. Publish replay commands/manifests and offline analysis instructions, measured comparisons, progressive-search history, case-limited zero-start recommendations, finite budgets and known limitations. No transient-accuracy or physical-model-validation claim.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
@@ -43,4 +64,6 @@ Scope guard: preserve solver acceptance contracts. Test success is not physical-
 User scope review: remove transient-accuracy work; compare implicit steady repeats against TASK-16 and focus numerical-setting/cost exploration on Re180 N64 tanh with a large-C stress case. No sweep values, error thresholds or production defaults have yet been approved.
 
 User refinement: main settings sweep is van Driest at Re_tau=180, N=64, tanh mesh; large-C stress testing is a separate constant-C case. The assistant may select and refine numerical sweep ranges from collected evidence. Objective: reliable sustained steady convergence with stable final profiles at minimum measured wall-clock cost, not minimum step count. Implement transparent study scripts that invoke the standalone run_solver executable with saved configurations/commands; use a separate offline post-processing script, following the nonlinear verification example. Exact large-C value, comparison allowances and finite study budgets remain to be declared; sweep-range discretion does not authorize weakening solver acceptance contracts.
+
+User confirmed zero velocity in every cell for all independent runs, without warm starts. User explicitly requests progressive exploration of numerical settings in an auditable and reproducible way. Consolidated the agreed scope, evidence-guided exploration authority, script separation, audit trail, timing methodology and zero-start qualification into the description, acceptance criteria and implementation plan. This update does not start implementation or numerical runs.
 <!-- SECTION:NOTES:END -->
