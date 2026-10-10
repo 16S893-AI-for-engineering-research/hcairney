@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 20:29'
+updated_date: '2026-10-10 20:30'
 labels: []
 milestone: m-3
 dependencies:
@@ -59,17 +59,12 @@ This request authorizes Backlog planning updates only: no source or project-docu
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Inspect completed TASK-22 artifacts, qualified controls, initialization package APIs, geometry and existing reporting tools. Check whether both N64 baseline control levels can be reused without configuration/profile incompatibility; preserve their original provenance.
-2. Prepare the explicit 36-entry manifest for the approved nine fields, two meshes and two control levels. Record standard controls from TASK-22, tenfold tighter steady/profile/Picard tolerances, baseline-generation initialization, finite budgets and comparison rules before execution. Material changes to approved scope or requirements require review.
-3. Add focused tests first for physical-coordinate band construction and cell-average fractions, field bounds, constant-baseline preservation, common-coordinate profile/response comparisons, compatible artifact reuse and fresh initialization ownership. Implement the minimum study support consistent with existing conventions.
-4. Obtain standard/tight C=0.4 baselines on both meshes, reusing compatible TASK-22 N64 results. Generate and qualify the N128 baseline, then save its standard profile with identity and compatibility metadata for every N128 perturbation initialization. Do not launch perturbations from an unqualified baseline.
-5. Execute the eight regional perturbations on each mesh under both control levels, each independently reset to its mesh-specific saved baseline profile. Retain every attempt, settings, convergence diagnostics and wall-time/work counts. Preserve failures and seek review rather than silently relaxing controls, changing amplitudes or adding studies.
-6. Calculate Delta U relative to the corresponding same-mesh/same-control baseline and bulk response for every perturbation. Measure standard/tight profile and response differences. Conservatively compare cell averages on a documented common physical partition for N64/N128 profile and response differences; do not compare unequal cell-index arrays directly.
-7. Assess response/error separation with the predeclared rules, retaining weak responses and unresolved cases honestly. Freeze controls and budgets only within the supported fixed-field scope; do not infer qualification for arbitrary learned or feedback-dependent fields.
-8. Write the reproducible evidence report and D9/D13 handoff during authorized implementation, including direct clipping at C_max=1, later saturation review, two-mesh limitations, physical uncertainty and model limits. Hand off fit-threshold decisions to TASK-24 and actor-map implementation to TASK-27.
-9. Run relevant automated checks, record outcomes and verify saved evidence against acceptance criteria and Definition of Done before finalization.
-
-Planning only at present: do not edit source or project documentation or execute runs until separately authorized.
+1. Reuse verified TASK-22 N64 standard/tight baselines and controls; implement strict supplied-cell-average runner initialization to consume fresh saved profiles (no lifecycle or actor mapping).
+2. Test physical band fractions, conservative union-partition comparison, artifact compatibility, initial state persistence and independent ownership before implementation.
+3. Save 36-entry manifest before any new solve: same TASK-22 finite budgets; tenfold tighter tolerances; stopping differences <=2e-7 U+ and <=5% of response RMS and absolute bulk; report all refinement differences, seek review when RMS or bulk response is no larger than its cross-mesh response difference. These are numerical separation rules, not physical-fit gates.
+4. Generate zero-start N128 standard/tight baselines and qualify before publishing standard initialization; independently run 32 perturbations from saved mesh-specific baselines, stop on failure, retain all artifacts and attempts.
+5. Save full profile/response comparisons on union of actual physical cell faces using piecewise-constant conservative reconstruction; hash evidence and verify all entries and initialization provenance.
+6. Update D9/D13, evidence report and reproduction documentation. Run focused Python tests and Debug/Release CTests; finalize only criteria supported by evidence.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
