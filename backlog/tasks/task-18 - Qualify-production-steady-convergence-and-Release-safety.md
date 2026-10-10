@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 04:23'
+updated_date: '2026-10-10 04:30'
 labels:
   - decision-needed
 milestone: m-2
@@ -76,4 +76,6 @@ User scope review: remove transient-accuracy work; compare implicit steady repea
 User refinement: main settings sweep is van Driest at Re_tau=180, N=64, tanh mesh; large-C stress testing is a separate constant-C case. The assistant may select and refine numerical sweep ranges from collected evidence. Objective: reliable sustained steady convergence with stable final profiles at minimum measured wall-clock cost, not minimum step count. Implement transparent study scripts that invoke the standalone run_solver executable with saved configurations/commands; use a separate offline post-processing script, following the nonlinear verification example. Exact large-C value, comparison allowances and finite study budgets remain to be declared; sweep-range discretion does not authorize weakening solver acceptance contracts.
 
 User confirmed zero velocity in every cell for all independent runs, without warm starts. User explicitly requests progressive exploration of numerical settings in an auditable and reproducible way. Consolidated the agreed scope, evidence-guided exploration authority, script separation, audit trail, timing methodology and zero-start qualification into the description, acceptance criteria and implementation plan. This update does not start implementation or numerical runs.
+
+Implemented manifest-driven serial study runner and separate offline analyser; predeclared policy in docs/task-18/policy.json. Batches b01–b07 preserve 91 attempts including precision, elapsed, tiny-step, retry and work-budget failures. Seven interleaved timing repeats each at dt=20/30/40/60 all qualified; dt40 had lowest observed median (6.234ms), with overlapping variability. Selected dt40/observation40, relaxation0.7, Picard1e-9, residual/profile1e-8, K3 and explicit 1000s/20000-attempt budgets. All 14 TASK-16 physical-profile repeats and three C=4 stress repeats passed unchanged comparison allowances. Tightening selected controls also passed. Adding integrated script, nonfinite and actual-flag checks before final documentation.
 <!-- SECTION:NOTES:END -->
