@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 21:25'
+updated_date: '2026-10-10 21:26'
 labels:
   - implementation
 milestone: m-4
@@ -68,6 +68,8 @@ Scope: fixed prescribed C and forcing=None only; reject closure callbacks and ad
 7. Add integrated numerical breakdown, exhausted-budget and rejected-candidate tests that confirm correct unsuccessful status, diagnostic availability and last-accepted-state preservation in Debug and Release.
 8. Document the settings/result contracts and provide the qualified backward-Euler unforced example. Update relevant decision documentation only to reflect the agreed integration contract; do not resolve later physical feature/callback schedule decisions.
 9. Run fresh Python-enabled Debug/Release suites and Python-disabled Debug/Release CTest plus existing build/dependency/fast-math checks. Record commands and evidence before checking criteria or moving the task to Done.
+
+Implementation approach: add a strict core in-memory settings adapter for physics/grid/numerics/termination, reusing the existing configuration validator; add a separate optional binding translation unit returning a documented dictionary of owned arrays and complete diagnostics. Keep all numerical advancement in existing core routines and use their cancellation predicates for Python signal checks.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
