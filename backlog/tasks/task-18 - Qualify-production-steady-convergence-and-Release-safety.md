@@ -1,13 +1,12 @@
 ---
 id: TASK-18
 title: Qualify production steady convergence and Release safety
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 04:30'
-labels:
-  - decision-needed
+updated_date: '2026-10-10 04:37'
+labels: []
 milestone: m-2
 dependencies:
   - TASK-17
@@ -38,20 +37,20 @@ Remaining numerical choices: declare the large-C value, profile comparison allow
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Implicit repeats of TASK-16 physical cases demonstrate steady-profile agreement with saved explicit results on matching meshes and coefficient fields, with independent zero-velocity initialization, documented velocity comparison allowances and residual/stress diagnostics. Transient refinement is explicitly out of scope.
-- [ ] #2 A progressive van Driest Re_tau=180, N=64, tanh a=2 settings study and a separate declared large constant-C stress test measure profile sensitivity, convergence/failure behaviour and cost. Every attempt starts from zero velocity with fixed coefficients; case-limited recommendations minimize measured wall-clock cost subject to reliable sustained steady convergence and the declared profile-agreement requirement.
-- [ ] #3 Study scripts invoke run_solver through explicit saved configurations and commands; a separate offline script regenerates comparison tables and cost/convergence summaries without executing solves. Tests cover study orchestration and analysis, including rejection of incomplete/non-steady evidence.
-- [ ] #4 Each progressive batch records trial settings, finite budgets, the prior evidence and rationale for choosing/refining ranges, and unique attempt identifiers. Preserve exact commands/configurations, executable hash/build provenance, stdout/stderr, wall time, statuses, solver outputs, accepted/rejected steps and nonlinear iterations. Failed/interrupted attempts remain visible; retries never overwrite earlier attempts. Saved manifests/configurations allow replay of the actual study independently of the exploratory decisions.
-- [ ] #5 Promising configurations receive repeated serial timing trials under consistent build/environment and output settings; report timing variability alongside accuracy and failures. Do not rank premature or inaccurate results as improvements, or claim explicit/implicit speedup from incomparable timings.
-- [ ] #6 Tightening nonlinear/steady tolerances stabilizes profiles; tiny steps cannot pass falsely and retry exhaustion is observable. Failures and incomplete runs are excluded from successful steady evidence. Profile allowances and finite budgets are explicit, and are not silently relaxed to obtain favourable results.
-- [ ] #7 Integrated Debug and Release tests reject nonfinite states/actions/residuals and inspect actual compile flags.
+- [x] #1 Implicit repeats of TASK-16 physical cases demonstrate steady-profile agreement with saved explicit results on matching meshes and coefficient fields, with independent zero-velocity initialization, documented velocity comparison allowances and residual/stress diagnostics. Transient refinement is explicitly out of scope.
+- [x] #2 A progressive van Driest Re_tau=180, N=64, tanh a=2 settings study and a separate declared large constant-C stress test measure profile sensitivity, convergence/failure behaviour and cost. Every attempt starts from zero velocity with fixed coefficients; case-limited recommendations minimize measured wall-clock cost subject to reliable sustained steady convergence and the declared profile-agreement requirement.
+- [x] #3 Study scripts invoke run_solver through explicit saved configurations and commands; a separate offline script regenerates comparison tables and cost/convergence summaries without executing solves. Tests cover study orchestration and analysis, including rejection of incomplete/non-steady evidence.
+- [x] #4 Each progressive batch records trial settings, finite budgets, the prior evidence and rationale for choosing/refining ranges, and unique attempt identifiers. Preserve exact commands/configurations, executable hash/build provenance, stdout/stderr, wall time, statuses, solver outputs, accepted/rejected steps and nonlinear iterations. Failed/interrupted attempts remain visible; retries never overwrite earlier attempts. Saved manifests/configurations allow replay of the actual study independently of the exploratory decisions.
+- [x] #5 Promising configurations receive repeated serial timing trials under consistent build/environment and output settings; report timing variability alongside accuracy and failures. Do not rank premature or inaccurate results as improvements, or claim explicit/implicit speedup from incomparable timings.
+- [x] #6 Tightening nonlinear/steady tolerances stabilizes profiles; tiny steps cannot pass falsely and retry exhaustion is observable. Failures and incomplete runs are excluded from successful steady evidence. Profile allowances and finite budgets are explicit, and are not silently relaxed to obtain favourable results.
+- [x] #7 Integrated Debug and Release tests reject nonfinite states/actions/residuals and inspect actual compile flags.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Identify and document a reasonable set of production settings for reliable zero-start steady solves within the declared case range, supported by final-profile agreement, sustained convergence, measured wall-clock cost and finite work/retry budgets. Explain why these settings offer a practical accuracy/reliability/cost trade-off; no claim of a globally optimal setting is required.
-- [ ] #2 Publish an auditable experiment history covering the progressive numerical-setting trials: exact configurations and commands, build/executable identity, outcomes and failures, timing/work measurements, and the evidence and rationale behind each change of ranges and the final settings selection. Preserve all attempts and provide replay instructions plus separate offline analysis instructions.
-- [ ] #3 Document checks of the recommended settings against TASK-16 steady profiles and the separate large constant-C stress case, including repeated timing results, known failure limits and any case-specific overrides. State the supported zero-start case range and exclusions; unsupported cases must not inherit an unqualified production recommendation.
+- [x] #1 Identify and document a reasonable set of production settings for reliable zero-start steady solves within the declared case range, supported by final-profile agreement, sustained convergence, measured wall-clock cost and finite work/retry budgets. Explain why these settings offer a practical accuracy/reliability/cost trade-off; no claim of a globally optimal setting is required.
+- [x] #2 Publish an auditable experiment history covering the progressive numerical-setting trials: exact configurations and commands, build/executable identity, outcomes and failures, timing/work measurements, and the evidence and rationale behind each change of ranges and the final settings selection. Preserve all attempts and provide replay instructions plus separate offline analysis instructions.
+- [x] #3 Document checks of the recommended settings against TASK-16 steady profiles and the separate large constant-C stress case, including repeated timing results, known failure limits and any case-specific overrides. State the supported zero-start case range and exclusions; unsupported cases must not inherit an unqualified production recommendation.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -78,4 +77,12 @@ User refinement: main settings sweep is van Driest at Re_tau=180, N=64, tanh mes
 User confirmed zero velocity in every cell for all independent runs, without warm starts. User explicitly requests progressive exploration of numerical settings in an auditable and reproducible way. Consolidated the agreed scope, evidence-guided exploration authority, script separation, audit trail, timing methodology and zero-start qualification into the description, acceptance criteria and implementation plan. This update does not start implementation or numerical runs.
 
 Implemented manifest-driven serial study runner and separate offline analyser; predeclared policy in docs/task-18/policy.json. Batches b01–b07 preserve 91 attempts including precision, elapsed, tiny-step, retry and work-budget failures. Seven interleaved timing repeats each at dt=20/30/40/60 all qualified; dt40 had lowest observed median (6.234ms), with overlapping variability. Selected dt40/observation40, relaxation0.7, Picard1e-9, residual/profile1e-8, K3 and explicit 1000s/20000-attempt budgets. All 14 TASK-16 physical-profile repeats and three C=4 stress repeats passed unchanged comparison allowances. Tightening selected controls also passed. Adding integrated script, nonfinite and actual-flag checks before final documentation.
+
+Final correction and verification: 92 attempts (not the preliminary count of 91): 84 complete sustained steady solves, eight bounded failures. 83 have passing comparison requirements; the remaining steady run is the independently tightened C4 reference with no prior comparison, deliberately unranked. Audited every saved initial cell as exactly zero and all runs against one study executable hash. All 14 TASK-16 repeats pass; maximum discrepancy 1.34802e-7 U+. Offline JSON/CSV regenerated with initial-state, finite-terminal-field and input-hash checks. Final Debug and Release each pass 26/26 CTests; git diff --check passes. Report, replay instructions, actual compile flags and recommended example are in docs/task-18-production-steady.md, docs/task-18/, and configs/production_steady_re180.json. No solver acceptance or numerical implementation changed; no transient, warm-start or physical-validation claim.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed case-limited zero-start steady qualification through 92 preserved attempts in seven evidence-guided batches. Added immutable manifest-driven runner, separate offline JSON/CSV analysis, orchestration/comparison/timing tests and Debug/Release nonfinite/actual-flag checks. All 14 matching TASK-16 profiles and repeated C=4 stress solves satisfy predeclared allowances; selected controls remain stable under tightening. Seven timing repeats per finalist support dt40/observation40, relaxation0.7, Picard1e-9, steady1e-8/K3 with explicit 1000s/20000-attempt/100-iteration/12-retry budgets. Median main-case time 6.234ms, overlapping dt60 variability; no universal-optimum or historical explicit-speedup claim. Both builds pass 26/26 tests. Full evidence, known failure limits, supported cases and replay instructions: docs/task-18-production-steady.md.
+<!-- SECTION:FINAL_SUMMARY:END -->
