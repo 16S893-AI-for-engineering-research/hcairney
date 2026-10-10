@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 19:56'
+updated_date: '2026-10-10 19:57'
 labels: []
 milestone: m-3
 dependencies:
@@ -64,6 +64,8 @@ Out of scope: source changes during this planning update; a new high-Re study; a
 8. Run relevant automated checks, record evidence against each acceptance criterion and Definition of Done item, and finalize only after verification.
 
 This update records approved scope and a future implementation plan only; no source edits or baseline runs are authorized by the current request.
+
+Implementation detail: use a standard-library package reader returning a fresh owned cell-average list for later state replacement (no runner/lifecycle changes). Predeclare 10000 simulated seconds for Re550, since laminar diffusion time 4/(pi^2*nu) is about 222 s and 1000 s cannot cover decay to 1e-8 plus sustained windows. Retain TASK-18 dt40/relaxation0.7 controls; tighter repeats use tenfold smaller steady/profile/Picard tolerances. Require every RMS/max/bulk difference <=2e-7 U+ before publication; 20000 attempts, 100 Picard iterations, 12 retries, 30 wall seconds per run. Synthetic reuse is the six Re180 uniform/tanh N32/64/128 pairs plus existing prescribed tanh N128 parity.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
