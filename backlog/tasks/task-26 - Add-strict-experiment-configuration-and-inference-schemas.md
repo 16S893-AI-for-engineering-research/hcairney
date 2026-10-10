@@ -1,10 +1,11 @@
 ---
 id: TASK-26
 title: Add strict experiment configuration and inference schemas
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 21:36'
+updated_date: '2026-10-10 22:01'
 labels:
   - decision-needed
 milestone: m-4
@@ -53,13 +54,11 @@ Scope guard: update the guide and D8 to reflect the approved coordinate choices 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Review existing numerical configuration, target/mesh identities, reward contracts, binding geometry and Python test conventions. Define the supported initial coordinate-only modes and reuse existing identity rules; do not implement downstream training components.
-2. Define the versioned experiment schema, explicit unresolved-value representation, separate inspection versus runnable validation, feature ordering and named seed fields. Add focused tests for strict parsing, identity compatibility and unresolved-choice handling.
-3. Implement configuration loading, serialization and validation for all required groups. Represent existing action/reward/evaluation contracts without implementing the action map, lifecycle or learner; reject unsupported choices and hidden defaults.
-4. Add separate actor and critic coordinate builders with independent selection of y_plus, y_over_h or both. Implement log1p(y_plus) and initially untransformed y_over_h with versioned serializable definitions. Test all selections, mixed actor/critic choices, numerical values, save/load parity and exclusion of target/error/reference-coefficient inputs. Report measured coordinate ranges without using them to silently introduce scaling; seek approval if additional fixed scaling is proposed.
-5. Add a dry-run entry point that reports resolved settings, identities, seed roles and unresolved choices, clearly distinguishing incomplete from runnable configurations. Test that it does not solve, train or create output artifacts and that runnable validation rejects incomplete settings.
-6. Add the initial example using log1p(y_plus) alone for both networks with explicitly unresolved uncalibrated settings. Document the schema and dry-run usage; reconcile implementation_guide.md Section 6.1 and DECISIONS.md D8 with these decisions.
-7. Run focused and relevant existing Python tests, record verification commands/results and outstanding downstream choices, then review every acceptance criterion and Definition of Done item against evidence. Keep action-map implementation, records, evaluation lifecycle and learner calibration in their existing tasks.
+1. Reuse TASK-21 target projection and canonical mesh hashes; define strict versioned experiment groups and explicit null unresolved values, without downstream implementation.
+2. Test first, then implement JSON loading/serialization, identity compatibility, explicit independent seeds, inspection/runnable validation and separate coordinate-only actor/critic builders.
+3. Add an inspection-only CLI reporting resolved settings, unresolved paths and measured coordinate ranges without writes or solves.
+4. Publish the initial log1p(y_plus)-only example and schema reference; reconcile guide Section 6.1 and D8.
+5. Run focused and existing Python tests, record limits/deferred choices, and finalize against verification evidence.
 <!-- SECTION:PLAN:END -->
 
 ## Comments
