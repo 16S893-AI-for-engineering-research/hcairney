@@ -4,7 +4,7 @@ title: Qualify production steady convergence and Release safety
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 04:04'
+updated_date: '2026-10-10 04:09'
 labels:
   - decision-needed
 milestone: m-2
@@ -41,4 +41,6 @@ Scope guard: preserve solver acceptance contracts. Test success is not physical-
 
 <!-- SECTION:NOTES:BEGIN -->
 User scope review: remove transient-accuracy work; compare implicit steady repeats against TASK-16 and focus numerical-setting/cost exploration on Re180 N64 tanh with a large-C stress case. No sweep values, error thresholds or production defaults have yet been approved.
+
+User refinement: main settings sweep is van Driest at Re_tau=180, N=64, tanh mesh; large-C stress testing is a separate constant-C case. The assistant may select and refine numerical sweep ranges from collected evidence. Objective: reliable sustained steady convergence with stable final profiles at minimum measured wall-clock cost, not minimum step count. Implement transparent study scripts that invoke the standalone run_solver executable with saved configurations/commands; use a separate offline post-processing script, following the nonlinear verification example. Exact large-C value, comparison allowances and finite study budgets remain to be declared; sweep-range discretion does not authorize weakening solver acceptance contracts.
 <!-- SECTION:NOTES:END -->
