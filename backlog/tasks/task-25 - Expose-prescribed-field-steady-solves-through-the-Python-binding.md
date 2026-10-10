@@ -1,11 +1,11 @@
 ---
 id: TASK-25
 title: Expose prescribed-field steady solves through the Python binding
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 21:26'
+updated_date: '2026-10-10 21:38'
 labels:
   - implementation
 milestone: m-4
@@ -37,23 +37,23 @@ Scope: fixed prescribed C and forcing=None only; reject closure callbacks and ad
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Public Solver(settings).solve_to_steady(initial_velocity=..., coefficient_field=..., forcing=None) performs an in-memory whole-field solve using existing C++ steady routines. Settings reuse existing names and validation for physics, generated grid, numerical method and termination controls; no output directory or new scientific defaults are required. Explicit and backward-Euler steady methods are selected explicitly.
-- [ ] #2 Initial velocity and prescribed coefficient inputs obey TASK-5/D19 ownership and strict array rules: exact native-endian C-contiguous NumPy float64 arrays of shape (N,), ordered by existing cell indexing, finite values, and existing physical coefficient restrictions. Wrong type, dtype, byte order, layout, shape, size or values fail explicitly without silent conversion.
-- [ ] #3 Only forcing=None and a fixed prescribed coefficient vector are supported. Additional forcing, closure callbacks and incompatible or conflicting modes are rejected explicitly; unsupported arguments never silently do nothing.
-- [ ] #4 Inputs are copied to C++ ownership before numerical work. Each call starts from its supplied initial velocity with no hidden previous-state reuse. Returned field arrays are independent of inputs, solver storage and other results, and remain valid after later solves or solver destruction.
-- [ ] #5 The documented result schema exposes owned geometry/coefficient/velocity and available operator field arrays, existing units and cell/face shapes, effective settings, status and failure reason/message, achieved time, accepted/rejected steps, convergence residual/profile-change evidence and interval streak, applicable nonlinear iteration/timestep/rejected-attempt details, and all existing stress, eddy-viscosity, bulk-flow, momentum and energy diagnostics. Unavailable or method-inapplicable values are None, not fabricated zeros.
-- [ ] #6 Invalid input/configuration and programming errors raise exceptions. Expected numerical failures and convergence/budget failures return the existing unsuccessful status with last accepted fields and available diagnostics. Failed candidates are not exposed as accepted states or successful solves.
-- [ ] #7 Explicit GIL scopes release around pure C++ numerical work and reacquire before Python operations. Ctrl-C is checked at safe solver cancellation boundaries and propagates KeyboardInterrupt without success marking or partially accepted state; interruption does not prevent a later independent solve.
-- [ ] #8 Focused tests establish standalone/binding parity for matched laminar, constant-as-prescribed and nonuniform prescribed-C cases, including both exposed methods, and agreement with existing independent baseline/oracle evidence within established tolerances. Tests also cover strict rejection, ownership/repeated-call isolation, GIL/interruption handling, and integrated numerical/budget failure paths in Debug and Release.
+- [x] #1 Public Solver(settings).solve_to_steady(initial_velocity=..., coefficient_field=..., forcing=None) performs an in-memory whole-field solve using existing C++ steady routines. Settings reuse existing names and validation for physics, generated grid, numerical method and termination controls; no output directory or new scientific defaults are required. Explicit and backward-Euler steady methods are selected explicitly.
+- [x] #2 Initial velocity and prescribed coefficient inputs obey TASK-5/D19 ownership and strict array rules: exact native-endian C-contiguous NumPy float64 arrays of shape (N,), ordered by existing cell indexing, finite values, and existing physical coefficient restrictions. Wrong type, dtype, byte order, layout, shape, size or values fail explicitly without silent conversion.
+- [x] #3 Only forcing=None and a fixed prescribed coefficient vector are supported. Additional forcing, closure callbacks and incompatible or conflicting modes are rejected explicitly; unsupported arguments never silently do nothing.
+- [x] #4 Inputs are copied to C++ ownership before numerical work. Each call starts from its supplied initial velocity with no hidden previous-state reuse. Returned field arrays are independent of inputs, solver storage and other results, and remain valid after later solves or solver destruction.
+- [x] #5 The documented result schema exposes owned geometry/coefficient/velocity and available operator field arrays, existing units and cell/face shapes, effective settings, status and failure reason/message, achieved time, accepted/rejected steps, convergence residual/profile-change evidence and interval streak, applicable nonlinear iteration/timestep/rejected-attempt details, and all existing stress, eddy-viscosity, bulk-flow, momentum and energy diagnostics. Unavailable or method-inapplicable values are None, not fabricated zeros.
+- [x] #6 Invalid input/configuration and programming errors raise exceptions. Expected numerical failures and convergence/budget failures return the existing unsuccessful status with last accepted fields and available diagnostics. Failed candidates are not exposed as accepted states or successful solves.
+- [x] #7 Explicit GIL scopes release around pure C++ numerical work and reacquire before Python operations. Ctrl-C is checked at safe solver cancellation boundaries and propagates KeyboardInterrupt without success marking or partially accepted state; interruption does not prevent a later independent solve.
+- [x] #8 Focused tests establish standalone/binding parity for matched laminar, constant-as-prescribed and nonuniform prescribed-C cases, including both exposed methods, and agreement with existing independent baseline/oracle evidence within established tolerances. Tests also cover strict rejection, ownership/repeated-call isolation, GIL/interruption handling, and integrated numerical/budget failure paths in Debug and Release.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Public settings and result schemas are enumerated and documented, including array shapes/order/units, copying/lifetime rules, method-specific optional diagnostics, exceptions versus failure statuses, GIL behavior and Ctrl-C semantics. A runnable unforced prescribed-C example uses existing qualified backward-Euler settings.
-- [ ] #2 Implementation reuses core validation, geometry, state, prescribed coefficients, steady advancement and diagnostic computation; no duplicate Python solver, new physical defaults, hidden warm starts or unintended file output is introduced.
-- [ ] #3 Focused tests support every acceptance criterion with reviewable evidence; standalone/reference comparisons use identical inputs and recorded tolerances, and failure tests demonstrate last-accepted-state preservation rather than only exception presence.
-- [ ] #4 Fresh optional-Python Debug and Release builds pass the Python suite, including integrated Release failure tests. Fresh Python-disabled Debug and Release builds pass CTest and existing dependency/strict-build/fast-math checks; the core gains no required Python dependency.
-- [ ] #5 Implementation notes record verification commands, results and any plan changes. All criteria remain unchecked until verified. Evidence is described as software-contract and numerical parity testing, not physical-model validation; later lifecycle, learning, forcing and flow-dependent callback work remain out of scope.
+- [x] #1 Public settings and result schemas are enumerated and documented, including array shapes/order/units, copying/lifetime rules, method-specific optional diagnostics, exceptions versus failure statuses, GIL behavior and Ctrl-C semantics. A runnable unforced prescribed-C example uses existing qualified backward-Euler settings.
+- [x] #2 Implementation reuses core validation, geometry, state, prescribed coefficients, steady advancement and diagnostic computation; no duplicate Python solver, new physical defaults, hidden warm starts or unintended file output is introduced.
+- [x] #3 Focused tests support every acceptance criterion with reviewable evidence; standalone/reference comparisons use identical inputs and recorded tolerances, and failure tests demonstrate last-accepted-state preservation rather than only exception presence.
+- [x] #4 Fresh optional-Python Debug and Release builds pass the Python suite, including integrated Release failure tests. Fresh Python-disabled Debug and Release builds pass CTest and existing dependency/strict-build/fast-math checks; the core gains no required Python dependency.
+- [x] #5 Implementation notes record verification commands, results and any plan changes. All criteria remain unchecked until verified. Evidence is described as software-contract and numerical parity testing, not physical-model validation; later lifecycle, learning, forcing and flow-dependent callback work remain out of scope.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -76,4 +76,16 @@ Implementation approach: add a strict core in-memory settings adapter for physic
 
 <!-- SECTION:NOTES:BEGIN -->
 Planning-only update agreed with the user: recorded the public interface, strict settings/input contract, complete owned results, explicit method selection, failure/exception distinction, GIL handling and safe Ctrl-C propagation. No source edits or implementation started; task remains To Do and all criteria remain unchecked.
+
+Implemented public Solver in bindings/solver.cpp with strict core parse_steady_settings adapter, owned local state per call, complete independently owned result dictionaries, both existing methods, explicit rejection of forcing/callback/conflicting settings, released numerical GIL scopes and safe-boundary signal checks. Documentation: docs/python-steady-solver.md; runnable qualified zero-start constant-as-prescribed example: python/examples/prescribed_steady.py. No numerical core advancement, convergence rules, physical defaults or file-output behavior changed. Structural configuration placeholders are internal validator scaffolding only and never dispatched to a runner.
+
+TDD evidence: initial public laminar test failed because Solver was absent, then passed after implementation. Final tests/python/test_solver.py has 54 cases: matched standalone laminar/constant/nonuniform prescribed fields for both methods (CSV round-trip tolerance 2e-15), independent laminar discrete equilibrium (1e-8), archived TASK-16 profiles and independent quadrature-error metrics under unchanged TASK-18 2e-6 U+ allowance, complete result schema, strict inputs/settings, read-only/unaligned copying, no output, repeated-call/lifetime/mutation isolation, zero and consumed budgets, initial/candidate breakdown and rejected-candidate rollback, worker-thread SIGINT/GIL and later same-object usability. Explicit tanh parity fixtures needed a larger attempt budget (200000 vs the copied production 20000) because their small-cell CFL restriction exhausted the original budget; no tolerance was relaxed.
+
+Verification: fresh build/task25-python-Debug and build/task25-python-Release CMake builds with CHANNEL_RANS_BUILD_PYTHON=ON each pass 95/95 Python tests, including integrated Release failure tests. Fresh build/task25-core-Debug and build/task25-core-Release with Python OFF/testing ON each pass 29/29 CTests including hostile fast-math rejection. Actual compile/link checks show strict C++17, no fast-math/GNU extensions and no required optional link dependencies. Additional fresh build/task25-nodeps-{Debug,Release}, testing OFF/Python OFF, both build and discover no optional dependencies. Logs and commands are recorded in docs/python-steady-solver.md and docs/task-25/. Direct CMake test packages were staged separately to avoid stale editable imports; fresh test venv reused existing tested CPU-used Torch development packages via PYTHONPATH. The constrained editable-install script was not rerun; its runner environment setup was updated and shell syntax checked. Existing CUDA-driver warning in a learner test was non-fatal. Example: steady_converged, 13 accepted/0 rejected, normalized residual 6.019635900855747e-10. git diff --check passed. Evidence is software-contract/numerical parity verification, not physical-model validation.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added optional public in-memory prescribed-C steady Solver using existing C++ validation, geometry, advancement and diagnostics, with strict arrays/settings, independent ownership, honest last-accepted-state failure results, explicit method selection and GIL/Ctrl-C handling. Published complete settings/result contracts and a qualified runnable example. Fresh Debug/Release each pass 95 Python tests and 29 Python-disabled CTests; testing-disabled builds confirm no required Python discovery/linkage. Preserved standalone parity and established independent/reference allowances without physical-validation claims. Full evidence: docs/python-steady-solver.md and docs/task-25/.
+<!-- SECTION:FINAL_SUMMARY:END -->
