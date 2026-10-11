@@ -1,11 +1,11 @@
 ---
 id: TASK-34
 title: Implement terminal critic regression and deterministic actor updates
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 18:46'
+updated_date: '2026-10-11 18:55'
 labels: []
 milestone: m-5
 dependencies:
@@ -37,23 +37,23 @@ Scope guard: no bootstrap, next-state transitions, target networks, discount rec
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Critic loss is the unweighted batch mean squared error against detached finalized terminal returns, using stored critic observations and executed behavior C; stored inputs are fixed and replay volume weights are not applied a second time.
-- [ ] #2 Actor loss is the negative unweighted batch mean critic prediction on fixed stored actor/critic observations and current mapped physical C. Critic parameter gradients are frozen while action-to-actor gradients remain connected; original critic gradient flags are restored on success and failure.
-- [ ] #3 The learner exposes separate critic and actor steps without owning collection or a hidden update schedule. A paired update uses one shared batch, critic first, then actor through the updated critic; unequal update counts require an explicit caller schedule.
-- [ ] #4 Two independent Adam optimizers update only their respective live models on CPU float64. Configuration requires separate explicit learning rates and shared betas/epsilon; approved starting settings are betas [0.9, 0.999], epsilon 1e-8, zero weight decay, no gradient clipping, identity reward scaling and zero critic-only warmup. No production learning-rate ratio is silently selected.
-- [ ] #5 Finite losses and gradients are checked before each optimizer step. Failures stop processing without automatic retry or rollback of completed steps; a successful critic step remains committed when a following actor step fails, with critic gradient flags restored and partial progress reported accurately.
-- [ ] #6 Successful critic-step and actor-step counters are distinct. Actor version advances exactly once per successful actor step, including finite zero-gradient steps, and never on critic-only steps, failed steps or snapshot creation. Frozen base/behavior snapshots and replay data remain unchanged.
-- [ ] #7 Update results expose actor/critic losses, gradient norms, critic action sensitivity, sampled record ages and action saturation for later audit logging, without introducing update gating.
-- [ ] #8 Tests exercise the production learner on an analytic toy optimum, exact detached terminal targets, action and actor-parameter finite differences through the approved physical action map, optimizer isolation, snapshot preservation, zero-gradient counters and failure paths. No bootstrap, target networks, discount recursion, extra weighting or hidden regularization is present.
+- [x] #1 Critic loss is the unweighted batch mean squared error against detached finalized terminal returns, using stored critic observations and executed behavior C; stored inputs are fixed and replay volume weights are not applied a second time.
+- [x] #2 Actor loss is the negative unweighted batch mean critic prediction on fixed stored actor/critic observations and current mapped physical C. Critic parameter gradients are frozen while action-to-actor gradients remain connected; original critic gradient flags are restored on success and failure.
+- [x] #3 The learner exposes separate critic and actor steps without owning collection or a hidden update schedule. A paired update uses one shared batch, critic first, then actor through the updated critic; unequal update counts require an explicit caller schedule.
+- [x] #4 Two independent Adam optimizers update only their respective live models on CPU float64. Configuration requires separate explicit learning rates and shared betas/epsilon; approved starting settings are betas [0.9, 0.999], epsilon 1e-8, zero weight decay, no gradient clipping, identity reward scaling and zero critic-only warmup. No production learning-rate ratio is silently selected.
+- [x] #5 Finite losses and gradients are checked before each optimizer step. Failures stop processing without automatic retry or rollback of completed steps; a successful critic step remains committed when a following actor step fails, with critic gradient flags restored and partial progress reported accurately.
+- [x] #6 Successful critic-step and actor-step counters are distinct. Actor version advances exactly once per successful actor step, including finite zero-gradient steps, and never on critic-only steps, failed steps or snapshot creation. Frozen base/behavior snapshots and replay data remain unchanged.
+- [x] #7 Update results expose actor/critic losses, gradient norms, critic action sensitivity, sampled record ages and action saturation for later audit logging, without introducing update gating.
+- [x] #8 Tests exercise the production learner on an analytic toy optimum, exact detached terminal targets, action and actor-parameter finite differences through the approved physical action map, optimizer isolation, snapshot preservation, zero-gradient counters and failure paths. No bootstrap, target networks, discount recursion, extra weighting or hidden regularization is present.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Focused learner tests and relevant existing model, action, snapshot and replay tests pass; commands and results are recorded in implementation notes.
-- [ ] #2 Each acceptance criterion has objective test evidence, including failed actor updates after successful critic updates and restoration of critic gradient flags.
-- [ ] #3 Learner documentation explains its interface, approved provisional Adam settings, batch ordering, failure behavior, counter meanings and diagnostics; D15 records the approved choices during implementation.
-- [ ] #4 Explicit toy/test settings are clearly separated from TASK-35 production calibration; no test learning rates or budgets become silent production defaults.
-- [ ] #5 The implementation plan matches the delivered code, task notes identify any remaining limitations, and acceptance/Definition of Done checks are completed only after verification. Collection integration and atomic resume remain out of scope.
+- [x] #1 Focused learner tests and relevant existing model, action, snapshot and replay tests pass; commands and results are recorded in implementation notes.
+- [x] #2 Each acceptance criterion has objective test evidence, including failed actor updates after successful critic updates and restoration of critic gradient flags.
+- [x] #3 Learner documentation explains its interface, approved provisional Adam settings, batch ordering, failure behavior, counter meanings and diagnostics; D15 records the approved choices during implementation.
+- [x] #4 Explicit toy/test settings are clearly separated from TASK-35 production calibration; no test learning rates or budgets become silent production defaults.
+- [x] #5 The implementation plan matches the delivered code, task notes identify any remaining limitations, and acceptance/Definition of Done checks are completed only after verification. Collection integration and atomic resume remain out of scope.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -76,4 +76,18 @@ Implementation interface: explicit immutable LearnerConfig, TerminalLearner with
 Planning-only update following user approval: recorded provisional Adam configuration, shared-batch critic-first ordering, separate step methods, stop-on-failure with preserved completed steps, successful-step/version counters and zero initial critic-only warmup. No source or decision-document edits made; status remains To Do and all checks remain unchecked.
 
 Baseline: channel-rans-dev Python passes 182 existing model/action/snapshot/replay tests. System Python has no pytest; use /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python. First learner test fails as expected because channel_rans.learner does not exist.
+
+Implemented python/channel_rans/learner.py: explicit LearnerConfig (with Experiment adapter), independent Adam optimizers, separate critic_step/actor_step and shared-batch critic-first step_pair. StepResult exposes losses, Euclidean parameter-gradient norm, RMS local dQ/dC, copied admission ages, saturation and successful counters. UpdateFailure preserves completed critic results and owned counters; mixed critic gradient flags are restored in finally. No scheduler, collection, bootstrap, target networks, solver graph, double weighting, hidden regularization or resume implementation. Added docs/task-34-learner.md, README interface link and approved D15 mechanics; preserved concurrently edited implementation/calibration-order text in DECISIONS.md and implementation_guide.md.
+
+Objective evidence (tests/python/test_learner.py, 35 cases): AC1 exact stored-action MSE and analytic coefficient gradients, graph-bearing replay rejection, real volume replay mean; AC2 exact actor loss, production action/actor-parameter centered finite differences, preserved critic gradients/flags on success and failure; AC3 shared-batch updated-critic pair and Experiment adapter leaving unequal scheduling to caller; AC4 explicit settings/optimizer ownership, CPU dtype/frozen-model rejection and shared-storage isolation; AC5 finite critic/actor loss and gradient failures, failed actor after committed critic with accurate partial progress; AC6 zero-gradient versions, critic-only versions, unchanged replay/base/behavior snapshots; AC7 exact diagnostic values including dQ/dC, gradient norms, copied ages and saturation; AC8 representable terminal quadratic fits known coefficients within 1e-5 and bounded actor optimum .65 within 2e-5 with explicit toy-only rates/budgets, plus production models and existing endpoint-gradient tests.
+
+Verification: /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python/test_learner.py tests/python/test_models.py tests/python/test_actions.py tests/python/test_snapshots.py tests/python/test_replay.py tests/python/test_terminal_learner_spike.py tests/python/test_experiment.py -q: 300 passed. Initial broader run: 464 passed / 33 environment failures (stale installed extension lacks Solver.geometry; TASK25_RUN_SOLVER unset). Fresh Release build in build/task34-check, tests ON: ctest --test-dir build/task34-check --output-on-failure: 29/29 passed. Rebuilt with BUILD_TESTING=OFF to match packaging tests, copied current Python package and installed fresh extension locally. Build-local sitecustomize disables stale editable redirect for tests/subprocesses; no environment installation or project source fix was needed. Final command: PYTHONPATH="$PWD/build/task34-check/package" TASK25_RUN_SOLVER="$PWD/build/task34-check/run_solver" /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python -q: 497 passed. One existing CUDA-driver warning; all learner computations CPU. git diff --check clean.
+
+Limitations: ReplayBatch lacks provenance IDs, so caller must pair models/replay from the same experiment; widths/dtypes are validated here. Analytic modules must obey cell-local/stateless contracts. Optimizer exceptions are not rolled back and may leave partial mutations; counters count completed calls. TASK-35 calibration, TASK-36 collection/audit integration and TASK-38 atomic resume remain out of scope. The implementation plan matches delivery; toy settings are not production defaults.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented reusable terminal critic/actor updates with explicit independent Adam settings, shared-batch critic-first ordering, detached replay inputs, diagnostics, successful counters and exception-safe freeze/partial-failure reporting. Documented interfaces and approved D15 choices. Verified 35 focused learner cases, 300 relevant regression tests, all 497 Python tests with a fresh matched extension/runner, and 29 CTest checks. Test settings remain separate from production calibration; collection and atomic resume are not implemented.
+<!-- SECTION:FINAL_SUMMARY:END -->
