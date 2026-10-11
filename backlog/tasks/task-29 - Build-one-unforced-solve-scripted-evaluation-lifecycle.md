@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 02:38'
+updated_date: '2026-10-11 02:46'
 labels:
   - implementation
 milestone: m-4
@@ -79,4 +79,6 @@ Proposed for user review; do not implement until approved.
 Planning update only: user agreed to the scripted evaluation approach and requested expanded acceptance criteria, Definition of Done and a plan for review. No implementation or verification has started; task remains To Do pending explicit plan approval.
 
 User approved implementation on 2026-10-11. Proceeding with the seven-step reviewed plan.
+
+Focused baseline action/record tests: 108 passed. New scripted tests: 15 passed. Fresh matrix first attempt retained at runs/task-29/verification; van Driest analytic residual difference 5.54e-12 exceeded initial universal 2e-12 allowance while profiles/stresses agreed. Before rerun, documented independent discrete stress-to-residual difference check and grid/unit-aware propagation of the unchanged stress allowance; unchanged solver stopping threshold and all other tolerances. Rerun uses new output directory.
 <!-- SECTION:NOTES:END -->
