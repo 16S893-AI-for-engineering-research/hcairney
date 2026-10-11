@@ -1,10 +1,11 @@
 ---
 id: TASK-33
 title: Implement complete-group evaluation-balanced replay
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 05:47'
+updated_date: '2026-10-11 06:05'
 labels: []
 milestone: m-5
 dependencies:
