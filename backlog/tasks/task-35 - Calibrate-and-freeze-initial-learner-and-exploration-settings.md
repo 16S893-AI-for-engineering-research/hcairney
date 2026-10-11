@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 21:47'
+updated_date: '2026-10-11 22:08'
 labels:
   - decision-needed
 milestone: m-5
@@ -105,6 +105,8 @@ Run focused and relevant regression tests and a short real-solver tool integrati
 Execution slice 1: verify the matched environment, then test and add the calibration-pilot designation and minimal final post-update unperturbed actor export. Preserve integration-check behavior and all failure contracts. No campaign pilots will launch until the complete predeclared manifest/configuration and screening/diagnostic tools are ready; stage review gates remain unchanged.
 
 User authorized continuation through exploration/rate screening, stopping before architecture testing. Slice 2: implement/test whole-mesh and physical-band measurements, matched saved exploration sweeps, immutable campaign declaration/config generation, production-CLI run accounting, and separately budgeted offline unperturbed diagnostics using existing base/final actors. Before outcomes, declare screening seed roles (35011/35012/35013; 35021/35022/35023), fresh confirmation roles (35111/35112/35113; 35121/35122/35123; 35131/35132/35133), initial/late screening streams 35901/35902, one-thread CPU execution, four draws per nonzero sigma, mean four-draw RMS in [0.02,0.10] with every draw saturation <5%, up to two smallest qualifying scales and all four successful solver responses separated from the established 2e-7 U+ working allowance. Late-state reassessment: four coefficient-only draws at each noninitial declared diagnostic boundary, zero added late-state solves. Predeclare candidate inheritance/selection and zero-error/tie rules before running. Preserve review gates and pause if evidence needs additional solves or candidate changes.
+
+User approved the report bounded independent-rate follow-up. Declare a new linked campaign before outcomes: A3 tanh, sigma .01, actor1e-4/critic3e-3, one pair, batch128/warmup8/capacity32, same two screening seeds; 128 training +10 offline diagnostic attempts,32 late coefficient draws,zero new exploration/late solves. Reuse unchanged initial screen with content-identity checks. Use existing production launch/diagnostic/analysis tools, retain every outcome and compare with Stage1 under unchanged rules. Publish new evidence and stop before architecture regardless of outcome; no settings freeze or fresh confirmation.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -129,4 +131,6 @@ USER REVIEW BLOCKER — architecture not launched. Baseline final common E_volum
 Evidence/report: docs/task-35/stage1-v1/{report.md,summary.json,artifact-ledger.json,manifest.json}; raw campaign runs/task-35/campaign-v1 (~553MB). Read-only scripts/report_task35_stage1.py records every declared branch, including32 unselected-sigma branches marked not launched, every actual run/metric/diagnostic, seed variation, work/cost, gradients/critic sensitivity, replay age/diversity and late-noise measurements. Ledger independently verified8192 retained file identities; all40 campaign boundary/source/artifact associations rechecked; all8 executing Python source/build/environment identities match declaration. First report command stopped on HEAD mismatch caused by unrelated TASK-37 Backlog-only commit (bb14385 -> a908b19), with no executing source/build/input changes. Read-only reporter explicitly records revisions and checks relevant content identities; immutable campaign/launch identity checks unchanged. No solver work resumed, unrelated TASK-37 changes untouched.
 
 Verification: test-first missing measurement module, offline-diagnostic API and launch API failures established intended missing behavior; matched-draw test caught unsafe decimal evaluation IDs, corrected without changing scientific settings/noise. Added19 tool checks; focused/relevant training/failure/model/snapshot/replay/learner/scripted/evidence regressions374 passed. Full Python suite598 passed using OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH="$PWD/build/task34-check/package" TASK25_RUN_SOLVER="$PWD/build/task34-check/run_solver" /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python -q; existing CPU-autograd CUDA warning only. ctest --test-dir build/task34-check --output-on-failure29/29 passed; git diff --check passed. No C++ changes, hidden normalization, coefficient labels, held-out tuning, physical-validation claims, ranking/resume or D8/D15 freeze introduced. docs/task-35-calibration.md updated with exact commands/contracts and paused state. Task remains In Progress, all AC/DoD items unchecked pending remaining stages/user decision.
+
+User explicitly approved the bounded follow-up in docs/task-35/stage1-v1/report.md; architecture testing remains unauthorized.
 <!-- SECTION:NOTES:END -->
