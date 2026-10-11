@@ -101,6 +101,8 @@ Run the entire selected configuration for 128 attempted training solves on three
 
 12. Verification and documentation.
 Run focused and relevant regression tests and a short real-solver tool integration check in a matched CPU-float64 environment. Known TASK-36 starting environment is /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python with build/task34-check/package and its matched runner; verify current availability/compatibility rather than assuming paths remain valid. Document tool commands, manifests, configuration designations, calculations, artifact/boundary mapping, budgets, failure rules, selection evidence and limitations. Update D8/D15 and relevant guide/docs with supported initial resolutions; leave later-task decisions deferred. Record stage user approvals and actual commands/results through Backlog CLI. Read finalization instructions and check completion items only against objective evidence; leave unresolved calibration nonterminal.
+
+Execution slice 1: verify the matched environment, then test and add the calibration-pilot designation and minimal final post-update unperturbed actor export. Preserve integration-check behavior and all failure contracts. No campaign pilots will launch until the complete predeclared manifest/configuration and screening/diagnostic tools are ready; stage review gates remain unchanged.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
