@@ -1,10 +1,11 @@
 ---
 id: TASK-30
 title: Enforce pause-on-failure and incomplete-evaluation exclusion
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 03:10'
+updated_date: '2026-10-11 04:00'
 labels:
   - implementation
 milestone: m-4
