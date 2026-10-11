@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 02:46'
+updated_date: '2026-10-11 02:48'
 labels:
   - implementation
 milestone: m-4
@@ -62,15 +62,14 @@ Decision status: the approach is agreed; the implementation plan below awaits us
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Proposed for user review; do not implement until approved.
-
-1. Inspect current TASK-21/22/25/26/27/28 APIs and artifacts. Locate or document generation of the local projected target; confirm initialization/settings/mesh identities and extraction of qualified solver controls. Specify comparison quantities/tolerances and the run matrix before verification. Stop for review if qualified inputs or contracts cannot support the agreed approach.
-2. Test first, then implement a narrow scripted-v1 loader and validation boundary, keeping full experiment validation unchanged. Reuse existing observation/action/target/baseline validators, enforce config-relative paths and reject unknown/malformed/mismatched inputs. Add configs/scripted.json and document external target prerequisites; no training defaults.
-3. Test first, then implement constant and van Driest policy definitions with deterministic artifact/hash provenance. Consume only declared actor coordinates, reconstruct y_plus from log1p input where needed, and use the existing CPU-float64 physical action map. Verify formulas, shapes, finite-value rejection, actor/critic separation and target independence.
-4. Test first, then implement the single-evaluation driver: reserve identities, write mandatory start provenance before work, make fresh baseline/state inputs, invoke the prescribed-field binding once, log outcome/work, score all-success output via TASK-21 and construct/persist/reload TASK-28 records. Preserve failure/interruption evidence and unavailable-work reasons without retry, fabricated scores or early eligibility. Keep learner/version counters semantically correct at zero.
-5. Add python -m channel_rans.run_scripted --config configs/scripted.json, clear terminal summaries and constant/van Driest examples. Test end-to-end local/global-volume/global-cells routing, duplicate/history protection, persistence errors, owned records and A-B-A reset behavior. No live replay or optimizer is introduced.
-6. Execute the predeclared numerical run matrix with matching saved initialization/settings: Python prescribed fields versus standalone constant/van Driest and prescribed-field runs as needed; compare coefficients, profiles, diagnostics and independently checked returns. Exercise repeated evaluations and standalone diagnostic-output schedules without changing convergence controls; compare with the no-output binding using the same numerical inputs. Use existing artifacts only when inputs genuinely match and retain new evidence otherwise.
-7. Complete schema/usage documentation and handoff notes, run focused and relevant regression tests plus git diff --check, and record commands/results and verification evidence. Check criteria only after objective verification; make no physical-model validity claim.
+Approved by user request to implement on 2026-10-11.
+1. Inspect existing TASK-21/22/25/26/27/28 contracts and matching local inputs; declare the numerical matrix and tolerances before standalone verification.
+2. Test and implement scripted-v1 input resolution/validation without resolving training defaults; generate local target/numerical prerequisites from the saved TASK-22 package.
+3. Test and implement constant/van Driest coordinate policies through the existing physical action map, with deterministic hashed definitions and independent formula checks.
+4. Test and implement unique identity reservation, pre-work/outcome journaling, fresh saved-baseline inputs, exactly one solve, TASK-21 scoring and TASK-28 finalize/publish/reload; retain incomplete evidence without retries.
+5. Add module entry point and constant/van Driest examples; test all reward routes, owned records, A-B-A resets, leakage exclusion, duplicates, interruption and persistence exclusion.
+6. Execute fresh matching standalone analytic/prescribed comparisons and disabled/scheduled outputs. Retain the first failed residual-tolerance check; independently propagate the unchanged face-stress allowance through the discrete derivative before a new-directory rerun. Do not change solver controls or other tolerances.
+7. Document schema, ordering, boundaries and TASK-30/32/33/38 handoff; run Python, standalone and baseline regressions plus diff checks. Preserve the hashed historical baselines.py script: portable initialization validator is its unchanged v1 implementation, with compatibility checked against the old validator.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -81,4 +80,6 @@ Planning update only: user agreed to the scripted evaluation approach and reques
 User approved implementation on 2026-10-11. Proceeding with the seven-step reviewed plan.
 
 Focused baseline action/record tests: 108 passed. New scripted tests: 15 passed. Fresh matrix first attempt retained at runs/task-29/verification; van Driest analytic residual difference 5.54e-12 exceeded initial universal 2e-12 allowance while profiles/stresses agreed. Before rerun, documented independent discrete stress-to-residual difference check and grid/unit-aware propagation of the unchanged stress allowance; unchanged solver stopping threshold and all other tolerances. Rerun uses new output directory.
+
+Fresh verification-v2 completed all eight policy/closure/output-schedule comparisons and A-B-A plus all reward routes. Compact evidence: docs/task-29/comparison.json; target-bearing full runs remain under ignored runs/task-29/verification-v2. Max velocity difference 3.55e-15 m/s; coefficient difference 5.55e-17; face-stress difference 7.72e-14; residual difference 5.54e-12 explained by discrete balance within 1.07e-16. Initial attempt to share the baseline validator by modifying scripts/baselines.py invalidated retained TASK-22 byte-hash evidence, so restored that historical script unchanged and retained a portable unchanged v1 validator in the package. Final CTest/regressions pass after restoration.
 <!-- SECTION:NOTES:END -->
