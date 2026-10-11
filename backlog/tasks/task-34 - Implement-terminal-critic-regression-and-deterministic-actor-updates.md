@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 18:45'
+updated_date: '2026-10-11 18:46'
 labels: []
 milestone: m-5
 dependencies:
@@ -66,10 +66,14 @@ Scope guard: no bootstrap, next-state transitions, target networks, discount rec
 5. Expose structured per-step diagnostics: losses, gradient norms, action sensitivity, sampled ages and saturation. Define and document their measurement conventions; diagnostics must not silently clip, scale or gate updates.
 6. Adapt the TASK-6 analytic toy evidence to exercise the actual learner and approved physical action map rather than only spike helpers. Verify known-optimum learning, action and actor-parameter finite differences away from mapping kinks, and existing boundary-gradient behavior. Add production-model smoke/isolation tests.
 7. Run focused and relevant regression tests. Document the interface and evidence (expected docs/task-34-learner.md), update D15 with the approved provisional settings and behavior rules, and record results/limitations in the task. Verify all criteria before completion; leave final rates, budgets and any future warmup change to TASK-35.
+
+Implementation interface: explicit immutable LearnerConfig, TerminalLearner with separate steps and optional one-batch step_pair, structured StepResult and UpdateFailure carrying completed results/counters. Accept schema-bearing CPU float64 nn.Module models so analytic toy critics exercise the same production learner. No caller schedule or collection loop is added.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Planning-only update following user approval: recorded provisional Adam configuration, shared-batch critic-first ordering, separate step methods, stop-on-failure with preserved completed steps, successful-step/version counters and zero initial critic-only warmup. No source or decision-document edits made; status remains To Do and all checks remain unchecked.
+
+Baseline: channel-rans-dev Python passes 182 existing model/action/snapshot/replay tests. System Python has no pytest; use /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python. First learner test fails as expected because channel_rans.learner does not exist.
 <!-- SECTION:NOTES:END -->
