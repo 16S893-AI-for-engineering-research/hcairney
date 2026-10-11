@@ -1,10 +1,11 @@
 ---
 id: TASK-36
 title: 'Connect sequential collection, commit and learning with audit logs'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 19:24'
+updated_date: '2026-10-11 19:32'
 labels:
   - implementation
 milestone: m-5
