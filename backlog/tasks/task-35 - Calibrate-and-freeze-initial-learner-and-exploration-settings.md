@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 20:49'
+updated_date: '2026-10-11 20:55'
 labels:
   - decision-needed
 milestone: m-5
@@ -111,4 +111,8 @@ Execution slice 1: verify the matched environment, then test and add the calibra
 User approved moving calibration after loop implementation. TASK-35 now follows TASK-36 and remains the settings-freeze gate before TASK-37; task IDs remain unchanged.
 
 Planning-only update approved by the user: self-contained staged calibration protocol, candidate tables/budgets, acceptance criteria, Definition of Done and implementation plan recorded. TASK-36 is now complete; TASK-35 remains To Do with all completion items unchecked. No source/configuration/decision-document edits, calibration runs or implementation tests were performed. Stage reviews are required before architecture and batch/replay work; inconclusive results need user-approved bounded follow-up.
+
+Execution started by user request; assigned @pi and marked In Progress. User review gates remain unchanged: approval before architecture and before batch/replay stages; inconclusive/no-qualifier evidence requires bounded user review. First infrastructure slice implemented: strict calibration-pilot designation in the existing TASK-36 loop, plus exclusive/fsynced final post-update unperturbed actor-only export after successful completed budget. Artifact retains actual actor weights/transforms/map, completed boundary and successful counters; reload checks hash and metadata. Export consumes no exploration draw, solver invocation, replay sample or optimizer step; failures/interruption stop honestly, and failed training does not export partially updated actor. Integration-check designation keeps its original behavior. No campaign pilots launched, seeds/settings selected or frozen, acceptance/Done items checked, D8/D15 resolutions changed, or review gates crossed. Manifest/generation/screening/offline diagnostics/analysis remain pending. Documentation: docs/task-35-calibration.md and updated docs/task-36-training.md.
+
+First-slice verification: existing training/failure/snapshot baseline 93 passed. Test-first designation behavior failed for the intended unsupported calibration-pilot label (initial fixture import error corrected first). Added 16 software checks for designation, exact final weights/raw/executed action reload and boundary/version association, counts/draws, owned metadata, exclusive/hash/invalid-metadata rejection, export/save/audit/fsync/interruption failures, no partial-actor export, and integration behavior. Focused/relevant checks 109 passed; complete tests/python suite 579 passed in matched CPU-float64 environment: PYTHONPATH="$PWD/build/task34-check/package" TASK25_RUN_SOLVER="$PWD/build/task34-check/run_solver" /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python -q. Refreshed build-local Python source via cp python/channel_rans/*.py build/task34-check/package/channel_rans/. Existing Release extension/runner reused, no C++ changes. One existing CUDA-driver warning from CPU autograd. Successful integration tests use real fixed-baseline solver/learning in temporary directories, not campaign evidence or seed selection. git diff --check passed. Task stays In Progress with all acceptance and Done criteria unchecked.
 <!-- SECTION:NOTES:END -->
