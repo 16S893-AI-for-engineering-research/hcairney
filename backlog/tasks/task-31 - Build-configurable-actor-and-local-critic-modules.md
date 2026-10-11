@@ -1,10 +1,11 @@
 ---
 id: TASK-31
 title: Build configurable actor and local critic modules
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 04:38'
+updated_date: '2026-10-11 04:43'
 labels: []
 milestone: m-5
 dependencies:
