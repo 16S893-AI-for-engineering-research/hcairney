@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 19:34'
+updated_date: '2026-10-11 19:43'
 labels:
   - implementation
 milestone: m-5
@@ -80,4 +80,6 @@ Temporary numeric inputs comprise actor/critic learning rates, equal updates per
 User requested task updates only. No source/configuration/decision-document edits or implementation tests performed; task remains To Do and all completion items remain unchecked.
 
 Baseline: matched Release binding at build/task34-check/package, Python /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python; 288 existing scripted/evidence/failure/model/snapshot/replay/learner tests passed (one existing CUDA-driver warning, CPU tests). Dependencies confirmed complete; implementing the approved plan without calibration.
+
+Implemented strict channel-rans-training-run-v1 and train CLI, shared learned/scripted collection, frozen actor artifact/hash and paired actions, equal critic-first update pairs, readiness-only warmup, explicit attempted-solve budget, append-only fsynced audit with per-step diagnostics and fail-stop reporting. Focused checks: 66 passed; complete Python binding suite: 563 passed using matched Release binary (one pre-existing CPU-autograd CUDA-driver warning). Test-first storage-boundary checks exposed overly broad uncertain-update reporting; now start-log failures do not imply optimizer work and successful-but-unlogged step diagnostics/counters are separately reported. No retry, rollback, calibration, ranking or resume introduced.
 <!-- SECTION:NOTES:END -->
