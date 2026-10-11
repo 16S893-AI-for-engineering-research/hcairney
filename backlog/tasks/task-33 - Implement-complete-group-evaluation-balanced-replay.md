@@ -1,11 +1,11 @@
 ---
 id: TASK-33
 title: Implement complete-group evaluation-balanced replay
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 06:07'
+updated_date: '2026-10-11 06:13'
 labels: []
 milestone: m-5
 dependencies:
@@ -31,23 +31,23 @@ Scope boundaries: learner updates TASK-34; numerical calibration TASK-35; traini
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Admission accepts only checked, published PersistedEvaluation evidence with a complete eligible owned group; bare finalized records, failed/interrupted/incomplete evidence and duplicate evaluation IDs are rejected. Rejected admission leaves retained groups, ID history, counters and sampling state unchanged.
-- [ ] #2 Compatibility checks enforce one fixed experiment setup (mesh, case/target, observation definitions/transforms, action mapping, reward and sampling settings), while permitting different policy snapshots and exploration draws. Incompatible admission is rejected without mutation.
-- [ ] #3 Capacity counts complete retained evaluations. Overflow evicts the oldest admitted retained evaluation and all its cells together. Successfully admitted IDs remain recorded after eviction and restoration, preventing readmission within the same run/resume history.
-- [ ] #4 Each batch item independently samples with replacement: choose a retained evaluation uniformly, then choose a cell uniformly or with probability width/h. Both modes use unweighted sample loss semantics; analytical and seeded statistical tests on nonuniform cells detect double volume weighting. No adaptive priority is used.
-- [ ] #5 Owned learner-ready batches provide actor and critic observations, executed physical actions, terminal returns and evaluation/cell identities; repeated records and batches larger than the retained row count are supported, without exposing mutable buffer storage.
-- [ ] #6 Learning readiness requires currently retained eligible evaluations to reach the configured warmup threshold. Capacity, warmup and batch size are validated explicit parameters. Ages use successful admission steps; admission, eviction, sampling-call and sampled-row counters are defined and maintained, with a separate seeded replay generator.
-- [ ] #7 Versioned validated replay state export/restoration preserves retained groups and order, admitted-ID history, configuration/compatibility definitions, ages/counters and replay generator state. Round-trip tests reproduce subsequent samples and eviction behaviour; malformed or incompatible state is rejected.
-- [ ] #8 Coordinate-only storage preserves one record per cell per evaluation, including multi-realization evaluations, with no duplicate cell mass. Explicit evaluation/cell identities accommodate later realization-uniform sampling without implementing TASK-55 now.
+- [x] #1 Admission accepts only checked, published PersistedEvaluation evidence with a complete eligible owned group; bare finalized records, failed/interrupted/incomplete evidence and duplicate evaluation IDs are rejected. Rejected admission leaves retained groups, ID history, counters and sampling state unchanged.
+- [x] #2 Compatibility checks enforce one fixed experiment setup (mesh, case/target, observation definitions/transforms, action mapping, reward and sampling settings), while permitting different policy snapshots and exploration draws. Incompatible admission is rejected without mutation.
+- [x] #3 Capacity counts complete retained evaluations. Overflow evicts the oldest admitted retained evaluation and all its cells together. Successfully admitted IDs remain recorded after eviction and restoration, preventing readmission within the same run/resume history.
+- [x] #4 Each batch item independently samples with replacement: choose a retained evaluation uniformly, then choose a cell uniformly or with probability width/h. Both modes use unweighted sample loss semantics; analytical and seeded statistical tests on nonuniform cells detect double volume weighting. No adaptive priority is used.
+- [x] #5 Owned learner-ready batches provide actor and critic observations, executed physical actions, terminal returns and evaluation/cell identities; repeated records and batches larger than the retained row count are supported, without exposing mutable buffer storage.
+- [x] #6 Learning readiness requires currently retained eligible evaluations to reach the configured warmup threshold. Capacity, warmup and batch size are validated explicit parameters. Ages use successful admission steps; admission, eviction, sampling-call and sampled-row counters are defined and maintained, with a separate seeded replay generator.
+- [x] #7 Versioned validated replay state export/restoration preserves retained groups and order, admitted-ID history, configuration/compatibility definitions, ages/counters and replay generator state. Round-trip tests reproduce subsequent samples and eviction behaviour; malformed or incompatible state is rejected.
+- [x] #8 Coordinate-only storage preserves one record per cell per evaluation, including multi-realization evaluations, with no duplicate cell mass. Explicit evaluation/cell identities accommodate later realization-uniform sampling without implementing TASK-55 now.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Focused automated tests verify every acceptance criterion, including rejection without mutation, incompatible groups, eviction/readmission, warmup, ownership and restoration.
-- [ ] #2 Analytical expected-loss checks and reproducible statistical sampling checks cover equal evaluation mass, both cell sampling modes and double volume weighting on a nonuniform mesh.
-- [ ] #3 Relevant existing record, experiment and scripted-evaluation tests pass; exact commands and outcomes are recorded in implementation notes.
-- [ ] #4 Replay API/state documentation defines compatibility fields, age/counter conventions, warmup, with-replacement sampling, unweighted loss semantics and restoration requirements; test settings are not presented as production calibration.
-- [ ] #5 Implementation notes record agreed decisions and verification evidence; the final implementation plan matches delivered work and deferred task boundaries remain intact.
+- [x] #1 Focused automated tests verify every acceptance criterion, including rejection without mutation, incompatible groups, eviction/readmission, warmup, ownership and restoration.
+- [x] #2 Analytical expected-loss checks and reproducible statistical sampling checks cover equal evaluation mass, both cell sampling modes and double volume weighting on a nonuniform mesh.
+- [x] #3 Relevant existing record, experiment and scripted-evaluation tests pass; exact commands and outcomes are recorded in implementation notes.
+- [x] #4 Replay API/state documentation defines compatibility fields, age/counter conventions, warmup, with-replacement sampling, unweighted loss semantics and restoration requirements; test settings are not presented as production calibration.
+- [x] #5 Implementation notes record agreed decisions and verification evidence; the final implementation plan matches delivered work and deferred task boundaries remain intact.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,4 +68,18 @@ API detail: ReplayBuffer takes resolved replay settings and a dedicated seed. Bi
 
 <!-- SECTION:NOTES:BEGIN -->
 Baseline: existing built package plus TASK25_RUN_SOLVER=build/task29-release/run_solver passed 151 record/experiment/scripted tests. Initial source-only run could not collect scripted tests because it lacked the compiled binding; corrected to built-package environment. First replay test failed on missing channel_rans.replay, then passed after admission/FIFO implementation. Published evidence is reloaded and compared before mutation; all retained state is owned.
+
+Delivered python/channel_rans/replay.py (ReplayBuffer/ReplayBatch), tests/python/test_replay.py and docs/task-33-replay.md, with README link. Admission rechecks the complete published evidence and rejects without replay mutation. Compatibility binds exact mesh/case/target/physics/observations/action-map/reward definitions; replay settings are fixed independently. Policy versions, behavior snapshots and exploration draws may differ. FIFO evicts whole groups; admitted IDs survive eviction/resume. Coordinate-only multi-realization evidence retains exactly one row per cell. Dedicated PCG64 draws with replacement; no priorities or loss weights. Ages use successful admissions; all counters and readiness are explicit. Replay state contains owned record snapshots, original publication paths, full ID history, order/steps, settings/compatibility and generator cache; restoration checks original evidence and canonical JSON equality (including rejecting boolean-for-number substitutions). Full checkpoints and learner/calibration/driver/realization-indexed work remain deferred to TASK-34/35/36/38/55.
+
+Verification commands and outcomes:
+1. PYTHONPATH=python build/task-4-dev-venv/bin/python -m pytest tests/python/test_replay.py -q -> 61 passed. Covers AC1-3 rejection/compatibility/history; AC4 independent analytical losses 7.5 (cells) and 9.375 (volume), 100,000 seeded samples on widths [1/8,7/8], double-weighting detection; AC5 owned exact batch fields/repeats; AC6 configuration/readiness/ages/counters/separate randomness; AC7 state round-trip next samples/eviction and malformed/incompatible state; AC8 one-vs-three realization equal evaluation mass and unique coordinate rows.
+2. Built test package prepared with mkdir -p build/task33-check/package; cp -r python/channel_rans build/task33-check/package/; cp build/task31-check/package/channel_rans/_channel_rans*.so build/task33-check/package/channel_rans/ (replay.py recopied after final edits). PYTHONPATH=$PWD/build/task33-check/package TASK25_RUN_SOLVER=$PWD/build/task29-release/run_solver build/task-4-dev-venv/bin/python -m pytest tests/python -q -> 462 passed. Includes record, storage-failure, experiment, scripted and failure regressions. One existing PyTorch CUDA-driver warning; computations/tests use CPU.
+3. git diff --check -> clean.
+Documentation reviewed for all compatibility fields, state prerequisites, age/counter conventions, readiness, unweighted loss semantics and scope boundaries. Numeric fixtures are software verification, not production calibration or physical-model validation.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented complete-evaluation balanced replay with checked publication admission, fixed compatibility, whole-group FIFO eviction, permanent ID history, owned with-replacement equal-cell/volume batches, readiness/counters and validated replay-only state restoration. Documented API and original-evidence restoration requirements. Verified 61 replay tests and all 462 Python tests; diff check clean. Learner updates, calibration, training-loop integration, full checkpoints and realization-indexed sampling remain out of scope.
+<!-- SECTION:FINAL_SUMMARY:END -->
