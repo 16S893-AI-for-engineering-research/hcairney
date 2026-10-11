@@ -55,13 +55,12 @@ All pre-implementation design choices discussed with the user are approved. No s
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Inspect current TASK-26 schema/configuration code, TASK-27 action-map/head helpers, existing model/toy fixtures and Python test conventions. Keep this approved scope; do not implement until separately authorized.
-2. Add failing focused tests for explicit independent model configurations, tanh/ReLU initialization, schema order, batch/input contracts and baseline C=0.4 behavior. Specify a small versioned model-construction contract that reuses existing schema/action-map identities.
-3. Implement the shared batched actor and local scalar critic with activation-specific hidden initialization, approved final-layer rules and separate initialization generators. Avoid global random-state/default changes, including randomness consumed by layer constructors.
-4. Add artificial-loss gradient tests and implement only the necessary graph-preserving interfaces. Verify executed C is the critic action input, initial head/hidden gradient behavior and controlled restored hidden paths; use finite differences only away from nonsmooth points.
-5. Add independent-stream/global-state tests and versioned serialization/reconstruction tests. Persist explicit construction metadata and weights; reject incompatible metadata. Keep full training checkpoints, exploration and learning out of scope.
-6. Document usage with an executable small example; reconcile implementation_guide.md Section 6.1 and DECISIONS.md D15 with approved gain/mode, critic layout and reproducibility details during implementation, not this planning-only update.
-7. Run focused and relevant existing Python tests plus diff checks; record exact commands, versions, results and limits. Read the task-finalization guide before checking criteria or closing the task against evidence.
+1. Add focused tests and implement explicit Actor/LocalCritic constructors using TASK-26 coordinate schemas and TASK-27 action mapping; local seed-owned generators and randomness-free Linear allocation.
+2. Verify approved tanh/ReLU initialization, strict CPU float64 batches, schema order and baseline actions. Align experiment network choices with approved activations.
+3. Test artificial-loss gradients and finite differences, initial blocked hidden gradients and controlled restored paths.
+4. Add strict versioned model-pair metadata/weight serialization and reconstruction, independent-stream and global-state tests.
+5. Document component and runnable artificial-loss example; reconcile Section 6.1 and D15 without overwriting existing edits.
+6. Run focused and existing Python regression with matched extension/runner, record environment and evidence, then finalize against verified criteria.
 <!-- SECTION:PLAN:END -->
 
 ## Comments
