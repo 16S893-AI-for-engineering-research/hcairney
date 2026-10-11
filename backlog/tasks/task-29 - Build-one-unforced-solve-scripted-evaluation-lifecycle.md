@@ -1,10 +1,11 @@
 ---
 id: TASK-29
 title: Build one-unforced-solve scripted evaluation lifecycle
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 02:32'
+updated_date: '2026-10-11 02:38'
 labels:
   - implementation
 milestone: m-4
@@ -76,4 +77,6 @@ Proposed for user review; do not implement until approved.
 
 <!-- SECTION:NOTES:BEGIN -->
 Planning update only: user agreed to the scripted evaluation approach and requested expanded acceptance criteria, Definition of Done and a plan for review. No implementation or verification has started; task remains To Do pending explicit plan approval.
+
+User approved implementation on 2026-10-11. Proceeding with the seven-step reviewed plan.
 <!-- SECTION:NOTES:END -->
