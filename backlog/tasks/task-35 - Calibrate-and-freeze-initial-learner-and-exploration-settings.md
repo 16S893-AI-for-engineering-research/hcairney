@@ -1,10 +1,11 @@
 ---
 id: TASK-35
 title: Calibrate and freeze initial learner and exploration settings
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 20:22'
+updated_date: '2026-10-11 20:49'
 labels:
   - decision-needed
 milestone: m-5
