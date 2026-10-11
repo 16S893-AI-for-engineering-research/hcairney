@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 06:05'
+updated_date: '2026-10-11 06:07'
 labels: []
 milestone: m-5
 dependencies:
@@ -63,3 +63,9 @@ Scope boundaries: learner updates TASK-34; numerical calibration TASK-35; traini
 
 API detail: ReplayBuffer takes resolved replay settings and a dedicated seed. Bind compatibility on first checked admission using mesh faces/ID, case/target IDs, physics, observation definitions, action map and reward; replay settings belong to the buffer. State stores owned record snapshots and publication paths; restoration rechecks published files and snapshots and requires the original evidence. Use PCG64, successful-admission steps starting at 1, age = admissions minus admitted step, and exact admission/eviction/sample counters.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Baseline: existing built package plus TASK25_RUN_SOLVER=build/task29-release/run_solver passed 151 record/experiment/scripted tests. Initial source-only run could not collect scripted tests because it lacked the compiled binding; corrected to built-package environment. First replay test failed on missing channel_rans.replay, then passed after admission/FIFO implementation. Published evidence is reloaded and compared before mutation; all retained state is owned.
+<!-- SECTION:NOTES:END -->
