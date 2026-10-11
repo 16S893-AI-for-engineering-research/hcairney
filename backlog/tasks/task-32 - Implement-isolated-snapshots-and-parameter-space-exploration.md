@@ -1,10 +1,11 @@
 ---
 id: TASK-32
 title: Implement isolated snapshots and parameter-space exploration
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 05:28'
+updated_date: '2026-10-11 05:30'
 labels: []
 milestone: m-5
 dependencies:
