@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 19:32'
+updated_date: '2026-10-11 19:34'
 labels:
   - implementation
 milestone: m-5
@@ -66,6 +66,8 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 7. Add test-first failure/interruption coverage at snapshot, solve, publication, admission and learner boundaries, including rejected evaluation with older replay and successful critic followed by failed actor. Preserve prior progress/evidence without retry, rollback, noise backoff or catch-up. Mark unknown solver/optimizer work explicitly.
 8. Supply an explicit provisional integration-check configuration: rates, network sizes/activation, sigma, replay budgets, batch size, equal update counts, seeds and small attempted-solve budget. Retain the approved explicit Adam/no-regularization/zero-critic-warmup settings. These values enable software checks and later pilots; do not choose calibrated defaults or change existing action/solver/target/baseline contracts.
 9. Run a short real-solver loop integration check and relevant existing regression tests using a matched binding/build environment. Document CLI/configuration/audit format and known limitations, update D7/D15 with approved mechanics, and record commands/results against each completion item before finalization.
+
+Implementation refinement: reuse ScriptedRun input validation through an in-memory from-inputs entry point (no temporary configuration files), and extend the existing evaluate routine with optional frozen learned policy, counters and an audit-only solve-work tracker. Training rejects operational checkpoint fields while reporting the inherited experiment ranking declaration as unsupported. Existing scripted calls remain unchanged. Audit separate critic and actor calls so critic success is persisted before actor starts.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -76,4 +78,6 @@ User approved moving loop implementation before calibration. TASK-36 now follows
 Planning-only update approved by the user: shared learned/scripted collection lifecycle; equal actor/critic counts initially; fresh batch per critic-first pair with within-pair reuse; replay warmup skips without catch-up; explicit attempted-solve budget (failed/interrupted invocations count); separate run-level wall-time cap deferred; versioned explicitly provisional run settings; append-only linked audit history with stop-on-persistence-failure; interruption coverage across all phases; new run directory only; checkpoint/ranking/resume explicitly unsupported here. TASK-34 is complete and no remaining implementation dependency was identified.
 Temporary numeric inputs comprise actor/critic learning rates, equal updates per eligible evaluation, replay batch/capacity/warmup, exploration sigma, network widths/activation, attempted-solve limit and independent seeds. Exact new values have not been approved or calibrated; supply explicit small integration-test settings during implementation and record them, never infer defaults. Approved provisional Adam betas/epsilon and zero decay/clipping/reward-transform/critic-only-warmup choices are preserved. TASK-35 will calibrate/freeze training values using this loop.
 User requested task updates only. No source/configuration/decision-document edits or implementation tests performed; task remains To Do and all completion items remain unchecked.
+
+Baseline: matched Release binding at build/task34-check/package, Python /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python; 288 existing scripted/evidence/failure/model/snapshot/replay/learner tests passed (one existing CUDA-driver warning, CPU tests). Dependencies confirmed complete; implementing the approved plan without calibration.
 <!-- SECTION:NOTES:END -->
