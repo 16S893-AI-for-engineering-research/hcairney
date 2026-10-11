@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 04:00'
+updated_date: '2026-10-11 04:01'
 labels:
   - implementation
 milestone: m-4
@@ -53,15 +53,11 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Planning only; no source changes authorized by this update.
-
-1. Inspect the completed TASK-29 runner/API, TASK-28 record validation/storage, existing failure tests and documentation. Map each criterion to existing coverage and specific gaps; reuse current safeguards rather than duplicating them. Confirm no unresolved user-level decision blocks implementation.
-2. Establish the command/Python outcome contract and classify returned numerical failures, configuration/programming errors and genuine interruption using existing project conventions. Check record support before changing exception handling. Bring any significant record-format or scope change back for review; do not mislabel errors simply to fit a record schema.
-3. Add failing focused tests for identified gaps: real solver-budget exhaustion, injected solver/programming errors, pre-solve configuration rejection, interruption and storage/publication errors. Assert exits/API outcomes, retained evidence, truthful unavailable counts, no early eligibility and exact solver invocation counts. Reuse existing partial-group/fabricated-record rejection tests where adequate.
-4. Make the smallest runner/record-handling changes needed to pass those tests. Preserve pre-work logging and existing success behaviour; distinguish errors from interruption, retain original error context, save available diagnostics/work honestly and stop without automatic retries or recovery. Do not add a persistent pause controller, exploration, learner or selection implementation.
-5. Verify failure/incomplete/unpublished exclusion through finalized records and persisted reloads where publication succeeds. Confirm failed attempts remain charged and debugging profiles cannot become equilibrium samples. For storage failures, retain existing history and report persistence limits rather than claiming evidence was saved.
-6. Update scripted usage/failure documentation with command/API contracts, Section 6.8 interpretation and handoff to later learner/selection/recovery work. No penalty targets, successful subsets or automatic recovery are introduced.
-7. Run focused and relevant regression tests plus an actual deliberately budget-exhausted solve; retain commands/results and evidence references. Run git diff --check and review the final scope. Verify criteria and Definition of Done only after implementation and objective checks.
+1. Reuse existing record/storage exclusions and unchanged v1 formats. Leave programming/configuration exceptions as explicitly documented incomplete evidence rather than falsely finalizing interruption records.
+2. Add failing focused tests for exception classification and real command budget exhaustion, then minimally adjust runner handling.
+3. Retain original exception and available result context on storage errors; write exclusive best-effort error artifacts, never repair or retry. Test invocation counts and unchanged inputs across failures.
+4. Document command/API outcomes, Section 6.8 stop/exclusion and deferred learner/selection responsibilities.
+5. Run scripted, record/storage, configuration and solver regressions, review diff and finalize against evidence.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
