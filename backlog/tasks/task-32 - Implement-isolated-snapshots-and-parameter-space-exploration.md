@@ -62,6 +62,8 @@ Scope guard: no per-call action noise, selected-layer or adaptive noise, automat
 5. Implement strict actor-only artifact creation/save/load with both actual state dictionaries and versioned reconstruction/exploration metadata. Record explicit names/shapes/order and IDs; use file-byte SHA-256 references. Test exact output reconstruction without noise regeneration and reject malformed, incompatible or nonfinite artifacts.
 6. Exercise artifact publication/reload through EvidenceStore using focused evaluation fixtures, proving that hashes, exploration metadata and same-observation paired outputs survive persistence. Keep full collection/training wiring for TASK-36 and full RNG checkpoint orchestration for TASK-38.
 7. Run the focused tests and relevant existing Python regressions. Document the API, persistence format, sigma=0 rule, unperturbed-check behavior and distinction between evaluation-policy artifacts and resume checkpoints; update relevant decision notes during implementation to place production sigma calibration in TASK-35. Record test commands/results and software-evidence limitations before requesting completion review.
+
+Implementation follows the approved seven steps. Use FrozenActor / EvaluationPolicy plus ExplorationStream, with strict actor-only tensor records and file-byte references; test with build/task-4-dev-venv/bin/python. Persistent registered CPU float64 buffers are reconstructed from an explicit buffer schema; unsupported actor subclasses are rejected.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
