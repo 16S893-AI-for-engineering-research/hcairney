@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 19:43'
+updated_date: '2026-10-11 19:49'
 labels:
   - implementation
 milestone: m-5
@@ -82,4 +82,12 @@ User requested task updates only. No source/configuration/decision-document edit
 Baseline: matched Release binding at build/task34-check/package, Python /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python; 288 existing scripted/evidence/failure/model/snapshot/replay/learner tests passed (one existing CUDA-driver warning, CPU tests). Dependencies confirmed complete; implementing the approved plan without calibration.
 
 Implemented strict channel-rans-training-run-v1 and train CLI, shared learned/scripted collection, frozen actor artifact/hash and paired actions, equal critic-first update pairs, readiness-only warmup, explicit attempted-solve budget, append-only fsynced audit with per-step diagnostics and fail-stop reporting. Focused checks: 66 passed; complete Python binding suite: 563 passed using matched Release binary (one pre-existing CPU-autograd CUDA-driver warning). Test-first storage-boundary checks exposed overly broad uncertain-update reporting; now start-log failures do not imply optimizer work and successful-but-unlogged step diagnostics/counters are separately reported. No retry, rollback, calibration, ranking or resume introduced.
+
+Final verification and evidence mapping:
+- AC1/9/10/11: strict-input and dry-run tests, subprocess CLI/new-directory/resume tests, real dry-run and inspected final run.json verify all explicit provisional settings, established input identities, approved Adam/no-regularization mechanics, numerical limits and unsupported checkpoint/ranking/resume declarations. Config examples: configs/train_integration{,_experiment}.json.
+- AC2/3/4/7: test_real_sequence_versions_budget_and_pair_batches verifies ordered snapshot/solve/publication/admission/update boundaries, actual frozen artifact/hash and paired actions, fixed baseline reset, counters/versions, warmup skip without catch-up, pair batch reuse/freshness, admissions/evictions and recorded diagnostics. Zero/multiple-pair and learned-zero-sigma/scripted exact evidence compatibility tests pass; existing scripted regressions pass.
+- AC5/6/8: 43 focused failure/interruption/storage checks plus existing failure/evidence tests verify no retry or later snapshot/update on errors, rejection with older replay, critic-success/actor-failure progress, post-mutation interruption, unavailable work/counters, append-only/exclusive protection, fsync stream poisoning, successful-but-unlogged versus uncertain optimizer calls, and failed/interrupted solve charging versus pre-solve exclusions.
+- DoD1/2: 66 focused training checks pass; DoD3: final full Python suite 563 passed and existing standalone CTest 29/29 passed with matched Release package/runner. One existing CUDA-driver warning from CPU autograd; no GPU computation.
+- Real CLI checks at runs/task-36/integration-check and integration-check-final both completed 3 solves/admissions/boundaries, 1 replay eviction, 1 warmup skip and 2 critic/actor pairs; returned work 35 accepted/0 rejected steps and 346 nonlinear iterations, no unavailable work. Final run manifest/audit and provisional settings assertions passed; identical compact result retained at docs/task-36/integration-result.json. No physical-model validation or TASK-35 calibration claim.
+- DoD4/5: manually reviewed docs/task-36-training.md, README CLI guidance and D7/D15 decision updates against the verified schedule, audit/counter conventions, configuration and unsupported capabilities; plan refinement matches shared delivered interfaces. git diff --check passed. Known inherited limitation: binding time limits are simulated time/step controls; it has no per-solve wall-clock timeout. The old experiment wall_time_budget_s declaration is explicitly reported non-operational, as in TASK-29; run-level wall-time cap remains deferred. Atomic checkpoints/exact resume, ranking, flow-dependent/ensemble/parallel/recovery behavior remain unsupported. Earlier planning-only notes are historical and superseded by implementation above.
 <!-- SECTION:NOTES:END -->
