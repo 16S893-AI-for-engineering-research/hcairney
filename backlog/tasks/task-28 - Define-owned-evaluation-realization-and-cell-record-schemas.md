@@ -1,10 +1,11 @@
 ---
 id: TASK-28
 title: 'Define owned evaluation, realization and cell record schemas'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-10 22:54'
+updated_date: '2026-10-11 01:47'
 labels: []
 milestone: m-4
 dependencies:
@@ -59,14 +60,13 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Proposed implementation plan — awaiting user review; no implementation started.
-
-1. Review TASK-25/TASK-26 interfaces, existing target identities and reward results. Map their fields into a version-1 record/storage document and define array shapes, units, ID uniqueness scope, counter meanings and outcome validation rules. Include a valid single-unforced evaluation and a failed-attempt example.
-2. Add focused tests first for record construction, identity/shape/cell-coverage checks, independent ownership, immutable finalization and all-realizations-success eligibility. Implement the record layer, likely in python/channel_rans/records.py, without solver or learner dependencies.
-3. Define the append-only attempt-log events so an invocation is recorded before work and its outcome is appended without rewriting history. Test mandatory failure metadata/counters, interruption with no outcome event, nullable diagnostics and duplicate-ID rejection. Implement this persistence interface; actual orchestration remains TASK-29/TASK-30.
-4. Add writer/reader tests and implement JSON metadata plus .npz artifacts, strict schema checks, exact-file SHA-256 verification and optional debugging-only failed arrays. Preserve existing mesh/target content identities.
-5. Test interrupted writes and injected write/validation failures. Implement temporary artifact staging and same-filesystem atomic completion-manifest publication. Expose a validated persisted group for subsequent whole-group admission, without implementing replay itself.
-6. Run focused and relevant existing Python tests; document results and usage. Review every acceptance criterion against evidence and confirm handoff boundaries for TASK-29/TASK-30, TASK-32, TASK-33 and TASK-38 before completion.
+Approved by user: implement the previously reviewed six-step plan.
+1. Define strict v1 metadata and owned immutable array records, preserving existing mesh/target identities.
+2. Test and implement finalization, coverage/outcome validation and full-group eligibility.
+3. Test and implement append-only start/outcome attempt events with mandatory provenance and counters; preserve interrupted starts.
+4. Test and implement strict JSON/NPZ round trips and exact-byte artifact integrity.
+5. Test temporary staging, exclusive ID reservation and atomic completion publication; only expose persisted validated groups.
+6. Document schemas/examples and run focused plus existing Python tests; record boundaries for tasks 29/30/32/33/38.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
