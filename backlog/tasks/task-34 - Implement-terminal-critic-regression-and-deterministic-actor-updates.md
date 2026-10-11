@@ -1,10 +1,11 @@
 ---
 id: TASK-34
 title: Implement terminal critic regression and deterministic actor updates
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 18:38'
+updated_date: '2026-10-11 18:45'
 labels: []
 milestone: m-5
 dependencies:
