@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:55'
-updated_date: '2026-10-11 04:43'
+updated_date: '2026-10-11 04:46'
 labels: []
 milestone: m-5
 dependencies:
@@ -62,6 +62,12 @@ All pre-implementation design choices discussed with the user are approved. No s
 5. Document component and runnable artificial-loss example; reconcile Section 6.1 and D15 without overwriting existing edits.
 6. Run focused and existing Python regression with matched extension/runner, record environment and evidence, then finalize against verified criteria.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Baseline TASK-26/27 tests: 113 passed. Initial model test failed as intended for missing channel_rans.models. Implemented explicit Actor/LocalCritic, activation-specific initialization, local seed-owned CPU generators with randomness-free Linear allocation, physical-action interfaces and versioned model records. Expanded fixtures cover initialization, contracts, critic layout, gradient paths, independent streams and reconstruction. Corrected a test fixture that supplied valid two-column critic observations while expecting rejection.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
