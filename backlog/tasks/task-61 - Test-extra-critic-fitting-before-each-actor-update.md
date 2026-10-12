@@ -1,10 +1,11 @@
 ---
 id: TASK-61
 title: Test extra critic fitting before each actor update
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-12 02:37'
-updated_date: '2026-10-12 02:48'
+updated_date: '2026-10-12 02:56'
 labels: []
 milestone: m-5
 dependencies:
@@ -50,6 +51,17 @@ Scope is the narrow scheduler/configuration/audit extension, its verification, a
 - [ ] #8 Document the supported scheduling exception and semantics consistently in D15/implementation guide/training and learner documentation without freezing calibrated defaults. Publish manifest, machine-readable summary, report and artifact identities; return a recommendation to TASK-35 whether4:1 helps, fails or remains inconclusive. Stop before architecture, further tuning or settings freeze; TASK-35 remains In Progress pending review.
 - [ ] #9 Test-first campaign/report checks cover exact four-run configuration and budget generation, exclusive new output ownership, current-software declaration versus selective prior-screen reuse, changed-input rejection, control reproduction checks, and incomplete/failed/unlaunched accounting. Comparison tests cover unchanged feasibility and 5% practical-tie rules, conflicting seed rankings, saturation review, and lower treatment error without baseline improvement; a relative improvement alone must not be reported as a feasible settings choice.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Verify matched CPU-float64 environment and relevant baseline; inspect existing scheduler, failure, export and calibration contracts.
+2. Test first and extend count validation, dry-run scheduling description and audited critic-first K:1 execution while preserving equal-count ordering and stop semantics. Test separate counters and offline boundary associations.
+3. Test and implement a thin exclusive TASK-61 campaign declaration/runner/reporter around existing production APIs; declare four fixed runs, budgets, prior-evidence reuse checks, exact control reproduction checks and reporting rules before outcomes.
+4. Run focused/full regressions and a short real-solver integration check; update D15/guide/training/learner documentation without calibrated defaults.
+5. Declare immutable campaign using final executing source identities; dry-run all configurations, execute bounded runs with unchanged pauses, retain evidence and publish report/summary/ledger.
+6. Verify every criterion against recorded evidence, return recommendation to TASK-35 and finalize TASK-61 only if supported. Leave TASK-35 In Progress; no architecture, tuning or freeze.
+<!-- SECTION:PLAN:END -->
 
 ## Comments
 
