@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-12 02:37'
-updated_date: '2026-10-12 03:59'
+updated_date: '2026-10-12 04:48'
 labels: []
 milestone: m-5
 dependencies:
@@ -81,6 +81,10 @@ BLOCKER — external command timeout, not numerical failure. Immutable runs/task
 Published docs/task-61/critic-v1/{report.md,summary.json,manifest.json,artifact-ledger.json,verification.json}; raw evidence runs/task-61/critic-v1. New read-only scripts/report_task61_interruption.py explicitly identifies missing campaign terminal event/external harness observation without changing audits or claiming completion. Test first failed for missing reporter; postmortem/campaign tests18 passed. Final full Python suite645 passed in documented one-thread matched CPU-float64 environment;29/29 CTest and git diff --check passed. Independently checked all7792 new file identities plus8192 Stage1,1996 follow-up and15561 prior-duration identities against original ledgers; all matched. New reporter/tests do not change declared executing package or orchestration script identities. TASK-61 remains In Progress with decision-needed; acceptance items remain unchecked. Request review/approval of a bounded continuation strategy before any remaining launch or further experiment work. TASK-35 remains In Progress; no architecture, tuning, confirmation or freeze.
 
 User authorization received: yes please proceed completing the evidence check and4:1 runs. This resolves the external-timeout review gate only; no repeated solve, budget extension, replacement seed, automatic failure recovery, settings freeze or architecture work is authorized. Original partial evidence remains immutable. Continuation will have its own exclusive declaration/audit and background launch, not resumed learner state.
+
+Approved continuation executed without repeated solves or learner restore. Added tests first for exclusive linked declaration, preserved-control identities, no control relaunch, only unstarted treatment launches, control mismatch blocking, unexpected failure stopping and no continuation retry;7 tests passed. Initial prelaunch check stopped on source_revision only: Backlog CLI had committed TASK-35/TASK-61 records after original declaration. Verified git diff between original/current revisions contains only backlog task files and ALL executing Python/build/environment/input identities are identical. New continuation records this narrow metadata-only revision difference explicitly; original campaign/tools strict checks remain untouched. No run started during that prelaunch rejection. Full Python suite652 passed, existing CPU-autograd CUDA warning only; standalone CTest29/29 passed; git diff --check passed.
+
+Immutable runs/task-61/continuation-v1/manifest.json sha256:76b5cb8fadb134445349f8670d7189e507b974e3406df4fbf7820ca91427533f declared the exact remaining512 training+34 diagnostics+128 late draws, same original configs/settings/seeds, unchanged pauses and explicit user authorization. Detached worker PID2043090 completed normally, exit0/continuation_stop. Both controls independently reproduced all256 collection arrays/249 samples/17 diagnostic metrics+coefficient boundaries. Both C4 runs completed256 evaluations,249 actor and996 critic updates/samples,17 diagnostics and64 late draws each; no failure or persistent saturation. C4 final E_volume seed1 .16641327615065632, seed2 1.3667029214770485, lower than respective controls .19294580531833827 /16.10266694241824 but both worse than baseline .15037852534989893. Relative mitigation is not feasible sustained fitting; no calibrated setting selected. Read-only combined reporter is running separately; final publication/independent verification and acceptance checking pending. Archived7792 partial-campaign files and25749 original Stage1/followup/duration files independently verified unchanged during execution. No architecture, new tuning, confirmation or freeze.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
