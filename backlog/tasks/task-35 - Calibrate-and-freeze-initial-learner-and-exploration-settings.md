@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 03:56'
+updated_date: '2026-10-12 05:18'
 labels:
   - decision-needed
 milestone: m-5
@@ -150,4 +150,6 @@ Precision correction to preceding duration note: authoritative final L2 E_volume
 User requested a separate prerequisite experiment before returning to calibration. TASK-61 (To Do) now owns the narrow production-scheduler extension and bounded 1:1 versus 4:1 critic:actor comparison at L1 rates, two existing screening seeds and256 evaluations. This tests extra critic fitting while holding the actor fixed between collection events, not four critic-actor pairs. TASK-35 remains In Progress; its existing equal-count calibration protocol is not silently rewritten. Review TASK-61 evidence before resuming TASK-35; architecture and settings freeze remain gated. Creation/code inspection only in this conversation slice: no learner changes, tests or new solves executed.
 
 TASK-61 implementation and software verification are delivered, but its bounded comparison is incomplete after external1800-second harness timeout. Both fresh1:1 controls completed256 training evaluations/17 diagnostics and reproduce original L1 diagnostic trajectories; neither4:1 treatment launched. Partial evidence docs/task-61/critic-v1/report.md. TASK-61 remains In Progress, decision-needed, pending explicit review of a bounded continuation strategy. No automatic retry/resume/new solve or architecture/tuning/settings freeze; TASK-35 remains In Progress and its prerequisite is not completed.
+
+TASK-61 is complete and its prerequisite evidence is delivered: docs/task-61/combined-v1/report.md. Both controls and both4:1 treatments completed256 training evaluations and17 diagnostics; controls exactly reproduce original L1 collection/sample/diagnostic evidence. Extra critic fitting reduced final E_volume to .16641327615065632 /1.3667029214770485 from matched1:1 .19294580531833827 /16.10266694241824 (13.75%/91.51% relative reductions), but both remain worse than baseline .15037852534989893. Seed2 still deteriorates after a good intermediate fit. No candidate qualifies; predeclared recommendation inconclusive for feasible sustained settings, with evidence of relative mitigation. No defaults selected/frozen or architecture/further tuning/confirmation launched. User-reviewed continuation completed only remaining checks/unstarted runs after external timeout, without repeated solves or learner restore. TASK-35 remains In Progress pending user review of these results; its original staged protocol is not automatically rewritten.
 <!-- SECTION:NOTES:END -->
