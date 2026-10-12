@@ -5,13 +5,14 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 22:56'
+updated_date: '2026-10-12 02:37'
 labels:
   - decision-needed
 milestone: m-5
 dependencies:
   - TASK-24
   - TASK-36
+  - TASK-61
 references:
   - implementation_guide.md
 ordinal: 36000
@@ -145,4 +146,6 @@ User requested 256 rather than64 evaluations before architecture. Scope communic
 User-authorized256-duration experiment executed; STOPPED BEFORE ARCHITECTURE. New immutable runs/task-35/duration-v1/manifest.json declared before outcomes sha256:27f674d4983319102f9ad4e2770e051611db764fb5b1b549086a3a38fb2726c0. Six declared L1/L2/F1 runs on unchanged two screening seed sets; original initialization (no resume), all settings/inputs/software and sigma screen verified unchanged. L3/L4 excluded as communicated for existing severe four-pair deterioration. Four L1/L2 runs completed256 training boundaries+17 successful offline diagnostics each. Mandatory persistent-saturation review pause after L2/seed2: saturation .9765027038 at112/.9834628233 at128, persists through256 .9800854821. Both F1 runs remain NOT LAUNCHED; no continuation/retry/resume/new seeds or architecture. All four64-boundary metrics exactly reproduce original matched pilots. Baseline E_volume .15037852534989893; final L1 .19294580531833827 /16.10266694241824, L2 .18125088982550503 /82.88071357300765 (see authoritative summary full precision). L1/seed2 improved to .01112772446 at128 then deteriorated. No repeatably improving candidate; selection null, settings unresolved. Actual work1092 converged solves=1024 training+68 diagnostics,38541 accepted/0 rejected steps,418129 nonlinear iterations,1992 optimizer steps=996 actor+996 critic,256 late coefficient-only draws; zero new exploration/late solves,224 replay evictions per completed run. Fresh confirmation seeds untouched. Other three runs zero unperturbed mesh saturation throughout. Thin new scripts/task35_duration.py and read-only scripts/report_task35_duration.py reuse production APIs; no solver/learner/package changes. Evidence docs/task-35/duration-v1/{report.md,summary.json,manifest.json,artifact-ledger.json}, raw campaign~1.3GB. Reporter rebuilds analyses and checks68 diagnostic associations and exact64 prefixes, retains secondary metrics/trajectories/gradient/critic/replay/work and unlaunched accounting. Independently verified15561 new file identities plus8192 original and1996 prior-follow-up files unchanged. Tests first failed for missing script;41 focused checks passed. Two full-suite attempts602 passed/2 existing solver Ctrl-C subprocess timeouts; those2 passed alone. Timeout cause unresolved, full suite not claimed passing. Existing CPU CUDA warning only. First read-only report timed out at120s before publication, succeeded with600s; final report rebuilt after explanatory text, no new solves. git diff --check passed. docs/task-35-calibration.md records commands, actual scope and limitations. All AC/DoD remain unchecked; task In Progress pending review, no D8/D15 freeze or physical-validation claims.
 
 Precision correction to preceding duration note: authoritative final L2 E_volume is0.18125088983226745 /82.88071357062886. Rounded report conclusions unchanged; preceding guessed extra digits superseded by these recorded values.
+
+User requested a separate prerequisite experiment before returning to calibration. TASK-61 (To Do) now owns the narrow production-scheduler extension and bounded 1:1 versus 4:1 critic:actor comparison at L1 rates, two existing screening seeds and256 evaluations. This tests extra critic fitting while holding the actor fixed between collection events, not four critic-actor pairs. TASK-35 remains In Progress; its existing equal-count calibration protocol is not silently rewritten. Review TASK-61 evidence before resuming TASK-35; architecture and settings freeze remain gated. Creation/code inspection only in this conversation slice: no learner changes, tests or new solves executed.
 <!-- SECTION:NOTES:END -->
