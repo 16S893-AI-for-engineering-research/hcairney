@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 23:35'
+updated_date: '2026-10-12 23:39'
 labels:
   - decision-needed
 milestone: m-5
@@ -126,6 +126,8 @@ Architecture review decision (supersedes step7 requirements for additional archi
 Current execution authorization: user requests continuation through sequential batch/warmup/capacity and three reserved351xx final combined checks, stopping at final user confirmation before freezing. This supersedes the prior planning-only restriction. Implement/test thin sequential replay wrapper with unchanged inherited selection/failure rules; verify retained C8 reference and initial screen without rerun; declare each stage before outcomes, reuse exact configuration matches, reconstruct and seal results before carrying selection forward. Batch stage has four new runs (1092 solves/256 late draws) and two reused C8 controls. Warmup and capacity stages each have at most six new runs (1638 solves/384 draws), reduced by verified exact reuse. Final confirmation ceiling819 solves/192 draws. Long checks, declarations, campaigns and reconstruction run detached with restored SIGINT and durable process evidence; probe roughly every10 minutes until complete. Pause for inconclusive/conflicting selection, diagnostic/persistent saturation or other inherited review trigger; no retry/new seeds/budget extension. No settings freeze or terminal completion before final user confirmation.
 
 Batch review decision: user explicitly approved retaining batch128 after reviewing the batch128/256 conflicting-seed results. This resolves the current review gate by user choice, not by changing the historical automatic selection=null or inherited future selection rules. Carry batch128 into warmup4/8/16 at capacity32, then capacity16/32/64 at selected warmup, on original350xx matched seed triples and unchanged256-training/17-diagnostic/64-late-draw protocol. Reuse exact verified matches without reference reruns. Prior authorization to continue to final combined reserved351xx confirmation and stop before freeze remains applicable, with all other failure/inconclusive-evidence review rules intact.
+
+Continue approved batch128 choice with a new thin warmup/capacity/final wrapper, preserving already sealed scripts and evidence. Test declaration identity and stage-specific counters first; verify exact C8 controls and prior seals before outcomes. Declare warmup4/8/16, independently reconstruct/seal before carrying any selection to capacity16/32/64; pause on unchanged review triggers. Declare reserved351xx final checks only after supported capacity selection; stop for user confirmation before freeze. Run all long checks and campaign work detached with restored SIGINT and durable exit evidence, probing roughly every10 minutes.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
