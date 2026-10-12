@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 22:55'
+updated_date: '2026-10-12 23:17'
 labels:
   - decision-needed
 milestone: m-5
@@ -210,6 +210,8 @@ Batch-stage thin wrapper implemented test-first: corrected fixture import, inten
 Batch stage prerequisites passed:31 focused checks including existing short real-solver critic-schedule fixtures,688 full Python checks (existing CPU CUDA-driver warning only), CTest29/29. Reference C8/screen reconstruction succeeded; immutable batch8-v1 manifest sha256:8be9dca9775e7936c0f9614af25f8ffffba0fbdf5d1f55043bb21b86ed84b7d1 declared before outcomes. Four explicit batch64/256 configurations passed production dry-run; batch128 controls reused. Detached exclusive worker PID3481275 launched once by supervisor3470854. First batch64 run completed normally; no final selection claim yet. Continuing roughly10-minute probes through report and independent verification; no later stage or freeze launched.
 
 All four batch runs completed256/17/64 and all1092 new solves converged. Inherited GLOBAL conflicting-seed rule requires review: batch128 versus256 trade seed rankings, so selection=null despite all three batches feasible; no warmup/capacity/reserved351xx/freeze launched. Worker/report completed. First independent verifier rebuilt/rescored all evidence but post-exit seal check caught open verification.txt (copied helper excluded verification-* only). Preserved v1 seal as superseded; test-first live-log regression failed then passed, all3 new tests pass. Fixed read-only verifier excludes verification* and supervisor live logs; detached v2 reconstruction/sealing launched without repeated solves or changes to campaign tools/configuration/thresholds. Awaiting final read-only post-exit recheck before presenting required review blocker.
+
+Batch stage completed and independently verified; STOPPED at inherited inconclusive-selection review trigger, before warmup/capacity/final confirmation. All batches feasible: B64 final E_volume .05578150344943255/.05420567365252135 (mean .054993588550976955); reused B128 .021927767198711007/.011936535783777135 (mean .016932151491244073); B256 .02642037162429648/.006261626099890456 (mean .01634099886209347). B128 wins seed1, B256 wins seed2; means differ by about3.49%, within practical tie band, but unchanged GLOBAL conflicting-seed rule precedes tie preference and returns selection=null. User review is required rather than automatic smaller-batch selection or fresh follow-up. No training/diagnostic failures or persistent saturation trigger; oscillations remain. Actual1092 converged solves=1024 training+68 diagnostics,16850 accepted/0 rejected steps,197078 nonlinear iterations;996 actor+7968 critic=8964 optimizer steps/sampling work,256 late draws,224 evictions per run. Zero new screen/late solves, retry/resume/replacements/reserved351xx use. Worker PID3481275 exited0; run1017.28s/report212.78s. Report docs/task-35/batch8-v1/report.md and summary/manifest retain all trajectories and work. Detached v2 verifier independently rebuilt report/rescored68 raw profiles/checked action parity, fixed initialization, every boundary-counter-schedule link and15605 final/15598 prior artifacts; post-exit check verified all15605 identities unchanged, ledger sha256:154c557b661ffeee622d59746a5216990f0d7da701ddf0703038a2d25c71145c. v1 seal explicitly superseded after repaired live-log inclusion; no campaign solves repeated. Software checks31 focused/688 full Python/29 CTest pass, additional live-log regression and all3 new tests pass, git diff--check passes. Followed roughly10-minute probes until all processes and post-exit verification completed. Guide docs/task-35-replay-stage.md updated; production package/learner/C++ and D8/D15/defaults unchanged. Read finalization guide; task remains In Progress with completion items unchanged because selection/later stages/freeze are unresolved.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -231,5 +233,11 @@ author: @pi
 created: 2026-10-12 22:00
 ---
 Architecture evidence is ready for review: docs/task-35/architectures8-v1/report.md. Stop before any separately agreed finalist rate recheck.
+---
+
+author: @pi
+created: 2026-10-12 23:17
+---
+Batch comparison is complete and verified, but128 versus256 has conflicting seed rankings under the inherited rule (means within5%). Need explicit user decision before warmup/capacity/final confirmation; no settings frozen. Evidence docs/task-35/batch8-v1/report.md. A reviewed choice to retain128 would use the smaller practically tied batch and preserve existing fresh352xx support; this is a proposal, not automatic selection or authorization for added solves.
 ---
 <!-- COMMENTS:END -->
