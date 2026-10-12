@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 19:18'
+updated_date: '2026-10-12 22:00'
 labels:
   - decision-needed
 milestone: m-5
@@ -192,6 +192,8 @@ User authorized continuation through architecture review gate. Added thin script
 Architecture declaration completed before outcomes: runs/task-35/architectures8-v1/manifest.json sha256:38d81661818dd3e169da1bf44ea6247f3568ba77fb923f6cf253ece5f1ea3b56. Exact retained TASK-62 controls/A3 screen reconstruction and identity checks succeeded;70 production-loader dry-run branches declared with no solver advancement. Corrected focused checks22 passed, including8 coefficient-only architecture policy checks and existing separately bounded real-solver8:1/16:1 fixtures. CTest29/29 passed and git diff--check passed. Initial full-suite invocation677 passed/1 stale assertion-rewrite failure while the test was being corrected; retained as python-full-initial logs, not a passing suite claim. A fresh full suite runs on fixed source before the one-shot supervisor can launch campaign work. Current guide docs/task-35-architecture-stage.md explains scope, budgets, exact commands, initialization and review gates without changing historically sealed docs/D8/D15. No stage outcome or settings preference claimed yet.
 
 Fresh fixed-source full Python suite686 passed (only inherited CPU-autograd CUDA-driver warning); focused22 and CTest29/29 pass. All four supervisor prerequisites exited0. Exclusive detached architecture worker PID3123474 launched once under supervisor3118541; durable launch-pid.json and worker/start.json record command/manifest/environment. Supervisor will retain any review pause, publish architecture report, independently reconstruct/seal with post-exit recheck and update Backlog, then stop without finalist recheck or later stages. Background execution is active; no final architecture outcome claimed at launch.
+
+Architecture stage stopped at mandatory user review. Report: docs/task-35/architectures8-v1/report.md; independently reconstructed/sealed verification-v1.json and artifact-ledger-final-v1.json, with post-exit recheck. Worker exit=0; actual new work={"attempted_solves": 3862, "returned_accepted_steps": 56724, "returned_nonlinear_iterations": 661695, "returned_nonlinear_work_unavailable": 0, "returned_rejected_steps": 0, "returned_solves": 3862, "unavailable_solver_work": 0}; optimizer steps=31374; late draws=896; selection={"reason": "conflicting seed rankings; bounded confirmation requires review", "selected": null}; outcomes=[{"id": "A1", "seeds": [0.0504301042447277, 0.3003658534950493], "feasible": false, "sigma": 0.01}, {"id": "A2", "seeds": [0.03843210011950923, 0.17776451890499997], "feasible": false, "sigma": 0.01}, {"id": "A3", "seeds": [0.021927767198711007, 0.011936535783777135], "feasible": true, "sigma": 0.01}, {"id": "A4", "seeds": [0.021217445555717956, 0.053722643255451764], "feasible": true, "sigma": 0.003}, {"id": "A5", "seeds": [0.14009376716757044, 0.040122893831550696], "feasible": true, "sigma": 0.01}, {"id": "A6", "seeds": [0.028137739509496544, 0.01700802002925638], "feasible": true, "sigma": 0.001}, {"id": "A7", "seeds": [0.2180641473470843, 0.20183089334391557], "feasible": false, "sigma": 0.01}, {"id": "A8", "seeds": [0.01603575879520623, 0.3457163580580735], "feasible": false, "sigma": 0.001}]. No retries/replacement/resume, finalist rate recheck, batch/replay, reserved351xx seeds or settings freeze. Task stays In Progress, all completion items unchanged. Need explicit review and agreed bounded finalist rate recheck before further launch.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -207,5 +209,11 @@ author: @pi
 created: 2026-10-12 18:47
 ---
 The approved8:1 rate comparison is complete and independently verified: docs/task-35/rates8-v1/report.md. All three new pairs fail repeatable final improvement; existing1e-4/1e-3 reference remains preferred, with oscillation still unresolved. Please review and approve provisional rates before any architecture sweep. No architecture work launched.
+---
+
+author: @pi
+created: 2026-10-12 22:00
+---
+Architecture evidence is ready for review: docs/task-35/architectures8-v1/report.md. Stop before any separately agreed finalist rate recheck.
 ---
 <!-- COMMENTS:END -->
