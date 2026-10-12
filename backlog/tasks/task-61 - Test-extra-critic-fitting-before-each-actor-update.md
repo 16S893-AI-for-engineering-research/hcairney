@@ -4,6 +4,7 @@ title: Test extra critic fitting before each actor update
 status: To Do
 assignee: []
 created_date: '2026-10-12 02:37'
+updated_date: '2026-10-12 02:48'
 labels: []
 milestone: m-5
 dependencies:
@@ -47,4 +48,21 @@ Scope is the narrow scheduler/configuration/audit extension, its verification, a
 - [ ] #6 New campaign records current executing source/build/environment/input identities and immutable links to prior evidence without claiming unchanged software. Reuse of initial sigma screening is justified by checked unchanged exploration/model/action-map/physical-input content; incompatible reuse pauses for review rather than silently adding solves. New1:1 controls check coefficient/metric prefixes and completed diagnostic trajectories against original L1 duration evidence; unexplained numerical differences pause interpretation. Original campaigns and their identity checks remain unmodified.
 - [ ] #7 Report compares matched seeds at every diagnostic boundary and final256, retaining secondary physical metrics, baseline improvement, coefficient ranges/regions, whole-mesh and exploratory saturation, critic loss/action sensitivity, actor/critic gradient norms, replay age/diversity and actual optimizer/solver cost. Distinguish extra samples from independent collected fields, and do not claim fresh replay batches yield directly comparable before/after losses. Apply unchanged TASK-35 feasibility/tie/review rules; best intermediate fit or lower critic loss alone is not success. Expected failures/pauses remain evidence; unexpected software/storage problems require review.
 - [ ] #8 Document the supported scheduling exception and semantics consistently in D15/implementation guide/training and learner documentation without freezing calibrated defaults. Publish manifest, machine-readable summary, report and artifact identities; return a recommendation to TASK-35 whether4:1 helps, fails or remains inconclusive. Stop before architecture, further tuning or settings freeze; TASK-35 remains In Progress pending review.
+- [ ] #9 Test-first campaign/report checks cover exact four-run configuration and budget generation, exclusive new output ownership, current-software declaration versus selective prior-screen reuse, changed-input rejection, control reproduction checks, and incomplete/failed/unlaunched accounting. Comparison tests cover unchanged feasibility and 5% practical-tie rules, conflicting seed rankings, saturation review, and lower treatment error without baseline improvement; a relative improvement alone must not be reported as a feasible settings choice.
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-10-12 02:48
+---
+Specification review: ready for implementation; direct dependencies are completed. Checked current TrainingRun validation, training documentation, calibration analysis/selection, duration orchestration and prior duration evidence. No implementation, tests or campaign solves performed; status remains To Do.
+
+Clarifications for execution:
+- Fresh replay batches mean separate sampling calls advancing the owned replay stream, not disjoint records or guaranteed different contents. Final-batch reuse means the actor uses the last critic substep batch without an additional sampling call.
+- Supported count combinations are actor=critic=N for any existing nonnegative N, plus actor=1/critic=K for positive K. K=1 uses the existing equal-count path; actor=0/critic>0, actor>0/critic=0 and other unequal combinations remain rejected.
+- Planned maxima are 1024 training attempts, 68 diagnostics and 256 separate late draws. Successful complete runs have 249 actor steps; controls have 249 critic steps/samples, treatments 996. Paused campaigns report actual work and missing/unlaunched entries, not fulfilment of these maxima. Preserve existing final-completed-boundary diagnostic handling without additional unapproved attempts.
+- “Helps” as a matched-seed relative comparison and “qualifies” under the unchanged baseline/feasibility rules are separate conclusions. TASK-35 plan step 10 and the linked manifest/calibration selection rules supply the 5% tie, zero-error, conflicting-seed and saturation conventions; copy their explicit rules into the new declaration before outcomes. Two reused seeds cannot establish fresh confirmation or settings freeze.
+- Campaign construction/reporting checks are now explicit in AC9 so scheduler correctness alone cannot complete the task. No new experimental settings or budgets were introduced.
+---
+<!-- COMMENTS:END -->
