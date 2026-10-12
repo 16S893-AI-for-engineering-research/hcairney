@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 22:15'
+updated_date: '2026-10-12 22:23'
 labels:
   - decision-needed
 milestone: m-5
@@ -204,6 +204,8 @@ Followed user request to probe approximately every10 minutes until the architect
 User reviewed the completed architecture evidence and explicitly requested recording the decision to retain reference A3 [16,16] tanh and skip directly to sequential batch/replay testing, without additional architecture confirmation or finalist rate recheck. Reference actor1e-4/critic1e-3, sigma .01 and8:1 schedule remain provisional. Original350xx matched screening triples carry into the planned comparisons; reserved351xx final combined confirmation remains required. Historical automatic selection=null is unchanged; this is a user-reviewed choice, not a retroactive relaxation of the campaign rules. This conversation changed TASK-35 only through Backlog CLI; no other edits, tests, declarations or solver launches. Task remains In Progress, completion items unchanged.
 
 User authorized execution through final confirmation gate, barring task-rule review triggers. Starting with batch64/128/256 at warmup8/capacity32, selected A3 [16,16] tanh/rates1e-4,1e-3/sigma.01/8:1 on original350xx triples; historical evidence preserved.
+
+Batch-stage thin wrapper implemented test-first: corrected fixture import, intended missing-module failures, then2/2 new declaration/exclusivity/no-retry tests pass. scripts/task35_replay.py reuses existing production launch/diagnostic/analysis/selection APIs; independent verifier checks raw scores/action parity/boundary/counter/schedule/work and seals closed evidence. One-shot detached supervisor PID3470854 runs focused/full Python/CTest and reference reconstruction/declaration before any campaign launch, then exclusive worker/report/verification/post-exit recheck. Evidence runs/task-35/replay-checks-v1 and planned batch8-v1; guide docs/task-35-replay-stage.md. No production learner/package/C++ changes or new screen solves; no setting selected/frozen at launch.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
