@@ -5,8 +5,9 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-12 02:37'
-updated_date: '2026-10-12 03:16'
-labels: []
+updated_date: '2026-10-12 03:56'
+labels:
+  - decision-needed
 milestone: m-5
 dependencies:
   - TASK-24
@@ -24,6 +25,10 @@ references:
   - docs/task-36-training.md
   - DECISIONS.md
   - implementation_guide.md
+  - docs/task-61-critic-schedule.md
+  - docs/task-61/critic-v1/report.md
+  - scripts/task61_critic.py
+  - scripts/report_task61_interruption.py
 ordinal: 61000
 ---
 
@@ -61,12 +66,18 @@ Scope is the narrow scheduler/configuration/audit extension, its verification, a
 4. Run focused/full regressions and a short real-solver integration check; update D15/guide/training/learner documentation without calibrated defaults.
 5. Declare immutable campaign using final executing source identities; dry-run all configurations, execute bounded runs with unchanged pauses, retain evidence and publish report/summary/ledger.
 6. Verify every criterion against recorded evidence, return recommendation to TASK-35 and finalize TASK-61 only if supported. Leave TASK-35 In Progress; no architecture, tuning or freeze.
+
+7. External harness interrupted the coordinator after1800 seconds during second-control reproduction checking. Stop all new experiment work; preserve completed controls/diagnostics, publish read-only postmortem and request user approval for a bounded continuation strategy. Do not rerun the exclusive coordinator, retry completed work, launch treatments automatically or mark Done.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Implemented/tested configurable K:1 schedule through existing fields; equal counts, pair indices, zero work and stop semantics preserved. Dry-run reports mode/counts/final-batch reuse; sample/substep audit and failure schedule context added. Test-first K4 integration initially failed at old equal-count validation. New campaign test initially failed for missing TASK-61 script; one seed-schema fixture mismatch corrected. Focused scheduler/training/failure checks89 passed; scheduler/campaign/calibration checks75 passed including short matched real-solver controls and treatment (9 evaluations each, two updates after warmup8), exact control array/sample/diagnostic reproduction and unequal counters. Full Python suite644 passed under OMP/MKL/OpenBLAS=1, PYTHONPATH=$PWD/build/task34-check/package, TASK25_RUN_SOLVER=$PWD/build/task34-check/run_solver, /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python -q. Existing CPU CUDA-driver warning only; prior duration Ctrl-C timeouts did not recur. Baseline104 relevant checks passed before changes. No C++/learner losses/rates changed. D15/guide/training/learner/calibration docs describe supported exception without frozen defaults. Campaign declaration/execution/evidence publication still pending; no acceptance items checked.
+
+BLOCKER — external command timeout, not numerical failure. Immutable runs/task-61/critic-v1/manifest.json declared before outcomes sha256:f6e9673cbc9d8fa12361a8b53568dcbacb5094cfe8a3b1b2f93b7d9bcc076b98; all four configurations additionally passed actual production dry-run CLI before execution. Coordinator command reached harness timeout1800s and died without a campaign stop event. Both C1 controls completed256 training boundaries +17 diagnostic solves +64 late coefficient-only draws each. C1-s1 persisted exact all256 collection-array/249 replay-sample and17 diagnostic metric/coefficient reproduction against original L1. C1-s2 diagnostics/analysis were complete, but full collection/sample reproduction was interrupted without a persisted check. Read-only postmortem verified exact17 diagnostic metric/coefficient boundaries for both controls; no full C1-s2 prefix claim. Neither C4 treatment launched. No rerun, retry, resume or further campaign solve was attempted. Actual work546 converged solves=512 training+34 diagnostics;9981 accepted/0 rejected steps,115259 nonlinear iterations,996 successful optimizer steps=498 actor+498 critic,128 late draws. Final controls E_volume .19294580531833827 /16.10266694241824, neither feasible. 4:1 remains untested, so recommendation is inconclusive for incomplete evidence, not a negative treatment result.
+
+Published docs/task-61/critic-v1/{report.md,summary.json,manifest.json,artifact-ledger.json,verification.json}; raw evidence runs/task-61/critic-v1. New read-only scripts/report_task61_interruption.py explicitly identifies missing campaign terminal event/external harness observation without changing audits or claiming completion. Test first failed for missing reporter; postmortem/campaign tests18 passed. Final full Python suite645 passed in documented one-thread matched CPU-float64 environment;29/29 CTest and git diff --check passed. Independently checked all7792 new file identities plus8192 Stage1,1996 follow-up and15561 prior-duration identities against original ledgers; all matched. New reporter/tests do not change declared executing package or orchestration script identities. TASK-61 remains In Progress with decision-needed; acceptance items remain unchecked. Request review/approval of a bounded continuation strategy before any remaining launch or further experiment work. TASK-35 remains In Progress; no architecture, tuning, confirmation or freeze.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
