@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 18:04'
+updated_date: '2026-10-12 18:47'
 labels:
   - decision-needed
 milestone: m-5
@@ -176,6 +176,8 @@ User reviewed the latest three fresh8:1 results and approved replacing the propo
 User authorized execution of the approved pre-architecture rate stage at8:1. Test-first new wrapper failed for intended missing module;21 focused checks passed including existing short real-solver8:1/16:1 fixtures. Verified/reconstructed retained TASK-62 C8 reference and unchanged initial screen before declaration; immutable runs/task-35/rates8-v1/manifest.json sha256:3ee29078ee4b4a0120dd50c99463a23c48232855ee1cbb373cc35588b56d08b5. Six new Rlow1/Rlow3/Rhigh3 runs on original350xx triples,256 evaluations/17 diagnostics/64 late draws each, fixed A3/sigma.01/replay/Adam/inputs and8 critic then1 actor schedule; controlling ceiling1638 new solves and384 late draws,zero new screen/late solves. Exclusive detached worker PID2709468 launched once with durable commands/PID/exit logs; architecture remains unauthorized. Initial background full-suite invocation673 passed/2 existing Ctrl-C tests timed out; isolated repeats also timed out. Investigating inherited ignored SIGINT from shell-background launch: a clean detached full-suite invocation explicitly restores SIGINT before Python startup. No production package, learner, binding or solver code changes; no campaign retries or reference reruns.
 
 Software-check timeout cause isolated: asynchronous shell launch inherited ignored SIGINT, so solver Ctrl-C subprocess checks could not interrupt. Re-launched full suite in a detached subprocess with SIGINT explicitly restored before Python startup:675 passed, existing CPU-autograd CUDA warning only; CTest29/29 passed. Initial failed logs retained separately, no tolerance/test/solver changes. New campaign continues in its original worker without repeats; current first rate-pair runs are completing normally. Stage results will be independently reconstructed and returned at the mandatory pre-architecture review gate.
+
+Approved pre-architecture8:1 learning-rate stage COMPLETED; STOPPED FOR USER REVIEW BEFORE ARCHITECTURE. Evidence docs/task-35/rates8-v1/{report.md,summary.json,manifest.json,artifact-ledger-final-v1.json,verification-v1.json}; raw runs/task-35/rates8-v1. Six original-initialization runs (Rlow1=1e-5/1e-4,Rlow3=3e-5/3e-4,Rhigh3=3e-4/3e-3 x original350xx screening triples) each completed256 evaluations,17 successful diagnostics,64 late coefficient-only draws; reused exactly verified TASK-62 C8 controls at1e-4/1e-3 without rerun. Final matched E_volume: Rlow1 .1746166861820615/.12308891393957952 (mean.14885280006082052); Rlow3 .19854730322546515/.06283533175259624 (mean.1306913174890307); Rhigh3 .1694182053430237/.053351522317466454 (mean.11138486383024508). Baseline.15037852534989893. All three new pairs worsen seed1, improve seed2 and fail two-seed feasibility. Reference C8 .021927767198711007/.011936535783777135 (mean.016932151491244073) remains sole feasible/preferred pair under unchanged rules, and is better in each seed than every new pair. Smaller steps show slower, seed-dependent progress rather than demonstrated stable fitting; larger contrast retains marked oscillation (seed2 .942689 at80), and reference oscillations remain unresolved. No best-intermediate selection or sustained-fit threshold. All102 new unperturbed and384 late exploratory volume-saturation measurements zero. Actual1638 converged solves=1536 training+102 diagnostics,22765 accepted/0 rejected steps,257913 nonlinear iterations;1494 actor+11952 critic updates/sampling calls=13446 optimizer steps;224 replay evictions per run. Zero new screen/late-state solves, retries, replacement seeds or missing boundaries; reserved351xx seeds untouched. Exclusive detached worker PID2709468 exits0; run/report phases2244.96s/493.06s. Independent detached verifier exits0: reconstructs report, rescores102 raw profiles, verifies unperturbed action parity/fixed original velocity/every boundary-counter-schedule link,23377 final artifacts and15598 unchanged parent artifacts. Verifier live logs excluded from final seal. Software checks21 focused,675 clean full Python,29/29 CTest,git diff--check pass; initial inherited-SIGINT background timeout logs preserved with resolved launch explanation. No production learner/package/binding/C++/defaults/D8/D15 changes. Task remains In Progress, all AC/DoD unchecked; review must approve provisional rates before architecture, no further stage launched or settings frozen.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -185,5 +187,11 @@ author: @pi
 created: 2026-10-12 17:24
 ---
 Fresh three-seed8:1 results are ready for mandatory review: all three qualify at256, but oscillation remains. See docs/task-35/fresh8-v1/report.md. Please decide the rate candidate table and downstream matched screening-seed policy before any next-stage launch; proposal is explicitly unapproved. Task stays In Progress.
+---
+
+author: @pi
+created: 2026-10-12 18:47
+---
+The approved8:1 rate comparison is complete and independently verified: docs/task-35/rates8-v1/report.md. All three new pairs fail repeatable final improvement; existing1e-4/1e-3 reference remains preferred, with oscillation still unresolved. Please review and approve provisional rates before any architecture sweep. No architecture work launched.
 ---
 <!-- COMMENTS:END -->
