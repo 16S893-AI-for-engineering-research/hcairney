@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 16:33'
+updated_date: '2026-10-12 16:47'
 labels:
   - decision-needed
 milestone: m-5
@@ -160,4 +160,6 @@ TASK-62 bounded follow-up completed and independently verified: docs/task-62/cri
 User approved the revised remaining sequence following TASK-62: three fresh seeds on unchanged C8 reference settings; mandatory user review; newly approved rate test at8:1; mandatory user review; architecture tests and subsequent review/recheck/replay stages; final combined fresh-seed confirmation and review before freeze. All downstream training runs use256 attempted evaluations and diagnostics at0/every16 through256. Existing final-result qualification and failure/saturation rules retained; no sustained-improvement threshold added. Three new fresh-check triples will be declared before outcomes; original final-confirmation triples stay untouched. Rate candidate table and downstream matched screening-seed choice are deliberately deferred to fresh-check review. Current authorization is to update TASK-35 only; no implementation, tests, campaign declarations or solver launches performed in this conversation. Historical manifests/evidence are not rewritten. Task remains In Progress with all AC/DoD unchecked.
 
 User authorized execution through the next mandatory review gate after three fresh-seed8:1 checks. No rate candidate table/downstream seed policy approved; settings freeze remains gated.
+
+Fresh-check infrastructure test-first:3 intended missing-script failures, then35 focused checks passed (including existing short real-solver8:1/16:1 integration fixtures; existing CPU CUDA-driver warning). Before outcomes declared runs/task-35/fresh8-v1/manifest.json after verifying TASK-62 final ledger, report reconstruction, C8 feasibility and exact inherited screen/input/software content. Three original-initialization C8 runs on35211/35212/35213,35221/35222/35223,35231/35232/35233, ceiling768 training+51 diagnostics,192 late coefficient-only draws,zero new screen/late solves. Exclusive detached worker launched once with durable PID/commands/exit evidence to avoid prior harness-timeout interruption. No later stages authorized.
 <!-- SECTION:NOTES:END -->
