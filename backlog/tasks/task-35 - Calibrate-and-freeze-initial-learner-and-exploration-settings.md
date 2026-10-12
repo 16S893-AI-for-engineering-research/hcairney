@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 16:47'
+updated_date: '2026-10-12 17:24'
 labels:
   - decision-needed
 milestone: m-5
@@ -162,4 +162,18 @@ User approved the revised remaining sequence following TASK-62: three fresh seed
 User authorized execution through the next mandatory review gate after three fresh-seed8:1 checks. No rate candidate table/downstream seed policy approved; settings freeze remains gated.
 
 Fresh-check infrastructure test-first:3 intended missing-script failures, then35 focused checks passed (including existing short real-solver8:1/16:1 integration fixtures; existing CPU CUDA-driver warning). Before outcomes declared runs/task-35/fresh8-v1/manifest.json after verifying TASK-62 final ledger, report reconstruction, C8 feasibility and exact inherited screen/input/software content. Three original-initialization C8 runs on35211/35212/35213,35221/35222/35223,35231/35232/35233, ceiling768 training+51 diagnostics,192 late coefficient-only draws,zero new screen/late solves. Exclusive detached worker launched once with durable PID/commands/exit evidence to avoid prior harness-timeout interruption. No later stages authorized.
+
+Authorized fresh8:1 check completed and independently verified; STOPPED AT MANDATORY USER REVIEW. New immutable manifest runs/task-35/fresh8-v1/manifest.json sha256:f7f82cf4b38cc13dc6de2251814589f913fe5da0d96b7cf99b3b3f58511d731a. Three new original-initialization C8 runs (35211/35212/35213;35221/35222/35223;35231/35232/35233) each completed256 training evaluations,17 successful offline diagnostics and64 separate late coefficient-only draws. All three meet inherited final qualification: final E_volume0.059148654905363196 /0.014857189719547931 /0.0862599232267748 against baseline0.15037852534989893; baseline reductions60.67%/90.12%/42.64%, mean0.05342192261722864. No sustained-fit threshold added. Fresh1 worsens beyond baseline at176 after good128 fit and worsens again after208; fresh2 initially worsens and only crosses below baseline at192; fresh3 worsens224-to256 after another good intermediate fit. No best intermediate actor selected; qualification does not establish stable sustained fitting or physical validation. All unperturbed/late exploratory whole-mesh saturation values zero. Actual819 converged solver attempts=768 training+51 diagnostics,12406 accepted/0 rejected steps,144985 nonlinear iterations;747 actor+5976 critic steps/sampling calls=6723 optimizer steps,192 late draws,224 replay evictions per run;zero new screen/late-state solves/retries/replacements. Original351xx final-confirmation seeds untouched. Detached worker exit0 with run/report phases1147.25s/239.45s; complete commands/PID/process/exit/log evidence retained.
+
+Evidence docs/task-35/fresh8-v1/report.md,summary.json,manifest.json,artifact-ledger-final-v2.json,verification-v2.json. Independent reconstruction rescored51 raw diagnostic profiles, verified saved unperturbed actor/action parity, fixed original C=0.4 velocity, every boundary/counter/schedule association,11705 final artifacts and15598 unchanged TASK-62 sealed artifacts; reference reconstruction also verifies inherited screen/earlier evidence. Final v2 ledger rechecked after verifier process exit. First seal accidentally included its own still-open redirected logs; initial artifact-ledger-final.json/verification.json retained but explicitly superseded. Test-first live-log exclusion regression failed for missing helper then passed; read-only re-verification generated exclusive v2 seal, no repeated solves. Full Python suite671 passed before verifier-only correction;35 focused checks and additional1 seal regression passed, CTest29/29 passed, git diff --check passed. Matched one-thread CPU-float64 environment unchanged: OMP/MKL/OpenBLAS=1, PYTHONPATH=$PWD/build/task34-check/package, TASK25_RUN_SOLVER=$PWD/build/task34-check/run_solver, /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python. Existing CPU-autograd CUDA warning only. No learner/package/C++/binding/default changes. Historical docs/task-35-calibration.md retained unchanged because it is part of the verified TASK-62 seal; latest stage report and these notes supply current scope. Inherited historical budget metadata is explicitly distinguished from fresh_protocol/followup_budget controlling this stage. Task remains In Progress; no AC/DoD checked or D8/D15 freeze. Mandatory review now needs approval of rate table and matched downstream screening-seed policy before any further launch. Proposed only: rates1e-4/1e-3,3e-4/3e-3,1e-4/3e-3 at8:1 using original two350xx screening triples. No rate/architecture/batch/replay/final confirmation launched.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @pi
+created: 2026-10-12 17:24
+---
+Fresh three-seed8:1 results are ready for mandatory review: all three qualify at256, but oscillation remains. See docs/task-35/fresh8-v1/report.md. Please decide the rate candidate table and downstream matched screening-seed policy before any next-stage launch; proposal is explicitly unapproved. Task stays In Progress.
+---
+<!-- COMMENTS:END -->
