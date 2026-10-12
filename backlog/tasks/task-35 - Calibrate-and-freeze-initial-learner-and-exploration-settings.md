@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 18:53'
+updated_date: '2026-10-12 18:59'
 labels:
   - decision-needed
 milestone: m-5
@@ -118,6 +118,8 @@ Authorized execution slice: test a thin fresh-check wrapper around the delivered
 Authorized rate execution slice: test a thin rate wrapper using existing production launch/diagnostics and retained TASK-62 verification; declare Rlow1=1e-5/1e-4, Rlow3=3e-5/3e-4, Rhigh3=3e-4/3e-3 on both original350xx triples, fixed8:1 and256 evaluations. Verify/reuse C8 controls and initial screen without solves. Run six exclusive original-initialization runs in a detached background worker, ceiling1638 solves/384 late draws; independently reconstruct and seal evidence. Stop for user review before architecture; no reference rerun, new screen/late solves, retry or settings freeze.
 
 Architecture-stage review decision (supersedes the pending pre-architecture approval wording above): user approved proceeding to the architecture sweep using the C8 reference learning rates, actor=1e-4 and critic=1e-3, fixed 8 critic updates then 1 actor update. Apply these rates to all eight paired actor/critic architecture candidates in step7, using the original two350xx matched screening seed triples and unchanged256-evaluation/17-diagnostic/64-late-draw protocol. Screen fixed exploration sigma separately for each architecture under step5; do not assume .01 transfers. Reuse A3 reference/screen evidence only after exact identity checks. All existing failure, selection and review rules remain unchanged. Stop for user review after architecture results; finalist rate recheck remains separately agreed before launch. Rates are provisional, not frozen.
+
+Authorized architecture execution slice: test a thin architecture wrapper around existing saved exploration/shared evaluation and production launch/diagnostic tools. Declare eight paired architectures at actor1e-4/critic1e-3 and8:1 on original350xx seeds, all five nonzero sigma branches and inherited selection rules before outcomes; verify/reuse A3 C8/screen only after exact identity checks. Seven new architecture screens: four matched saved draws per scale, up to8 solves each (56 maximum); fourteen new256-evaluation runs with17 diagnostics and64 late coefficient-only draws each (3584 training+238 diagnostics=3822,896 late draws); total new ceiling3878 solves,zero late-state solves. Development adds zero campaign solves; existing bounded integration fixtures remain separate. Run long declaration/checks/campaign/reconstruction detached with restored SIGINT and exclusive durable process evidence. Retain failures and stop on inherited review triggers; independently reconstruct/report/verify then stop for explicit user review before separately agreed finalist rate recheck. No settings freeze or reserved351xx seeds.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
