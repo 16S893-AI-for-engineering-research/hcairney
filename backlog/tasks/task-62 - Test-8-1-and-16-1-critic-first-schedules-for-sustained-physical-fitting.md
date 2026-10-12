@@ -110,4 +110,6 @@ Record approval, actual work, verification and any deviations through Backlog CL
 
 <!-- SECTION:NOTES:BEGIN -->
 User approval recorded: "Go ahead and complete backlog task 62" explicitly authorizes the recorded seven-step protocol and four-run bounded campaign. Required review pauses remain binding; no extra tuning, controls, continuation or confirmation authorized.
+
+Development-only solver budget declared before checks: up to 200 attempts across focused/regression schedule checks (including existing K4/paired failure tests), plus 22 attempts for two explicit K8/K16 nine-evaluation integration runs with two diagnostics each. These temporary checks are software evidence, never campaign evidence. Campaign remains capped at 1092 attempts, 256 coefficient-only draws; zero new screen/late-state solves.
 <!-- SECTION:NOTES:END -->
