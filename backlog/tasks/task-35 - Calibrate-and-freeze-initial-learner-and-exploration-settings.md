@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 19:14'
+updated_date: '2026-10-12 19:18'
 labels:
   - decision-needed
 milestone: m-5
@@ -188,6 +188,8 @@ Final-seal post-exit recheck passed independently after verifier process termina
 User reviewed the rate-stage interpretation and approved moving on to the architecture sweep with the reference actor1e-4/critic1e-3 learning rates. Explicit architecture-stage rate decision appended to the plan, replacing its previously unspecified provisional selected rates. This conversation slice records approval only; no code changes, tests, campaign declaration or solver launches performed.
 
 User authorized continuation through architecture review gate. Added thin scripts/task35_architectures.py, task35_architectures_worker.py and verify_task35_architectures.py, reusing existing production loader/CLI, persisted perturbations/shared evaluate, offline diagnostics and analysis. Test-first missing-module failure recorded. Initial declaration fixture exposed mandatory ReLU Kaiming initialization; corrected to the existing production initialization rule (not a new setting). Separate coefficient-only checks verify saved matched draws/zero parity/constant initial actor for all eight architectures:8 passed,zero solver attempts. Initial stale running test/relative-fixture-path errors retained; corrected source is under fresh detached focused/full-suite checks. CTest29/29 passed. Detached declaration verifies retained TASK-62/A3 reference and screen before creating70 immutable nonzero-sigma branches for seven new architectures; A3 is reused only. One-shot background supervisor PID3118541 waits for all checks/declaration exit0, then launches one exclusive detached campaign, reports even on inherited review pause, independently reconstructs/seals and post-exit checks evidence, and stops for user review. It cannot launch finalist recheck or later stages and has no retry/resume path. Environment is matched one-thread CPU-float64 build/task34-check with SIGINT restored before subprocess launches. Pending stage evidence: runs/task-35/architecture-checks-v1, runs/task-35/architectures8-v1, docs/task-35/architectures8-v1. No campaign solves launched yet at this note.
+
+Architecture declaration completed before outcomes: runs/task-35/architectures8-v1/manifest.json sha256:38d81661818dd3e169da1bf44ea6247f3568ba77fb923f6cf253ece5f1ea3b56. Exact retained TASK-62 controls/A3 screen reconstruction and identity checks succeeded;70 production-loader dry-run branches declared with no solver advancement. Corrected focused checks22 passed, including8 coefficient-only architecture policy checks and existing separately bounded real-solver8:1/16:1 fixtures. CTest29/29 passed and git diff--check passed. Initial full-suite invocation677 passed/1 stale assertion-rewrite failure while the test was being corrected; retained as python-full-initial logs, not a passing suite claim. A fresh full suite runs on fixed source before the one-shot supervisor can launch campaign work. Current guide docs/task-35-architecture-stage.md explains scope, budgets, exact commands, initialization and review gates without changing historically sealed docs/D8/D15. No stage outcome or settings preference claimed yet.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
