@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-12 14:04'
-updated_date: '2026-10-12 14:30'
+updated_date: '2026-10-12 14:44'
 labels: []
 milestone: m-5
 dependencies:
@@ -118,4 +118,6 @@ Additional development/regression ceiling declared before full-suite execution: 
 Baseline 48 focused TASK-61 checks passed. Test-first TASK-62 budget check failed for missing scripts/task62_critic.py. New thin tooling reuses unchanged production learner/solver and shared diagnostics; K8/K16 schedule checks cover actor parameters/Adam state/version immutability and final-batch reuse. First explicit short integration consumed 22 temporary solves (9 training+2 diagnostics per ratio); its later regression rerun is charged to the previously declared 200-attempt focused/regression ceiling, not additional campaign work. Final focused run:38 passed. Prior evidence verification passed:15571 TASK-61 raw files plus8192 original screen-campaign files size/SHA-256,68 diagnostic actor/boundary/counter links and249/996 control samples/critic counts. All declared executing package/build/environment/input content matches. Original HEAD-only check rejects later commits of already-executing uncommitted TASK-61 code; new wrapper records both revisions and all committed paths after exact content equality, without changing any original tool/check/evidence.
 
 Full matched regression667 passed (199.46s),29/29 standalone CTest passed, git diff --check clean. No source/build refresh needed; all package files already identical. Immutable runs/task-62/critic-v1/manifest.json declared all four fresh runs and exact inherited settings/formulas/budgets/counts/review rules before outcomes; all four actual production CLI dry-runs exit0. Detached scripts/task62_worker.py launched once with exclusive command/environment/PID/stdout/stderr records, no automatic retries or continuation. Worker will run declared cases in order, retain terminal result and publish report only; campaign remains nonterminal until evidence reviewed.
+
+Both C8 runs completed256 training boundaries,17 diagnostics and64 late draws without a review pause. Final E_volume: C8-s1 .021927767198711007; C8-s2 .011936535783777135 (baseline .15037852534989893). These preliminary outcomes do not select/freeze settings; worker continues only the predeclared C16 cases. Added independent archive verifier with raw-profile rescoring, saved actor/action parity, fixed original initial velocity and diagnostic no-training-work checks. Its independent hash/size test passed; second and final prebudgeted full-suite pass668 passed (202.96s), existing CPU-autograd CUDA warning only. Initial667-pass log preserved. CTest remains29/29.
 <!-- SECTION:NOTES:END -->
