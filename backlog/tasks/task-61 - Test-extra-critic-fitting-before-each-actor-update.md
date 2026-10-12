@@ -5,9 +5,8 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-12 02:37'
-updated_date: '2026-10-12 03:56'
-labels:
-  - decision-needed
+updated_date: '2026-10-12 03:59'
+labels: []
 milestone: m-5
 dependencies:
   - TASK-24
@@ -68,6 +67,8 @@ Scope is the narrow scheduler/configuration/audit extension, its verification, a
 6. Verify every criterion against recorded evidence, return recommendation to TASK-35 and finalize TASK-61 only if supported. Leave TASK-35 In Progress; no architecture, tuning or freeze.
 
 7. External harness interrupted the coordinator after1800 seconds during second-control reproduction checking. Stop all new experiment work; preserve completed controls/diagnostics, publish read-only postmortem and request user approval for a bounded continuation strategy. Do not rerun the exclusive coordinator, retry completed work, launch treatments automatically or mark Done.
+
+8. User explicitly approved completing the remaining read-only control check and launching both predeclared C4 runs. Add a tested, exclusive linked continuation declaration/worker/report, preserving original manifest/audit/partial report. Pin completed control evidence and unchanged executing software. Perform no control solves or learner restore; finish reproduction check, then launch only C4-s1/C4-s2 from original initialization through existing production APIs. Detach worker from command timeout and monitor it. Preserve all original budgets and pause rules; publish final combined evidence in a new directory and finalize only after verification.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -78,6 +79,8 @@ Implemented/tested configurable K:1 schedule through existing fields; equal coun
 BLOCKER — external command timeout, not numerical failure. Immutable runs/task-61/critic-v1/manifest.json declared before outcomes sha256:f6e9673cbc9d8fa12361a8b53568dcbacb5094cfe8a3b1b2f93b7d9bcc076b98; all four configurations additionally passed actual production dry-run CLI before execution. Coordinator command reached harness timeout1800s and died without a campaign stop event. Both C1 controls completed256 training boundaries +17 diagnostic solves +64 late coefficient-only draws each. C1-s1 persisted exact all256 collection-array/249 replay-sample and17 diagnostic metric/coefficient reproduction against original L1. C1-s2 diagnostics/analysis were complete, but full collection/sample reproduction was interrupted without a persisted check. Read-only postmortem verified exact17 diagnostic metric/coefficient boundaries for both controls; no full C1-s2 prefix claim. Neither C4 treatment launched. No rerun, retry, resume or further campaign solve was attempted. Actual work546 converged solves=512 training+34 diagnostics;9981 accepted/0 rejected steps,115259 nonlinear iterations,996 successful optimizer steps=498 actor+498 critic,128 late draws. Final controls E_volume .19294580531833827 /16.10266694241824, neither feasible. 4:1 remains untested, so recommendation is inconclusive for incomplete evidence, not a negative treatment result.
 
 Published docs/task-61/critic-v1/{report.md,summary.json,manifest.json,artifact-ledger.json,verification.json}; raw evidence runs/task-61/critic-v1. New read-only scripts/report_task61_interruption.py explicitly identifies missing campaign terminal event/external harness observation without changing audits or claiming completion. Test first failed for missing reporter; postmortem/campaign tests18 passed. Final full Python suite645 passed in documented one-thread matched CPU-float64 environment;29/29 CTest and git diff --check passed. Independently checked all7792 new file identities plus8192 Stage1,1996 follow-up and15561 prior-duration identities against original ledgers; all matched. New reporter/tests do not change declared executing package or orchestration script identities. TASK-61 remains In Progress with decision-needed; acceptance items remain unchecked. Request review/approval of a bounded continuation strategy before any remaining launch or further experiment work. TASK-35 remains In Progress; no architecture, tuning, confirmation or freeze.
+
+User authorization received: yes please proceed completing the evidence check and4:1 runs. This resolves the external-timeout review gate only; no repeated solve, budget extension, replacement seed, automatic failure recovery, settings freeze or architecture work is authorized. Original partial evidence remains immutable. Continuation will have its own exclusive declaration/audit and background launch, not resumed learner state.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
