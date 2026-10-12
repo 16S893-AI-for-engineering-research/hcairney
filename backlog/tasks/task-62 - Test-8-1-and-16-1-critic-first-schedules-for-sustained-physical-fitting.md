@@ -112,4 +112,6 @@ Record approval, actual work, verification and any deviations through Backlog CL
 User approval recorded: "Go ahead and complete backlog task 62" explicitly authorizes the recorded seven-step protocol and four-run bounded campaign. Required review pauses remain binding; no extra tuning, controls, continuation or confirmation authorized.
 
 Development-only solver budget declared before checks: up to 200 attempts across focused/regression schedule checks (including existing K4/paired failure tests), plus 22 attempts for two explicit K8/K16 nine-evaluation integration runs with two diagnostics each. These temporary checks are software evidence, never campaign evidence. Campaign remains capped at 1092 attempts, 256 coefficient-only draws; zero new screen/late-state solves.
+
+Additional development/regression ceiling declared before full-suite execution: up to 10000 real solver attempts per full tests/python pass (at most two passes), plus 29 standalone CTest executables. Exact pytest commands/results identify this development work separately; this conservative ceiling is not campaign evidence or permission to rerun campaign cases.
 <!-- SECTION:NOTES:END -->
