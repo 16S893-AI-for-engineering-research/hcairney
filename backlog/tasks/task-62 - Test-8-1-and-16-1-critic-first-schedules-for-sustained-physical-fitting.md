@@ -1,10 +1,11 @@
 ---
 id: TASK-62
 title: 'Test 8:1 and 16:1 critic-first schedules for sustained physical fitting'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-12 14:04'
-updated_date: '2026-10-12 14:05'
+updated_date: '2026-10-12 14:12'
 labels: []
 milestone: m-5
 dependencies:
@@ -104,3 +105,9 @@ Rebuild analyses from actual artifacts; verify boundary/actor/counter/batch link
 7. Return results for user review and finalize only on evidence.
 Record approval, actual work, verification and any deviations through Backlog CLI. Explain whether added critic work provides relative mitigation, repeatable final improvement, diminishing returns or inconclusive evidence; propose but do not run fresh-seed confirmation if warranted. Read finalization instructions before checking AC/DoD or terminal status. TASK-35 remains In Progress and requires user review before any additional tuning, architecture, confirmation or settings freeze.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User approval recorded: "Go ahead and complete backlog task 62" explicitly authorizes the recorded seven-step protocol and four-run bounded campaign. Required review pauses remain binding; no extra tuning, controls, continuation or confirmation authorized.
+<!-- SECTION:NOTES:END -->
