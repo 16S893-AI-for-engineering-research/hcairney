@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 23:39'
+updated_date: '2026-10-12 23:42'
 labels:
   - decision-needed
 milestone: m-5
@@ -218,6 +218,8 @@ All four batch runs completed256/17/64 and all1092 new solves converged. Inherit
 Batch stage completed and independently verified; STOPPED at inherited inconclusive-selection review trigger, before warmup/capacity/final confirmation. All batches feasible: B64 final E_volume .05578150344943255/.05420567365252135 (mean .054993588550976955); reused B128 .021927767198711007/.011936535783777135 (mean .016932151491244073); B256 .02642037162429648/.006261626099890456 (mean .01634099886209347). B128 wins seed1, B256 wins seed2; means differ by about3.49%, within practical tie band, but unchanged GLOBAL conflicting-seed rule precedes tie preference and returns selection=null. User review is required rather than automatic smaller-batch selection or fresh follow-up. No training/diagnostic failures or persistent saturation trigger; oscillations remain. Actual1092 converged solves=1024 training+68 diagnostics,16850 accepted/0 rejected steps,197078 nonlinear iterations;996 actor+7968 critic=8964 optimizer steps/sampling work,256 late draws,224 evictions per run. Zero new screen/late solves, retry/resume/replacements/reserved351xx use. Worker PID3481275 exited0; run1017.28s/report212.78s. Report docs/task-35/batch8-v1/report.md and summary/manifest retain all trajectories and work. Detached v2 verifier independently rebuilt report/rescored68 raw profiles/checked action parity, fixed initialization, every boundary-counter-schedule link and15605 final/15598 prior artifacts; post-exit check verified all15605 identities unchanged, ledger sha256:154c557b661ffeee622d59746a5216990f0d7da701ddf0703038a2d25c71145c. v1 seal explicitly superseded after repaired live-log inclusion; no campaign solves repeated. Software checks31 focused/688 full Python/29 CTest pass, additional live-log regression and all3 new tests pass, git diff--check passes. Followed roughly10-minute probes until all processes and post-exit verification completed. Guide docs/task-35-replay-stage.md updated; production package/learner/C++ and D8/D15/defaults unchanged. Read finalization guide; task remains In Progress with completion items unchanged because selection/later stages/freeze are unresolved.
 
 User approved retaining batch128 and asked whether this is sufficient to continue. Yes: the explicit reviewed batch choice resolves the current blocking decision; no further batch confirmation is required by the approved sequence. Settings remain provisional pending warmup/capacity and final combined confirmation. Approval recorded through Backlog CLI only in this exchange; no new tests, campaigns or solver processes launched.
+
+Continuation authorized through final confirmation gate. New warmup-only thin wrapper preserves previously sealed replay scripts/evidence; test-first missing-module failure then declaration/exclusivity check passes. Warmup4/8/16 at approved batch128/capacity32, exact C8 warmup8 reuse; four new runs ceiling1092 solves/256 late draws. Stage-specific scheduling checks account for253/241 actor steps. Detached one-shot supervisor launched with restored SIGINT and durable evidence in runs/task-35/warmup-checks-v1; focused/full Python/CTest, batch seal/reference reconstruction and declaration must pass before campaign launch. No later stage or freeze launched.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
