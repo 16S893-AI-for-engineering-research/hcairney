@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 05:18'
+updated_date: '2026-10-12 15:16'
 labels:
   - decision-needed
 milestone: m-5
@@ -15,6 +15,8 @@ dependencies:
   - TASK-61
 references:
   - implementation_guide.md
+  - docs/task-62/critic-v1/report.md
+  - docs/task-62/critic-v1/verification.json
 ordinal: 36000
 ---
 
@@ -152,4 +154,6 @@ User requested a separate prerequisite experiment before returning to calibratio
 TASK-61 implementation and software verification are delivered, but its bounded comparison is incomplete after external1800-second harness timeout. Both fresh1:1 controls completed256 training evaluations/17 diagnostics and reproduce original L1 diagnostic trajectories; neither4:1 treatment launched. Partial evidence docs/task-61/critic-v1/report.md. TASK-61 remains In Progress, decision-needed, pending explicit review of a bounded continuation strategy. No automatic retry/resume/new solve or architecture/tuning/settings freeze; TASK-35 remains In Progress and its prerequisite is not completed.
 
 TASK-61 is complete and its prerequisite evidence is delivered: docs/task-61/combined-v1/report.md. Both controls and both4:1 treatments completed256 training evaluations and17 diagnostics; controls exactly reproduce original L1 collection/sample/diagnostic evidence. Extra critic fitting reduced final E_volume to .16641327615065632 /1.3667029214770485 from matched1:1 .19294580531833827 /16.10266694241824 (13.75%/91.51% relative reductions), but both remain worse than baseline .15037852534989893. Seed2 still deteriorates after a good intermediate fit. No candidate qualifies; predeclared recommendation inconclusive for feasible sustained settings, with evidence of relative mitigation. No defaults selected/frozen or architecture/further tuning/confirmation launched. User-reviewed continuation completed only remaining checks/unstarted runs after external timeout, without repeated solves or learner restore. TASK-35 remains In Progress pending user review of these results; its original staged protocol is not automatically rewritten.
+
+TASK-62 bounded follow-up completed and independently verified: docs/task-62/critic-v1/report.md, summary.json, manifest.json, artifact-ledger.json and verification.json. All four fresh K8/K16 runs completed256 training evaluations and17 diagnostics per run on the same two screening seed triples; existing1:1/4:1 controls and sigma screen were reused only after content/size/hash, input/software and boundary/counter verification. Final E_volume C8=.021927767198711007/.011936535783777135; C16=.08463981444916582/.06561417416748924; baseline=.15037852534989893. Both ratios meet inherited preliminary final feasibility; unchanged mean/5% tie rules favor C8 (mean.016932151491244073 versus.07512699430832753), better in both seeds. Neither prevents late deterioration/oscillation: C8-seed2 rises from.006133 at144 to.385345 at224 before recovering; C8-seed1 worsens from240 to256. Recommendation ONLY: separately approved fresh-seed confirmation of8:1; not stable sustained fitting, optimality, physical validation or a settings freeze. All1092 new solves converged; exact campaign work12948 optimizer steps and256 late draws, no new screen/late solves. 668 Python tests/29 CTest checks pass; independent verification rechecks15598 final artifacts,15571 prior raw files and8192 screen files, rebuilds reports and rescores all68 new raw profiles. No further tuning, architecture, confirmation or defaults changes launched; TASK-35 remains In Progress and all later review gates remain unchanged.
 <!-- SECTION:NOTES:END -->
