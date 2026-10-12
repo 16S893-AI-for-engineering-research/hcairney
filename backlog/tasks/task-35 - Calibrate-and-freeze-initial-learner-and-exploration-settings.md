@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 17:50'
+updated_date: '2026-10-12 18:04'
 labels:
   - decision-needed
 milestone: m-5
@@ -174,6 +174,8 @@ Evidence docs/task-35/fresh8-v1/report.md,summary.json,manifest.json,artifact-le
 User reviewed the latest three fresh8:1 results and approved replacing the proposed pre-architecture learning-rate table with actor/critic pairs1e-5/1e-4,3e-5/3e-4 and3e-4/3e-3. The third pair was explicitly corrected to3e-4/3e-3; all candidates retain the reference1:10 rate ratio. Approved matched screening policy: original35011/35012/35013 and35021/35022/35023 triples. Reuse the two existing TASK-62 C8 reference runs at1e-4/1e-3 after exact content/configuration/evidence checks; no reference rerun required or authorized. Six new runs are planned at256 evaluations/17 diagnostics/64 late draws each: ceiling1536 training+102 diagnostics=1638 new solver attempts,384 coefficient-only draws,zero new screen/late solves. Other settings and qualification/selection/failure rules remain unchanged; full-trajectory reporting must distinguish reduced oscillation from slower learning. Reference mismatch requires review, not automatic rerun. Three fresh352xx checks remain supporting evidence; reserved351xx confirmation seeds remain untouched. Mandatory review before architecture retained. This conversation authorizes updating TASK-35 only; no code/configuration/report changes, tests, campaign declarations or solver launches performed. Historical manifests and notes preserved; task remains In Progress with all AC/DoD unchecked.
 
 User authorized execution of the approved pre-architecture rate stage at8:1. Test-first new wrapper failed for intended missing module;21 focused checks passed including existing short real-solver8:1/16:1 fixtures. Verified/reconstructed retained TASK-62 C8 reference and unchanged initial screen before declaration; immutable runs/task-35/rates8-v1/manifest.json sha256:3ee29078ee4b4a0120dd50c99463a23c48232855ee1cbb373cc35588b56d08b5. Six new Rlow1/Rlow3/Rhigh3 runs on original350xx triples,256 evaluations/17 diagnostics/64 late draws each, fixed A3/sigma.01/replay/Adam/inputs and8 critic then1 actor schedule; controlling ceiling1638 new solves and384 late draws,zero new screen/late solves. Exclusive detached worker PID2709468 launched once with durable commands/PID/exit logs; architecture remains unauthorized. Initial background full-suite invocation673 passed/2 existing Ctrl-C tests timed out; isolated repeats also timed out. Investigating inherited ignored SIGINT from shell-background launch: a clean detached full-suite invocation explicitly restores SIGINT before Python startup. No production package, learner, binding or solver code changes; no campaign retries or reference reruns.
+
+Software-check timeout cause isolated: asynchronous shell launch inherited ignored SIGINT, so solver Ctrl-C subprocess checks could not interrupt. Re-launched full suite in a detached subprocess with SIGINT explicitly restored before Python startup:675 passed, existing CPU-autograd CUDA warning only; CTest29/29 passed. Initial failed logs retained separately, no tolerance/test/solver changes. New campaign continues in its original worker without repeats; current first rate-pair runs are completing normally. Stage results will be independently reconstructed and returned at the mandatory pre-architecture review gate.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
