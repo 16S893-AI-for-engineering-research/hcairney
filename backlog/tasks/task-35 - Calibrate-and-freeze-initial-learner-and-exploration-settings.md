@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 17:31'
+updated_date: '2026-10-12 17:34'
 labels:
   - decision-needed
 milestone: m-5
@@ -114,6 +114,8 @@ User approved the report bounded independent-rate follow-up. Declare a new linke
 User authorized a longer-duration experiment before architecture. Run L1, L2 and F1 (one update pair; exclude L3/L4 given existing severe four-pair deterioration/saturation) from the original initialization for 256 attempted training evaluations each on both unchanged screening seed sets. Six new exclusive runs; no resume/checkpoint changes. Declare linked immutable campaign before outcomes with 1536 training attempts, 102 offline diagnostic attempts (0 and every16 through256), 384 late coefficient-only draws and zero new exploration/late solves. Preserve architecture A3/sigma .01/batch128/warmup8/capacity32, all seeds/input/software identities, unchanged feasibility/tie/failure/saturation-review rules. Reuse verified initial screen. Compare exact 64-boundary reproduction and trajectories at64/128/192/256, final per-seed outcomes and work; tests precede new orchestration. Publish retained evidence and return results; do not launch architecture or freeze settings.
 
 Authorized execution slice: test a thin fresh-check wrapper around the delivered production launcher/diagnostics and TASK-62 audit helpers; verify retained C8/screen/input/software identities; declare fresh seed triples 35211/35212/35213, 35221/35222/35223, 35231/35232/35233 before outcomes (original confirmation seeds remain reserved); run exactly three original-initialization C8 checks at256 evaluations with17 diagnostics and64 coefficient-only draws each. Retain every outcome, independently rebuild evidence, report final qualification and trajectories, and stop for explicit user review before any rate/architecture launch. No new screening solves or production learner changes. Development tests budget zero new campaign solves; existing focused tests may use their separately bounded integration fixtures.
+
+Authorized rate execution slice: test a thin rate wrapper using existing production launch/diagnostics and retained TASK-62 verification; declare Rlow1=1e-5/1e-4, Rlow3=3e-5/3e-4, Rhigh3=3e-4/3e-3 on both original350xx triples, fixed8:1 and256 evaluations. Verify/reuse C8 controls and initial screen without solves. Run six exclusive original-initialization runs in a detached background worker, ceiling1638 solves/384 late draws; independently reconstruct and seal evidence. Stop for user review before architecture; no reference rerun, new screen/late solves, retry or settings freeze.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
