@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-12 14:04'
-updated_date: '2026-10-12 14:12'
+updated_date: '2026-10-12 14:26'
 labels: []
 milestone: m-5
 dependencies:
@@ -114,4 +114,6 @@ User approval recorded: "Go ahead and complete backlog task 62" explicitly autho
 Development-only solver budget declared before checks: up to 200 attempts across focused/regression schedule checks (including existing K4/paired failure tests), plus 22 attempts for two explicit K8/K16 nine-evaluation integration runs with two diagnostics each. These temporary checks are software evidence, never campaign evidence. Campaign remains capped at 1092 attempts, 256 coefficient-only draws; zero new screen/late-state solves.
 
 Additional development/regression ceiling declared before full-suite execution: up to 10000 real solver attempts per full tests/python pass (at most two passes), plus 29 standalone CTest executables. Exact pytest commands/results identify this development work separately; this conservative ceiling is not campaign evidence or permission to rerun campaign cases.
+
+Baseline 48 focused TASK-61 checks passed. Test-first TASK-62 budget check failed for missing scripts/task62_critic.py. New thin tooling reuses unchanged production learner/solver and shared diagnostics; K8/K16 schedule checks cover actor parameters/Adam state/version immutability and final-batch reuse. First explicit short integration consumed 22 temporary solves (9 training+2 diagnostics per ratio); its later regression rerun is charged to the previously declared 200-attempt focused/regression ceiling, not additional campaign work. Final focused run:38 passed. Prior evidence verification passed:15571 TASK-61 raw files plus8192 original screen-campaign files size/SHA-256,68 diagnostic actor/boundary/counter links and249/996 control samples/critic counts. All declared executing package/build/environment/input content matches. Original HEAD-only check rejects later commits of already-executing uncommitted TASK-61 code; new wrapper records both revisions and all committed paths after exact content equality, without changing any original tool/check/evidence.
 <!-- SECTION:NOTES:END -->
