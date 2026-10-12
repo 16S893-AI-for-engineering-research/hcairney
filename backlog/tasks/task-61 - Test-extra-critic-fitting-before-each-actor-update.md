@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-12 02:37'
-updated_date: '2026-10-12 02:56'
+updated_date: '2026-10-12 03:16'
 labels: []
 milestone: m-5
 dependencies:
@@ -62,6 +62,12 @@ Scope is the narrow scheduler/configuration/audit extension, its verification, a
 5. Declare immutable campaign using final executing source identities; dry-run all configurations, execute bounded runs with unchanged pauses, retain evidence and publish report/summary/ledger.
 6. Verify every criterion against recorded evidence, return recommendation to TASK-35 and finalize TASK-61 only if supported. Leave TASK-35 In Progress; no architecture, tuning or freeze.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented/tested configurable K:1 schedule through existing fields; equal counts, pair indices, zero work and stop semantics preserved. Dry-run reports mode/counts/final-batch reuse; sample/substep audit and failure schedule context added. Test-first K4 integration initially failed at old equal-count validation. New campaign test initially failed for missing TASK-61 script; one seed-schema fixture mismatch corrected. Focused scheduler/training/failure checks89 passed; scheduler/campaign/calibration checks75 passed including short matched real-solver controls and treatment (9 evaluations each, two updates after warmup8), exact control array/sample/diagnostic reproduction and unequal counters. Full Python suite644 passed under OMP/MKL/OpenBLAS=1, PYTHONPATH=$PWD/build/task34-check/package, TASK25_RUN_SOLVER=$PWD/build/task34-check/run_solver, /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python -q. Existing CPU CUDA-driver warning only; prior duration Ctrl-C timeouts did not recur. Baseline104 relevant checks passed before changes. No C++/learner losses/rates changed. D15/guide/training/learner/calibration docs describe supported exception without frozen defaults. Campaign declaration/execution/evidence publication still pending; no acceptance items checked.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
