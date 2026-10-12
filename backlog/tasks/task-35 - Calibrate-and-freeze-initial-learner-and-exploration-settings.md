@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 22:33'
+updated_date: '2026-10-12 22:55'
 labels:
   - decision-needed
 milestone: m-5
@@ -208,6 +208,8 @@ User authorized execution through final confirmation gate, barring task-rule rev
 Batch-stage thin wrapper implemented test-first: corrected fixture import, intended missing-module failures, then2/2 new declaration/exclusivity/no-retry tests pass. scripts/task35_replay.py reuses existing production launch/diagnostic/analysis/selection APIs; independent verifier checks raw scores/action parity/boundary/counter/schedule/work and seals closed evidence. One-shot detached supervisor PID3470854 runs focused/full Python/CTest and reference reconstruction/declaration before any campaign launch, then exclusive worker/report/verification/post-exit recheck. Evidence runs/task-35/replay-checks-v1 and planned batch8-v1; guide docs/task-35-replay-stage.md. No production learner/package/C++ changes or new screen solves; no setting selected/frozen at launch.
 
 Batch stage prerequisites passed:31 focused checks including existing short real-solver critic-schedule fixtures,688 full Python checks (existing CPU CUDA-driver warning only), CTest29/29. Reference C8/screen reconstruction succeeded; immutable batch8-v1 manifest sha256:8be9dca9775e7936c0f9614af25f8ffffba0fbdf5d1f55043bb21b86ed84b7d1 declared before outcomes. Four explicit batch64/256 configurations passed production dry-run; batch128 controls reused. Detached exclusive worker PID3481275 launched once by supervisor3470854. First batch64 run completed normally; no final selection claim yet. Continuing roughly10-minute probes through report and independent verification; no later stage or freeze launched.
+
+All four batch runs completed256/17/64 and all1092 new solves converged. Inherited GLOBAL conflicting-seed rule requires review: batch128 versus256 trade seed rankings, so selection=null despite all three batches feasible; no warmup/capacity/reserved351xx/freeze launched. Worker/report completed. First independent verifier rebuilt/rescored all evidence but post-exit seal check caught open verification.txt (copied helper excluded verification-* only). Preserved v1 seal as superseded; test-first live-log regression failed then passed, all3 new tests pass. Fixed read-only verifier excludes verification* and supervisor live logs; detached v2 reconstruction/sealing launched without repeated solves or changes to campaign tools/configuration/thresholds. Awaiting final read-only post-exit recheck before presenting required review blocker.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
