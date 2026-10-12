@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-12 14:04'
-updated_date: '2026-10-12 14:44'
+updated_date: '2026-10-12 15:08'
 labels: []
 milestone: m-5
 dependencies:
@@ -82,28 +82,15 @@ No learning-rate/architecture/replay/exploration changes, held-out tuning, new d
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Review draft requested by the user; no implementation or experiment launch is authorized yet. Recheck current code/environment when a fresh session starts and request approval for material changes to this plan.
+Approved by user instruction "Go ahead and complete backlog task 62"; original fixed protocol, budgets and review gates remain unchanged.
 
-1. Review the protocol and execution baseline.
-Read this task, TASK-61/TASK-35 and all listed evidence/docs. Inspect current source/tests and local changes. Verify raw control/screen evidence is available, the matched CPU-float64 build/runner/environment is compatible, and K=8/16 need no production algorithm change. Confirm fixed settings, exact budgets and inherited tie/zero-error/failure/saturation rules. Record user approval before implementation, then assign/mark In Progress through Backlog CLI. If evidence reuse is incompatible, stop for a separately budgeted decision.
-
-2. Test first and add only thin campaign tooling.
-Use TASK-61 tooling patterns around the existing production CLI, offline diagnostics and analysis rather than copying a second training loop. Start with failing tests for the four configurations, exact budgets/counts, new-directory ownership, linked control/screen identities, missing evidence and reuse rejection. Add K=8/16 schedule checks and focused failure/batch/counter checks where existing coverage is insufficient. Build comparison/report tests for 1:1/4:1/8:1/16:1, practical ties/conflicting seeds and relative-only improvement. Keep original tools/manifests and their identity checks untouched; identify new executing wrapper/report code separately from compatible shared production code.
-
-3. Verify software and prepare a bounded integration check.
-Record a small development-only real-solver check budget before running it; check both ratios, warmup and final actor/counter/diagnostic association without using it to tune or select seeds. Run focused and relevant full Python regressions, CTest and git diff --check in the matched environment. Record commands, results and unresolved failures. Do not change numerical settings or tolerances to obtain passes. Inspect and document any source/build changes needed for the new campaign.
-
-4. Declare the immutable campaign before new outcomes.
-Create exclusive versioned raw/report paths under runs/task-62 and docs/task-62. Pin original TASK-61 combined and underlying control artifacts, sigma screening provenance and current source/build/environment/input identities. Generate C8-s1/C8-s2/C16-s1/C16-s2 from exact inherited settings with only ratio and new run identities/output paths changed; all start from original initialization. Declare order, full budgets, separately streamed late draws, formulas, comparison rules, pause semantics and all missing/unlaunched cases. Validate every config via production dry-run; never rerun controls as an implicit fallback.
-
-5. Execute with timeout-safe monitoring and unchanged stops.
-Launch a recorded detached campaign worker, retaining command/environment, PID, stdout/stderr, audit and terminal exit evidence. Run C8-s1 then C8-s2, followed by C16-s1 then C16-s2 only if inherited review rules allow. Perform and retain each run's offline diagnostics/late coefficient-only measurements before the next launch. Monitor actual attempts and successful actor/critic/sample counters; preserve incomplete/failure evidence. No retry/resume/rollback/replacement or automatic continuation after external interruption. Stop and seek approval at any mandatory review gate.
-
-6. Publish and independently verify comparisons.
-Rebuild analyses from actual artifacts; verify boundary/actor/counter/batch links and all raw identities. Publish manifest, report, machine-readable summary, SHA-256/size ledger and verification record. Compare all schedules on each seed at every matched boundary and final 256; inspect seed-1 recovery, seed-2 loss of the good intermediate fit, relative final changes versus both controls and 8:1 versus16:1, saturation and optimizer/solver/time costs. Report missing/unlaunched work honestly. Apply inherited final feasibility/tie rules without choosing a best intermediate actor or least-bad settings.
-
-7. Return results for user review and finalize only on evidence.
-Record approval, actual work, verification and any deviations through Backlog CLI. Explain whether added critic work provides relative mitigation, repeatable final improvement, diminishing returns or inconclusive evidence; propose but do not run fresh-seed confirmation if warranted. Read finalization instructions before checking AC/DoD or terminal status. TASK-35 remains In Progress and requires user review before any additional tuning, architecture, confirmation or settings freeze.
+1. Verify TASK-61/TASK-35 context, exact inherited inputs, matching executing package/build/environment content and unchanged original raw/screen evidence. Record repository revision differences only after relevant content equality; preserve all original checks and artifacts.
+2. Test first and add scripts/task62_critic.py as a thin declaration/production-CLI/diagnostic/report wrapper, plus a detached worker. Test exact configs/budgets, K8/K16 actor immutability/final-batch reuse, inherited failures, reuse rejection, missing evidence, exclusivity and four-schedule assessment. No learner/solver changes.
+3. Run the separately prebudgeted two nine-evaluation K8/K16 real-solver checks (22 attempts including diagnostics), focused/full Python regressions, standalone CTest and git diff --check in the matched CPU-float64 environment. Identify development work separately from campaign evidence.
+4. Declare immutable runs/task-62/critic-v1/manifest.json and all four production dry-runs before outcomes. Inherit exact TASK-61 settings and inputs, changing only critic count, experiment identity and exclusive output paths. Declare C8-s1/C8-s2/C16-s1/C16-s2 in that order,1024 training+68 diagnostic attempts,256 late coefficient draws, zero new screen/late solves and exact counts/rules/identities.
+5. Launch once through scripts/task62_worker.py detached with command/environment/PID/log/phase-exit/terminal records. Perform offline diagnostics and evidence checks before each next launch; stop on inherited review gates with no retry/resume/replacement or extension.
+6. Publish docs/task-62/critic-v1/{report.md,summary.json,manifest.json}. Compare all four schedules at all34 matched seed/boundary rows and final256; distinguish baseline feasibility from relative benefit, discuss late deterioration and 8-to16 returns, and retain all physical/coefficient/gradient/replay/work/time measures. Independently rebuild analyses, rescore raw profiles, verify saved actor/action and fixed-velocity associations and prior content, then seal the final SHA-256/size ledger after worker exit.
+7. Return the evidence-linked recommendation to TASK-35 without changing its In Progress status, defaults or later gates. Finalize TASK-62 only after objective verification; propose but do not run fresh-seed confirmation, further tuning or freeze.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -120,4 +107,6 @@ Baseline 48 focused TASK-61 checks passed. Test-first TASK-62 budget check faile
 Full matched regression667 passed (199.46s),29/29 standalone CTest passed, git diff --check clean. No source/build refresh needed; all package files already identical. Immutable runs/task-62/critic-v1/manifest.json declared all four fresh runs and exact inherited settings/formulas/budgets/counts/review rules before outcomes; all four actual production CLI dry-runs exit0. Detached scripts/task62_worker.py launched once with exclusive command/environment/PID/stdout/stderr records, no automatic retries or continuation. Worker will run declared cases in order, retain terminal result and publish report only; campaign remains nonterminal until evidence reviewed.
 
 Both C8 runs completed256 training boundaries,17 diagnostics and64 late draws without a review pause. Final E_volume: C8-s1 .021927767198711007; C8-s2 .011936535783777135 (baseline .15037852534989893). These preliminary outcomes do not select/freeze settings; worker continues only the predeclared C16 cases. Added independent archive verifier with raw-profile rescoring, saved actor/action parity, fixed original initial velocity and diagnostic no-training-work checks. Its independent hash/size test passed; second and final prebudgeted full-suite pass668 passed (202.96s), existing CPU-autograd CUDA warning only. Initial667-pass log preserved. CTest remains29/29.
+
+All four runs completed with worker terminal exit0 (PID2543158). Actual campaign work1092 converged solves=1024 training+68 diagnostics,256 late coefficient-only draws,12948 successful optimizer steps=996 actor+11952 critic; zero new screen/late-state solves and no review pause/retry/resume. C16 final E_volume .08463981444916582/.06561417416748924; C8 .021927767198711007/.011936535783777135. Both ratios improve over baseline in both seeds; unchanged mean/tie rules provisionally favor C8. Doubling8-to16 worsens both final errors, but both ratios retain late deterioration/oscillation. Fresh confirmation is proposed only, not run; no defaults/settings freeze. Report published and explanatory trajectory/cost assessment added; original campaigns/reports untouched. Independent raw/profile/actor/archive verification launched detached under runs/task-62/verification-v1 with command/PID/log/exit evidence; final AC/DoD checks remain pending verification.
 <!-- SECTION:NOTES:END -->
