@@ -4,6 +4,7 @@ title: 'Test 8:1 and 16:1 critic-first schedules for sustained physical fitting'
 status: To Do
 assignee: []
 created_date: '2026-10-12 14:04'
+updated_date: '2026-10-12 14:05'
 labels: []
 milestone: m-5
 dependencies:
@@ -76,3 +77,30 @@ No learning-rate/architecture/replay/exploration changes, held-out tuning, new d
 - [ ] #3 New raw configurations, actual policies, solver/update/replay/audit evidence, commands/exits, diagnostics and linked control provenance are retained and independently checked; prior evidence is verified unchanged.
 - [ ] #4 The task plan and implementation notes record approval, actual execution, deviations and verification. Handoff report explains limitations and the next user decision; TASK-35 remains In Progress, all defaults and later-stage review gates remain unchanged.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Review draft requested by the user; no implementation or experiment launch is authorized yet. Recheck current code/environment when a fresh session starts and request approval for material changes to this plan.
+
+1. Review the protocol and execution baseline.
+Read this task, TASK-61/TASK-35 and all listed evidence/docs. Inspect current source/tests and local changes. Verify raw control/screen evidence is available, the matched CPU-float64 build/runner/environment is compatible, and K=8/16 need no production algorithm change. Confirm fixed settings, exact budgets and inherited tie/zero-error/failure/saturation rules. Record user approval before implementation, then assign/mark In Progress through Backlog CLI. If evidence reuse is incompatible, stop for a separately budgeted decision.
+
+2. Test first and add only thin campaign tooling.
+Use TASK-61 tooling patterns around the existing production CLI, offline diagnostics and analysis rather than copying a second training loop. Start with failing tests for the four configurations, exact budgets/counts, new-directory ownership, linked control/screen identities, missing evidence and reuse rejection. Add K=8/16 schedule checks and focused failure/batch/counter checks where existing coverage is insufficient. Build comparison/report tests for 1:1/4:1/8:1/16:1, practical ties/conflicting seeds and relative-only improvement. Keep original tools/manifests and their identity checks untouched; identify new executing wrapper/report code separately from compatible shared production code.
+
+3. Verify software and prepare a bounded integration check.
+Record a small development-only real-solver check budget before running it; check both ratios, warmup and final actor/counter/diagnostic association without using it to tune or select seeds. Run focused and relevant full Python regressions, CTest and git diff --check in the matched environment. Record commands, results and unresolved failures. Do not change numerical settings or tolerances to obtain passes. Inspect and document any source/build changes needed for the new campaign.
+
+4. Declare the immutable campaign before new outcomes.
+Create exclusive versioned raw/report paths under runs/task-62 and docs/task-62. Pin original TASK-61 combined and underlying control artifacts, sigma screening provenance and current source/build/environment/input identities. Generate C8-s1/C8-s2/C16-s1/C16-s2 from exact inherited settings with only ratio and new run identities/output paths changed; all start from original initialization. Declare order, full budgets, separately streamed late draws, formulas, comparison rules, pause semantics and all missing/unlaunched cases. Validate every config via production dry-run; never rerun controls as an implicit fallback.
+
+5. Execute with timeout-safe monitoring and unchanged stops.
+Launch a recorded detached campaign worker, retaining command/environment, PID, stdout/stderr, audit and terminal exit evidence. Run C8-s1 then C8-s2, followed by C16-s1 then C16-s2 only if inherited review rules allow. Perform and retain each run's offline diagnostics/late coefficient-only measurements before the next launch. Monitor actual attempts and successful actor/critic/sample counters; preserve incomplete/failure evidence. No retry/resume/rollback/replacement or automatic continuation after external interruption. Stop and seek approval at any mandatory review gate.
+
+6. Publish and independently verify comparisons.
+Rebuild analyses from actual artifacts; verify boundary/actor/counter/batch links and all raw identities. Publish manifest, report, machine-readable summary, SHA-256/size ledger and verification record. Compare all schedules on each seed at every matched boundary and final 256; inspect seed-1 recovery, seed-2 loss of the good intermediate fit, relative final changes versus both controls and 8:1 versus16:1, saturation and optimizer/solver/time costs. Report missing/unlaunched work honestly. Apply inherited final feasibility/tie rules without choosing a best intermediate actor or least-bad settings.
+
+7. Return results for user review and finalize only on evidence.
+Record approval, actual work, verification and any deviations through Backlog CLI. Explain whether added critic work provides relative mitigation, repeatable final improvement, diminishing returns or inconclusive evidence; propose but do not run fresh-seed confirmation if warranted. Read finalization instructions before checking AC/DoD or terminal status. TASK-35 remains In Progress and requires user review before any additional tuning, architecture, confirmation or settings freeze.
+<!-- SECTION:PLAN:END -->
