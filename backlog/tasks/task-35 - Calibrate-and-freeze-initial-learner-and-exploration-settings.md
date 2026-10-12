@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 02:37'
+updated_date: '2026-10-12 03:56'
 labels:
   - decision-needed
 milestone: m-5
@@ -148,4 +148,6 @@ User-authorized256-duration experiment executed; STOPPED BEFORE ARCHITECTURE. Ne
 Precision correction to preceding duration note: authoritative final L2 E_volume is0.18125088983226745 /82.88071357062886. Rounded report conclusions unchanged; preceding guessed extra digits superseded by these recorded values.
 
 User requested a separate prerequisite experiment before returning to calibration. TASK-61 (To Do) now owns the narrow production-scheduler extension and bounded 1:1 versus 4:1 critic:actor comparison at L1 rates, two existing screening seeds and256 evaluations. This tests extra critic fitting while holding the actor fixed between collection events, not four critic-actor pairs. TASK-35 remains In Progress; its existing equal-count calibration protocol is not silently rewritten. Review TASK-61 evidence before resuming TASK-35; architecture and settings freeze remain gated. Creation/code inspection only in this conversation slice: no learner changes, tests or new solves executed.
+
+TASK-61 implementation and software verification are delivered, but its bounded comparison is incomplete after external1800-second harness timeout. Both fresh1:1 controls completed256 training evaluations/17 diagnostics and reproduce original L1 diagnostic trajectories; neither4:1 treatment launched. Partial evidence docs/task-61/critic-v1/report.md. TASK-61 remains In Progress, decision-needed, pending explicit review of a bounded continuation strategy. No automatic retry/resume/new solve or architecture/tuning/settings freeze; TASK-35 remains In Progress and its prerequisite is not completed.
 <!-- SECTION:NOTES:END -->
