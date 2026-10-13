@@ -58,10 +58,14 @@ Preserve TASK-24 individual-fit criteria, existing failure/selection contracts a
 4. Create 18 .toml configurations using existing validated conventions and TASK-35 settings, varying only the reward/replay axes, matched triple and run/output identities. Set the 1,000-training budget, cadence 10 and final-only resumable checkpoint policy explicitly.
 5. Validate all files through the existing configuration path without launching training. Check matrix completeness, seed reuse only as intended, common settings, budgets/cadence, output uniqueness and agreement with the document; add focused non-training checks only if needed.
 6. Record validation evidence and review delivered scope. Follow the finalization guide before checking criteria or marking TASK-40 complete; hand off launch to the user and leave execution/analysis to TASK-41/TASK-42.
+
+Scope gate: obtain user approval for a final-only checkpoint option, with focused tests and documentation, because the existing configuration path cannot express AC #5. Do not substitute interval=1000 or disable checkpoints as either violates the approved policy.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 User request to complete TASK-40 authorizes the documented implementation scope; no training or analysis is authorized.
+
+Inspected TASK-24/35/37/39, TOML schema and production runner. Blocking mismatch: enabled checkpoints always publish boundary 0, periodic boundaries and normal completion (python/channel_rans/train.py); TOML exposes only enabled plus positive interval, so final-only resumable saving cannot be expressed. Even interval=1000 would save boundary 0. No source/config/document implementation or training performed. Awaiting approval for a narrowly scoped final-only checkpoint option before continuing.
 <!-- SECTION:NOTES:END -->
