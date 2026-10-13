@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-12 23:42'
+updated_date: '2026-10-13 00:13'
 labels:
   - decision-needed
 milestone: m-5
@@ -220,6 +220,8 @@ Batch stage completed and independently verified; STOPPED at inherited inconclus
 User approved retaining batch128 and asked whether this is sufficient to continue. Yes: the explicit reviewed batch choice resolves the current blocking decision; no further batch confirmation is required by the approved sequence. Settings remain provisional pending warmup/capacity and final combined confirmation. Approval recorded through Backlog CLI only in this exchange; no new tests, campaigns or solver processes launched.
 
 Continuation authorized through final confirmation gate. New warmup-only thin wrapper preserves previously sealed replay scripts/evidence; test-first missing-module failure then declaration/exclusivity check passes. Warmup4/8/16 at approved batch128/capacity32, exact C8 warmup8 reuse; four new runs ceiling1092 solves/256 late draws. Stage-specific scheduling checks account for253/241 actor steps. Detached one-shot supervisor launched with restored SIGINT and durable evidence in runs/task-35/warmup-checks-v1; focused/full Python/CTest, batch seal/reference reconstruction and declaration must pass before campaign launch. No later stage or freeze launched.
+
+Warmup prerequisites passed:33 focused Python checks,690 full Python checks (existing CPU-autograd CUDA warning only),29/29 CTest. Exact reviewed batch-v2 seal and C8/screen reconstruction succeeded; immutable warmup8-v1 manifest sha256:becc7eccdc6870210c20d7d974f22713590603a9ee750edc63acf5398ff3df5e declared before outcomes. Exclusive background worker is executing the four original-initialization warmup4/16 runs with no retries or reference reruns. Continue roughly10-minute probes through independent reconstruction and post-exit verification; do not carry selection forward unless inherited rules support it.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
