@@ -1,10 +1,11 @@
 ---
 id: TASK-37
 title: Add unperturbed reconverged evaluation and checkpoint ranking
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-11 21:41'
+updated_date: '2026-10-13 03:22'
 labels: []
 milestone: m-5
 dependencies:
