@@ -1,10 +1,11 @@
 ---
 id: TASK-38
 title: Persist atomic boundary checkpoints and verify exact resume
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 04:41'
+updated_date: '2026-10-13 04:46'
 labels: []
 milestone: m-5
 dependencies:
