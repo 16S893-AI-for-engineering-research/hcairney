@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 01:30'
+updated_date: '2026-10-13 02:12'
 labels:
   - decision-needed
 milestone: m-5
@@ -232,6 +232,8 @@ User reviewed warmup results and explicitly chose warmup8. This resolves the war
 Capacity stage implemented test-first:2 intended missing-module failures then2 declaration/exclusivity/no-retry checks pass. New thin capacity scripts preserve sealed warmup/batch/reference tools and use unchanged production loop/diagnostic/selection APIs. Detached one-shot supervisor launched with restored SIGINT, durable process evidence runs/task-35/capacity-checks-v1. Focused/full Python/CTest, exact warmup seal and C8/screen reference reconstruction must succeed before immutable declaration and four capacity16/64 launches. Capacity32 is exact-reused; no reserved351xx launch until supported independently verified selection, no freeze.
 
 Capacity prerequisites passed:35 focused Python checks,692 full Python checks (existing CPU CUDA-driver warning only),29/29 CTest. Warmup seal/reference reconstruction and dry-runs passed; immutable capacity8-v1 manifest sha256:ae8c8727870390fce0f38d11fab13daf067fb96b903fa38ed0260ec441f8ad1d declared before outcomes. Four new capacity16/64 original-initialization runs launched once; capacity32 controls reused without reference rerun. Continue roughly10-minute probes until campaign/report/reconstruction/post-exit seal complete; reserved351xx remains gated on supported capacity selection.
+
+Capacity comparison COMPLETED and independently verified; STOPPED at inherited conflicting-seed review before reserved final confirmation. Capacity16 final E_volume .005674498402186742/.02162625453019601 (mean .013650376466191376); reused capacity32 .021927767198711007/.011936535783777135 (mean .016932151491244073); capacity64 .4683220421889188/.02392230136373437 (mean .2461221717763266). Capacity16/32 both qualify against baseline .15037852534989893;16 wins seed1,32 wins seed2, unchanged GLOBAL rule returns selection=null. Capacity16 has about19.38% lower mean and smaller replay storage, but needs explicit reviewed choice; capacity32 retains earlier fresh352xx support. Capacity64 fails seed1 final feasibility. Oscillation remains (P16-seed2 .346222 at224; P64-seed1 deteriorates .005949 at224 to .468322 at256). No stable-fit/optimality/physical-validation claim. All four new runs completed256/17/64;1092 successful solves=1024 training+68 diagnostics,16933 accepted/0 rejected steps,198115 nonlinear iterations;996 actor+7968 critic=8964 optimizer steps,256 late draws. Capacity16/64 evictions240/192 per run verified;zero new screen/late solves/retry/resume/replacements. No training/diagnostic failures or persistent saturation. Detached worker3883205/supervisor3769140/verifier exited0 and are no longer running;run1615.50s/report345.37s. Independent verifier reconstructs report/rescores68 raw profiles/validates fixed original velocity, actor-action parity and boundary-counter-sampling order;15604 final and15598 unchanged parent artifacts. Post-exit15604 identities unchanged, ledger sha256:58b54734732be0f7716245b7bab144a25b91f4a2002b6a8206c95efdc3422a25. Evidence docs/task-35/capacity8-v1/report.md,summary.json,manifest.json,artifact-ledger-final-v1.json,verification-v1.json; process evidence runs/task-35/capacity-checks-v1.35 focused/692 full Python/29 CTest and git diff--check pass; existing CPU CUDA-driver warning only. All long work detached with restored SIGINT and approximately10-minute probes through complete seal verification. Earlier sealed scripts/evidence and production code/defaults/D8/D15 unchanged. Reserved351xx seeds untouched; final confirmation cannot launch until explicit capacity choice resolves review. Task remains In Progress, completion items unchanged, no settings frozen.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -265,5 +267,11 @@ author: @pi
 created: 2026-10-13 00:44
 ---
 Warmup results require explicit review under the unchanged conflicting-seed rule: warmup16 wins seed1, warmup4 wins seed2, warmup8 has lowest mean. All three qualify, but selection=null. Proposal: retain warmup8 and proceed to capacity16/32/64; no capacity or reserved351xx runs launched. Evidence docs/task-35/warmup8-v1/report.md.
+---
+
+author: @pi
+created: 2026-10-13 02:12
+---
+Capacity results require explicit review before reserved final checks:16 wins seed1 and has lower mean;32 wins seed2 and retains earlier fresh352xx support.64 fails final feasibility. Historical automatic selection=null. Please choose capacity16 or32; evidence docs/task-35/capacity8-v1/report.md. Warmup8 approval recorded; final seeds remain untouched.
 ---
 <!-- COMMENTS:END -->
