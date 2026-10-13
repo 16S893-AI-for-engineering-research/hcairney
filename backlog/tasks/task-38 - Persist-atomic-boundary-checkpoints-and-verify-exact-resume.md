@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 04:46'
+updated_date: '2026-10-13 05:05'
 labels: []
 milestone: m-5
 dependencies:
@@ -79,4 +79,6 @@ Implementation details after inspection: keep legacy unsupported configurations 
 
 <!-- SECTION:NOTES:BEGIN -->
 Planning update approved by the user: storage/environment/restart decisions resolved; interrupted work after the selected checkpoint does not consume the resumed total budget. Transfer is excluded. Task remains To Do; no source implementation or verification performed.
+
+Implemented opt-in same-run boundary generations, owned full-state reconstruction, deterministic CPU threads=1, SHA-256 validation/atomic directory publication, unique resume segments, explicit total-cap/cadence overrides, selection continuation and all-segment actual-work accounting. Legacy unsupported inputs remain unchanged. Test-first missing-API failure followed by 146 focused checkpoint/training/selection/failure checks passing. Fresh-process tests compare live uninterrupted next-step state exactly and run older-checkpoint continuation for paired, multiple-pair, critic-first and zero schedules. Final documentation/regressions and additional hardening are in progress.
 <!-- SECTION:NOTES:END -->
