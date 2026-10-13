@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 17:39'
+updated_date: '2026-10-13 17:40'
 labels:
   - implementation
 milestone: m-6
@@ -60,6 +60,8 @@ Preserve TASK-24 individual-fit criteria, existing failure/selection contracts a
 6. Record validation evidence and review delivered scope. Follow the finalization guide before checking criteria or marking TASK-40 complete; hand off launch to the user and leave execution/analysis to TASK-41/TASK-42.
 
 Scope gate: obtain user approval for a final-only checkpoint option, with focused tests and documentation, because the existing configuration path cannot express AC #5. Do not substitute interval=1000 or disable checkpoints as either violates the approved policy.
+
+Approved implementation: add checkpoints.policy="final_only" to TOML (no interval for that policy), preserve the existing initial/periodic/final default and legacy compatibility; final-only policy persists in training compatibility and rejects cadence overrides. Test real bounded software fixtures for completion, failure and extension; campaign remains dry-run only. Then execute existing seed audit/document/matrix plan.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
