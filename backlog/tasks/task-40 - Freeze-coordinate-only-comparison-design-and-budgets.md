@@ -1,11 +1,11 @@
 ---
 id: TASK-40
 title: Freeze coordinate-only comparison design and budgets
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 17:40'
+updated_date: '2026-10-13 18:11'
 labels:
   - implementation
 milestone: m-6
@@ -32,21 +32,21 @@ Preserve TASK-24 individual-fit criteria, existing failure/selection contracts a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/task-40-coordinate-only-experiment.md records the approved Re550 N64 tanh a=2 unforced case, fixed baseline initialisation, separate actor/critic coordinate schemas, and exact reuse of TASK-35 frozen settings apart from declared reward/replay axes.
-- [ ] #2 The document and configurations specify all six combinations: local/global equal-cell/global volume rewards crossed independently with equal-cell/volume replay sampling. E_volume selection and common reporting metrics are unchanged.
-- [ ] #3 Three explicit unused seed triples for initialisation, exploration and replay are assigned after checking prior usage and reservations, and matched across all six configurations; 18 .toml configurations have unique run IDs and non-colliding output locations.
-- [ ] #4 Each run declares 1,000 training evaluations and performance checks at boundary 0 and every 10 completed training evaluations after updates, with final-boundary reuse: 101 selection solves and 1,101 planned total solves per normally completed run; 19,818 across 18 runs before extra diagnostics. Training, selection, extra diagnostic, attempted and failed work are accounted for separately, preserving pause-on-failure and no automatic retries.
-- [ ] #5 Best-policy selection retains reloadable actor-only weights and persisted evaluation results; resumable checkpoints are saved only at normal completion. The document explains the interruption/restart trade-off and does not confuse actor-only weights with resumable checkpoints.
-- [ ] #6 TASK-24 individual-fit criteria and baseline comparisons remain unchanged; outcomes across all three triples, best/final E_volume, learning curves, convergence/failures, saturation and actual solve counts are designated for later reporting and user review, without a new automatic across-seed pass rule.
-- [ ] #7 All 18 .toml files validate through the existing configuration path without launching training, and a consistency check verifies the full six-by-three matrix, matched common settings/seeds, budgets, cadence and unique outputs against the document.
+- [x] #1 docs/task-40-coordinate-only-experiment.md records the approved Re550 N64 tanh a=2 unforced case, fixed baseline initialisation, separate actor/critic coordinate schemas, and exact reuse of TASK-35 frozen settings apart from declared reward/replay axes.
+- [x] #2 The document and configurations specify all six combinations: local/global equal-cell/global volume rewards crossed independently with equal-cell/volume replay sampling. E_volume selection and common reporting metrics are unchanged.
+- [x] #3 Three explicit unused seed triples for initialisation, exploration and replay are assigned after checking prior usage and reservations, and matched across all six configurations; 18 .toml configurations have unique run IDs and non-colliding output locations.
+- [x] #4 Each run declares 1,000 training evaluations and performance checks at boundary 0 and every 10 completed training evaluations after updates, with final-boundary reuse: 101 selection solves and 1,101 planned total solves per normally completed run; 19,818 across 18 runs before extra diagnostics. Training, selection, extra diagnostic, attempted and failed work are accounted for separately, preserving pause-on-failure and no automatic retries.
+- [x] #5 Best-policy selection retains reloadable actor-only weights and persisted evaluation results; resumable checkpoints are saved only at normal completion. The document explains the interruption/restart trade-off and does not confuse actor-only weights with resumable checkpoints.
+- [x] #6 TASK-24 individual-fit criteria and baseline comparisons remain unchanged; outcomes across all three triples, best/final E_volume, learning curves, convergence/failures, saturation and actual solve counts are designated for later reporting and user review, without a new automatic across-seed pass rule.
+- [x] #7 All 18 .toml files validate through the existing configuration path without launching training, and a consistency check verifies the full six-by-three matrix, matched common settings/seeds, budgets, cadence and unique outputs against the document.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The experiment document and all 18 initial run configurations exist, with exact seed triples, run IDs, output paths and manual launch guidance recorded.
-- [ ] #2 Configuration validation and document/matrix consistency checks pass; their commands and results are recorded as completion evidence without campaign solves.
-- [ ] #3 All acceptance criteria are verified against delivered files and validation evidence; no training run or post-run analysis script is required to finish TASK-40.
-- [ ] #4 The handoff clearly separates user-launched TASK-41 runs and TASK-42 analysis/evidence review from any separately approved follow-up investigation.
+- [x] #1 The experiment document and all 18 initial run configurations exist, with exact seed triples, run IDs, output paths and manual launch guidance recorded.
+- [x] #2 Configuration validation and document/matrix consistency checks pass; their commands and results are recorded as completion evidence without campaign solves.
+- [x] #3 All acceptance criteria are verified against delivered files and validation evidence; no training run or post-run analysis script is required to finish TASK-40.
+- [x] #4 The handoff clearly separates user-launched TASK-41 runs and TASK-42 analysis/evidence review from any separately approved follow-up investigation.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -72,4 +72,12 @@ User request to complete TASK-40 authorizes the documented implementation scope;
 Inspected TASK-24/35/37/39, TOML schema and production runner. Blocking mismatch: enabled checkpoints always publish boundary 0, periodic boundaries and normal completion (python/channel_rans/train.py); TOML exposes only enabled plus positive interval, so final-only resumable saving cannot be expressed. Even interval=1000 would save boundary 0. No source/config/document implementation or training performed. Awaiting approval for a narrowly scoped final-only checkpoint option before continuing.
 
 User approved narrowly scoped final-only checkpoint option with tests/documentation, then completion of the original document/config matrix scope.
+
+Delivered docs/task-40-coordinate-only-experiment.md, 18 explicit TOML files under configs/task-40/, scripts/check_task40_matrix.py, and the user-approved final-only checkpoint option with documentation/tests. Prior-use/reservation audit included ignored run evidence and found zero occurrences of the nine assigned integers before declaration; matched triples are 4000111/4000112/4000113, 4000121/4000122/4000123, 4000131/4000132/4000133. Existing reserved351xx seeds untouched. All 18 production CLI dry-runs and the full loader/document/matrix checker pass with zero campaign solves/outputs/models/noise draws. Exact scientific settings match the hash-pinned TASK-35 freeze apart from declared reward/replay axes; all budgets/cadence/output rows checked. Final-only completion/extension/error/interruption tests preserve reloadable actor-only evidence and no initial/periodic/failure resumable saves; default schedules and exact-resume regression remain passing. Baseline TOML suite 36 passed; final focused suite 142 passed (134.47s); complete Python suite 839 passed (626.88s); existing standalone Release CTest 29/29 passed (5.11s); git diff --check passed. Existing CPU Torch CUDA-driver warning only. Initial CTest invocation in the editable package build found no tests; used standalone Release instead. Logs /tmp/task40-{dry-runs,full-python,focused-final,ctest}.log. No C++ changes, clean rebuild or Debug rerun. Document records fixed case/input identities/actor and critic schemas, independent six-by-three axes, 1000+101=1101 solves per normal run and 19818 overall, separate failure/extra-work accounting, unchanged TASK-24 qualification, full-seed reporting and TASK-41/TASK-42 handoff. No campaign training or post-run analysis launched.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Frozen the approved coordinate-only six-reward/replay-by-three-seed comparison in docs/task-40-coordinate-only-experiment.md and 18 validated TOML configurations. Added the explicitly approved final-only resumable save policy, preserving legacy schedules and separate reloadable selected actors. Full loader/matrix/document check and 18 CLI dry-runs pass; 839 Python tests, final 142 focused tests and 29 Release CTest checks pass. No campaign solves or training outputs created. User launches TASK-41; post-run analysis/review remains TASK-42; further investigation/extensions require separate agreement.
+<!-- SECTION:FINAL_SUMMARY:END -->
