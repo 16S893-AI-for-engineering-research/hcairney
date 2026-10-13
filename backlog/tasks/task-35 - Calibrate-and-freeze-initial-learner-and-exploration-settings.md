@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 00:13'
+updated_date: '2026-10-13 00:44'
 labels:
   - decision-needed
 milestone: m-5
@@ -222,6 +222,8 @@ User approved retaining batch128 and asked whether this is sufficient to continu
 Continuation authorized through final confirmation gate. New warmup-only thin wrapper preserves previously sealed replay scripts/evidence; test-first missing-module failure then declaration/exclusivity check passes. Warmup4/8/16 at approved batch128/capacity32, exact C8 warmup8 reuse; four new runs ceiling1092 solves/256 late draws. Stage-specific scheduling checks account for253/241 actor steps. Detached one-shot supervisor launched with restored SIGINT and durable evidence in runs/task-35/warmup-checks-v1; focused/full Python/CTest, batch seal/reference reconstruction and declaration must pass before campaign launch. No later stage or freeze launched.
 
 Warmup prerequisites passed:33 focused Python checks,690 full Python checks (existing CPU-autograd CUDA warning only),29/29 CTest. Exact reviewed batch-v2 seal and C8/screen reconstruction succeeded; immutable warmup8-v1 manifest sha256:becc7eccdc6870210c20d7d974f22713590603a9ee750edc63acf5398ff3df5e declared before outcomes. Exclusive background worker is executing the four original-initialization warmup4/16 runs with no retries or reference reruns. Continue roughly10-minute probes through independent reconstruction and post-exit verification; do not carry selection forward unless inherited rules support it.
+
+Warmup stage COMPLETED and independently verified; STOPPED at inherited conflicting-seed selection review before capacity/final confirmation. W4 final E_volume .05176245695841419/.006096100806889541 (mean .028929278882651864); reused W8 .021927767198711007/.011936535783777135 (mean .016932151491244073); W16 .004265445460916778/.07890989484282868 (mean .04158767015187273). All three improve both seeds against baseline .15037852534989893, but W16 is best in seed1 and W4 best in seed2; W8 has lowest mean. Unchanged GLOBAL conflicting-seed rule returns selection=null; explicit user choice is required, not automatic mean ranking. Proposal only: retain warmup8 for lowest mean and existing three fresh352xx support. No training/diagnostic failures or persistent saturation; oscillations remain (W4 seed2 .345723 at224, W16 seed2 .384900 at240). No stability/optimality/physical-validation claim. Four new runs each completed256/17/64; all1092 solves converged (1024 training+68 diagnostics),16782 accepted/0 rejected steps,195759 nonlinear iterations;988 actor+7904 critic=8892 optimizer steps,256 late draws,224 evictions per run. Zero new screen/late solves, retries/resume/replacements/reserved351xx use/settings freeze. Exclusive worker3627339, supervisor3584966 and verifier exited0; run1586.69s/report322.62s, processes no longer running. Report docs/task-35/warmup8-v1/report.md with full trajectories and accounting. Independent verifier reconstructed report/rescored68 raw profiles/checked fixed initialization, exact actor-action parity and every boundary/substep/sample association;15604 final and15598 unchanged parent artifacts. Post-exit all15604 identities unchanged, ledger sha256:68050c114167c98960d63540f41c6ab94040a59a5bcc0bd84d4d6bd3bd19d6b0. Software33 focused/690 full Python/29 CTest pass, git diff--check passes; existing CUDA-driver warning only. All long work ran detached with restored SIGINT; roughly10-minute probes continued through complete verification. Previously sealed scripts/evidence and production learner/package/C++/defaults/D8/D15 unchanged. Read finalization guide; task remains In Progress, no completion items checked because capacity/final confirmation/freeze remain gated.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -249,5 +251,11 @@ author: @pi
 created: 2026-10-12 23:17
 ---
 Batch comparison is complete and verified, but128 versus256 has conflicting seed rankings under the inherited rule (means within5%). Need explicit user decision before warmup/capacity/final confirmation; no settings frozen. Evidence docs/task-35/batch8-v1/report.md. A reviewed choice to retain128 would use the smaller practically tied batch and preserve existing fresh352xx support; this is a proposal, not automatic selection or authorization for added solves.
+---
+
+author: @pi
+created: 2026-10-13 00:44
+---
+Warmup results require explicit review under the unchanged conflicting-seed rule: warmup16 wins seed1, warmup4 wins seed2, warmup8 has lowest mean. All three qualify, but selection=null. Proposal: retain warmup8 and proceed to capacity16/32/64; no capacity or reserved351xx runs launched. Evidence docs/task-35/warmup8-v1/report.md.
 ---
 <!-- COMMENTS:END -->
