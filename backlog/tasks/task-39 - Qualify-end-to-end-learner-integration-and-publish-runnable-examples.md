@@ -1,10 +1,11 @@
 ---
 id: TASK-39
 title: Qualify end-to-end learner integration and publish runnable examples
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 05:33'
+updated_date: '2026-10-13 06:13'
 labels:
   - implementation
 milestone: m-5
