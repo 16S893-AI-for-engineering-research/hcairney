@@ -1,10 +1,11 @@
 ---
 id: TASK-40
 title: Freeze coordinate-only comparison design and budgets
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 17:31'
+updated_date: '2026-10-13 17:38'
 labels:
   - implementation
 milestone: m-6
@@ -58,3 +59,9 @@ Preserve TASK-24 individual-fit criteria, existing failure/selection contracts a
 5. Validate all files through the existing configuration path without launching training. Check matrix completeness, seed reuse only as intended, common settings, budgets/cadence, output uniqueness and agreement with the document; add focused non-training checks only if needed.
 6. Record validation evidence and review delivered scope. Follow the finalization guide before checking criteria or marking TASK-40 complete; hand off launch to the user and leave execution/analysis to TASK-41/TASK-42.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User request to complete TASK-40 authorizes the documented implementation scope; no training or analysis is authorized.
+<!-- SECTION:NOTES:END -->
