@@ -4,6 +4,7 @@ title: Configure training experiments through one TOML file
 status: To Do
 assignee: []
 created_date: '2026-10-13 17:00'
+updated_date: '2026-10-13 17:01'
 labels: []
 dependencies: []
 references:
@@ -55,3 +56,19 @@ REVIEW GATE: this task and its requested implementation plan are for user review
 - [ ] #4 The example dry-run and a short training/resume smoke test are verified in a fresh output directory without overwriting retained evidence; outcomes and any environment limitations are recorded.
 - [ ] #5 Final review confirms no unapproved training-method, physical-input, numerical-setting, seed-role, or restart-policy changes; implementation remains blocked until the user reviews this task.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Proposed implementation plan, recorded at the user's explicit request for review. Task remains To Do and unassigned; no implementation is authorized until review approval.
+
+1. After approval, re-read the relevant loaders, checkpoint compatibility code, physical-input preparation, and tests. Establish the existing checkpoint example as the parity baseline. Inventory each field as an explicit experiment choice, a fixed rule, or generated evidence.
+2. Define the versioned TOML contract and field-to-existing-setting mapping. Use Python 3.11 tomllib; retain three explicit seeds and file-relative paths. Document supported combinations and required choices. Keep the first example at the existing cap 9 / selection 4 / checkpoint 3 settings.
+3. Work test-first: add failing contract and parity tests, then a single in-memory resolution step that expands TOML into the existing validated scientific/training settings. Preserve strict checks rather than writing temporary editable experiment JSON files. Generate schema labels, coordinate transforms, activation-dependent initialization, action-map constants, and identities without changing their current meanings.
+4. Introduce the named fixed Re550 setup, resolving existing validated target, numerical, and initialization evidence without exposing historical task paths to ordinary users. Audit data availability/packaging and retain source provenance; do not copy restricted DNS data into version control, regenerate targets, or run baseline preparation implicitly. Provide actionable prerequisite errors.
+5. Connect the resolved settings to TrainingRun and shared physical-input validation with minimal changes outside loading. Retain legacy JSON and scripted loading. Define reward/checkpoint controls once and map explicit performance checks independently of run labels, while preserving the current supported behavior and training loop.
+6. Add submitted-TOML preservation, full resolved records, and input identities to original/resume evidence. Audit consumers of collection.paths, raw file hashes, inspect output, and checkpoint compatibility so generated in-memory settings do not weaken identity or overwrite checks.
+7. Add readable TOML dry-run output and an explicit detailed JSON inspection option, retaining existing legacy machine-readable behavior. Summarize transformed features, update order, training-only budget, extra performance solves, checkpoint cadence, output path, and unenforced limits. Verify inspection is free of solve/RNG/output-writing side effects.
+8. Verify same-run resume from new TOML runs, explicit budget/cadence overrides, incompatible-change rejection, exact continuation, and evidence retention. Preserve existing CLI restrictions; do not bypass source/environment checks to make older checkpoints load.
+9. Publish the commented equivalent TOML example and concise usage/field/default guide. Run deterministic JSON/TOML parity, uninterrupted/resumed tests, relevant regressions, and a fresh-directory smoke test. Record commands and results; confirm that only configuration authoring/loading/reporting changed before requesting final review.
+<!-- SECTION:PLAN:END -->
