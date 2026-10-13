@@ -60,6 +60,8 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 7. Create docs/task-39-learner-integration.md with purpose, non-goals, exact commands, expected artifacts, timing schema, resume example, failure-pause example, build/Python verification commands, no-synthetic-fallback rule, and a clear no-physical-validation claim.
 8. Run focused TASK-39 tests, relevant existing Python tests, scripts/check_clean_builds.sh, the documented Python Debug/Release binding workflow, and the documented example commands. Record objective evidence in the task implementation notes and docs.
 9. Finalize only after all acceptance criteria and Definition of Done items have evidence; do not move on to TASK-40 decisions or physical fitting inside TASK-39.
+
+Implementation refinement: add opt-in context-local timing instrumentation to existing real operations, plus a TASK-39 smoke CLI that writes explicit temporary/fresh configs, keeps frozen learning settings except tiny replay warmup/budget/cadence, runs scripted parity, 0-to-2 and resume-to-3, and records timing/evidence. No general training defaults change.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
