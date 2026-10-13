@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 03:22'
+updated_date: '2026-10-13 03:32'
 labels: []
 milestone: m-5
 dependencies:
@@ -95,4 +95,6 @@ Execution refinement: preserve legacy provisional/calibration inputs unchanged; 
 Sequencing updated by user approval: TASK-34 -> TASK-36 (loop with provisional settings) -> TASK-35 (calibration and freeze) -> TASK-37. Loop availability remains a transitive dependency.
 
 Planning-only update approved by the user: configurable completed-training-evaluation cadence; mandatory initial and normal-completion final checks with same-boundary deduplication; no separate selection budget, but separate/combined cost reporting and existing per-solve limits; exact E_volume ranking with later actor winning exact ties; stop on failure; measurement-only isolation; full performance history including non-improvements; reloadable actor-only artifacts with resume and fresh-run loading deferred to TASK-38. Replaced acceptance criteria, added Definition of Done and implementation plan. Operational decisions in this task are resolved; removed decision-needed label. TASK-37 remains To Do, dependent on completion of TASK-35, with every checklist item unchecked. No source edits, implementation tests or runs performed for this update. Existing unrelated working-tree changes were left untouched.
+
+Implemented explicit selection-integration-check cadence, isolated FrozenActor-based selection, actual actor-only artifacts with safe tensor-only reload/compatibility checks, exact E_volume ranking, append-only performance history and exclusive reference generations requiring a successful history commit. Initial/periodic/final checks share evaluate/scoring and baseline reset; no exploration/replay/optimizer access. Separate unlimited selection work plus combined returned/unavailable/failure accounting. Existing provisional/calibration inputs remain unchanged. Baseline training suite passed (23); initial ranking test failed on missing API, then focused training/failure/selection tests passed (72). Expanded selection suite passed 35 after fixing nonfinite failure logging. Real frozen-settings example completed 9 training + 4 selection solves (0/4/8/9), 2 actor/16 critic steps, 146 accepted steps/1549 nonlinear iterations; this is software evidence only.
 <!-- SECTION:NOTES:END -->
