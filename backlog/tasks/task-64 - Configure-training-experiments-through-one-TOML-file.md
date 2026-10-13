@@ -1,10 +1,11 @@
 ---
 id: TASK-64
 title: Configure training experiments through one TOML file
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-13 17:00'
-updated_date: '2026-10-13 17:01'
+updated_date: '2026-10-13 17:04'
 labels: []
 dependencies: []
 references:
@@ -72,3 +73,9 @@ Proposed implementation plan, recorded at the user's explicit request for review
 8. Verify same-run resume from new TOML runs, explicit budget/cadence overrides, incompatible-change rejection, exact continuation, and evidence retention. Preserve existing CLI restrictions; do not bypass source/environment checks to make older checkpoints load.
 9. Publish the commented equivalent TOML example and concise usage/field/default guide. Run deterministic JSON/TOML parity, uninterrupted/resumed tests, relevant regressions, and a fresh-directory smoke test. Record commands and results; confirm that only configuration authoring/loading/reporting changed before requesting final review.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User approved implementation by asking to implement task 64.
+<!-- SECTION:NOTES:END -->
