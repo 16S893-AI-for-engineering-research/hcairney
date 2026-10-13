@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 01:05'
+updated_date: '2026-10-13 01:09'
 labels:
   - decision-needed
 milestone: m-5
@@ -228,6 +228,8 @@ Warmup prerequisites passed:33 focused Python checks,690 full Python checks (exi
 Warmup stage COMPLETED and independently verified; STOPPED at inherited conflicting-seed selection review before capacity/final confirmation. W4 final E_volume .05176245695841419/.006096100806889541 (mean .028929278882651864); reused W8 .021927767198711007/.011936535783777135 (mean .016932151491244073); W16 .004265445460916778/.07890989484282868 (mean .04158767015187273). All three improve both seeds against baseline .15037852534989893, but W16 is best in seed1 and W4 best in seed2; W8 has lowest mean. Unchanged GLOBAL conflicting-seed rule returns selection=null; explicit user choice is required, not automatic mean ranking. Proposal only: retain warmup8 for lowest mean and existing three fresh352xx support. No training/diagnostic failures or persistent saturation; oscillations remain (W4 seed2 .345723 at224, W16 seed2 .384900 at240). No stability/optimality/physical-validation claim. Four new runs each completed256/17/64; all1092 solves converged (1024 training+68 diagnostics),16782 accepted/0 rejected steps,195759 nonlinear iterations;988 actor+7904 critic=8892 optimizer steps,256 late draws,224 evictions per run. Zero new screen/late solves, retries/resume/replacements/reserved351xx use/settings freeze. Exclusive worker3627339, supervisor3584966 and verifier exited0; run1586.69s/report322.62s, processes no longer running. Report docs/task-35/warmup8-v1/report.md with full trajectories and accounting. Independent verifier reconstructed report/rescored68 raw profiles/checked fixed initialization, exact actor-action parity and every boundary/substep/sample association;15604 final and15598 unchanged parent artifacts. Post-exit all15604 identities unchanged, ledger sha256:68050c114167c98960d63540f41c6ab94040a59a5bcc0bd84d4d6bd3bd19d6b0. Software33 focused/690 full Python/29 CTest pass, git diff--check passes; existing CUDA-driver warning only. All long work ran detached with restored SIGINT; roughly10-minute probes continued through complete verification. Previously sealed scripts/evidence and production learner/package/C++/defaults/D8/D15 unchanged. Read finalization guide; task remains In Progress, no completion items checked because capacity/final confirmation/freeze remain gated.
 
 User reviewed warmup results and explicitly chose warmup8. This resolves the warmup gate by user decision, not automatic selection or changed historical rules. Authorized continuation through capacity and reserved final confirmation; all failure/conflicting-selection review gates and final no-freeze confirmation remain in force.
+
+Capacity stage implemented test-first:2 intended missing-module failures then2 declaration/exclusivity/no-retry checks pass. New thin capacity scripts preserve sealed warmup/batch/reference tools and use unchanged production loop/diagnostic/selection APIs. Detached one-shot supervisor launched with restored SIGINT, durable process evidence runs/task-35/capacity-checks-v1. Focused/full Python/CTest, exact warmup seal and C8/screen reference reconstruction must succeed before immutable declaration and four capacity16/64 launches. Capacity32 is exact-reused; no reserved351xx launch until supported independently verified selection, no freeze.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
