@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 17:38'
+updated_date: '2026-10-13 17:39'
 labels:
   - implementation
 milestone: m-6
@@ -68,4 +68,6 @@ Scope gate: obtain user approval for a final-only checkpoint option, with focuse
 User request to complete TASK-40 authorizes the documented implementation scope; no training or analysis is authorized.
 
 Inspected TASK-24/35/37/39, TOML schema and production runner. Blocking mismatch: enabled checkpoints always publish boundary 0, periodic boundaries and normal completion (python/channel_rans/train.py); TOML exposes only enabled plus positive interval, so final-only resumable saving cannot be expressed. Even interval=1000 would save boundary 0. No source/config/document implementation or training performed. Awaiting approval for a narrowly scoped final-only checkpoint option before continuing.
+
+User approved narrowly scoped final-only checkpoint option with tests/documentation, then completion of the original document/config matrix scope.
 <!-- SECTION:NOTES:END -->
