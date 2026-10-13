@@ -1,9 +1,11 @@
 ---
 id: TASK-65
 title: Make per-evaluation debug-state output optional in training TOML
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-13 18:39'
+updated_date: '2026-10-13 18:41'
 labels:
   - implementation
 dependencies: []
@@ -49,13 +51,14 @@ Out of scope: existing-run cleanup or migration, changing the active job or froz
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Requested planning-only outline; recheck against current code before implementation. No source work is authorized yet.
-
-1. Inspect TOML validation and resolved metadata, legacy training configuration paths, the two debug writes, history consumers, and checkpoint compatibility/evidence handling. Preserve defaults and existing checkpoint verification; keep existing-run cleanup outside scope.
-2. Add failing focused tests for the optional strict boolean, default behaviour, disabled output, truthful history, and retained required artifacts using bounded fixtures.
-3. Carry the resolved setting into training and run metadata. Gate only the standalone replay and exploration JSON exports; do not change random draws, replay admission, sampling, learner updates, or checkpoint state serialization.
-4. Ensure history records intentional omission without dangling references. Verify checkpoint evidence collection handles absent optional dumps naturally without allowing missing required evidence or weakening hashes.
-5. Add same-seed enabled/disabled comparisons and final-only save/exact-resume tests, including resumed output suppression and regression checks for default/legacy paths and failure handling.
-6. Document the field, default, retained outputs, approximate observed savings, and running-job/checkpoint cleanup limitations. Do not alter frozen TASK-40 configs as part of this task.
-7. Run focused and relevant regression suites, inspect the diff, and record commands, results, and bounded output-size evidence. Follow the finalization workflow only after implementation is separately authorized and verified.
+1. Recheck parser, training writes, history and checkpoint evidence handling; preserve legacy defaults and integrity checks.
+2. Add and run failing output-option configuration tests, then implement strict resolution and output-only gating with truthful history and metadata.
+3. Add bounded real-solver same-seed comparisons, final-only exact resume, retained-evidence integrity and failure-path tests.
+4. Document omitted/retained files and limitations; run focused and relevant regression tests, measure bounded savings, review diff and finalize.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User authorized implementation and completion in this conversation; earlier planning-only restriction is superseded.
+<!-- SECTION:NOTES:END -->
