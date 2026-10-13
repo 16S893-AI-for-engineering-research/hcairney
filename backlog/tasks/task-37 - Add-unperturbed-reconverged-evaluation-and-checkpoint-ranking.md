@@ -85,6 +85,8 @@ Stop on solve/action/scoring/artifact/history/reference errors or interruptions,
 
 8. Verify and document the delivered capability.
 Run focused scheduling/ranking/history/isolation/artifact/failure tests, relevant existing regressions and a short real-solver integration check in a verified matched CPU-float64 environment. Record exact commands/results and inspect persisted history for non-improvements, ties and clear best/latest references. Update training/schema/example documentation and the guide as needed to reflect approved semantics, cost accounting and TASK-38 handoff. No physical-fit study, held-out tuning, new study sizes or scientific-validation claim belongs here. Follow task-finalization instructions and check completion items only against objective evidence.
+
+Execution refinement: preserve legacy provisional/calibration inputs unchanged; introduce explicit selection-integration-check training designation requiring a positive selection_interval_evaluations field, separate from checkpoint cadence. Add an isolated selection owner using shared evaluate/scoring and snapshot reconstruction, append-only outcome history and exclusive per-boundary reference generations. Integrate initial/post-update/final scheduling into the existing loop, with separate unlimited selection SolveWork and combined honest accounting. Test real solver boundaries, ranking, isolation, reload and injected failures; document frozen-settings example and TASK-38 handoff.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
