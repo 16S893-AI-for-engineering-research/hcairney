@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-13 01:09'
+updated_date: '2026-10-13 01:30'
 labels:
   - decision-needed
 milestone: m-5
@@ -230,6 +230,8 @@ Warmup stage COMPLETED and independently verified; STOPPED at inherited conflict
 User reviewed warmup results and explicitly chose warmup8. This resolves the warmup gate by user decision, not automatic selection or changed historical rules. Authorized continuation through capacity and reserved final confirmation; all failure/conflicting-selection review gates and final no-freeze confirmation remain in force.
 
 Capacity stage implemented test-first:2 intended missing-module failures then2 declaration/exclusivity/no-retry checks pass. New thin capacity scripts preserve sealed warmup/batch/reference tools and use unchanged production loop/diagnostic/selection APIs. Detached one-shot supervisor launched with restored SIGINT, durable process evidence runs/task-35/capacity-checks-v1. Focused/full Python/CTest, exact warmup seal and C8/screen reference reconstruction must succeed before immutable declaration and four capacity16/64 launches. Capacity32 is exact-reused; no reserved351xx launch until supported independently verified selection, no freeze.
+
+Capacity prerequisites passed:35 focused Python checks,692 full Python checks (existing CPU CUDA-driver warning only),29/29 CTest. Warmup seal/reference reconstruction and dry-runs passed; immutable capacity8-v1 manifest sha256:ae8c8727870390fce0f38d11fab13daf067fb96b903fa38ed0260ec441f8ad1d declared before outcomes. Four new capacity16/64 original-initialization runs launched once; capacity32 controls reused without reference rerun. Continue roughly10-minute probes until campaign/report/reconstruction/post-exit seal complete; reserved351xx remains gated on supported capacity selection.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
