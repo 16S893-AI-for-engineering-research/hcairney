@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-13 17:00'
-updated_date: '2026-10-13 17:06'
+updated_date: '2026-10-13 17:19'
 labels: []
 dependencies: []
 references:
@@ -73,4 +73,6 @@ Approved implementation plan:
 
 <!-- SECTION:NOTES:BEGIN -->
 User approved implementation by asking to implement task 64.
+
+Implemented strict version-1 single-file TOML loading, pinned named Re550 evidence, shared in-memory physical validation, unchanged legacy path, readable dry-run/JSON inspection, and submitted/resolved checkpoint-covered input records. Baseline: 98 training/experiment tests passed. Relevant regressions: 328 passed (training, experiment, scripted/failures, selection, checkpoint, critic schedule plus initial 25 TOML tests). Expanded TOML suite: 36 passed, including all enablement combinations, schedules, input errors, exact model/optimizer/replay numerical equality between JSON/TOML and boundary-6 resume, cap/cadence checks, evidence preservation and tamper rejection. CPU tests emit an existing CUDA-driver-too-old warning; no GPU execution required.
 <!-- SECTION:NOTES:END -->
