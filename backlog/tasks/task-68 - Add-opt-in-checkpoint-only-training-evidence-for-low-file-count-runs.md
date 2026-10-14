@@ -5,6 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-14 14:23'
+updated_date: '2026-10-14 14:31'
 labels: []
 dependencies: []
 references:
@@ -34,7 +35,7 @@ TASK-40 example runs/task-40/task40-global-cells-replay-cells-s1 has 1,000 train
 - [ ] #2 In checkpoint_only mode, each completed training evaluation produces a complete validated learning group without writing per-training-evaluation inputs/ or store/evaluations/ files; no bogus publication manifest/path is logged; failures pause without learner updates and leave a useful history summary. Full mode retains its existing persisted-and-reloaded-before-admission behavior.
 - [ ] #3 Selection checks retain all selected actor files, references, evaluation inputs including solver result required for physical diagnostics, and published selection records. scripts/plot_training_history.py, scripts/plot_best_learned_profile.py and scripts/plot_best_learned_coefficients.py work on a bounded checkpoint_only run without training evaluation files.
 - [ ] #4 Checkpoint state owns and verifies retained replay groups for checkpoint_only mode, so periodic checkpoint resume reproduces uninterrupted replay sampling, learner/optimizer states, RNG state, counters and selection results at the same logical boundary without training evaluation files; final_only completes and extends after completion but is documented not to support interrupted-run recovery. Full-mode checkpoint file/hash checks remain unchanged.
-- [ ] #5 A same-configuration 1,000-training-evaluation/101-selection-check run in checkpoint_only mode with debug dumps disabled and final-only checkpoint has no 12,000 per-training-evaluation inputs/store files; expected run-generated file count is approximately 1,424 (plus optional plot outputs), not an unbounded number of files per training evaluation. Bounded tests measure file counts rather than launching a campaign.
+- [ ] #5 Two short runs with identical seeds and settings, differing only in training_evidence mode (and distinct output paths), produce matching evaluation outcomes, sampled batches, learner/optimizer states, work counters, selection scores and selected plot inputs, while checkpoint_only creates no per-training-evaluation inputs/store files and full mode retains them. Compare actual file categories/counts from these fixtures; the 1,000-evaluation TASK-40 run is illustrative only and must not be rerun to satisfy acceptance.
 - [ ] #6 Documentation distinguishes full versus checkpoint_only evidence guarantees, replay restoration, failure summaries, full selection retention and plotting needs, restart limitations and periodic checkpoint cadence, incompatibility of cleanup on existing run folders, and independent save_debug_state option.
 <!-- AC:END -->
 
@@ -42,7 +43,7 @@ TASK-40 example runs/task-40/task40-global-cells-replay-cells-s1 has 1,000 train
 <!-- DOD:BEGIN -->
 - [ ] #1 Focused configuration, successful/failure-path, publication, selection plotting and exact periodic/final-only resume tests pass and test commands/results are recorded before closing.
 - [ ] #2 Run relevant existing full-evidence, training, selection, checkpoint and TOML regression tests and review the diff for unintended changes.
-- [ ] #3 Bounded real-solver fixture reports the retained/omitted file categories and observed count; no campaign run, existing run cleanup, or frozen TASK-40 config modifications.
+- [ ] #3 A small paired real-solver fixture records matching training/selection results and differing file counts and categories across modes; no 1,000-evaluation campaign run, existing-run cleanup, or frozen TASK-40 configuration modifications.
 <!-- DOD:END -->
 
 ## Implementation Plan
