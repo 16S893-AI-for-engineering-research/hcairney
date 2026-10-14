@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-14 14:23'
-updated_date: '2026-10-14 15:10'
+updated_date: '2026-10-14 15:22'
 labels: []
 dependencies: []
 references:
@@ -26,7 +26,7 @@ ordinal: 68000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-TASK-40 example runs/task-40/task40-global-cells-replay-cells-s1 has 1,000 training evaluations and 101 selection checks. Each training evaluation currently writes five inputs files and seven store files (about 12,000 files across training), exhausting filesystem file limits. The user needs selection history, best learned profile and applied coefficients plots, not permanent per-training-evaluation evidence. An opt-in mode should avoid creating these files while retaining all selection checks, exact checkpoint-based same-run resume, and a truthful summary of failures. Default/full-evidence behavior must remain unchanged. Approved design: [outputs] training_evidence="checkpoint_only" (default "full") independent of save_debug_state; require performance checks and checkpoints; checkpoint replay must be self-contained. Final-only checkpoints support post-completion extension but cannot resume an interrupted run. This is for new runs only; do not delete or alter existing TASK-40 runs, frozen configurations, or provenance contracts of full mode. Planning only is authorized so far; no source edits yet.
+TASK-40 example runs/task-40/task40-global-cells-replay-cells-s1 has 1,000 training evaluations and 101 selection checks. Each training evaluation previously wrote five input and seven store files (about 12,000 training files), exhausting filesystem limits. Add an opt-in mode that avoids training evaluation files while retaining all selection checks, exact checkpoint-based same-run resume, and truthful failure history. Default/full evidence behavior remains unchanged. Approved design: [outputs] training_evidence="checkpoint_only" (default "full") independent of save_debug_state; require performance checks and checkpoints; checkpoint replay must be self-contained. Final-only checkpoints support post-completion extension but cannot resume an interrupted run. New runs only: do not delete or alter existing TASK-40 runs, frozen configurations, or full-mode provenance. User authorized implementation and confirmed existing failure history is sufficient.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -49,13 +49,7 @@ TASK-40 example runs/task-40/task40-global-cells-replay-cells-s1 has 1,000 train
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Recheck current training, persisted-evidence, selection, replay and checkpoint contracts; write bounded failing tests for TOML resolution, required toggles, selected plots, file counts, interruption and resume.
-2. Add the strict opt-in output mode (default full), mode identity in run metadata/checkpoint compatibility, and truthful audit events; keep full-evidence behavior unchanged.
-3. For training collection only, build and validate complete owned learning records without writing per-evaluation inputs/store files; preserve pause-on-failure, counters and no-retry semantics. Keep selection on the existing persisted path, including result.json for diagnostics.
-4. Teach replay admission/serialization to accept the new validated in-memory training records only in checkpoint_only mode; embed the retained replay groups in the checkpoint payload, validate their hashes/shape/compatibility on restore, and limit checkpoint evidence references to files actually retained. Reject cross-mode resume; preserve unchanged full-mode publication validation.
-5. Run same-seed bounded full/checkpoint_only comparisons, periodic exact-resume and final-only extension tests, negative tamper/failure tests, all three plot scripts, file-count check and relevant regressions. Document guarantees and limits; review the diff. No source edits until separately authorized.
-
-Implement with separate owned checkpoint-only replay records; keep existing full publication checks and selection persistence untouched.
+1. Review collection, replay, checkpoint and selection contracts; write bounded failing configuration/behavior tests. 2. Implement strict independent output mode and compatible restart identity. 3. Validate owned checkpoint-only training records without per-evaluation files; keep full mode and selection on their persisted paths. 4. Embed and verify retained replay records in checkpoint state; reject cross-mode resume. 5. Verify paired real-solver results/file counts, failure and resume paths, plots and regressions; update documentation and review diff.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
