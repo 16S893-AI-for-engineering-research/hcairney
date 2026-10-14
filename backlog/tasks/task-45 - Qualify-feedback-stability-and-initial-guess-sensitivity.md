@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 21:57'
+updated_date: '2026-10-14 22:01'
 labels:
   - decision-needed
 milestone: m-7
@@ -68,6 +68,11 @@ Current phase: user-reviewed revised qualification plan, PAUSED awaiting an expl
 6. Retain every attempted solve and pause for user review on unexpected failure or unresolved above-noise profile/C differences; do not retry automatically, relax thresholds again, enlarge budgets or partially approve qualification. The current decision does not authorize numerical fixes, further traced reproductions or higher-precision diagnostic experiments.
 7. After complete evidence, run relevant focused Debug/Release regressions and update D13/D18, implementation guide and API/study documentation with case-limited conclusions and limitations. Present the proposed numerical controls for separate user approval before TASK-46 promotion. Approval of this continuation plan is not adoption of production/training defaults.
 STOP NOW: no implementation, new manifest, test or study execution in this task-update request.
+
+Execution authorized by the later user request to complete TASK-45. Supersedes the prior metadata-only STOP, not the separate training-control approval gate.
+8. Test-first add an explicit revised-continuation mode, preserving historical driver behavior. Predeclare study-v3: 42 fresh runs (three starts, both meshes, existing six controls with review Picard=1e-10, plus matched review_picard9 at 1e-9 with identical strict steady checks/dt20/relaxation .7). No historical positive equilibrium reuse. Retain hashes of every historical study/diagnostic file.
+9. Execute once with existing finite limits and 60-second per-process guard; stop on first unexpected failure. Analyze matched Picard, ordinary/tight, timestep/relaxation, initial-profile and cross-mesh U+/C differences with the declared noise envelope/review rules.
+10. Run focused Debug/Release checks, preserve logs/evidence and document case-limited findings. Stop on unresolved evidence; even successful qualification does not authorize adoption for TASK-46 without separate user approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
