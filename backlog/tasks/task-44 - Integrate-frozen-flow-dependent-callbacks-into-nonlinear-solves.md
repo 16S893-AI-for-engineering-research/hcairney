@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 19:27'
+updated_date: '2026-10-14 19:33'
 labels:
   - decision-needed
 milestone: m-7
@@ -61,3 +61,9 @@ Boundary: TASK-45 qualifies coupled tolerances, finite practical budgets, feedba
 
 Configuration boundary: keep existing TOML/JSON training paths unchanged. Supply an explicit per-call callback work limit to the new Python steady API; do not invent a TOML default. Core callback is synchronous, returns a copied physical field for each candidate; callback exceptions/invalid output propagate, while numerical nonconvergence retains statuses. Record callback count including initial, candidates and terminal check.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented implicit candidate-matched C callback, explicit per-solve callback-call limit/status/count, exact terminal recomputation, strict Python ownership/validation/GIL/error boundary, and frozen state actor adapter. Existing coordinate-only TOML/runner untouched. Focused Python solver/state/snapshot tests: 103 passed. Standalone Debug and Release CTest: 30/30 each using git environment appropriate to runner integration (27 shared + 3 separate). No feedback-stability/physical validation claimed; TASK-45 still qualifies coupled settings.
+<!-- SECTION:NOTES:END -->
