@@ -4,10 +4,12 @@ title: Freeze the full unforced state-only comparison matrix
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:56'
+updated_date: '2026-10-14 17:22'
 labels:
   - decision-needed
 milestone: m-7
 dependencies:
+  - TASK-42
   - TASK-46
   - TASK-47
 references:
@@ -33,3 +35,13 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 - [ ] #2 Local reward has no global-weight setting; global equal-cell/volume weights and replay equal-cell/volume probabilities are independent and automated matrix tests verify coverage.
 - [ ] #3 Common learner/exploration settings, solve budgets, seeds, checkpoint frequency, baseline initialization and E_volume selection are frozen; new feature/replay schemas cannot silently resume coordinate runs.
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @hcairney
+created: 2026-10-14 17:22
+---
+Dependency gate adjusted for parallel work: TASK-43 implementation may proceed while TASK-41/42 run elsewhere, but TASK-48 directly waits for TASK-42 so the state-only comparison cannot be frozen before coordinate-only assessment.
+---
+<!-- COMMENTS:END -->
