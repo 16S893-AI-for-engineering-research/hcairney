@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-14 14:23'
-updated_date: '2026-10-14 14:46'
+updated_date: '2026-10-14 15:10'
 labels: []
 dependencies: []
 references:
@@ -57,6 +57,12 @@ TASK-40 example runs/task-40/task40-global-cells-replay-cells-s1 has 1,000 train
 
 Implement with separate owned checkpoint-only replay records; keep existing full publication checks and selection persistence untouched.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented TOML opt-in mode, in-memory validated training collection/replay, self-contained hashed checkpoint replay groups, strict cross-mode resume rejection, unchanged persisted selection/full modes, documentation and bounded real-solver tests. Focused paired fixture: full 10 training input + 14 training store files vs checkpoint_only 0 + 0; selection input/store counts 15/21 in both. Regression command: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg PYTHONPATH=python /home/gridsan/hcairney/.conda/envs/channel-rans-dev/bin/python -m pytest -q tests/python/test_toml_training.py tests/python/test_debug_outputs.py tests/python/test_replay.py tests/python/test_checkpoint.py tests/python/test_training.py tests/python/test_selection.py tests/python/test_training_failures.py tests/python/test_training_evidence.py --maxfail=1: 293 passed (before final small test additions/refactor). Focused final run: 6 passed, 46 deselected; includes plots, tamper, numerical failure, periodic/final_only resume.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
