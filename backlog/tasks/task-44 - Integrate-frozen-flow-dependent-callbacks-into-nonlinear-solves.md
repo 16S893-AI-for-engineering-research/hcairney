@@ -1,7 +1,7 @@
 ---
 id: TASK-44
 title: Integrate frozen flow-dependent callbacks into nonlinear solves
-status: In Progress
+status: Done
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:56'
@@ -69,3 +69,9 @@ Implemented implicit candidate-matched C callback, explicit per-solve callback-c
 
 Verification commands: cmake --build /tmp/channel-rans-task43-standalone -j4; cmake -S . -B /tmp/task44-release -DCMAKE_BUILD_TYPE=Release -DCHANNEL_RANS_BUILD_PYTHON=OFF -DBUILD_TESTING=ON; cmake --build /tmp/task44-release -j4; CTest with GIT_DIR=$PWD/.git GIT_WORK_TREE=$PWD for 27 git-aware checks, runner_integration/reject_inherited_fast_math separately without those variables: 30/30 in Debug and Release. cmake --build /tmp/channel-rans-task43-python --target _channel_rans -j4; PYTHONPATH=/tmp/task44-py OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TASK25_RUN_SOLVER=/tmp/channel-rans-task43-python/run_solver python -m pytest tests/python/test_flow_callback.py tests/python/test_solver.py tests/python/test_state_features.py tests/python/test_snapshots.py -q: 103 passed; python -m pytest tests/python/test_checkpoint.py -q: 55 passed. Additional selection/training/actions/checkpoint set: 150 passed and 8 failed only when child processes loaded a different installed extension; reran checkpoint in matched PYTHONPATH/sitecustomize environment: 55 passed. Full Python suite not run. git diff --check clean. No physical validation or TASK-45 calibration.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented frozen flow-dependent implicit steady callbacks with candidate-matched physical C, finite counted calls, exact final agreement and distinct callback failure behavior. Added C++/Python tests and D18/API/guide documentation; fixed-field paths and TOML remain unchanged. 30/30 CTest in Debug and Release (appropriate git environment); 103 targeted Python tests and 55 checkpoint tests passed. TASK-45 retains practical coupled qualification; no physical validation claimed.
+<!-- SECTION:FINAL_SUMMARY:END -->
