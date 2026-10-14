@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 20:49'
+updated_date: '2026-10-14 20:50'
 labels:
   - decision-needed
 milestone: m-7
@@ -47,10 +47,10 @@ Boundary: keep TASK-44 callback semantics (velocity-only relaxation, exact deter
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Recheck TASK-44 callback, frozen state actor, existing fixed-field baseline/qualification data and test harness. Declare Re550 tanh a=2 N64/N128 cases, identify saved initial-profile artifacts and generate/qualify missing N128 laminar/van Driest/constant baselines independently; never silently resample N64 state.
-2. Construct a reproducible untrained state-only actor with explicitly fixed weights and transforms. Before the study, verify on representative velocity inputs that the actor is deterministic, bounded in [0,1], and measurably nonconstant without relying on van Driest C or DNS labels; freeze and hash it. Recheck constant-callback parity.
-3. Predeclare a manifest and comparison script/tests: ordinary TASK-22/23 controls as starting points, tenfold-tightened Picard and steady tolerances, at least one smaller maximum/initial time step than 40 s with the observation interval kept explicit, velocity relaxation variations where needed, finite Picard/retry/attempt/elapsed/callback budgets and an outer process guard. Define full-profile width-weighted RMS/max/absolute bulk U+ differences, physical-C differences, provisional 2e-7 U+ ordinary/tight screen and measured-noise-based initial-guess review; retain all settings and failed attempts. Review pilot-derived budgets before qualifying runs, not as automatic failure recovery.
-4. Write focused checks and run fresh callback solves on N64 and N128 with matching saved C=kappa initialization, then separately from zero, laminar and van Driest velocity profiles. Repeat under tight controls and smaller steps; log callback calls (including rejected/final), nonlinear and steady diagnostics, final U/C and exact final re-evaluation. Report between-guess and cross-mesh differences without claiming mesh independence or multiple attractors from one comparison.
-5. Exercise exhausted callback and solver budgets and numerical failure paths; confirm no accepted partial result is eligible for replay/selection, no recovery or redraw occurs, and qualification pauses for review. Investigate any above-noise difference with tighter/controlled repeats before interpreting it; preserve all outcomes.
-6. Run targeted Python and standalone Debug/Release regressions; record per-run inputs, hashes, commands, results and caveats. Seek review of case-limited relaxation/tolerance/work settings and unresolved outcomes, then during implementation update D13/D18 and study/interface docs and hand off only approved settings to TASK-46. Do not add training TOML or change source/docs in this planning update.
+1. Reuse verified N64 TASK-22 and N128 TASK-23 C=kappa packages; predeclare and independently generate missing N128 laminar/van-Driest ordinary/tight zero-start profiles with the standalone runner.
+2. Add a test-first, offline study driver with an explicitly weighted one-input untrained frozen Actor, canonical weight hash and measured response checks. Freeze inputs/controls/comparison rules before solves.
+3. Run each mesh and each of four independent starts with ordinary, tenfold tight, dt20 ordinary/tight, tight relaxation0.5 and hundredfold-tight review controls. Use finite original solver limits plus 100000 callback calls and 60s external guard per attempt; stop on unexpected failures without recovery.
+4. Preserve subprocess attempts, resolved settings, full final U/C/diagnostics, callback audits, initial/source hashes and comparison evidence. Measure tighter-control noise separately from the provisional 2e-7 screen, conservatively report cross-mesh differences and flag unresolved outcomes.
+5. Exercise callback, attempt, elapsed and Picard exhaustion as explicitly expected negative controls, with promotion blocked; verify constant callback parity and exact deterministic final agreement.
+6. Run focused Python and standalone Debug/Release checks, document case-limited evidence and propose D13/D18 settings for review. Keep qualification/training promotion blocked if evidence or required control approval remains unresolved.
 <!-- SECTION:PLAN:END -->
