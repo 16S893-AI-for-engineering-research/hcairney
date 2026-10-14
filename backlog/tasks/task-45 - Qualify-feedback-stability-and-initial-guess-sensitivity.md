@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 21:09'
+updated_date: '2026-10-14 21:13'
 labels:
   - decision-needed
 milestone: m-7
@@ -40,7 +40,7 @@ User-approved scope decision: qualification is limited to C=kappa, zero and van 
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Predeclared study manifest identifies actor weights/hash, callback response check, actual physics/mesh, independent initial-profile identities, ordinary/tight/time-step and relaxation controls, finite limits, comparison rules and retained outputs before qualification runs.
+- [x] #1 Predeclared study manifest identifies actor weights/hash, callback response check, actual physics/mesh, independent initial-profile identities, ordinary/tight/time-step and relaxation controls, finite limits, comparison rules and retained outputs before qualification runs.
 - [ ] #2 Save per-attempt resolved inputs, terminal profiles/C/diagnostics, counts, hashes and comparison report; update D13/D18 and the implementation guide/API study documentation during implementation with reviewed case-limited conclusions and remaining limitations. No source or documentation changes in this planning-only update.
 - [ ] #3 Focused C++/Python regression and study checks cover nonconstant frozen inference, constant-field parity, exact final agreement, three independent initializations per mesh (C=kappa, zero and van Driest), with existing laminar evidence retained as a limitation, tightening/time-step comparisons, failure/budget reporting and noncommitment; run relevant Debug/Release checks and record commands, passes and gaps.
 - [ ] #4 Review anomalous or failed cases within the revised three-start scope before adopting controls; keep the task open if that qualification fails. Preserve the excluded laminar failure as an unexplained limitation; resolving it is not a completion requirement. Hand off validated case-limited settings and fixed C=kappa training initialization to TASK-46, where training TOML and callback training integration are scoped. Do not claim arbitrary-start convergence or physical-model validation.
@@ -67,6 +67,11 @@ Evidence: docs/task-45-feedback-stability.md, docs/task-45/study-v1/{manifest,ev
 Generated study/log artifacts were force-added because /docs/task-[0-9]*/ is ignored, keeping the complete retained evidence available to version control. Source/document diff whitespace checks pass; raw compiler and initial pytest logs preserve their original trailing whitespace, which git diff --cached --check reports (no source-code whitespace defect). No commit was made.
 
 User approved removing laminar initialization from the blocking qualification requirements. Required starts are now C=kappa, zero and van Driest on N64/N128. Ordinary/tight laminar runs converged and agreed closely with the anchor; only the extra-tight review failed before an accepted step. Large initial-profile change or a numerical precision limit are possible explanations, not established causes. Retain the failed run and all historical evidence as a limitation, without claiming a fix or arbitrary-start convergence. A newly predeclared study is required before later execution; study-v1 must not be resumed or changed. The historical four-start requirements and request to investigate the laminar failure before continuing are superseded by this scope decision. Qualification and TASK-46 promotion remain blocked pending the revised evidence and approval. User explicitly requested task update only: no further work now.
+
+Continuation authorized by user. Test-first revised driver inventory/predeclaration from four starts to three; baseline 20 tests passed, intended red had 2 behavioral failures, green passed. Predeclared immutable study-v2 with actor/build/source/driver hashes, qualified saved initial-profile identities, unchanged six controls and finite budgets, comparison rules and explicit evidence-use policy. All 36 positive callback trials are fresh; only saved initial profiles and historical negative evidence are reused.
+Study-v2 paused as required at in-scope n128_kappa_review: retries_exhausted / picard_iteration_limit, zero accepted and 13 rejected attempts, 1300 iterations, 1301 calls; last dt=.0048828125, residual/G=1.3542345033996234e-11 versus 1e-11. No rerun, budget increase, tolerance relaxation or recovery. 23 sustained successes verified, 1 failure, 12 unrun (N128 zero/van Driest). All 18 N64 cases completed. Maximum completed ordinary/tight RMS/max/bulk difference 2.47073e-11 U+; N64 zero above-noise flag resolves in predeclared review and van-Driest differences lie within noise. N128 noise lacks failed review anchor and diagnostic starts remain unmeasured. Ordinary kappa cross-mesh U+ RMS/max/bulk=.03995037/.32750789/.01544264; no mesh-independence claim.
+Updated D13/D18, implementation guide, API/scripts/study documentation for revised scope and preserved laminar limitation. 220 historical study-v1/negative-regression-v1 files unchanged byte-for-byte. Both existing Debug/Release builds pass 180 focused Python tests and 30 split standalone CTest checks each; no C++/binding change or rebuild needed. git diff --check passes. Logs and full retained v2 attempts/results are under docs/task-45/{study-v2,continuation-v2}; ignored generated evidence force-added consistently with prior work. No commit made; full learner suite not run.
+AC2/AC4 remain unchecked: revised qualification incomplete due to new in-scope failure. Only predeclaration DoD1 newly checked. Task remains In Progress and TASK-46 promotion blocked pending failure review and complete evidence/control approval; no callback defaults adopted, arbitrary-start convergence or physical-model validation claimed.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -82,5 +87,11 @@ author: @pi
 created: 2026-10-14 21:08
 ---
 Decision approved: exclude laminar initialization from the required qualification matrix and retain its failure as a documented limitation. Require C=kappa, zero and van Driest starts on both meshes, with a new predeclaration before any future runs. Do not resume study-v1. This is a task-only update; execution stays paused until requested.
+---
+
+author: @pi
+created: 2026-10-14 21:13
+---
+Review needed: revised three-start study-v2 failed on extra-tight N128 C=kappa (required training start), before any accepted step. Residual 1.35423e-11 vs 1e-11, 13 rejected attempts/1301 calls. Need explicit authorization for a newly bounded diagnostic plan; no resumption, retries, budget increases or tolerance relaxation performed. Excluded historical laminar failure remains unexplained and is not the blocker.
 ---
 <!-- COMMENTS:END -->
