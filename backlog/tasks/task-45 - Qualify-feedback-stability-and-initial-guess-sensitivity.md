@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 21:28'
+updated_date: '2026-10-14 21:32'
 labels:
   - decision-needed
 milestone: m-7
@@ -80,6 +80,8 @@ Updated D13/D18, implementation guide, API/scripts/study documentation for revis
 AC2/AC4 remain unchecked: revised qualification incomplete due to new in-scope failure. Only predeclaration DoD1 newly checked. Task remains In Progress and TASK-46 promotion blocked pending failure review and complete evidence/control approval; no callback defaults adopted, arbitrary-start convergence or physical-model validation claimed.
 
 User agreed to diagnostic logging plus one bounded reproduction and requested a mandatory personal review gate before the rest of TASK-45. Recorded the investigation, unchanged limits, separate retained outputs, analysis rules and stop condition in the plan, description, AC5/AC6 and DoD5. Additional experiments or fixes require a new user decision. This action changes task metadata only; no implementation, tests, studies or source/document edits performed.
+
+Execution authorized by user: proceeding only with approved opt-in logging, observational regression checks and one separately predeclared N128 kappa reproduction; mandatory review gate remains in force. Existing six-step plan retained unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
