@@ -1,10 +1,11 @@
 ---
 id: TASK-45
 title: Qualify feedback stability and initial-guess sensitivity
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 20:38'
+updated_date: '2026-10-14 20:49'
 labels:
   - decision-needed
 milestone: m-7
