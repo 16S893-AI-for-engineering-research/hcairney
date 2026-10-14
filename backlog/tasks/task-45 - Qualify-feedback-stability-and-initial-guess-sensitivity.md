@@ -1,13 +1,12 @@
 ---
 id: TASK-45
 title: Qualify feedback stability and initial-guess sensitivity
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
 updated_date: '2026-10-14 22:13'
-labels:
-  - decision-needed
+labels: []
 milestone: m-7
 dependencies:
   - TASK-44
@@ -50,9 +49,9 @@ Current state: the later user request authorized execution of the approved conti
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [x] #1 Predeclared study manifest identifies actor weights/hash, callback response check, actual physics/mesh, independent initial-profile identities, ordinary/tight/time-step and relaxation controls, finite limits, comparison rules and retained outputs before qualification runs.
-- [ ] #2 Save per-attempt resolved inputs, terminal profiles/C/diagnostics, counts, hashes and comparison report; update D13/D18 and the implementation guide/API study documentation during implementation with reviewed case-limited conclusions and remaining limitations. No source or documentation changes in this planning-only update.
+- [x] #2 Save per-attempt resolved inputs, terminal profiles/C/diagnostics, counts, hashes and comparison report; update D13/D18 and the implementation guide/API study documentation during implementation with reviewed case-limited conclusions and remaining limitations. No source or documentation changes in this planning-only update.
 - [x] #3 Focused C++/Python regression and study checks cover nonconstant frozen inference, constant-field parity, exact final agreement, three independent initializations per mesh (C=kappa, zero and van Driest), with existing laminar evidence retained as a limitation, tightening/time-step comparisons, failure/budget reporting and noncommitment; run relevant Debug/Release checks and record commands, passes and gaps.
-- [ ] #4 Review anomalous or failed cases within the revised three-start scope before adopting controls; keep the task open if that qualification fails. Preserve the excluded laminar failure as an unexplained limitation; resolving it is not a completion requirement. Hand off validated case-limited settings and fixed C=kappa training initialization to TASK-46, where training TOML and callback training integration are scoped. Do not claim arbitrary-start convergence or physical-model validation.
+- [x] #4 Review anomalous or failed cases within the revised three-start scope before adopting controls; keep the task open if that qualification fails. Preserve the excluded laminar failure as an unexplained limitation; resolving it is not a completion requirement. Hand off validated case-limited settings and fixed C=kappa training initialization to TASK-46, where training TOML and callback training integration are scoped. Do not claim arbitrary-start convergence or physical-model validation.
 - [x] #5 Present the bounded N128 kappa diagnostic report and record explicit user review/approval of the next plan before proceeding beyond the investigation. Preserve both paused studies and the existing laminar limitation; no automatic continuation or training promotion.
 <!-- DOD:END -->
 
@@ -96,6 +95,8 @@ Bounded investigation complete; mandatory user review gate active. Opt-in C++/Py
 User review decision recorded: user approved the revised plan to drop the 1e-11 Picard tolerance requirement and investigate final-profile sensitivity using tight Picard 1e-10, matched 1e-9/1e-10 comparisons, retained stricter final steady checks, timestep/relaxation variation and the remaining three-start/two-mesh qualification. The approval follows review of docs/task-45-diagnostic-review.md and discussion of near-precision velocity cycles. It does not establish an unavoidable precision floor, accept failed trials, or adopt training controls. Existing studies and diagnostic evidence remain immutable. A new separately predeclared continuation is required; no automatic recovery. The prior proposal for offline higher-precision diagnostics is not selected. AC6/DoD5 user-review checkpoint is satisfied by this explicit decision, but actual continuation is PAUSED: the user expressly requested task update only and no further work yet. TASK-45 remains In Progress; TASK-46 remains blocked until complete qualification and separate control approval. No implementation, manifest, tests, studies, diagnostics or source/document changes performed in this update.
 
 User later authorized continuation execution. Test-first baseline 22 passes after retained base-Python missing-pytest failure; intended red missing revised API, then green. Frozen study-v3 predeclares 42 fresh three-start/two-mesh runs with review Picard=1e-10 and matched 1e-9 controls (all other settings identical); all 42 sustain convergence/exact final C, no failure or unrun entry. 854 accepted/0 rejected steps, 10125 iterations/10209 calls; max per-run 30 steps/357 iterations/359 calls. Ordinary/tight U+ RMS/max/bulk maxima=2.19619e-11/2.47073e-11/2.16517e-11; matched Picard=1.81897e-14/1.95399e-14/1.80944e-14. Zero-start tight differences exceed measured noise on both meshes but predeclared review resolves them (max 3.19744e-14/2.48690e-14); van-Driest and C differences within noise. No unresolved flags. All 389 historical files hash-checked unchanged; no precision floor/fix/general uniqueness/physical-validation claim. Evidence/report: docs/task-45/study-v3, docs/task-45/continuation-v3, docs/task-45-continuation-v3.md. Debug/Release each pass 187 focused Python and 30 split standalone checks; existing diagnostic-capable builds reused, no C++/binding change. Full learner suite/training not run. Source and staged evidence whitespace checks pass; generated ignored evidence force-added, no commit. AC2/4/7 and DoD3 checked against evidence. Proposed ordinary controls/unchanged limits and fixed matching C=kappa start await separate user adoption approval; DoD2/4 and terminal status remain pending. TASK-45 stays In Progress and TASK-46 remains blocked.
+
+Separate user adoption decision: after reviewing the evidence and rationale, the user said "I approve these settings" and requested documentation updates and TASK-45 Done. Adopted case-limited ordinary dt40, relaxation .7, Picard=1e-9, final residual/profile=1e-8, three consecutive 40-second intervals, matching saved C=kappa start, unchanged 100 iterations/12 additional retries/100000 calls/20000 attempts/10000 simulated seconds and offline-only 60-second guard. Tight repeats Picard=1e-10/final=1e-9; 2e-7 U+ working screen is not initial-guess noise. Updated DECISIONS D13/D18, implementation guide, solver API, scripts README, study-v3/current study report and historical diagnostic report status note. Limits and unexplained failures preserved; no implicit default, training configuration or TASK-46 source changes. Closure verification: 42 exact final fields and all 389 historical file hashes pass; 24 focused study tests pass; git diff --check and staged check pass. Existing full focused Debug/Release results remain 187 Python tests and 30 standalone checks each; not rerun for documentation-only adoption. Raw evidence is unchanged, including its historical blocked-pending-review snapshot. User approval is recorded separately here and in docs. All acceptance/DoD requirements satisfied; TASK-45 prerequisite for TASK-46 released, TASK-46 remains unstarted. No new study, training run or commit.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -142,4 +143,16 @@ created: 2026-10-14 22:07
 ---
 Numerical evidence is complete: study-v3 has 42 successes, no failures or unresolved differences. Please review docs/task-45-continuation-v3.md and separately approve the proposed case-limited ordinary controls/budgets before TASK-45 closure and TASK-46 release. No control adoption or training promotion has occurred.
 ---
+
+author: @pi
+created: 2026-10-14 22:13
+---
+USER APPROVAL RECORDED: reviewed settings and explicitly approved their adoption and TASK-45 closure. Case-limited protocol and budgets adopted in D13/D18; raw historical evidence unchanged. TASK-45 prerequisite for TASK-46 released, without beginning TASK-46 implementation.
+---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Qualified the frozen untrained state-only callback for unforced Re550/tanh a=2 N64/N128 and matching saved C=kappa, zero and van-Driest starts: 42 fresh study-v3 solves converge with exact final C and no unresolved differences. User separately approved ordinary dt40/relaxation .7/Picard=1e-9/final=1e-8/K=3 and unchanged finite budgets, with matching saved C=kappa initialization and tight sensitivity checks. Updated D13/D18, implementation guide, API/script/study documentation and rationale. Preserved historical failures and diagnostic-only evidence; no precision-floor/fix/general learned-policy-stability or physical-validation claim. Debug/Release previously each passed 187 focused Python tests and 30 standalone checks; closure rechecks 24 study tests, 42 final fields, all 389 historical hashes and whitespace. All criteria complete. TASK-45 prerequisite for TASK-46 released; training wiring not implemented.
+<!-- SECTION:FINAL_SUMMARY:END -->
