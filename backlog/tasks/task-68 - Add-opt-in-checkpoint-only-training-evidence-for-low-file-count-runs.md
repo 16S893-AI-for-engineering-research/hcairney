@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-14 14:23'
-updated_date: '2026-10-14 14:31'
+updated_date: '2026-10-14 14:46'
 labels: []
 dependencies: []
 references:
@@ -54,4 +54,16 @@ TASK-40 example runs/task-40/task40-global-cells-replay-cells-s1 has 1,000 train
 3. For training collection only, build and validate complete owned learning records without writing per-evaluation inputs/store files; preserve pause-on-failure, counters and no-retry semantics. Keep selection on the existing persisted path, including result.json for diagnostics.
 4. Teach replay admission/serialization to accept the new validated in-memory training records only in checkpoint_only mode; embed the retained replay groups in the checkpoint payload, validate their hashes/shape/compatibility on restore, and limit checkpoint evidence references to files actually retained. Reject cross-mode resume; preserve unchanged full-mode publication validation.
 5. Run same-seed bounded full/checkpoint_only comparisons, periodic exact-resume and final-only extension tests, negative tamper/failure tests, all three plot scripts, file-count check and relevant regressions. Document guarantees and limits; review the diff. No source edits until separately authorized.
+
+Implement with separate owned checkpoint-only replay records; keep existing full publication checks and selection persistence untouched.
 <!-- SECTION:PLAN:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @pi
+created: 2026-10-14 14:46
+---
+Implementation authorized by user. Clarifications: training_evidence and save_debug_state remain independent; existing failure history/run_stop summary is sufficient; in checkpoint_only do not publish/log nonexistent training artifact paths.
+---
+<!-- COMMENTS:END -->
