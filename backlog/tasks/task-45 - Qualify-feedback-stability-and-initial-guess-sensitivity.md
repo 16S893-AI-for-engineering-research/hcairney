@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 22:07'
+updated_date: '2026-10-14 22:12'
 labels:
   - decision-needed
 milestone: m-7
@@ -66,6 +66,8 @@ Current phase: study-v3 numerical evidence complete; awaiting separate user appr
 4. DONE: Quantify U+ RMS/max/absolute bulk and physical C, timestep/relaxation noise, initial-profile and cross-mesh changes. Zero-start flags resolve under predeclared review; no unresolved above-noise differences. Failed 1e-11 trial has no converged comparison profile.
 5. DONE: Independently verify evidence/final C/historical hashes, run focused Debug/Release checks (187 Python tests and 30 CTest checks each), retain logs and update D13/D18, implementation guide, API/script/study docs. No training TOML, rewards, replay, learned actor or numerical solver change.
 6. PENDING USER APPROVAL: propose case-limited ordinary dt40/relaxation .7/Picard=1e-9/final=1e-8/K=3 with unchanged finite budgets and matching saved C=kappa start; tight checks Picard=1e-10/final=1e-9 and 2e-7 U+ working screen. User approval of execution is not control adoption. Keep TASK-45 In Progress and TASK-46 blocked until separate approval; do not silently adopt defaults.
+
+7. User explicitly approved the proposed settings and requested closure. Record adopted case-limited D13/D18 controls and rationale in decision/guide/API/study documentation; preserve all raw evidence, including its original pending-review gate. Reverify hashes/final fields and focused evidence checks, complete remaining DoD items and mark TASK-45 Done. TASK-46 wiring remains future work; do not begin it.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
