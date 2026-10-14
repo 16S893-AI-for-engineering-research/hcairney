@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 21:08'
+updated_date: '2026-10-14 21:09'
 labels:
   - decision-needed
 milestone: m-7
@@ -49,16 +49,12 @@ User-approved scope decision: qualification is limited to C=kappa, zero and van 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Decision-only update; execution remains paused until the user requests further work. This plan supersedes the original four-start plan; historical implementation notes and study-v1 evidence remain unchanged.
-
-1. Preserve study-v1, all successful and failed laminar attempts, and negative-regression-v1 without rerunning or modifying them. Exclude laminar initialization from the required qualification matrix; its failure remains unexplained and is not treated as fixed or passed.
-2. Before future solves, predeclare a new study for unforced Re550 tanh a=2 N64/N128 using the matching saved C=kappa, zero and sampled van Driest profiles. Reuse qualified saved initial profiles and the frozen untrained actor; record identities/hashes. Explicitly declare controls, finite budgets, comparison rules and whether/how existing evidence may be used. Do not resume study-v1.
-3. Complete the revised three-start/two-mesh tightening, time-step and relaxation comparisons under the new predeclaration. Retain sustained momentum/profile checks, exact deterministic final C equality, finite counted work, terminal outputs and provenance. Stop on unexpected in-scope failures without recovery; do not loosen tolerances or raise budgets to bypass a failure.
-4. Assess ordinary/tight differences against the provisional 2e-7 U+ allowance and measured callback noise; investigate unresolved in-scope above-noise differences and report cross-mesh changes without claiming mesh independence or arbitrary-start convergence.
-5. Retain expected-failure, noncommitment, constant-callback parity and deterministic final-agreement checks; run relevant focused Debug/Release checks when execution resumes.
-6. During later implementation, update D13/D18, the implementation guide and study/API documentation to reflect the revised scope, preserved laminar limitation and evidence-backed case-limited conclusions. Keep TASK-46 promotion blocked until the revised qualification and control approval are complete; preserve C=kappa as the required training start.
-
-No implementation, study execution, tests or documentation edits are authorized by this task-metadata update.
+Execution authorized by the user's continuation request; supersedes the decision-only pause.
+1. Preserve study-v1 and negative-regression-v1 byte-for-byte, including unexplained laminar failure.
+2. Test-first update the offline driver to predeclare study-v2: three starts (matching saved kappa, zero, saved van Driest), N64/N128, same six controls and finite budgets. Reuse only independently qualified saved initial profiles and historical negative evidence, with hashes and explicit evidence-use rules; all 36 positive callback solves are fresh.
+3. Predeclare manifest before solves; execute once and pause on unexpected in-scope failure. Compare ordinary/tight against provisional 2e-7 and initial guesses against measured callback noise; retain review repeats and cross-mesh differences.
+4. Verify retained fields/provenance, run focused Python and standalone Debug/Release checks, and update D13/D18, guide and API/study docs with case-limited evidence and preserved laminar limitation.
+5. Keep TASK-46 promotion blocked pending explicit control approval; no training wiring or arbitrary-start/model-validation claim.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
