@@ -1,9 +1,11 @@
 ---
 id: TASK-70
 title: Support collection plotting with LLsub job arrays
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@hcairney'
 created_date: '2026-10-14 23:57'
+updated_date: '2026-10-14 23:57'
 labels: []
 dependencies: []
 references:
@@ -23,3 +25,9 @@ Collection plotting currently processes every run serially. The user wants Super
 - [ ] #2 An executable LLsub triples submit script passes worker rank/count and collection, uses the project Python environment, and supports headless plotting.
 - [ ] #3 Tests and documentation cover array assignment, submit-script wiring and failure handling without launching plotting or scheduler jobs.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add and test optional zero-based rank/size arguments, assigning sorted runs by stride while preserving serial behavior and failures. 2. Add an executable triples worker script using channel-rans-dev, one library thread, headless plotting and a private temporary Matplotlib cache. 3. Document usage and run isolated tests and syntax checks; do not submit jobs or plot a real collection.
+<!-- SECTION:PLAN:END -->
