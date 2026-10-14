@@ -1,11 +1,11 @@
 ---
 id: TASK-43
 title: Resolve state-only shear reconstruction and feature transform
-status: In Progress
+status: Done
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 17:22'
+updated_date: '2026-10-14 17:42'
 labels:
   - implementation
 milestone: m-7
@@ -35,20 +35,20 @@ Scope guard: use scalar cell inputs only; no actor stencil. Preserve the guide c
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An authoritative standalone C++ builder accepts actual faces, cell-average velocity and positive nu; returns cell shear, chi=abs(U_y)*y^2/nu and log1p(chi); uses the approved interior, no-slip wall and symmetric-centreline quadratic reconstruction; and explicitly rejects fewer than three cells, invalid geometry, incompatible sizes, non-positive nu and nonfinite data.
-- [ ] #2 Independent analytic cell-average fixtures verify constant, linear, quadratic and smooth profiles on uniform and stretched meshes, including wall and centreline treatment, refinement behaviour, output ownership and finite results; Python-binding results agree with the same C++ implementation.
-- [ ] #3 A reproducible range artifact for only the matching equilibrium C=kappa and van Driest cases records source/configuration/code identities, raw and log1p cell values, summary quantiles and boundary-region checks. The evidence supports frozen log1p(chi) with no extra scaling, normalization or clipping; later finite range excursions remain accepted and reportable.
-- [ ] #4 A strict scalar state-feature schema records the chi definition, reconstruction version and log1p transform. Actor preprocessing exposes one transformed chi column and cannot accept target data, separate coordinates, G, u_tau, h-based normalization, reference coefficients or case-wide statistics; actor and critic schemas remain independently configurable.
-- [ ] #5 State-only model, experiment and replay compatibility is explicit and tested: fresh state-only identities are required, coordinate-only weights or replay cannot be silently loaded or resumed, and TASK-46 can add its three critic contexts without changing the approved actor feature definition.
+- [x] #1 An authoritative standalone C++ builder accepts actual faces, cell-average velocity and positive nu; returns cell shear, chi=abs(U_y)*y^2/nu and log1p(chi); uses the approved interior, no-slip wall and symmetric-centreline quadratic reconstruction; and explicitly rejects fewer than three cells, invalid geometry, incompatible sizes, non-positive nu and nonfinite data.
+- [x] #2 Independent analytic cell-average fixtures verify constant, linear, quadratic and smooth profiles on uniform and stretched meshes, including wall and centreline treatment, refinement behaviour, output ownership and finite results; Python-binding results agree with the same C++ implementation.
+- [x] #3 A reproducible range artifact for only the matching equilibrium C=kappa and van Driest cases records source/configuration/code identities, raw and log1p cell values, summary quantiles and boundary-region checks. The evidence supports frozen log1p(chi) with no extra scaling, normalization or clipping; later finite range excursions remain accepted and reportable.
+- [x] #4 A strict scalar state-feature schema records the chi definition, reconstruction version and log1p transform. Actor preprocessing exposes one transformed chi column and cannot accept target data, separate coordinates, G, u_tau, h-based normalization, reference coefficients or case-wide statistics; actor and critic schemas remain independently configurable.
+- [x] #5 State-only model, experiment and replay compatibility is explicit and tested: fresh state-only identities are required, coordinate-only weights or replay cannot be silently loaded or resumed, and TASK-46 can add its three critic contexts without changing the approved actor feature definition.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All acceptance criteria have focused automated evidence, and relevant existing standalone C++ and Python-binding regression tests pass in the supported build configurations.
-- [ ] #2 The C=kappa and van Driest range study is reproducible from identified retained inputs and publishes inspectable machine-readable values and a concise review report.
-- [ ] #3 D8/D18, the implementation guide and feature/schema documentation are updated during implementation to record the approved reconstruction, transform, range scope, ownership, compatibility and evidence limits.
-- [ ] #4 Callback scheduling, coupled relaxation/tolerances and the three concrete critic contexts remain outside TASK-43 and are left to TASK-44 through TASK-46.
-- [ ] #5 Completion claims distinguish software/numerical verification from physical validation, and no state-only comparison is frozen before TASK-42 is complete.
+- [x] #1 All acceptance criteria have focused automated evidence, and relevant existing standalone C++ and Python-binding regression tests pass in the supported build configurations.
+- [x] #2 The C=kappa and van Driest range study is reproducible from identified retained inputs and publishes inspectable machine-readable values and a concise review report.
+- [x] #3 D8/D18, the implementation guide and feature/schema documentation are updated during implementation to record the approved reconstruction, transform, range scope, ownership, compatibility and evidence limits.
+- [x] #4 Callback scheduling, coupled relaxation/tolerances and the three concrete critic contexts remain outside TASK-43 and are left to TASK-44 through TASK-46.
+- [x] #5 Completion claims distinguish software/numerical verification from physical validation, and no state-only comparison is frozen before TASK-42 is complete.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,6 +65,12 @@ Scope guard: use scalar cell inputs only; no actor stencil. Preserve the guide c
 9. Run the focused and relevant regression suites in supported configurations, record commands/results and any checks not run, and verify every acceptance and Definition of Done item before finalization.
 <!-- SECTION:PLAN:END -->
 
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented standalone v1 C++ cell-average quadratic builder and strict Python binding; strict scalar actor schema and separate state model/experiment/replay identities; retained TASK-22 two-profile range artifact and report. Debug Python-enabled and Release no-Python CTest: 29/30 pass with GIT_DIR/GIT_WORK_TREE set (the remaining runner integration expects git identity *absent* and passes alone without those vars); the two git-dependent implicit study tests pass with those vars. Thus all 30 pass in each configuration under their intended git environment. Release Python-enabled BUILD_TESTING=OFF: 211 targeted Python tests pass (one pre-existing CUDA driver warning). Range regeneration is byte-for-byte identical (sha256 057149f9df4a3486e3f3dc59af6e4e09ea6a536192976dde7dbac900c652b04c). git diff --check clean. No callback schedule, coupled tolerances, critic contexts, physical validation or state-study freeze claimed.
+<!-- SECTION:NOTES:END -->
+
 ## Comments
 
 <!-- COMMENTS:BEGIN -->
@@ -74,3 +80,9 @@ created: 2026-10-14 17:22
 User approved the reconstruction, initial log1p transform, authoritative C++ builder, compatibility rules and two-profile C=kappa/van-Driest range scope. TASK-43 is authorized to proceed in parallel while TASK-41/42 run on another machine; no source or project-document edits are part of this planning update.
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented and numerically verified standalone state-only shear/chi/log1p features, Python actor schema and fresh state model/experiment/replay identities; published reproducible matching C=kappa/van Driest range evidence and updated D8/D18/guide. All relevant C++ and Python tests pass under their supported build/git contexts; this is not physical validation.
+<!-- SECTION:FINAL_SUMMARY:END -->
