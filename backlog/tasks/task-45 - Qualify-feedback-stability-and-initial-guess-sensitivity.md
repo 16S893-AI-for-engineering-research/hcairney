@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 21:32'
+updated_date: '2026-10-14 21:39'
 labels:
   - decision-needed
 milestone: m-7
@@ -38,7 +38,7 @@ Bounded investigation and user gate: add diagnostic-only iteration logging, then
 - [ ] #2 On unforced Re550 tanh a=2 N64 and N128, record controlled ordinary/tight and time-step variations using finite, explicit callback and solver budgets. Retain sustained momentum and interval profile checks, exact final deterministic C equality, numerical work/failure statuses, final velocity/C and per-run provenance. Compare width-weighted RMS, maximum and absolute bulk U+ ordinary-versus-tight differences with the existing provisional 2e-7 U+ working allowance; assess rather than assume its applicability to callbacks.
 - [x] #3 Explicitly test callback/solver budget exhaustion and numerical nonconvergence: report and preserve attempts, pause qualification and block replay/selection/training promotion without automatic retry, budget increase, tolerance relaxation, noise redraw or partial acceptance. Approve only evidence-backed case-limited D13/D18 controls and finite budgets for TASK-46; if unresolved, keep the gate blocked for review.
 - [ ] #4 For each mesh, compare fresh solves from the matching saved unforced C=kappa, zero velocity and sampled van Driest velocity profiles. Diagnose differences in final velocity (RMS/max/bulk U+) and physical C relative to measured tighter-control variation, report cross-mesh changes without asserting mesh independence, and investigate unresolved above-noise outcomes within this revised scope before claiming a unique equilibrium. Never substitute diagnostic starts for the required C=kappa training start. Preserve existing laminar results and the extra-tight failure as a documented, unexplained limitation, not a required pass or evidence of a fix. Limit conclusions to the tested initial-profile range; no arbitrary-start convergence claim.
-- [ ] #5 A separately predeclared, diagnostic-only investigation records every iteration/attempt of exactly one traced reproduction of the failed N128 C=kappa review trial, using unchanged saved inputs, actor, numerical controls and finite limits. Retain residual/worst-cell, velocity/C-change, timestep and stagnation/alternation evidence, provenance and outcomes; verify logging preserves solver/callback behaviour. Report observations and unresolved hypotheses without treating the run as qualification, automatically retrying or modifying budgets/tolerances.
+- [x] #5 A separately predeclared, diagnostic-only investigation records every iteration/attempt of exactly one traced reproduction of the failed N128 C=kappa review trial, using unchanged saved inputs, actor, numerical controls and finite limits. Retain residual/worst-cell, velocity/C-change, timestep and stagnation/alternation evidence, provenance and outcomes; verify logging preserves solver/callback behaviour. Report observations and unresolved hypotheses without treating the run as qualification, automatically retrying or modifying budgets/tolerances.
 - [ ] #6 Mandatory user review gate: after the bounded investigation report, stop and retain an explicit user decision approving the next plan before any further diagnostic experiment, numerical fix, qualification solve, control adoption or remaining TASK-45 work. Investigation completion or unexpected convergence does not release this gate. TASK-46 promotion stays blocked until revised qualification is complete and controls are separately approved.
 <!-- AC:END -->
 
@@ -61,6 +61,8 @@ Current phase: bounded investigation of study-v2 n128_kappa_review, then mandato
 4. Inspect the complete trace, including every rejected timestep, not just the last residual. Report evidence for continued decrease, unchanged-state stagnation, alternating velocity/C, and persistent worst-cell errors. Examine whether decreasing dt amplifies rounding in (U_new-U_old)/dt. Separate observations from hypotheses; do not assume insufficient iterations, oscillation or a precision floor from the terminal residual alone. Verify logging has not changed callback/solver semantics and report whether the original failure is reproduced. Diagnostic outputs cannot substitute for missing qualification cases.
 5. USER REVIEW GATE — present retained evidence, instrumentation checks, limits/gaps and a proposed next step, then STOP. Require explicit user review and approval recorded in the task before continuing to any remaining TASK-45 work. Higher-precision recomputation, fixed-C comparisons, further reproductions, solver changes or additional qualification studies are NOT authorized by this phase, even if the reproduction unexpectedly converges. Do not adopt controls or mark qualification complete at this gate.
 6. Only after explicit gate approval: follow the separately approved evidence-driven plan and any new predeclaration; complete the remaining revised three-start/two-mesh qualification, comparisons, regressions and reviewed D13/D18 handoff. Keep TASK-46 blocked until complete qualification and explicit control approval. No arbitrary-start convergence, mesh independence or physical-model validation claim.
+
+Execution checkpoint: bounded investigation completed and report retained at docs/task-45-diagnostic-review.md. STOP at step 5 awaiting explicit user review and next-plan approval; do not execute step 6 or any further experiment/fix/solve. No controls adopted; TASK-46 remains blocked.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -82,6 +84,8 @@ AC2/AC4 remain unchecked: revised qualification incomplete due to new in-scope f
 User agreed to diagnostic logging plus one bounded reproduction and requested a mandatory personal review gate before the rest of TASK-45. Recorded the investigation, unchanged limits, separate retained outputs, analysis rules and stop condition in the plan, description, AC5/AC6 and DoD5. Additional experiments or fixes require a new user decision. This action changes task metadata only; no implementation, tests, studies or source/document edits performed.
 
 Execution authorized by user: proceeding only with approved opt-in logging, observational regression checks and one separately predeclared N128 kappa reproduction; mandatory review gate remains in force. Existing six-step plan retained unchanged.
+
+Bounded investigation complete; mandatory user review gate active. Opt-in C++/Python completed-iteration observer added without solver arithmetic/control changes. Test-first baseline 11 passes, intended red 4 missing-API failures, then Debug/Release 185 focused Python tests and 30 split standalone CTest checks each passed. One predeclared diagnostic-v1 reproduction (exact saved study-v2 n128_kappa_review inputs/actor/controls; unchanged 100 iterations, 12 retries, 100000 calls, 20000 attempts, 10000 simulated seconds, 60-second guard) ended in 3.02016 s with exactly the original full raw result and callback audit: retries_exhausted/picard_iteration_limit, 0 accepted/13 rejected, 1300 iterations/1301 calls, residual 1.3542345033996234e-11 at dt=.0048828125. All 1300 iterations retained in trace.jsonl. All attempts initially decrease to ~1e-11; attempts 2-13 end in exact tiny two/four-state velocity/C cycles, no unchanged-state tails; first attempt has an irregular tail. Final attempt alternates worst cells 37/67, velocity changes 1.77636e-15, C changes 2.22045e-16; smaller dt increases spacing/dt scales but does not establish a precision floor or root cause. 368 files across study-v1/study-v2/negative-regression-v1 unchanged byte-for-byte. Evidence/report: docs/task-45/diagnostic-v1/{manifest,input,attempt-start,attempt,trace,result,summary,inspection} and checks/, docs/task-45-diagnostic-review.md; API/study documentation updated for diagnostic-only logging and stop gate. AC5 verified; AC6/DoD5 remain unchecked because next-plan approval is not yet received. Proposed, NOT executed: separately predeclared offline higher-precision residual breakdown of the two saved terminal candidates with velocity/C held fixed, no new solve or numerical changes. No additional experiments, recovery, qualification solves, control adoption or training promotion; historical laminar limitation retained. Full learner suite not run. No commit made; task remains In Progress and TASK-46 blocked.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -109,5 +113,11 @@ author: @pi
 created: 2026-10-14 21:28
 ---
 User gate added: carry out only the separately predeclared logging/one-reproduction investigation when execution is requested, present findings, then STOP for explicit user review and next-plan approval before any remaining TASK-45 work. Do not interpret this task update as permission to execute now.
+---
+
+author: @pi
+created: 2026-10-14 21:39
+---
+USER REVIEW REQUIRED: one bounded reproduction exactly matches the original failure. Complete trace shows tiny repeating velocity/C states (two/four-state tails), not evidence of continuing residual decrease or a proven precision limit. Review docs/task-45-diagnostic-review.md. Suggested next plan is offline higher-precision decomposition of the saved terminal pair only, without new solves or fixes; this is NOT authorized. Work stopped at the mandatory gate pending explicit user approval.
 ---
 <!-- COMMENTS:END -->
