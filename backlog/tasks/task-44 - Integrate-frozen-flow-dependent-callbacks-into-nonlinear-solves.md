@@ -1,10 +1,11 @@
 ---
 id: TASK-44
 title: Integrate frozen flow-dependent callbacks into nonlinear solves
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@hcairney'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 19:21'
+updated_date: '2026-10-14 19:27'
 labels:
   - decision-needed
 milestone: m-7
