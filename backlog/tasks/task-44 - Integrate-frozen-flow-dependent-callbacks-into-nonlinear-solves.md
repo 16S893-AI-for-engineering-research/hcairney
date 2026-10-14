@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@hcairney'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 19:33'
+updated_date: '2026-10-14 19:37'
 labels:
   - decision-needed
 milestone: m-7
@@ -66,4 +66,6 @@ Configuration boundary: keep existing TOML/JSON training paths unchanged. Supply
 
 <!-- SECTION:NOTES:BEGIN -->
 Implemented implicit candidate-matched C callback, explicit per-solve callback-call limit/status/count, exact terminal recomputation, strict Python ownership/validation/GIL/error boundary, and frozen state actor adapter. Existing coordinate-only TOML/runner untouched. Focused Python solver/state/snapshot tests: 103 passed. Standalone Debug and Release CTest: 30/30 each using git environment appropriate to runner integration (27 shared + 3 separate). No feedback-stability/physical validation claimed; TASK-45 still qualifies coupled settings.
+
+Verification commands: cmake --build /tmp/channel-rans-task43-standalone -j4; cmake -S . -B /tmp/task44-release -DCMAKE_BUILD_TYPE=Release -DCHANNEL_RANS_BUILD_PYTHON=OFF -DBUILD_TESTING=ON; cmake --build /tmp/task44-release -j4; CTest with GIT_DIR=$PWD/.git GIT_WORK_TREE=$PWD for 27 git-aware checks, runner_integration/reject_inherited_fast_math separately without those variables: 30/30 in Debug and Release. cmake --build /tmp/channel-rans-task43-python --target _channel_rans -j4; PYTHONPATH=/tmp/task44-py OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TASK25_RUN_SOLVER=/tmp/channel-rans-task43-python/run_solver python -m pytest tests/python/test_flow_callback.py tests/python/test_solver.py tests/python/test_state_features.py tests/python/test_snapshots.py -q: 103 passed; python -m pytest tests/python/test_checkpoint.py -q: 55 passed. Additional selection/training/actions/checkpoint set: 150 passed and 8 failed only when child processes loaded a different installed extension; reran checkpoint in matched PYTHONPATH/sitecustomize environment: 55 passed. Full Python suite not run. git diff --check clean. No physical validation or TASK-45 calibration.
 <!-- SECTION:NOTES:END -->
