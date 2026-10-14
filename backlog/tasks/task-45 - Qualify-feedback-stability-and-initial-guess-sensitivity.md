@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 22:12'
+updated_date: '2026-10-14 22:13'
 labels:
   - decision-needed
 milestone: m-7
@@ -33,7 +33,7 @@ Completed bounded investigation and reviewed decision: docs/task-45-diagnostic-r
 
 Approved future continuation: predeclare a new separate continuation before any solves. Replace the extra-tight review trial's Picard threshold with 1e-10 while retaining its stricter final steady residual/profile checks (1e-10), timestep/relaxation settings and finite limits. Compare matched 1e-9 versus 1e-10 Picard controls with other settings fixed where possible; report final velocity width-weighted RMS/max/absolute bulk U+ and physical C differences. Use timestep and relaxation comparisons to assess numerical variation, then complete C=kappa, zero and van Driest initial-profile comparisons on both meshes. The failed 1e-11 trial has no converged profile, so no direct 1e-11-versus-1e-10 equilibrium comparison is available. Retain it as evidence, not a required pass or proof of a numerical fix. Pause again on unexpected failure or unresolved above-noise differences; no automatic retries, budget increases or further tolerance relaxation. Qualification and separate user approval of case-limited controls remain required before TASK-46 training promotion.
 
-Current state: the later user request authorized execution of the approved continuation. Separately predeclared study-v3 has completed all 42 fresh solves with no failures or unresolved above-noise differences; Debug/Release regression checks pass. Historical studies/diagnostics remain immutable. See docs/task-45-continuation-v3.md for complete evidence and proposed controls. Numerical qualification evidence is complete; separate user approval of case-limited D13/D18 controls remains pending before task completion or TASK-46 training promotion. The higher-precision diagnostic proposal was not selected or executed.
+Current state: the later user request authorized execution of the approved continuation. Separately predeclared study-v3 has completed all 42 fresh solves with no failures or unresolved above-noise differences; Debug/Release regression checks pass. Historical studies/diagnostics remain immutable. See docs/task-45-continuation-v3.md for complete evidence, approved controls and rationale. The user explicitly approved these settings after reviewing the evidence and rationale and requested TASK-45 closure. Numerical qualification and separate case-limited D13/D18 adoption are complete; the TASK-45 prerequisite for TASK-46 is released. Ordinary dt40/relaxation .7/Picard=1e-9/final residual and profile=1e-8/K=3, unchanged finite budgets, tight sensitivity checks and matching saved C=kappa initialization are adopted as a starting protocol, not a guarantee for learned actors. Training configuration/wiring remains TASK-46 and has not started. Raw artifacts retain their historical pending-review gates unchanged. The higher-precision diagnostic proposal was not selected or executed.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -59,15 +59,16 @@ Current state: the later user request authorized execution of the approved conti
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Current phase: study-v3 numerical evidence complete; awaiting separate user approval of proposed controls. No further solve, recovery or TASK-46 implementation is required or authorized by this handoff.
+Current phase: complete. Study-v3 evidence and separate user adoption review are satisfied. Documentation and evidence verification are complete; no TASK-46 implementation was performed.
 1. DONE: Preserve all 389 historical study-v1/study-v2/negative-regression-v1/diagnostic-v1 files byte-for-byte, including failed 1e-11 attempts and the unexplained excluded laminar limitation. No precision floor or root-cause/fix claim.
 2. DONE: Test-first add explicit revised-continuation mode, predeclare immutable study-v3 with 42 fresh runs, frozen actor/hash, source/build/driver provenance, independently saved starts, comparison rules and finite limits; no historical positive equilibrium substitutes.
 3. DONE: Run all three starts and both meshes at ordinary/tight/dt20/relaxation/review controls. Replacement review uses Picard=1e-10, final residual/profile=1e-10, dt20, relaxation .7, unchanged 100 iterations/12 retries/100000 calls/20000 attempts/10000 simulated seconds/60-second external guard. Matched review_picard9 differs only in Picard=1e-9. All 42 converge with sustained checks and exact deterministic final C.
 4. DONE: Quantify U+ RMS/max/absolute bulk and physical C, timestep/relaxation noise, initial-profile and cross-mesh changes. Zero-start flags resolve under predeclared review; no unresolved above-noise differences. Failed 1e-11 trial has no converged comparison profile.
 5. DONE: Independently verify evidence/final C/historical hashes, run focused Debug/Release checks (187 Python tests and 30 CTest checks each), retain logs and update D13/D18, implementation guide, API/script/study docs. No training TOML, rewards, replay, learned actor or numerical solver change.
-6. PENDING USER APPROVAL: propose case-limited ordinary dt40/relaxation .7/Picard=1e-9/final=1e-8/K=3 with unchanged finite budgets and matching saved C=kappa start; tight checks Picard=1e-10/final=1e-9 and 2e-7 U+ working screen. User approval of execution is not control adoption. Keep TASK-45 In Progress and TASK-46 blocked until separate approval; do not silently adopt defaults.
+6. DONE: User separately approved case-limited ordinary dt40/relaxation .7/Picard=1e-9/final=1e-8/K=3 with unchanged finite budgets and matching saved C=kappa start; tight checks Picard=1e-10/final=1e-9 and 2e-7 U+ working screen. Record adoption in D13/D18 and the report/API/guide/script docs. These are an approved starting protocol, not implicit defaults or a learned-actor guarantee. Close TASK-45 and release its prerequisite for TASK-46; do not begin TASK-46.
 
 7. User explicitly approved the proposed settings and requested closure. Record adopted case-limited D13/D18 controls and rationale in decision/guide/API/study documentation; preserve all raw evidence, including its original pending-review gate. Reverify hashes/final fields and focused evidence checks, complete remaining DoD items and mark TASK-45 Done. TASK-46 wiring remains future work; do not begin it.
+8. DONE: At closure independently reverified 42 successful final fields and 389 immutable historical files; all 24 focused study tests pass, document and staged whitespace checks pass. Raw evidence gates remain historical snapshots.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
