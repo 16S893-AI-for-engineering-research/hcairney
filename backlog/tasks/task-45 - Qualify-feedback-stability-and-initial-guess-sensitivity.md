@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 20:50'
+updated_date: '2026-10-14 20:53'
 labels:
   - decision-needed
 milestone: m-7
@@ -54,3 +54,9 @@ Boundary: keep TASK-44 callback semantics (velocity-only relaxation, exact deter
 5. Exercise callback, attempt, elapsed and Picard exhaustion as explicitly expected negative controls, with promotion blocked; verify constant callback parity and exact deterministic final agreement.
 6. Run focused Python and standalone Debug/Release checks, document case-limited evidence and propose D13/D18 settings for review. Keep qualification/training promotion blocked if evidence or required control approval remains unresolved.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Predeclared study-v1 and ran independently generated N128 laminar/van-Driest ordinary/tight profiles (all qualified). Study paused exactly as required on n64_laminar_review: retries_exhausted, 0 accepted/13 rejected attempts, 1301 callback calls, last Picard residual 1.9857906430331695e-9 at dt=0.0048828125 against 1e-11. No rerun or relaxed tolerance/budget was applied. Earlier 17 callback attempts converged, including ordinary/tight/dt20/relaxation variants for kappa/zero and ordinary/tight variants for laminar. Remaining study cases are intentionally unrun; qualification and TASK-46 promotion remain blocked pending review. Adding partial-evidence reporting and Debug/Release regressions, not recovering the failed study.
+<!-- SECTION:NOTES:END -->
