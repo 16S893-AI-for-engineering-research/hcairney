@@ -1,9 +1,11 @@
 ---
 id: TASK-69
 title: Plot all runs in an experiment collection
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@hcairney'
 created_date: '2026-10-14 19:13'
+updated_date: '2026-10-14 19:13'
 labels: []
 dependencies: []
 references:
@@ -26,3 +28,9 @@ The task-40-extended study contains many nested training runs; invoking three pe
 - [ ] #3 Failed runs are reported without preventing subsequent runs; the command exits unsuccessfully when plots fail, and empty collections are reported.
 - [ ] #4 Automated tests exercise discovery, command options, paths, and failure handling without running the full collection; usage is documented.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Test nested run discovery, plot command arguments/paths, DNS selection, and per-run failure reporting in small temporary collections. 2. Add a lightweight collection CLI that calls the existing plotters and preserves relative paths under plots/. 3. Document the command and run focused tests without plotting the full collection.
+<!-- SECTION:PLAN:END -->
