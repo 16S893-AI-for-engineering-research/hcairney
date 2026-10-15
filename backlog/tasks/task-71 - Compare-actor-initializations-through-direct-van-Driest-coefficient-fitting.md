@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-15 02:53'
-updated_date: '2026-10-15 17:47'
+updated_date: '2026-10-15 17:48'
 labels: []
 dependencies: []
 references:
@@ -214,4 +214,6 @@ Development ledger scopes retained in test-work-v1.json:286files,612attempt star
 Storage estimate and script retained:current~237MiB+pilot~267MiB=~504MiB beneath512MiB by only~8MiB; longer histories can exceed it. Cap not changed, no evidence deleted. Recommend1GiB only with user agreement. No Stage-2 launch approval file created, no experimental training or diagnostic solves launched. Task remains In Progress/decision-needed. AC11 and DoD4 checked against automated evidence only; experimental criteria remain unchecked, no claim of scientific validation, no TASK-47 change or broader sweep.
 
 Final integrity/storage clarification supersedes the pre-inventory headroom estimate above:13,086 retained files verified by artifact-sha256-v1.txt / inventory-verification-v1.log. Including the integrity inventory itself, actual retained storage was253253579bytes(241.52MiB); projected pilot total508.47MiB leaves only3.53MiB under512MiB, before tiny final accounting additions. docs/task-71-stage2-readiness.md now rounds this to242+267=509MiB and reiterates no launch recommendation without storage review. Full storage-final-v1.json and supplemental hashes retained. Source/code copies are unchanged; the copied readiness document precedes this final storage clarification. No evidence deleted, cap unchanged, no approval file or experimental output exists. Request user agreement to1GiB, then refreeze configuration; obtain separate Stage-2 launch approval.
+
+Stage-2 pre-launch freeze: user completion request explicitly approves launch and cap increase to1GiB(1073741824bytes). Updated configs/task71-stage2-v1.json SHA256=b3704d8b355da9adfd1122b50975af750e1e3bfaca4b717efb9f61f9a2da572d; strict config validation updated only for cap. Scientific Protocol v1.2, seeds, solve budgets and production defaults unchanged. Safe inspection retained development/stage2-launch/inspection.json. Focused suite21passed in6.66s, tests.log/tests.exit=0 with new retained fixture paths; existing CPU CUDA warning only. Launch approval file runs/task-71/stage2-launch-approval.json binds exact config/output to verbatim user instruction. Exact shell command and exit/time evidence: runs/task-71/development/stage2-launch/launch.sh; console runs/task-71/stage2-v1.console.log; exit runs/task-71/stage2-v1.exit. Ready to execute existing pilot outside pytest; no retries/replacements on failure.
 <!-- SECTION:NOTES:END -->
