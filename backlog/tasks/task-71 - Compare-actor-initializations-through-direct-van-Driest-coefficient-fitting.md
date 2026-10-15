@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-15 02:53'
-updated_date: '2026-10-15 16:53'
+updated_date: '2026-10-15 16:54'
 labels:
   - decision-needed
 dependencies: []
@@ -206,4 +206,6 @@ Stage-2 implementation-only handoff: selected actor is now recorded in docs/task
 Verification:204 baseline passes;477 relevant regression passes in106.33s (regressions-v1.log); final21 focused tests pass in6.58s (final-tests-v1.log). Persistent logs/fixture evidence under runs/task-71/development/stage2. Focused real-solver SOFTWARE fixture:2training+2performance+8diagnostic solves,2actor/4critic updates, exact snapshot/proposal reload and unchanged live learner/optimizers/replay/RNG. Injected external failures, returned nonconvergence, exhausted budgets and storage refusal pause without retries; reports include missing seeds/checkpoints. Inspection invokes no Actor/solver; --launch without approval returns2; runs/task-71/stage2-v1 remains absent. Existing CUDA warning only. git diff --check passed.
 Development ledger scopes retained in test-work-v1.json:286files,612attempt starts,596returns,1unreadable line. These are NOT exact binding counts due intentional faults/truncation/setup and exclude other red/green runs; exact test solver work remains unknown. Stage-1 and Stage-2 EXPERIMENTAL flow solves remain exactly0.
 Storage estimate and script retained:current~237MiB+pilot~267MiB=~504MiB beneath512MiB by only~8MiB; longer histories can exceed it. Cap not changed, no evidence deleted. Recommend1GiB only with user agreement. No Stage-2 launch approval file created, no experimental training or diagnostic solves launched. Task remains In Progress/decision-needed. AC11 and DoD4 checked against automated evidence only; experimental criteria remain unchecked, no claim of scientific validation, no TASK-47 change or broader sweep.
+
+Final integrity/storage clarification supersedes the pre-inventory headroom estimate above:13,086 retained files verified by artifact-sha256-v1.txt / inventory-verification-v1.log. Including the integrity inventory itself, actual retained storage was253253579bytes(241.52MiB); projected pilot total508.47MiB leaves only3.53MiB under512MiB, before tiny final accounting additions. docs/task-71-stage2-readiness.md now rounds this to242+267=509MiB and reiterates no launch recommendation without storage review. Full storage-final-v1.json and supplemental hashes retained. Source/code copies are unchanged; the copied readiness document precedes this final storage clarification. No evidence deleted, cap unchanged, no approval file or experimental output exists. Request user agreement to1GiB, then refreeze configuration; obtain separate Stage-2 launch approval.
 <!-- SECTION:NOTES:END -->
