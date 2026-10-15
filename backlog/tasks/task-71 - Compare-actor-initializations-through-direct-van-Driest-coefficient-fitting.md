@@ -1,10 +1,11 @@
 ---
 id: TASK-71
 title: Diagnose actor fitting and critic update directions in two stages
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-15 02:53'
-updated_date: '2026-10-15 04:52'
+updated_date: '2026-10-15 04:57'
 labels:
   - decision-needed
 dependencies: []
@@ -141,4 +142,6 @@ Protocol v1 recorded from the current user discussion. User agreed fresh seeds, 
 Protocol v1.1: user rejected test-fixture-based solver runs in favor of personally auditable evidence. Automated tests must not execute flow solves. Non-solver unit tests remain permitted during authorized implementation. Any solver-based integration checks require separate approval and persistent commands/inputs/outputs/provenance and work accounting. No implementation or launch authorization is implied by this clarification.
 
 Protocol v1.2 CORRECTION supersedes the v1.1 fixture restriction: user permits test fixtures that run the solver to test solver/software behavior. The restriction is on running the actual Stage-1/Stage-2 experiments as fixtures. Experiments must run separately after launch approval with persistent auditable results, not temporary test evidence. Track development/test work separately from experimental budgets. This clarification does not itself authorize implementation or experiment launches.
+
+User authorization (current request): implementation, automated tests including bounded solver fixtures, and Stage-1 experiments approved. Stage 1 may launch only after relevant tests pass and fresh seeds, measured-size storage cap, reporting conventions and exact commands are recorded here. Experiments remain separate from tests with persistent artifacts. Pause for unexpected failures/material design changes. Stage 2 remains blocked pending user review and explicit actor-selection/launch approval.
 <!-- SECTION:NOTES:END -->
