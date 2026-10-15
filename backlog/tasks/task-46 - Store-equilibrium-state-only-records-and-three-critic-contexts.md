@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-15 00:21'
+updated_date: '2026-10-15 00:28'
 labels:
   - implementation
 milestone: m-7
@@ -73,6 +73,12 @@ Planning-only update based on inspected current code; recheck the working tree a
 
 Execution authorized by the current user request. Recheck current code and approved inputs; implement the existing ten-step plan in test-first slices, preserving coordinate behavior and historical evidence.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Baseline: 69 TOML/state-feature/callback tests passed after restoring hash-checked ignored TASK-29 target/numerical inputs from the local retained checkout. Implemented TOML actor.mode, five independent versioned critic choices, named TASK-45 protocol, final-equilibrium reconstruction/action equality, realization provenance and shared callback selection. Current focused state tests: 26 passed; coordinate record/replay/experiment/training/selection/checkpoint/TOML regressions: 338 passed. Continuing failure/resume tests and documentation; no scientific study or historical artifact changes.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
