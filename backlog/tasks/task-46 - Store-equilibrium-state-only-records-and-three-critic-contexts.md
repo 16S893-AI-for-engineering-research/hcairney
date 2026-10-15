@@ -1,10 +1,11 @@
 ---
 id: TASK-46
 title: Store equilibrium state-only records and three critic contexts
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-14 22:33'
+updated_date: '2026-10-15 00:21'
 labels:
   - implementation
 milestone: m-7
@@ -69,6 +70,8 @@ Planning-only update based on inspected current code; recheck the working tree a
 8. Extend checkpoint/restart and export/performance-check integration tests for state-only identities and critic contexts. Verify deterministic compatible resume and rejection of actor-mode, feature/transform or protocol changes; preserve both evidence modes and existing learner/checkpoint schedules.
 9. Add small reproducible TOML integration examples and focused success tests for all five feature choices, with nonconstant flow-dependent fixtures that can expose stale initial-state records. Cover numerical/callback budget failure and leakage/compatibility negatives. These checks do not choose production-study settings or add reconverged direction diagnostics.
 10. Update decision/guide/TOML/feature/record documentation with the approved agreements and deferred TASK-48 coordinate selection. Run focused and relevant regression suites in supported configurations, record results/gaps and inspect the diff. Verify acceptance and Definition of Done evidence before any later finalization; retain TASK-45 historical evidence unchanged.
+
+Execution authorized by the current user request. Recheck current code and approved inputs; implement the existing ten-step plan in test-first slices, preserving coordinate behavior and historical evidence.
 <!-- SECTION:PLAN:END -->
 
 ## Comments
