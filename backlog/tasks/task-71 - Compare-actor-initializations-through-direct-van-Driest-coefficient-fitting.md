@@ -1,9 +1,11 @@
 ---
 id: TASK-71
 title: Compare actor initializations through direct van Driest coefficient fitting
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-15 02:53'
+updated_date: '2026-10-15 03:13'
 labels:
   - decision-needed
 dependencies: []
