@@ -5,9 +5,8 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-15 02:53'
-updated_date: '2026-10-15 16:54'
-labels:
-  - decision-needed
+updated_date: '2026-10-15 17:47'
+labels: []
 dependencies: []
 references:
   - python/channel_rans/models.py
@@ -170,6 +169,13 @@ User reviewed Stage 1 and selected [16,16] tanh/log1p(y_plus), fixed endpoint sc
 ## Stage-2 operational freeze / readiness handoff (not launch approval)
 Implementation/tests complete; see docs/task-71-stage2-readiness.md for exact resolved configuration, commands, snapshot/proposal/reload/report conventions, noise settings and verification. Scientific Protocol v1.2 unchanged. Configuration configs/task71-stage2-v1.json SHA256=6a75de96898af24111722c2ea21ea69eeb8783c3969b3f486787c0fe26728ba7. Sequential reserved seed triples unchanged; 507 training+52 performance+up to40 diagnostic attempts per seed, total1797. Fixed50/200/500 plus strict-outside4-of64 first crossing/predecessor. Diagnostics use independently reloaded contemporaneous snapshots after training each seed, before the next seed. Launch requires separate user approval record bound to config hash/output; none exists.
 Storage cap stays536870912 bytes across runs/task-71. Full two-group snapshot107704 bytes; synthetic independent32-group payload374520 bytes. Retained development evidence plus fixture-based pilot estimate projects~504MiB, leaving only~8MiB; not a guaranteed upper bound. Recommend user agreement to1GiB, then update/refreeze configuration and approval identity BEFORE launch. Do not delete evidence or silently increase cap. Tooling/test readiness is not full operational launch readiness until storage and explicit launch approval are resolved.
+
+## Stage-2 launch authorization (current user request)
+User says: "Go ahead and complete task 71. I approve the storage cap increase up to 1 GiB". This explicitly authorizes completion including the previously gated Stage-2 experiment, with maximum retained storage 1,073,741,824 bytes. Historical launch-blocked/cap statements are superseded only by this approval.
+1. Update the frozen cap in configuration and strict validation, record the new hash, re-inspect, and verify focused tests using new retained fixture paths. No scientific choices or solve budgets change.
+2. Create a launch approval record bound to exact updated config hash/output and this user instruction; execute the existing sequential pilot outside tests with persistent shell/process/exit evidence. Pause on any unexpected failure without retry/replacement or launching remaining seeds.
+3. Generate separate all-seed reports, audit snapshots/ledgers and actual storage/solve counts, document conclusions and limitations.
+4. Verify acceptance criteria and definition of done using finalization guide before closing; preserve production defaults, previous evidence and TASK-47.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
