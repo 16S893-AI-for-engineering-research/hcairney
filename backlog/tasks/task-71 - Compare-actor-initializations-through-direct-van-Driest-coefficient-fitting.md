@@ -1,9 +1,8 @@
 ---
 id: TASK-71
 title: Diagnose actor fitting and critic update directions in two stages
-status: In Progress
-assignee:
-  - '@pi'
+status: To Do
+assignee: []
 created_date: '2026-10-15 02:53'
 updated_date: '2026-10-15 03:14'
 labels:
