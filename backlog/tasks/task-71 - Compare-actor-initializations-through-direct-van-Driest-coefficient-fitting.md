@@ -4,7 +4,7 @@ title: Diagnose actor fitting and critic update directions in two stages
 status: To Do
 assignee: []
 created_date: '2026-10-15 02:53'
-updated_date: '2026-10-15 04:50'
+updated_date: '2026-10-15 04:52'
 labels:
   - decision-needed
 dependencies: []
@@ -31,7 +31,7 @@ Scope and authorization: the current user request authorizes this Backlog task a
 
 Agreed checkpoint approach: three fixed checkpoints at 50, 200, and 500 actor updates, plus the first substantial-clipping checkpoint and its immediate predecessor where distinct, across three matched seeds. Use the proposed threshold of at least 5% of cells with raw outputs outside [0,1], finalized in the protocol. Do not select only best checkpoints. Existing intermediate selection artifacts contain actors but not matching critics/optimizer state; never pair an earlier actor with the final critic as evidence of the historical update direction. New full diagnostic snapshots are required.
 
-The agreed experimental design is recorded in Implementation Plan as Protocol v1.1 (planning only). Nonzero output-head experiments are excluded. Fresh seed identities must be audited and recorded, and the numerical storage cap must be set after measuring snapshot size during implementation tests, before experiment launch. Exact reporting/artifact conventions and reproducible commands must also be recorded before execution. A mandatory user review and explicit Stage-2 launch approval are required after Stage-1 results, even when the quantitative gate passes. No implementation or experiment launch is authorized by protocol recording. No large reward/replay sweep is implied.
+The agreed experimental design is recorded in Implementation Plan as Protocol v1.2 (planning only). Nonzero output-head experiments are excluded. Fresh seed identities must be audited and recorded, and the numerical storage cap must be set after measuring snapshot size during implementation tests, before experiment launch. Exact reporting/artifact conventions and reproducible commands must also be recorded before execution. A mandatory user review and explicit Stage-2 launch approval are required after Stage-1 results, even when the quantitative gate passes. No implementation or experiment launch is authorized by protocol recording. No large reward/replay sweep is implied.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -63,7 +63,7 @@ The agreed experimental design is recorded in Implementation Plan as Protocol v1
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-# Protocol v1.1 — agreed design; planning only
+# Protocol v1.2 — agreed design; planning only
 
 This Backlog task is the protocol of record. The user agreed the design in the current conversation, including a mandatory user review before Stage 2 regardless of quantitative success. Implementation and all experiment launches remain unapproved. Amend this numbered protocol through the Backlog CLI and record material revisions and approvals in task notes. Do not describe this revision as execution-ready until the pending items below are frozen.
 
@@ -121,7 +121,7 @@ For small-step objective differences, require ordinary and tighter solves to agr
 ## 8. Safety, artifacts and tests
 Pause the pilot for user review on any unexpected training, learner, solver or storage failure; no automatic retry, rollback, seed replacement or launch of remaining seeds after a failure. Do not delete evidence to meet a storage cap. Count work categories, attempts, failures, unknown work and actual storage separately.
 
-Before implementation, re-read the current referenced code/tests and use test-first development. Automated tests must not launch flow solves, including bounded test-fixture solver runs. Unit tests that do not execute the flow solver may cover target/transforms, reproducibility and independent loss branches, constant initialization, ReLU/tanh/clipping gradients, triggers and predecessor retention, full snapshot/batch/Adam replay, non-mutation, signs, zero/noise outcomes and budget/failure accounting. Inspect test commands for solver execution rather than launching broad suites blindly. Any solver-based integration check requires separate user approval and persistent, user-auditable commands, inputs, outputs, software identities and attempt/failure accounting; do not use temporary fixture solves as a substitute for retained evidence. Passing tests do not validate the scientific model.
+Before implementation, re-read the current referenced code/tests and use test-first development. Bounded automated test fixtures may run the flow solver to test solver/software behavior during authorized implementation. Tests cover target/transforms, reproducibility and independent loss branches, constant initialization, ReLU/tanh/clipping gradients, triggers and predecessor retention, full snapshot/batch/Adam replay, non-mutation, signs, zero/noise outcomes and budget/failure accounting. Distinguish development/test solver work from experimental solve counts and record test commands/results. Stage-1 and Stage-2 EXPERIMENTS must not be executed as test fixtures or hidden in automated tests. They require their separate launch approvals and persistent user-auditable commands, inputs, outputs, software identities, reloadable artifacts and attempt/failure accounting. Fixture outcomes do not substitute for experimental evidence or satisfy scientific qualification gates. Passing tests do not validate the scientific model.
 
 Retain reloadable all-seed artifacts, machine-readable summaries, diagnostic plots, learning curves, software/input identities and exact commands. Report failures/inconclusive outcomes and limitations, not just best profiles. Use the task-finalization workflow before checking acceptance criteria or completing the task.
 
@@ -139,4 +139,6 @@ Planning only: promoted DRAFT-6 and expanded it to the user-approved sequential 
 Protocol v1 recorded from the current user discussion. User agreed fresh seeds, routine TASK-40 performance checks, sequential execution/failure pauses, and actor qualification/selection rules, with an added mandatory user review before Stage 2 regardless of quantitative success. Protocol stays in this task rather than a separate document. Seed identities, measured-size storage cap and exact operational conventions remain pending; no implementation, launch, code/configuration changes or experimental solves are authorized or performed. Status remains To Do because this is planning-only.
 
 Protocol v1.1: user rejected test-fixture-based solver runs in favor of personally auditable evidence. Automated tests must not execute flow solves. Non-solver unit tests remain permitted during authorized implementation. Any solver-based integration checks require separate approval and persistent commands/inputs/outputs/provenance and work accounting. No implementation or launch authorization is implied by this clarification.
+
+Protocol v1.2 CORRECTION supersedes the v1.1 fixture restriction: user permits test fixtures that run the solver to test solver/software behavior. The restriction is on running the actual Stage-1/Stage-2 experiments as fixtures. Experiments must run separately after launch approval with persistent auditable results, not temporary test evidence. Track development/test work separately from experimental budgets. This clarification does not itself authorize implementation or experiment launches.
 <!-- SECTION:NOTES:END -->
