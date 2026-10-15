@@ -1,7 +1,7 @@
 ---
-id: DRAFT-6
+id: TASK-71
 title: Compare actor initializations through direct van Driest coefficient fitting
-status: Draft
+status: To Do
 assignee: []
 created_date: '2026-10-15 02:53'
 labels:
