@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-15 02:53'
-updated_date: '2026-10-15 04:57'
+updated_date: '2026-10-15 04:58'
 labels:
   - decision-needed
 dependencies: []
@@ -130,6 +130,12 @@ Retain reloadable all-seed artifacts, machine-readable summaries, diagnostic plo
 Before experimental execution: audit/reserve explicit fresh seed triples; set a numerical storage cap after measuring snapshot size during implementation tests; record reporting cadence, exact diagnostic definitions, artifact/reload conventions, commands and configuration identities; resolve remaining exact ties explicitly if encountered. These must not silently expand scientific comparisons or budgets.
 
 Separate gates: (a) explicit implementation approval, (b) implementation/test review and explicit Stage-1 launch approval after pending items are frozen, (c) mandatory user review of Stage-1 evidence plus explicit actor selection and Stage-2 launch approval, even if numerical criteria pass. No gate has been waived and no implementation or launch approval has been given by recording this protocol.
+
+## Authorized execution sequence (current request)
+1. Build Stage-1-only diagnostic module alongside existing production code; preserve Actor/action/checkpoint defaults. Test target/transforms and initialization first, then paired fitting, assessment, reload and persistent failure/storage accounting. Small bounded fixture budgets only; no experiment inside pytest.
+2. Retain development logs under runs/task-71/development. Measure an Adam-populated Stage-1 snapshot, freeze Stage-1 storage/reporting/commands and audit seed triples in this task before launch. Relevant existing model/action/learner and checkpoint/selection regressions must pass.
+3. Execute the exact 72-fit Stage-1 matrix sequentially in a new persistent directory, with all-seed summaries, reloadable initial/1000/20000-update states, sampled curves and diagnostic plots. Pause on unexpected errors; no replacement/retry.
+4. Report all Stage-1 results and qualification ranking for mandatory user review. Keep Stage 2 blocked: implement its remaining flow-pilot integration after the Stage-1 handoff, without launching or selecting an actor on the user's behalf. No scientific protocol changes are planned.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -144,4 +150,6 @@ Protocol v1.1: user rejected test-fixture-based solver runs in favor of personal
 Protocol v1.2 CORRECTION supersedes the v1.1 fixture restriction: user permits test fixtures that run the solver to test solver/software behavior. The restriction is on running the actual Stage-1/Stage-2 experiments as fixtures. Experiments must run separately after launch approval with persistent auditable results, not temporary test evidence. Track development/test work separately from experimental budgets. This clarification does not itself authorize implementation or experiment launches.
 
 User authorization (current request): implementation, automated tests including bounded solver fixtures, and Stage-1 experiments approved. Stage 1 may launch only after relevant tests pass and fresh seeds, measured-size storage cap, reporting conventions and exact commands are recorded here. Experiments remain separate from tests with persistent artifacts. Pause for unexpected failures/material design changes. Stage 2 remains blocked pending user review and explicit actor-selection/launch approval.
+
+Baseline: installed channel-rans-dev Python used (base Python lacks Torch; environment discovery only). OMP/MKL/OPENBLAS=1 model/action/learner regression: 129 passed in 7.16s; persistent log runs/task-71/development/baseline.log. Existing CPU-run CUDA-driver warning only. Fresh-seed prior-use audit: rg -uuu over configs/docs/scripts/tests/backlog/runs with md/toml/json/jsonl/py globs found zero matches (exit 1); log runs/task-71/development/seed-audit.txt. Reserve triples (network,exploration,replay): (7100111,7100112,7100113), (7100121,7100122,7100123), (7100131,7100132,7100133). Network seeds reused across all Stage-1 settings; other components reserved for Stage 2 only. Audit limited to retained checkout including ignored runs, not unrelated projects.
 <!-- SECTION:NOTES:END -->
