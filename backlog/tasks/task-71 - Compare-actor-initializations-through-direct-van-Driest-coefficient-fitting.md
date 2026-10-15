@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-15 02:53'
-updated_date: '2026-10-15 16:37'
+updated_date: '2026-10-15 16:53'
 labels:
   - decision-needed
 dependencies: []
@@ -19,6 +19,8 @@ references:
   - python/channel_rans/exploration.py
   - docs/task-40-coordinate-only-experiment.md
   - docs/task-71-stage1-results.md
+  - docs/task-71-stage2-readiness.md
+  - configs/task71-stage2-v1.json
 modified_files:
   - python/channel_rans/actor_fit.py
   - configs/task71-stage1-v1.json
@@ -55,7 +57,7 @@ The agreed experimental design is recorded in Implementation Plan as Protocol v1
 - [ ] #8 Every Stage-2 checkpoint preserves the matching actor, critic, optimizer state needed for the proposed Adam step, exact diagnostic batch, actor/evaluation counters, objective and sampling definitions, coordinate transforms, and relevant random states/provenance. Reload reproduces predictions and the proposed update. Existing actor-only checkpoints are not misrepresented as complete historical learner states.
 - [ ] #9 With the matching saved critic and last-used batch fixed, calculate a proposed Adam displacement from the post-update snapshot using saved optimizer state. Evaluate independent copies at zero and positive/negative offsets at calibrated sizes with matched case, forcing, initial guesses and convergence criteria. This is a frozen-state proposed update, not the next live scheduled update. Diagnostics leave live training, replay, optimizer and random states unchanged and do not add records to training replay.
 - [ ] #10 Stage-2 results compare the critic surrogate change with the matching reconverged training objective and separately report E_volume. They include actual raw/applied coefficient changes, actor-gradient/update sizes, clipping fractions, step sizes, numerical-noise estimates, convergence failures and separate diagnostic solve counts. Zero or numerically unresolved coefficient/objective changes, including fully clipped actors, are inconclusive rather than successful direction checks.
-- [ ] #11 Focused automated tests cover target/coordinate correctness, reproducible and independent initialization/loss comparisons, gradient blocking and recovery cases, checkpoint triggering and predecessor retention, snapshot reload and batch/update parity, diagnostic isolation, objective-sign handling, zero-direction/noise outcomes, and failure/budget accounting; existing production behavior remains covered.
+- [x] #11 Focused automated tests cover target/coordinate correctness, reproducible and independent initialization/loss comparisons, gradient blocking and recovery cases, checkpoint triggering and predecessor retention, snapshot reload and batch/update parity, diagnostic isolation, objective-sign handling, zero-direction/noise outcomes, and failure/budget accounting; existing production behavior remains covered.
 - [ ] #12 The final evidence distinguishes actor fitting/optimization limitations, clipping barriers, misleading critic directions, excessive step size and later training deterioration without claiming complete causal separation. Results include every planned seed/case and unresolved questions, with no claim that direct coefficient fitting validates the physical model.
 <!-- AC:END -->
 
@@ -64,7 +66,7 @@ The agreed experimental design is recorded in Implementation Plan as Protocol v1
 - [ ] #1 The approved protocol, remaining-decision resolutions and exact reproducible commands/configuration identities are recorded; implementation and experiment launch approvals are traceable.
 - [ ] #2 Stage-1 results and the documented actor-selection gate are complete before Stage-2 execution; any failed gate is reported and not waived silently.
 - [ ] #3 Both stages have reloadable artifacts and machine-readable all-seed summaries, diagnostic plots and concise interpretation, including failures, inconclusive checks and actual compute/storage/solve counts.
-- [ ] #4 Focused tests and relevant regressions pass with commands/results recorded; snapshot round trips and diagnostic non-mutation checks are included. Test success is not described as scientific validation.
+- [x] #4 Focused tests and relevant regressions pass with commands/results recorded; snapshot round trips and diagnostic non-mutation checks are included. Test success is not described as scientific validation.
 - [ ] #5 Production defaults, existing runs and checkpoint/model compatibility are preserved or any separately approved changes are explicitly documented; the final diff contains no unrelated work.
 - [ ] #6 Acceptance criteria are verified against evidence before completion, and the handoff states limitations and recommended next decisions without silently authorizing a larger sweep or changing TASK-47.
 <!-- DOD:END -->
@@ -164,6 +166,10 @@ User reviewed Stage 1 and selected [16,16] tanh/log1p(y_plus), fixed endpoint sc
 4. Integrate a separate opt-in sequential pilot runner with persistent provenance, independent work ledgers, reload verification, bounded predecessor retention and all-seed reporting. Freeze exact config/commands without executing experiments.
 5. Run focused and relevant regression tests, including small real-solver software fixtures only, with persistent logs/work accounting. Measure full snapshot and evidence storage against existing 512 MiB cap.
 6. Report implementation/test evidence, remaining limitations and launch-readiness to user; keep task In Progress and experiments blocked.
+
+## Stage-2 operational freeze / readiness handoff (not launch approval)
+Implementation/tests complete; see docs/task-71-stage2-readiness.md for exact resolved configuration, commands, snapshot/proposal/reload/report conventions, noise settings and verification. Scientific Protocol v1.2 unchanged. Configuration configs/task71-stage2-v1.json SHA256=6a75de96898af24111722c2ea21ea69eeb8783c3969b3f486787c0fe26728ba7. Sequential reserved seed triples unchanged; 507 training+52 performance+up to40 diagnostic attempts per seed, total1797. Fixed50/200/500 plus strict-outside4-of64 first crossing/predecessor. Diagnostics use independently reloaded contemporaneous snapshots after training each seed, before the next seed. Launch requires separate user approval record bound to config hash/output; none exists.
+Storage cap stays536870912 bytes across runs/task-71. Full two-group snapshot107704 bytes; synthetic independent32-group payload374520 bytes. Retained development evidence plus fixture-based pilot estimate projects~504MiB, leaving only~8MiB; not a guaranteed upper bound. Recommend user agreement to1GiB, then update/refreeze configuration and approval identity BEFORE launch. Do not delete evidence or silently increase cap. Tooling/test readiness is not full operational launch readiness until storage and explicit launch approval are resolved.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -195,4 +201,9 @@ Actual retained storage after reports/audit/test-ledger copies/accounting/invent
 Read task-finalization guide and verified Stage-1 AC2..5 against retained evidence; other criteria/DoD remain unchecked. TASK-71 stays In Progress. Stage-2 snapshot/trigger/probe integration and focused tests remain unfinished; its full snapshot size must be rechecked before a future launch. Stage 2 is BLOCKED until the user reviews all-seed Stage-1 evidence and explicitly approves actor selection AND Stage-2 launch. Do not reuse supervised weights, advance TASK-47 or launch a larger sweep.
 
 Current user explicitly authorizes Stage-2 implementation/tests only and requests a report before experiment launch. Actor selection approved as specified above. No supervised-fit weights will transfer; no experimental solves are authorized.
+
+Stage-2 implementation-only handoff: selected actor is now recorded in docs/task-71-stage1-results.md and docs/task-71-stage2-readiness.md. Added explicit actor-only scaled coordinates (old schemas/defaults preserved), independent complete learner snapshots and exact saved-Adam proposed steps, trigger/predecessor selection, calibrated both-sign diagnostics/noise decisions, separate pilot driver and read-only all-seed reports. Scripted analytical Van Driest rejects the new scaled schema rather than silently misinterpreting its inputs. No supervised-fit weights transfer.
+Verification:204 baseline passes;477 relevant regression passes in106.33s (regressions-v1.log); final21 focused tests pass in6.58s (final-tests-v1.log). Persistent logs/fixture evidence under runs/task-71/development/stage2. Focused real-solver SOFTWARE fixture:2training+2performance+8diagnostic solves,2actor/4critic updates, exact snapshot/proposal reload and unchanged live learner/optimizers/replay/RNG. Injected external failures, returned nonconvergence, exhausted budgets and storage refusal pause without retries; reports include missing seeds/checkpoints. Inspection invokes no Actor/solver; --launch without approval returns2; runs/task-71/stage2-v1 remains absent. Existing CUDA warning only. git diff --check passed.
+Development ledger scopes retained in test-work-v1.json:286files,612attempt starts,596returns,1unreadable line. These are NOT exact binding counts due intentional faults/truncation/setup and exclude other red/green runs; exact test solver work remains unknown. Stage-1 and Stage-2 EXPERIMENTAL flow solves remain exactly0.
+Storage estimate and script retained:current~237MiB+pilot~267MiB=~504MiB beneath512MiB by only~8MiB; longer histories can exceed it. Cap not changed, no evidence deleted. Recommend1GiB only with user agreement. No Stage-2 launch approval file created, no experimental training or diagnostic solves launched. Task remains In Progress/decision-needed. AC11 and DoD4 checked against automated evidence only; experimental criteria remain unchecked, no claim of scientific validation, no TASK-47 change or broader sweep.
 <!-- SECTION:NOTES:END -->
