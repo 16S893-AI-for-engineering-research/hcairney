@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-15 02:53'
-updated_date: '2026-10-15 05:45'
+updated_date: '2026-10-15 16:37'
 labels:
   - decision-needed
 dependencies: []
@@ -155,6 +155,15 @@ Exact launch (repository root): export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENB
 Exact separate report (only after successful launch exit): "$PY" scripts/report_task71_stage1.py --input runs/task-71/stage1-v1 --output runs/task-71/stage1-v1/report > runs/task-71/stage1-v1.report.log 2>&1. Experiments are never pytest fixtures. Stage-1 solve count=0; 1,440,000 planned Adam updates.
 Tests already passed: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TASK25_RUN_SOLVER="$PWD/build/python/cp311-cp311-linux_x86_64/Release/run_solver" "$PY" -m pytest tests/python/test_actor_fit.py tests/python/test_models.py tests/python/test_actions.py tests/python/test_experiment.py tests/python/test_learner.py tests/python/test_checkpoint.py tests/python/test_selection.py -q =>309 passed in 132.17s, including existing bounded solver fixtures; log runs/task-71/development/relevant-tests.log. Additional frozen-launch/no-experiment and activation-behavior tests: "$PY" -m pytest tests/python/test_actor_fit.py -q =>11 passed in 2.71s, log development/stage1-tests-final.log. Expected test-first missing-API failures retained separately in red-*.log. No unexpected test failures; CPU CUDA-driver warning pre-existing. Solver fixtures are development work, not experimental solves. git diff --check passed.
 Implementation staged by dependency: this launch includes Stage-1 tooling only. New Stage-2 snapshot/trigger/probe integration remains unfinished and cannot launch; retain TASK-71 In Progress through the user gate.
+
+## Stage-2 implementation authorization and sequence (current user request)
+User reviewed Stage 1 and selected [16,16] tanh/log1p(y_plus), fixed endpoint scaling to [-1,1], current hidden initialization, zero head/initial C=.4. Implementation and bounded software tests are authorized. Stage-2 EXPERIMENT LAUNCH IS NOT AUTHORIZED: report readiness and obtain separate approval first.
+1. Re-read current evaluation/model/replay/learner/checkpoint code and relevant tests; run recorded baseline.
+2. Test-first: add an explicitly versioned, actor-only fixed-coordinate scaling contract, preserving old coordinate/model/checkpoint behavior. Build separate TASK-71 snapshot/proposal/probe tools using existing learner and evaluation paths, not historical actor/final-critic combinations.
+3. Test full snapshots, exact last-batch and Adam replay, fixed/first-crossing/predecessor selection, deduplication, non-mutation, perturbation/noise/sign decisions and strict failure/budget accounting.
+4. Integrate a separate opt-in sequential pilot runner with persistent provenance, independent work ledgers, reload verification, bounded predecessor retention and all-seed reporting. Freeze exact config/commands without executing experiments.
+5. Run focused and relevant regression tests, including small real-solver software fixtures only, with persistent logs/work accounting. Measure full snapshot and evidence storage against existing 512 MiB cap.
+6. Report implementation/test evidence, remaining limitations and launch-readiness to user; keep task In Progress and experiments blocked.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -184,4 +193,6 @@ Independent post-run audit command (no updates/solves): OMP_NUM_THREADS=1 MKL_NU
 Development/test work accounting: runs/task-71/development/count-test-ledgers.py retained 149 fixture histories from the relevant regression into development/test-ledgers, with 373 ledger attempt-start events,365 returns,8 starts without returns and1 unreadable line. Exact binding-call count and unlogged fixture setup work are UNKNOWN, because tests deliberately inject failures/corrupt evidence; these ledger counts are not scientific experiment counts. Persisted development/test-work.json records this limit. Stage-1 and Stage-2 experimental flow solves are both exactly ZERO.
 Actual retained storage after reports/audit/test-ledger copies/accounting/inventory: 65,428,229 bytes (62.3972MiB), below 536,870,912-byte cap. Accounting: runs/task-71/accounting.json. Integrity inventory command: find runs/task-71 -type f ! -name artifact-sha256.txt -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > runs/task-71/artifact-sha256.txt. 848 entries, all verified with sha256sum -c; inventory SHA256=7c5e5ffb9dee33423d0415d45d0a32e6ba8f5cc09fd1b313bb3a8b5022a51048. Inventory excludes itself. No deletion to meet cap. Tracked/new-file whitespace checks pass (no-index difference exit 1 is expected for new files, not a whitespace error).
 Read task-finalization guide and verified Stage-1 AC2..5 against retained evidence; other criteria/DoD remain unchecked. TASK-71 stays In Progress. Stage-2 snapshot/trigger/probe integration and focused tests remain unfinished; its full snapshot size must be rechecked before a future launch. Stage 2 is BLOCKED until the user reviews all-seed Stage-1 evidence and explicitly approves actor selection AND Stage-2 launch. Do not reuse supervised weights, advance TASK-47 or launch a larger sweep.
+
+Current user explicitly authorizes Stage-2 implementation/tests only and requests a report before experiment launch. Actor selection approved as specified above. No supervised-fit weights will transfer; no experimental solves are authorized.
 <!-- SECTION:NOTES:END -->
