@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-16 00:12'
-updated_date: '2026-10-16 00:34'
+updated_date: '2026-10-16 00:45'
 labels: []
 dependencies: []
 references:
@@ -89,4 +89,6 @@ Current user completion request approves implementation/tests only; retain separ
 Current user request "Go ahead and complete backlog task 72" authorizes implementation and tests. Separate explicit pretraining launch approval will be requested after implementation/readiness review; no experiment is authorized by recording this note.
 
 Baseline: 126 passed in18.27s (actor_fit/models/actions/task71_stage2), runs/task-72/development/baseline.log. Expected old CUDA-driver warning only. Prior-use seed audit zero matches (rg exit1), runs/task-72/development/seed-audit.txt. This audits retained checkout only. No experimental training/flow solves.
+
+Implemented separate actor_pretrain module, source/config/output-bound approval CLI and read-only all-seed reporting. Test-first red/green logs retained for grids, scoring/selection, export/fit and orchestration. Focused v2:14passed in11.15s, persistent bounded fixtures (fixture seeds only). Tests cover normal-coordinate/action reload for both activations, independent analytic interpolation fixture, validation-only selection/ties, accumulated patience and boundary reset, missing freeze/hash corruption, failure-blocked delivery, storage pause/no retry and launch refusal. No pretraining experiment, RL training or experimental flow solve has run. Full relevant regressions and operational freeze pending.
 <!-- SECTION:NOTES:END -->
