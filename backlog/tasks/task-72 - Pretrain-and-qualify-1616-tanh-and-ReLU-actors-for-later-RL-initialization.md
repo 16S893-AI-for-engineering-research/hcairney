@@ -1,0 +1,74 @@
+---
+id: TASK-72
+title: 'Pretrain and qualify [16,16] tanh and ReLU actors for later RL initialization'
+status: To Do
+assignee: []
+created_date: '2026-10-16 00:12'
+labels: []
+dependencies: []
+references:
+  - TASK-71
+  - python/channel_rans/actor_fit.py
+  - python/channel_rans/models.py
+documentation:
+  - docs/task-71-stage1-results.md
+ordinal: 71000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Prepare two accurate pretrained actors for later RL initialization: one [16,16] tanh and one [16,16] ReLU. TASK-71 supplied direct-fit tooling and showed that accurate fits at 64 cell centres can still have poor endpoint behaviour. This task replaces fixed-duration final-weight selection with richer spatial coverage, validation-selected checkpoints, and independent final assessment. Unlike TASK-71, the selected fitted weights are intended for later transfer.
+
+Agreed protocol
+- Fit C_target(y_plus)=0.4*(1-exp(-y_plus/26)) on 0<=y_plus<=Re_tau, with Re_tau=546.73907 and production coefficient bounds [0,1]. Both actors have two hidden layers [16,16] and input x=2*log1p(y_plus)/log1p(Re_tau)-1. Scaling uses fixed physical endpoints, never fitted sample extrema.
+- Run three declared fresh network seeds per activation, using the same seed list for both: six fits total, two selected exports. Initialization is recorded but is not an experimental comparison; no broad initialization/coordinate sweep or unrestricted seed retries.
+- Training: 257 uniform whole-channel points and 257 uniform near-wall points (0<=y_plus<=50), including endpoints. Full-batch raw-output loss = 0.5*MSE_whole + 0.5*MSE_near. Overlap between the two regions is intentional; preserve their separate means rather than deduplicating and changing the weighting.
+- Validation: interval midpoints of each corresponding training grid; use the identical locations in every fit. Check both raw and applied whole/near RMSE and maximum errors. Score S is the maximum of the four RMSE values (two regions times raw/applied).
+- Final assessment: 4,001 uniform whole-channel points, 1,001 uniform near-wall points, and the existing 64 solver cell centres, with whole/near centre errors reported separately. Endpoints may overlap training. These grids are not used for checkpoint selection, seed selection, stopping, or tuning.
+- Adam: learning rate 1e-4, betas (0.9,0.999), epsilon 1e-8, zero weight decay, no dropout; fixed learning rate and full-batch updates. Validate at initialization, every 100 updates, and termination.
+- Meaningful improvement: S decreases by at least 1e-6 absolute coefficient units from the stored patience reference. Smaller improvements accumulate against that reference; reset the reference and patience only on meaningful improvement. Stop after 5,000 updates without meaningful improvement or at 50,000 updates. Save every new best checkpoint even when improvement is too small to reset patience. Passing the gates alone does not stop training.
+- Track best overall and best qualifying checkpoints separately. A checkpoint qualifies on validation only when raw AND applied whole/near RMSE<=0.005 and maximum absolute error<=0.02. Select the lowest-score qualifying checkpoint per fit, then the lowest-score qualifying candidate per activation, using validation only. Freeze a deterministic tie rule before launch (earlier update within a fit, declared seed order across fits is recommended).
+- Freeze both activation winners before inspecting final assessment results. Assess/report all six per-fit selected checkpoints; for a fit with no qualifying checkpoint retain its best overall checkpoint as failed diagnostic evidence, not an eligible export. Apply the same error gates on the final whole/near grids and corresponding solver-centre subsets. Report clipping locations/fractions and raw/applied ranges; tiny wall clipping is not independently disqualifying if both error gates pass.
+- Not all seeds must pass to deliver a qualified actor, but report seed sensitivity and every failure. If either chosen winner fails final assessment or an activation has no qualifying candidate, pause for review: do not substitute seeds using final-assessment outcomes or silently change settings.
+
+Scope and authorization
+Deliver actor-only exports with weights, architecture, exact coordinate/scaling metadata, action bounds, target/domain identity, selected update, seed and training provenance. Verify prediction parity through normal actor input/action handling, not only the task-71 diagnostic wrapper. Future RL starts with fresh critic, optimizer state, replay and counters; pretraining optimizer state may be retained only for provenance/resume of pretraining. No RL runner integration or RL experiments, critic fitting, replay collection, or experimental flow solves are included. Preserve TASK-71 artifacts and production defaults.
+Current authorization is TASK CREATION ONLY. No source edits, implementation, training, or experiments are authorized by this task being recorded. Obtain implementation approval and explicit pretraining launch approval before those phases. Numerical fit qualification is not physical validation or evidence that RL will improve or remain stable.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Six reproducible fits use three fresh shared seeds, [16,16] tanh/ReLU architectures, the agreed Van Driest target and identical fixed [-1,1]-scaled log1p(y_plus) input; initialization is recorded without an expanded sweep.
+- [ ] #2 Training and midpoint-validation grids, separate half-weighted whole/near raw losses, and untouched final assessment grids follow the agreed protocol for every fit.
+- [ ] #3 Adam settings, validation cadence, 1e-6 accumulated improvement threshold, 5,000-update patience and 50,000-update ceiling are enforced; best qualifying checkpoints are selected rather than automatically taking terminal weights.
+- [ ] #4 Checkpoint and seed selection use only the declared validation score/error gates and deterministic ties; both activation winners are frozen before final assessment, with no final-result-driven replacement.
+- [ ] #5 One tanh and one ReLU actor pass raw AND applied RMSE<=0.005 and max absolute error<=0.02 on whole/near final grids and corresponding solver-centre assessments, including physical endpoints in dense assessments; failures block successful delivery rather than silently relaxing gates.
+- [ ] #6 All six fits are reported, including failed candidates, selected updates, stopping reasons, train/validation curves, raw/applied errors and ranges, and clipping locations/fractions; seed sensitivity and spatial/domain limitations are explicit.
+- [ ] #7 Two actor-only exports preserve weights, architecture, scaling, action bounds and provenance, and reproduce raw/applied predictions after reload through normal actor coordinate/action handling; no pretraining optimizer, critic, replay or RL counters transfer.
+- [ ] #8 Automated tests cover scoring/stopping/selection edge cases, final-assessment isolation and export parity; focused and relevant regressions pass without changing production defaults or historical TASK-71 evidence.
+- [ ] #9 Implementation and launch approvals are recorded before their respective phases; experimental pretraining is separately auditable, with zero experimental flow solves and no RL training or RL runner integration.
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Persist exact configuration, seed/initialization identities, commands, software/source identities, selected checkpoints and export metadata in a new task-specific output location.
+- [ ] #2 Retain all-seed machine-readable results, learning curves, profile/error plots, stop/failure accounting and independent export reload verification; do not present only favourable outcomes.
+- [ ] #3 Record test commands/results separately from experimental training; state any missing evidence, unsuccessful fits or unresolved limitations.
+- [ ] #4 Provide a concise results and actor-only handoff document stating that subsequent RL is out of scope and numerical fitting does not validate the physical model.
+- [ ] #5 Review source changes for narrow scope, preserve previous artifacts/defaults, and verify acceptance criteria against retained evidence before completion.
+<!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. After implementation approval, re-read TASK-71, actor_fit/model/action/coordinate/export code and relevant tests; confirm reusable pieces without altering historical artifacts or defaults. Revalidate this agreed plan against the current code.
+2. Use test-first development for the analytic target, fixed scaled-log input, whole/near grids and weighting, raw-output loss, and three-seed/six-fit configuration. Keep experimental training separate from automated fixtures.
+3. Add validation scoring, overall/qualifying checkpoint retention, accumulated meaningful improvement, patience and hard-budget stopping. Test initial/terminal assessment, tiny improvements, exact patience boundaries, no qualifying checkpoint, and deterministic ties.
+4. Add validation-only cross-seed selection, frozen winner records and separate final-assessment/reporting paths. Test that final results cannot influence selection or silently trigger replacements.
+5. Provide actor-only export/reload through normal coordinate/action handling. Test raw and applied prediction parity, scaling/architecture/bounds preservation, rejection of incompatible metadata, and exclusion of pretraining optimizer/critic/replay/counters from the future RL initialization payload. Do not add an RL experiment runner.
+6. Before launch, audit and reserve three fresh shared seeds; record exact initialization, tie rule, configuration, commands, software identities, output locations and bounded storage estimate/cap. Run focused and relevant regression tests, retain results, and request explicit pretraining launch approval.
+7. After approval, execute the six fits outside tests, preferably sequentially, preserving curves, selected/best/terminal states as appropriate, stop reasons and attempt/failure records. Pause on unexpected errors; no hidden retries or seed replacement. Maximum planned training work is 300,000 Adam updates; experimental flow solves remain zero.
+8. Freeze the two validation-selected winners, then run separate final assessment for all per-fit selected candidates. Report all seeds, raw/applied profiles and errors, clipping, training/validation curves and limitations. Pause if a winner fails final gates; do not reselect on final evidence.
+9. Verify the two actor exports and retained provenance, provide a concise handoff for future actor-only RL initialization, and use the task-finalization workflow before checking criteria or closing the task.
+<!-- SECTION:PLAN:END -->
