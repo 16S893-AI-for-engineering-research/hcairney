@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-16 00:12'
-updated_date: '2026-10-16 00:51'
+updated_date: '2026-10-16 00:54'
 labels: []
 dependencies: []
 references:
@@ -93,6 +93,13 @@ Current user completion request approves implementation/tests only; retain separ
 ## Implementation readiness freeze — experiments not launched
 Configuration configs/task72-pretrain-v1.json SHA256=8f3e9f2e569030f21f18ec52a5f71e2c185dbdbd0fcd0a7151ef0e3d564d27ce; three shared fresh seeds7200111/7200121/7200131; sequential tanh then ReLU; at most300000Adam updates, zero experimental flow solves, no RL integration. Deterministic exact ties: earlier update, then declared seed order. Storage cap536870912bytes(512MiB) across runs/task-72, including retained development fixtures. Measured snapshot18523bytes; conservative combined projection289667568bytes before subsequent small final fixtures/inventory, versus512MiBcap.
 Exact pending launch/report commands, artifacts, gates, source identities and approval record format:docs/task-72-readiness.md and runs/task-72/development/inspection-final.json. Prepared launch-pretrain.sh is NOT executed. It requires an explicit user approval record bound to configuration SHA256, absolute output and source hashes before starting. No approval file or runs/task-72/pretrain-v1 output exists. Request user launch approval; task remains In Progress. After approval, execute exact six fits outside tests, assess all selected checkpoints only after freezing winners, audit/reload exports, report all outcomes, and then follow finalization guide.
+
+## Explicit pretraining launch approval — current user request
+User: "yes I approve, go ahead and launch". This approves the exact readiness proposal: six sequential tanh/ReLU fits; seeds7200111/7200121/7200131; at most300000Adam updates; 512MiB storage cap; no experimental flow solves or RL training. Historical pending-launch statements are superseded only for this approved launch.
+1. Verify current inspection matches frozen config/source/output identities; retain a launch approval record bound to those identities.
+2. Execute existing development/launch-pretrain.sh outside tests, preserving process/console/exit evidence; pause on unexpected errors without retry or seed replacement.
+3. Generate separate all-seed report after summary; independently audit validation-only selection, stopping, frozen winners, final metrics and actor-only reload parity.
+4. If either frozen winner fails, pause for review with all evidence and no substitution. Otherwise write results/handoff and use finalization guide before completing TASK-72.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -108,4 +115,6 @@ Implementation/test readiness handoff complete, NOT task completion. Added separ
 Evidence:346relevant regression passes in87.73s (regressions-v1.log/.exit and persistent fixtures); final14focused passes in11.00s (final-tests-v2.log/.exit, final-fixtures-v2). Baseline126passes. Existing old CUDA-driver warning only. Test-first red/green logs retained. Raw-output recovery under clipping, full cadence/termination, repeatability, stopping/ties, all-six failure reports/plots, frozen-selection/hash tampering, no final-driven substitution, metadata/export parity, storage pauses/no retry and approval refusal covered. Visual inspection of fixture learning curves passed; fixed analytical interpolation fixture is not experimental training. Relevant regressions include bounded solver SOFTWARE fixtures/fault injection; exact total development binding calls not claimed. Experimental fits=0, experimental flow solves=0, RL training=0.
 Retained implementation source copies and software/command identity:development/implementation-v1 and readiness-identity.json. Source/config/output-bound inspection:development/inspection-final.json. Storage measurement uses101-update software fixture, not declared experimental seeds. Initial256MiB provisional cap raised before launch freeze to512MiB to include~106MiB persistent regression fixtures plus~171MiB conservative experiment estimate; no scientific protocol changes and no evidence deletion. Integrity inventory artifact-sha256-readiness.txt verified fully; accounting in runs/task-72/final-accounting.json. git diff --check and new-file whitespace checks passed; source additions are narrow.
 Missing evidence is explicit: six actual fits, frozen experimental winners, all-six independent final results, two qualified actor exports and final scientific handoff. No experimental acceptance criteria checked, no terminal status/final summary. Await separate explicit pretraining launch approval, as required by the task.
+
+Pre-launch check: fresh inspection exactly matches frozen source/config/output identity; no source changes since tested readiness. Explicit user launch approval now retained in runs/task-72/launch-approval.json; configSHA256=8f3e9f2e569030f21f18ec52a5f71e2c185dbdbd0fcd0a7151ef0e3d564d27ce. Existing346regressions and final14focused tests remain applicable. Exact launch wrapper unchanged. No experimental fits run before this approval record.
 <!-- SECTION:NOTES:END -->
