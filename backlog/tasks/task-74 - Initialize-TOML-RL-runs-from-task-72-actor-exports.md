@@ -1,9 +1,11 @@
 ---
 id: TASK-74
 title: Initialize TOML RL runs from task-72 actor exports
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-16 05:24'
+updated_date: '2026-10-16 05:25'
 labels: []
 dependencies: []
 references:
@@ -24,3 +26,9 @@ User approved optional actor.initial_weights with strict matching, equivalent ol
 - [ ] #3 Run retains starting actor and hash; checkpoint resume restores trained state without external source and rejects changed identity
 - [ ] #4 Focused and relevant regression tests pass; usage and limitations documented; no experimental RL training
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Baseline existing TOML/export/checkpoint tests; add failing fixture for optional starting weights. 2. Resolve and validate task-72 source and equivalent input mapping; retain bytes/hash/provenance and transfer only weights into a fresh RL actor. 3. Preserve source identity in checkpoints and resume from retained copy, never reapply weights. 4. Test both activations, rejection cases, fresh state and exact real-solver bounded resume; document and run regressions.
+<!-- SECTION:PLAN:END -->
