@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-16 00:12'
-updated_date: '2026-10-16 00:54'
+updated_date: '2026-10-16 01:03'
 labels: []
 dependencies: []
 references:
@@ -117,4 +117,6 @@ Retained implementation source copies and software/command identity:development/
 Missing evidence is explicit: six actual fits, frozen experimental winners, all-six independent final results, two qualified actor exports and final scientific handoff. No experimental acceptance criteria checked, no terminal status/final summary. Await separate explicit pretraining launch approval, as required by the task.
 
 Pre-launch check: fresh inspection exactly matches frozen source/config/output identity; no source changes since tested readiness. Explicit user launch approval now retained in runs/task-72/launch-approval.json; configSHA256=8f3e9f2e569030f21f18ec52a5f71e2c185dbdbd0fcd0a7151ef0e3d564d27ce. Existing346regressions and final14focused tests remain applicable. Exact launch wrapper unchanged. No experimental fits run before this approval record.
+
+Approved pretraining launched with unchanged wrapper; PID/process/console evidence retained under runs/task-72. First two tanh fits completed50000updates each and have validation-qualifying checkpoints; third tanh in progress. This is validation progress only: final assessment remains untouched until all six fit results and frozen winners are recorded. Expected CPU CUDA-driver warning only so far; no retries, unexpected errors, flow solves or RL work.
 <!-- SECTION:NOTES:END -->
