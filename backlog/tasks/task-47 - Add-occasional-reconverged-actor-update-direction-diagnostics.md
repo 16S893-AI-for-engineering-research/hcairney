@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-16 21:19'
+updated_date: '2026-10-16 21:38'
 labels: []
 milestone: m-7
 dependencies:
@@ -88,4 +88,8 @@ Implementation authorized by the user request (supersedes the earlier planning-o
 User-approved planning revision: replace positive/negative direction probes and numerical-noise checks with an actual pre/post-update comparison. Reuse each eligible existing unperturbed evaluation and add one post-update solve at the next individual actor update. Optional TOML enablement, inherited cadence, same initial velocity/tolerances, failure pause and checkpoint continuity agreed. This edit updates task scope/criteria/plan only; status remains To Do, no source edits or execution authorized.
 
 User approved minimal additional training file I/O: one JSON and one .pt per diagnostic check under update_diagnostics, with no separate solver-output directory or duplicated reference artifacts. Failures use the same pair; temporary safe-write files and existing normal logs/checkpoints are permitted. Diagnostic payloads omit optimizer state; continuation remains in ordinary checkpoints. Specification-only update; no source edits or solves.
+
+Implemented strict optional TOML/legacy enablement and inspection; successful Selection references feed a checkpoint-owned pending state. Each actual individual actor step captures matching critic/batch and executes one in-memory shared-callback post solve before later steps. Results use a hash-linked update JSON/PT pair, with durable started/final publication, available failure evidence, no optimizer payload and separate work/cost accounting. Disabled learning/optimizer/exploration/replay/selection parity and supported boundary-resume parity are covered.
+Validation so far: configuration slice 49 passed; training/checkpoint/selection/state/TOML/evidence/failure/schedule suite 309 passed; expanded diagnostics plus replay/learner/snapshots/scripted/config suite 267 passed. CPU tests emit the existing Torch NVIDIA-driver warning; no CUDA work or scientific campaign was launched.
+Continuation limitation is explicit: this preserves the existing boundary-only checkpoint contract, not mid-optimizer recovery. Failed/uncertain pairs or temporary publication remnants pause resume for review without retries. Completed out-of-checkpoint pairs may be reused only for an identical actual update/critic/exact batch; mismatches pause rather than silently losing or duplicating diagnostic work. Normal checkpointed pending references/completed results resume reproducibly.
 <!-- SECTION:NOTES:END -->
