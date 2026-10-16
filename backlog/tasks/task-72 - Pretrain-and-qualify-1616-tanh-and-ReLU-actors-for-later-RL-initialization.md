@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-16 00:12'
-updated_date: '2026-10-16 00:33'
+updated_date: '2026-10-16 00:34'
 labels: []
 dependencies: []
 references:
@@ -73,10 +73,20 @@ Current authorization is TASK CREATION ONLY. No source edits, implementation, tr
 7. After approval, execute the six fits outside tests, preferably sequentially, preserving curves, selected/best/terminal states as appropriate, stop reasons and attempt/failure records. Pause on unexpected errors; no hidden retries or seed replacement. Maximum planned training work is 300,000 Adam updates; experimental flow solves remain zero.
 8. Freeze the two validation-selected winners, then run separate final assessment for all per-fit selected candidates. Report all seeds, raw/applied profiles and errors, clipping, training/validation curves and limitations. Pause if a winner fails final gates; do not reselect on final evidence.
 9. Verify the two actor exports and retained provenance, provide a concise handoff for future actor-only RL initialization, and use the task-finalization workflow before checking criteria or closing the task.
+
+## Implementation approval and current-code review
+Current user completion request approves implementation/tests only; retain separate launch gate. Existing ActorCoordinates already supports the exact fixed-endpoint scaled-log schema; reuse it and normal Actor/PhysicalActionMap without modifying defaults. Keep TASK-71 tooling/artifacts unchanged.
+1. Add separate actor_pretrain module test-first: declared grids/loss, raw+applied scoring, accumulated patience and deterministic overall/qualifying selection.
+2. Add bounded fit fixtures and sequential orchestration with exclusive evidence directories, validation-only frozen winners, separate final assessment, strict actor-only export/reload and no replacement on final failure.
+3. Add task-specific frozen configuration, approval-bound launch CLI, provenance/storage/failure records and separate read-only plotting/report command. No flow solver or RL runner integration.
+4. Audit/reserve seeds 7200111/7200121/7200131 (zero prior retained matches), measure storage using bounded software fixtures, run focused/relevant regressions and document exact launch commands/config hashes.
+5. Request explicit pretraining launch approval before any of the six experimental fits. Task remains In Progress until approved experiments and independent qualification/handoff are complete.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Current user request "Go ahead and complete backlog task 72" authorizes implementation and tests. Separate explicit pretraining launch approval will be requested after implementation/readiness review; no experiment is authorized by recording this note.
+
+Baseline: 126 passed in18.27s (actor_fit/models/actions/task71_stage2), runs/task-72/development/baseline.log. Expected old CUDA-driver warning only. Prior-use seed audit zero matches (rg exit1), runs/task-72/development/seed-audit.txt. This audits retained checkout only. No experimental training/flow solves.
 <!-- SECTION:NOTES:END -->
