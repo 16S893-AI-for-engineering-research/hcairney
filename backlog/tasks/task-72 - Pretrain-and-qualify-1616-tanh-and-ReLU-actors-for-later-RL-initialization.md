@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-16 00:12'
-updated_date: '2026-10-16 00:45'
+updated_date: '2026-10-16 00:51'
 labels: []
 dependencies: []
 references:
@@ -14,6 +14,14 @@ references:
   - python/channel_rans/models.py
 documentation:
   - docs/task-71-stage1-results.md
+  - docs/task-72-readiness.md
+modified_files:
+  - python/channel_rans/actor_pretrain.py
+  - scripts/run_task72_pretrain.py
+  - scripts/report_task72_pretrain.py
+  - configs/task72-pretrain-v1.json
+  - tests/python/test_actor_pretrain.py
+  - docs/task-72-readiness.md
 ordinal: 71000
 ---
 
@@ -81,6 +89,10 @@ Current user completion request approves implementation/tests only; retain separ
 3. Add task-specific frozen configuration, approval-bound launch CLI, provenance/storage/failure records and separate read-only plotting/report command. No flow solver or RL runner integration.
 4. Audit/reserve seeds 7200111/7200121/7200131 (zero prior retained matches), measure storage using bounded software fixtures, run focused/relevant regressions and document exact launch commands/config hashes.
 5. Request explicit pretraining launch approval before any of the six experimental fits. Task remains In Progress until approved experiments and independent qualification/handoff are complete.
+
+## Implementation readiness freeze — experiments not launched
+Configuration configs/task72-pretrain-v1.json SHA256=8f3e9f2e569030f21f18ec52a5f71e2c185dbdbd0fcd0a7151ef0e3d564d27ce; three shared fresh seeds7200111/7200121/7200131; sequential tanh then ReLU; at most300000Adam updates, zero experimental flow solves, no RL integration. Deterministic exact ties: earlier update, then declared seed order. Storage cap536870912bytes(512MiB) across runs/task-72, including retained development fixtures. Measured snapshot18523bytes; conservative combined projection289667568bytes before subsequent small final fixtures/inventory, versus512MiBcap.
+Exact pending launch/report commands, artifacts, gates, source identities and approval record format:docs/task-72-readiness.md and runs/task-72/development/inspection-final.json. Prepared launch-pretrain.sh is NOT executed. It requires an explicit user approval record bound to configuration SHA256, absolute output and source hashes before starting. No approval file or runs/task-72/pretrain-v1 output exists. Request user launch approval; task remains In Progress. After approval, execute exact six fits outside tests, assess all selected checkpoints only after freezing winners, audit/reload exports, report all outcomes, and then follow finalization guide.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -91,4 +103,9 @@ Current user request "Go ahead and complete backlog task 72" authorizes implemen
 Baseline: 126 passed in18.27s (actor_fit/models/actions/task71_stage2), runs/task-72/development/baseline.log. Expected old CUDA-driver warning only. Prior-use seed audit zero matches (rg exit1), runs/task-72/development/seed-audit.txt. This audits retained checkout only. No experimental training/flow solves.
 
 Implemented separate actor_pretrain module, source/config/output-bound approval CLI and read-only all-seed reporting. Test-first red/green logs retained for grids, scoring/selection, export/fit and orchestration. Focused v2:14passed in11.15s, persistent bounded fixtures (fixture seeds only). Tests cover normal-coordinate/action reload for both activations, independent analytic interpolation fixture, validation-only selection/ties, accumulated patience and boundary reset, missing freeze/hash corruption, failure-blocked delivery, storage pause/no retry and launch refusal. No pretraining experiment, RL training or experimental flow solve has run. Full relevant regressions and operational freeze pending.
+
+Implementation/test readiness handoff complete, NOT task completion. Added separate module, approval-gated launch and all-seed report tooling plus frozen config/tests/docs; only six new source/config/doc files, no production defaults or TASK-71 artifacts modified. Every new best overall/qualifying checkpoint is retained, including tiny gains; separate pointers preserve best qualifying vs overall; patience reevaluated after validation at exact boundary. Final assessment checks identities/hashes and cannot replace frozen winners. Actor-only strict exports preserve exact normal input/action handling; tests verify both raw/applied parity and reject incompatible metadata/weights/payloads.
+Evidence:346relevant regression passes in87.73s (regressions-v1.log/.exit and persistent fixtures); final14focused passes in11.00s (final-tests-v2.log/.exit, final-fixtures-v2). Baseline126passes. Existing old CUDA-driver warning only. Test-first red/green logs retained. Raw-output recovery under clipping, full cadence/termination, repeatability, stopping/ties, all-six failure reports/plots, frozen-selection/hash tampering, no final-driven substitution, metadata/export parity, storage pauses/no retry and approval refusal covered. Visual inspection of fixture learning curves passed; fixed analytical interpolation fixture is not experimental training. Relevant regressions include bounded solver SOFTWARE fixtures/fault injection; exact total development binding calls not claimed. Experimental fits=0, experimental flow solves=0, RL training=0.
+Retained implementation source copies and software/command identity:development/implementation-v1 and readiness-identity.json. Source/config/output-bound inspection:development/inspection-final.json. Storage measurement uses101-update software fixture, not declared experimental seeds. Initial256MiB provisional cap raised before launch freeze to512MiB to include~106MiB persistent regression fixtures plus~171MiB conservative experiment estimate; no scientific protocol changes and no evidence deletion. Integrity inventory artifact-sha256-readiness.txt verified fully; accounting in runs/task-72/final-accounting.json. git diff --check and new-file whitespace checks passed; source additions are narrow.
+Missing evidence is explicit: six actual fits, frozen experimental winners, all-six independent final results, two qualified actor exports and final scientific handoff. No experimental acceptance criteria checked, no terminal status/final summary. Await separate explicit pretraining launch approval, as required by the task.
 <!-- SECTION:NOTES:END -->
