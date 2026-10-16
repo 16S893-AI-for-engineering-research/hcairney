@@ -1,10 +1,11 @@
 ---
 id: TASK-47
 title: Add optional paired actor-update improvement diagnostics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-16 21:16'
+updated_date: '2026-10-16 21:18'
 labels: []
 milestone: m-7
 dependencies:
