@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-16 01:35'
-updated_date: '2026-10-16 01:43'
+updated_date: '2026-10-16 01:51'
 labels: []
 dependencies: []
 references:
@@ -51,19 +51,17 @@ TASK-71 demonstrated fixed coordinate scaling to [-1,1], but its actor-only impl
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Planning-only outline requested explicitly by the user; task remains To Do. This is not authorization to implement. Recheck this researched outline against the code when implementation is approved.
-
-1. Re-read TASK-71/TASK-64, current TOML and observation contracts, model/checkpoint metadata, replay/learning/evaluation paths, and relevant tests. Record baseline test results before source changes; retain old coordinate and TASK-71 definitions.
-2. Add failing tests for independent actor/critic TOML options and default none behaviour, invalid values, both coordinate features/order, physical endpoint formulas, unchanged chi paths and clear rejection of scaling any feature set containing chi. Use bounded software fixtures, not experimental training campaigns.
-3. Introduce an explicit reusable versioned coordinate-scaling definition in the shared observation-building code. Keep log1p/identity transforms first, use fixed physical-case endpoint bounds, validate saved bounds against case scales, and preserve existing serialized formats rather than reinterpret them. Keep scaling outside trainable network layers.
-4. Extend TOML resolution independently for actor and critic with input_scaling defaulting to none. Resolve each option into its observation definition and recorded metadata; update generated transform descriptions. Do not couple scaling to architecture, initialization, learning settings or the critic action input.
-5. Trace observation construction through collection, replay batch rebuilding, actor/critic updates, performance evaluation and inference. Ensure each path uses the declared per-network builder exactly once. Add integration coverage for all four combinations, including a coordinate-only critic with an unchanged chi actor and the reverse where supported by existing feature rules.
-6. Preserve scaling definitions and fixed bounds through model exports, checkpoint validation/resume and reload. Add prediction-parity tests, legacy unscaled compatibility tests, and TASK-71 format regression tests. Avoid changes to historical artifacts.
-7. Update docs/training-toml.md with options, defaults, formulas, independent examples and chi limitations. Run focused and relevant regression tests; record commands/results, inspect the diff and report remaining limitations. Use the finalization guide to verify criteria and completion only after implementation is separately approved and finished.
+Implementation authorized by current user request; experiments remain out of scope.
+1. Preserve legacy coordinate and TASK-71 schemas. Add a reusable versioned coordinate-only schema holding base transforms, input_scaling, physical Re_tau and ordered fixed bounds; validate bounds and case scales.
+2. Test-first independent actor/critic TOML options, formulas/endpoints/ordering and invalid/chi cases. Resolve defaults to none without changing legacy experiment definitions or network/action settings.
+3. Reuse existing shared builders through collection, records/replay, learning, evaluation and inference. Test all four combinations with bounded solver fixtures, model export/reload and exact checkpoint continuation; retain old-format tests.
+4. Document formulas, defaults, limits and independent examples. Run focused and relevant regressions, review diff, and finalize with evidence (not scientific validation).
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Current user request explicitly authorizes TASK-73 implementation and bounded software tests, superseding the historical planning-only restriction. No experiment launch authorized.
+
+Baseline: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=python TASK25_RUN_SOLVER="$PWD/build/python/cp311-cp311-linux_x86_64/Release/run_solver" /home/gridsan/hcairney/.conda/envs/channel-rans-dev/bin/python -m pytest tests/python/test_experiment.py tests/python/test_models.py tests/python/test_toml_training.py tests/python/test_task71_stage2.py -q =>198 passed in175.42s; /tmp/task73/baseline.log. Environment uses temporary source-package symlink to existing built extension; remove before handoff. Existing historical environment path absent; current project Conda environment used.
 <!-- SECTION:NOTES:END -->
