@@ -1,9 +1,11 @@
 ---
 id: TASK-72
 title: 'Pretrain and qualify [16,16] tanh and ReLU actors for later RL initialization'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-16 00:12'
+updated_date: '2026-10-16 00:33'
 labels: []
 dependencies: []
 references:
@@ -72,3 +74,9 @@ Current authorization is TASK CREATION ONLY. No source edits, implementation, tr
 8. Freeze the two validation-selected winners, then run separate final assessment for all per-fit selected candidates. Report all seeds, raw/applied profiles and errors, clipping, training/validation curves and limitations. Pause if a winner fails final gates; do not reselect on final evidence.
 9. Verify the two actor exports and retained provenance, provide a concise handoff for future actor-only RL initialization, and use the task-finalization workflow before checking criteria or closing the task.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Current user request "Go ahead and complete backlog task 72" authorizes implementation and tests. Separate explicit pretraining launch approval will be requested after implementation/readiness review; no experiment is authorized by recording this note.
+<!-- SECTION:NOTES:END -->
