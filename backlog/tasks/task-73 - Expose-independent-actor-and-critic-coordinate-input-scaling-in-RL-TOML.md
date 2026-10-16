@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-16 01:35'
-updated_date: '2026-10-16 01:51'
+updated_date: '2026-10-16 02:04'
 labels: []
 dependencies: []
 references:
@@ -64,4 +64,8 @@ Implementation authorized by current user request; experiments remain out of sco
 Current user request explicitly authorizes TASK-73 implementation and bounded software tests, superseding the historical planning-only restriction. No experiment launch authorized.
 
 Baseline: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=python TASK25_RUN_SOLVER="$PWD/build/python/cp311-cp311-linux_x86_64/Release/run_solver" /home/gridsan/hcairney/.conda/envs/channel-rans-dev/bin/python -m pytest tests/python/test_experiment.py tests/python/test_models.py tests/python/test_toml_training.py tests/python/test_task71_stage2.py -q =>198 passed in175.42s; /tmp/task73/baseline.log. Environment uses temporary source-package symlink to existing built extension; remove before handoff. Existing historical environment path absent; current project Conda environment used.
+
+Implemented independent options and a new shared scaled-coordinate schema with fixed physical Re_tau and ordered post-transform bounds; old coordinate/TASK-71 branches unchanged. Initial test-first TOML failure was unknown input_scaling (/tmp/task73/red.log). Formula/options/chi/bounds unit checks:41passed; all four combinations in full/checkpoint-only evidence modes with exact model/selection reload and boundary-1-to-2 continuation:8passed. New chi-actor/scaled-coordinate-critic integration exposed a record schema restriction; extended only that restriction to the new single-coordinate schema, then2passed. No learning-loop or model-layer changes. Tests use real bounded computations, not experiment campaigns.
+
+Environment correction during broader regression: installed editable-package redirector selected an outdated installed binding lacking build_state_features (collection ImportError). Built current source binding/runner in build/task73-check using project Conda cmake/pybind11, and use /tmp/task73/pytest-source.py to bypass only that installed redirector. First current-source full-suite attempt timed out after300s; complete rerun is running separately with exit evidence. These are environment/test-run issues, not experiment failures; no experiments launched.
 <!-- SECTION:NOTES:END -->
