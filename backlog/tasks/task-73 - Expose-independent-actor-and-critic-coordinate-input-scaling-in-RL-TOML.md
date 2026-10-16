@@ -1,10 +1,11 @@
 ---
 id: TASK-73
 title: Expose independent actor and critic coordinate input scaling in RL TOML
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-16 01:35'
-updated_date: '2026-10-16 01:36'
+updated_date: '2026-10-16 01:43'
 labels: []
 dependencies: []
 references:
@@ -60,3 +61,9 @@ Planning-only outline requested explicitly by the user; task remains To Do. This
 6. Preserve scaling definitions and fixed bounds through model exports, checkpoint validation/resume and reload. Add prediction-parity tests, legacy unscaled compatibility tests, and TASK-71 format regression tests. Avoid changes to historical artifacts.
 7. Update docs/training-toml.md with options, defaults, formulas, independent examples and chi limitations. Run focused and relevant regression tests; record commands/results, inspect the diff and report remaining limitations. Use the finalization guide to verify criteria and completion only after implementation is separately approved and finished.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Current user request explicitly authorizes TASK-73 implementation and bounded software tests, superseding the historical planning-only restriction. No experiment launch authorized.
+<!-- SECTION:NOTES:END -->
