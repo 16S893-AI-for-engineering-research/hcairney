@@ -4,7 +4,7 @@ title: Add optional paired actor-update improvement diagnostics
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-16 21:02'
+updated_date: '2026-10-16 21:16'
 labels: []
 milestone: m-7
 dependencies:
@@ -41,6 +41,8 @@ Deliberate limitations: only the pre-update and actual post-update actors are so
 Scope: state-only training and all three TASK-46 critic contexts, while preserving existing coordinate-only/default behavior. Reuse applicable TASK-71 snapshot/reporting/isolation patterns without importing its proposed-step, perturbation or tighter-solve protocol. TASK-48 still owns the scientific comparison matrix and study settings. Passing software tests is not physical-model validation.
 
 Authorization: update this Backlog task and its plan only. No source/configuration/documentation edits, implementation, training or experiment launches are authorized by this update. No major design decisions remain; implementation details must preserve the agreed behavior.
+
+Minimal diagnostic file I/O (user-approved): publish only one JSON and one .pt file per diagnostic check under <run_directory>/update_diagnostics/, using a common stable update-based stem such as update-000050. The JSON holds reference/update identities, before/after metrics and critic predictions, numerical settings/identities, status and diagnostic work counts. The .pt holds pre/post actor parameters, matching critic state, exact update batch and reconstruction metadata; include any retained post-update fields/failure data there, not in separate artifacts. Do not duplicate reference-evaluation files or create a separate post-update solver-output directory. Keep intermediates in memory and avoid unnecessary repeated writes. Diagnostic .pt files do not contain optimizer state; normal training checkpoints remain responsible for continuation and pending comparison state. Existing normal run logs/checkpoints may still update as usual. Failed/incomplete attempts use the same file pair with explicit status and available evidence. Safe replacement may briefly use temporary files; interruption/reload must not mistake a partial or mismatched pair for a successful check. Unpaired references with no actual update need no extra diagnostic artifact pair; their status can remain in normal run/checkpoint reporting. This constraint applies to diagnostic-specific publication, not existing run output.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -53,6 +55,7 @@ Authorization: update this Backlog task and its plan only. No source/configurati
 - [ ] #6 Checkpoint/resume retains pending reference/update/result state and required provenance so paired results and continued scheduled training are reproducible without silently duplicating or losing diagnostic work.
 - [ ] #7 Only pre-update and actual post-update solves are required: no negative/small probes, tighter repeats or numerical-noise pass threshold. Reports state that raw changes are observations at common configured tolerances, not evidence of improvement beyond numerical uncertainty or physical-model validation.
 - [ ] #8 Checks inherit the existing performance-evaluation schedule and run automatically during training. If no subsequent actor update occurs, record the reference as unpaired without an extra solve; repeated references before an update use the latest matching evaluation without duplicate checks. Multiple actor steps are handled individually, with the first checked before later steps.
+- [ ] #9 Diagnostic-specific publication is limited to one JSON and one .pt file per check in <run_directory>/update_diagnostics/ with a shared update-based stem. JSON contains metrics, identities, status and work counts; .pt contains pre/post actor parameters, matching critic, exact batch and reconstruction metadata, plus any retained fields/failure data, but no optimizer state. Reuse reference artifacts; do not publish separate post-update solver directories or intermediate files. Existing normal logs/checkpoints remain allowed. Failures use the same pair; safe temporary replacement must not allow partial/mismatched files to be interpreted as success.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -63,6 +66,7 @@ Authorization: update this Backlog task and its plan only. No source/configurati
 - [ ] #4 Checkpoint/resume tests cover pending and completed comparisons and demonstrate no duplicate/lost diagnostic work or unintended changes to subsequent scheduled learning/random draws. Relevant existing training, replay, selection, configuration and checkpoint regressions pass.
 - [ ] #5 TOML examples, user documentation and implementation_guide.md Section 6.5 describe the agreed paired protocol, extra solve cost, failure handling, resume behavior and same-tolerance/no-noise-qualification limitation consistently. No larger study or experimental launch is implied.
 - [ ] #6 Implementation notes record commands/results and evidence for each acceptance criterion, remaining limitations and any approved compatibility changes. Criteria stay unchecked until verified; no physical-validation claim is made. Final implementation plan matches delivered behavior.
+- [ ] #7 Tests verify the one-JSON/one-.pt diagnostic output layout, required contents and reload parity without optimizer payloads, absence of duplicated reference/solver artifacts, same-pair failure reporting and interrupted-write/resume handling. Documentation explains this minimal-I/O layout and that normal logs/checkpoints remain separate.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -80,10 +84,14 @@ Planning only — implementation and experiment execution are not authorized by 
 8. Build focused tests incrementally for configuration, schedule/identity, multiple actor steps, same-batch critic comparisons, numerical/initialization matching, state-only contexts, raw objective signs/zero changes, failure/budget handling, non-mutation and checkpoint/resume. Use bounded solver software fixtures only when implementation is authorized; do not run a scientific campaign as a test. Run relevant existing regressions and record commands/results and known work-accounting limitations.
 9. During authorized implementation, align implementation_guide.md Section 6.5 and state-equilibrium/training TOML documentation/examples with this user-approved simplification. Explain automatic execution, one extra solve, failure pause, checkpoint behavior and limitations. Do not freeze TASK-48 study choices or launch experiments.
 10. Review against every acceptance criterion and Definition of Done item using objective evidence and the finalization guide. Record a concise implementation handoff and remaining limitations; only then check verified items and close the task.
+
+Minimal-I/O requirement applying to steps 3–9: keep pending/reference/intermediate data in memory and ordinary checkpoints; publish only update_diagnostics/update-NNNNNN.json and matching .pt per actual check. Store metrics/status/work in JSON and actor/critic/batch/reconstruction data plus any retained fields in .pt; omit optimizer state from diagnostic payloads. Reuse reference artifacts and suppress separate post-update solver-output publication. Use safe file replacement and pair identity/validation so partial writes are never accepted as successful results; keep failed/incomplete evidence in the same pair. Test success/failure/interruption/resume file inventories and payload reloads, minimize repeated writes, and document the layout. Existing normal logs/checkpoints may update; unpaired references need no diagnostic pair.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 User-approved planning revision: replace positive/negative direction probes and numerical-noise checks with an actual pre/post-update comparison. Reuse each eligible existing unperturbed evaluation and add one post-update solve at the next individual actor update. Optional TOML enablement, inherited cadence, same initial velocity/tolerances, failure pause and checkpoint continuity agreed. This edit updates task scope/criteria/plan only; status remains To Do, no source edits or execution authorized.
+
+User approved minimal additional training file I/O: one JSON and one .pt per diagnostic check under update_diagnostics, with no separate solver-output directory or duplicated reference artifacts. Failures use the same pair; temporary safe-write files and existing normal logs/checkpoints are permitted. Diagnostic payloads omit optimizer state; continuation remains in ordinary checkpoints. Specification-only update; no source edits or solves.
 <!-- SECTION:NOTES:END -->
