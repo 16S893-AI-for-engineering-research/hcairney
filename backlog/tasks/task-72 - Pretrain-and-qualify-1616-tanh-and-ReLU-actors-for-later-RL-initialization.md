@@ -1,11 +1,11 @@
 ---
 id: TASK-72
 title: 'Pretrain and qualify [16,16] tanh and ReLU actors for later RL initialization'
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-16 00:12'
-updated_date: '2026-10-16 01:03'
+updated_date: '2026-10-16 01:19'
 labels: []
 dependencies: []
 references:
@@ -15,6 +15,7 @@ references:
 documentation:
   - docs/task-71-stage1-results.md
   - docs/task-72-readiness.md
+  - docs/task-72-results.md
 modified_files:
   - python/channel_rans/actor_pretrain.py
   - scripts/run_task72_pretrain.py
@@ -22,6 +23,7 @@ modified_files:
   - configs/task72-pretrain-v1.json
   - tests/python/test_actor_pretrain.py
   - docs/task-72-readiness.md
+  - docs/task-72-results.md
 ordinal: 71000
 ---
 
@@ -49,24 +51,24 @@ Current authorization is TASK CREATION ONLY. No source edits, implementation, tr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Six reproducible fits use three fresh shared seeds, [16,16] tanh/ReLU architectures, the agreed Van Driest target and identical fixed [-1,1]-scaled log1p(y_plus) input; initialization is recorded without an expanded sweep.
-- [ ] #2 Training and midpoint-validation grids, separate half-weighted whole/near raw losses, and untouched final assessment grids follow the agreed protocol for every fit.
-- [ ] #3 Adam settings, validation cadence, 1e-6 accumulated improvement threshold, 5,000-update patience and 50,000-update ceiling are enforced; best qualifying checkpoints are selected rather than automatically taking terminal weights.
-- [ ] #4 Checkpoint and seed selection use only the declared validation score/error gates and deterministic ties; both activation winners are frozen before final assessment, with no final-result-driven replacement.
-- [ ] #5 One tanh and one ReLU actor pass raw AND applied RMSE<=0.005 and max absolute error<=0.02 on whole/near final grids and corresponding solver-centre assessments, including physical endpoints in dense assessments; failures block successful delivery rather than silently relaxing gates.
-- [ ] #6 All six fits are reported, including failed candidates, selected updates, stopping reasons, train/validation curves, raw/applied errors and ranges, and clipping locations/fractions; seed sensitivity and spatial/domain limitations are explicit.
-- [ ] #7 Two actor-only exports preserve weights, architecture, scaling, action bounds and provenance, and reproduce raw/applied predictions after reload through normal actor coordinate/action handling; no pretraining optimizer, critic, replay or RL counters transfer.
-- [ ] #8 Automated tests cover scoring/stopping/selection edge cases, final-assessment isolation and export parity; focused and relevant regressions pass without changing production defaults or historical TASK-71 evidence.
-- [ ] #9 Implementation and launch approvals are recorded before their respective phases; experimental pretraining is separately auditable, with zero experimental flow solves and no RL training or RL runner integration.
+- [x] #1 Six reproducible fits use three fresh shared seeds, [16,16] tanh/ReLU architectures, the agreed Van Driest target and identical fixed [-1,1]-scaled log1p(y_plus) input; initialization is recorded without an expanded sweep.
+- [x] #2 Training and midpoint-validation grids, separate half-weighted whole/near raw losses, and untouched final assessment grids follow the agreed protocol for every fit.
+- [x] #3 Adam settings, validation cadence, 1e-6 accumulated improvement threshold, 5,000-update patience and 50,000-update ceiling are enforced; best qualifying checkpoints are selected rather than automatically taking terminal weights.
+- [x] #4 Checkpoint and seed selection use only the declared validation score/error gates and deterministic ties; both activation winners are frozen before final assessment, with no final-result-driven replacement.
+- [x] #5 One tanh and one ReLU actor pass raw AND applied RMSE<=0.005 and max absolute error<=0.02 on whole/near final grids and corresponding solver-centre assessments, including physical endpoints in dense assessments; failures block successful delivery rather than silently relaxing gates.
+- [x] #6 All six fits are reported, including failed candidates, selected updates, stopping reasons, train/validation curves, raw/applied errors and ranges, and clipping locations/fractions; seed sensitivity and spatial/domain limitations are explicit.
+- [x] #7 Two actor-only exports preserve weights, architecture, scaling, action bounds and provenance, and reproduce raw/applied predictions after reload through normal actor coordinate/action handling; no pretraining optimizer, critic, replay or RL counters transfer.
+- [x] #8 Automated tests cover scoring/stopping/selection edge cases, final-assessment isolation and export parity; focused and relevant regressions pass without changing production defaults or historical TASK-71 evidence.
+- [x] #9 Implementation and launch approvals are recorded before their respective phases; experimental pretraining is separately auditable, with zero experimental flow solves and no RL training or RL runner integration.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Persist exact configuration, seed/initialization identities, commands, software/source identities, selected checkpoints and export metadata in a new task-specific output location.
-- [ ] #2 Retain all-seed machine-readable results, learning curves, profile/error plots, stop/failure accounting and independent export reload verification; do not present only favourable outcomes.
-- [ ] #3 Record test commands/results separately from experimental training; state any missing evidence, unsuccessful fits or unresolved limitations.
-- [ ] #4 Provide a concise results and actor-only handoff document stating that subsequent RL is out of scope and numerical fitting does not validate the physical model.
-- [ ] #5 Review source changes for narrow scope, preserve previous artifacts/defaults, and verify acceptance criteria against retained evidence before completion.
+- [x] #1 Persist exact configuration, seed/initialization identities, commands, software/source identities, selected checkpoints and export metadata in a new task-specific output location.
+- [x] #2 Retain all-seed machine-readable results, learning curves, profile/error plots, stop/failure accounting and independent export reload verification; do not present only favourable outcomes.
+- [x] #3 Record test commands/results separately from experimental training; state any missing evidence, unsuccessful fits or unresolved limitations.
+- [x] #4 Provide a concise results and actor-only handoff document stating that subsequent RL is out of scope and numerical fitting does not validate the physical model.
+- [x] #5 Review source changes for narrow scope, preserve previous artifacts/defaults, and verify acceptance criteria against retained evidence before completion.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -119,4 +121,17 @@ Missing evidence is explicit: six actual fits, frozen experimental winners, all-
 Pre-launch check: fresh inspection exactly matches frozen source/config/output identity; no source changes since tested readiness. Explicit user launch approval now retained in runs/task-72/launch-approval.json; configSHA256=8f3e9f2e569030f21f18ec52a5f71e2c185dbdbd0fcd0a7151ef0e3d564d27ce. Existing346regressions and final14focused tests remain applicable. Exact launch wrapper unchanged. No experimental fits run before this approval record.
 
 Approved pretraining launched with unchanged wrapper; PID/process/console evidence retained under runs/task-72. First two tanh fits completed50000updates each and have validation-qualifying checkpoints; third tanh in progress. This is validation progress only: final assessment remains untouched until all six fit results and frozen winners are recorded. Expected CPU CUDA-driver warning only so far; no retries, unexpected errors, flow solves or RL work.
+
+APPROVED PRETRAINING COMPLETE. User separately approved "yes I approve, go ahead and launch" before execution; unchanged config/source/output-bound approval retained. Launch/report/audits all exited0. All6declared fits and all6selected checkpoints qualify on both validation and independent final gates. Actual294100completedAdam updates,0failed updates,0unexpected failures,0retries/replacements,0experimental flow solves,0RLtraining. Elapsed1030.1673s. Validation winners frozen before final assessment: tanh seed7200111/update50000 and ReLU seed7200131/update50000. No outcome-driven replacement; ReLU seed7200111 has smaller worst final RMSE than selectedReLU but higher validationS and was NOT substituted.
+All-seed stop/selection: tanh three50000ceilings; ReLU7200111completed44100patience(selected43500,lastmeaningfulreference39100); ReLU7200121completed50000(selected48500); ReLU7200131completed50000(selected50000). Raw and applied gates all pass. Selected tanh worst finalRMSE9.0913787e-5,maxerror1.9465375e-4; selectedReLU worst finalRMSE2.3510708e-4,maxerror1.2723850e-3. ReLU clips only physicalwall on densegrids(1/4001whole,1/1001near); no centres clip. Tanh has no final clipping. Full per-grid errors/ranges/locations retained.
+Evidence:docs/task-72-results.md is results/actor-only handoff; readiness updated with current approval/completion banner while preserving historical freeze. runs/task-72/pretrain-v1 contains manifest/source/input copies, same train/midpoint grids,2947curve rows,2400new-best checkpoint versions,initial/overall/qualifying/selected/terminal states,frozen winners,all-six profiles/final results,12exploratory PNGs,summary/work ledger and twoactor-only exports. Visual inspection of selectedReLU profiles and selectedtanh learning curves passed. Normal physical-coordinate/action path used, no TASK71 diagnostic wrapper. Exact bounds/scaling/target/architecture/provenance preserved. Exports contain no optimizer/critic/replay/RLcounters; futureRL needs fresh state and remains out of scope.
+Independent no-step/no-solve audits development/launch-v1/audit.py and audit-validation.py PASSED:2430checkpoint reloads,2947curve-derived score/qualifying/stopping reconstructions,24NumPy-final-grid checks,8independent exportreload-grid checks,12input/source-copy hashes; additional9600train/validationgrid assessments and2400independenthalf-weightedrawloss checks for all2400new-best checkpoints. Largest metric discrepancy2.78e-17,loss6.94e-18. Both exports reproduce raw/applied profiles bitwise. Existing346relevant regressions and14finalfocused tests apply to exact unchanged launch sources; source hashes verified. Test commands/results and bounded solver SOFTWARE fixtures remain separate from experiment work; exact total development binding calls not claimed.
+Finalization guide read; objective evidence verifies AC1six-fits/initialization identities,AC2independentgrids/loss audit and finalisolation,AC3checkpoint/Adam/patience reconstruction,AC4validation-only frozen selection/no substitution,AC5allfinalgates,AC6allseedreport/curves/clipping/ranges/failures,AC7strictactor-only exports and normalpathreload,AC8focused/relevanttestlogs and unchangeddefaults,AC9separateapprovals/auditabletraining/zerosolves/noRL. DoD1exact config/seed/source/software/command/state metadata,DoD2allseedprofiles/curves/plots/reloads/accounting,DoD3separatetests and explicit scientificlimits/no missingfits,DoD4resultsandactor-onlyhandoff,DoD5narrowsourceadditions/preservedhistoricalartifacts and evidence-basedreview all verified.
+Integrity/storage:10171inventory entries verified,10174retained files includinginventory/log/accounting,174835391bytes(166.74MiB) under536870912cap. No evidence deletion. InventorySHA256=065611b09ad0ef2d032d3f89f835ab9c27eca83931a6b0f74e1980ce5300ae70. Scope/accounting:development/launch-v1/final-accounting.json; inventory artifact-sha256-completed.txt. Whitespace checks passed; only task-specific new source/config/tests/docs and readiness-status update, production defaults/TASK71 evidence unchanged. This is numerical qualification, NOT physical validation or evidence that subsequent RL improves/remains stable; no further experiments authorized.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed all6approved actor fits:294100Adam updates in17.17min,0failures/retries/flow solves/RLtraining. All6validation-selected checkpoints pass independent raw+applied whole/near/dense/solver-centre gates. Frozen winners:tanh7200111/update50000,ReLU7200131/update50000; two actor-only exports reload bitwise through normal coordinate/action handling. Independent audits verified2430checkpoint reloads,9600train/validationgrid checks,2400rawloss checks,24finalgrid checks and8exportreload checks;346regressions/14focused tests pass. All-seed results/handoff:docs/task-72-results.md; artifacts:runs/task-72/pretrain-v1. Verified10171inventory entries;166.74MiB below512MiB cap. Production defaults/TASK71 unchanged; fresh critic/optimizers/replay/counters required for future RL. Numerical fitting is not physical validation; no RL integration or further experiments authorized.
+<!-- SECTION:FINAL_SUMMARY:END -->
