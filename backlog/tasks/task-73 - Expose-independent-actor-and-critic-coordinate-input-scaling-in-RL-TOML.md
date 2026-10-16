@@ -4,6 +4,7 @@ title: Expose independent actor and critic coordinate input scaling in RL TOML
 status: To Do
 assignee: []
 created_date: '2026-10-16 01:35'
+updated_date: '2026-10-16 01:36'
 labels: []
 dependencies: []
 references:
@@ -45,3 +46,17 @@ TASK-71 demonstrated fixed coordinate scaling to [-1,1], but its actor-only impl
 - [ ] #3 Documentation and examples match implemented behaviour; final diff is reviewed for unrelated changes and contains no rewritten historical experiment artifacts.
 - [ ] #4 Acceptance criteria are verified against evidence and a concise handoff records supported scope, limitations and any remaining follow-up; no experimental campaign is launched without separate approval.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Planning-only outline requested explicitly by the user; task remains To Do. This is not authorization to implement. Recheck this researched outline against the code when implementation is approved.
+
+1. Re-read TASK-71/TASK-64, current TOML and observation contracts, model/checkpoint metadata, replay/learning/evaluation paths, and relevant tests. Record baseline test results before source changes; retain old coordinate and TASK-71 definitions.
+2. Add failing tests for independent actor/critic TOML options and default none behaviour, invalid values, both coordinate features/order, physical endpoint formulas, unchanged chi paths and clear rejection of scaling any feature set containing chi. Use bounded software fixtures, not experimental training campaigns.
+3. Introduce an explicit reusable versioned coordinate-scaling definition in the shared observation-building code. Keep log1p/identity transforms first, use fixed physical-case endpoint bounds, validate saved bounds against case scales, and preserve existing serialized formats rather than reinterpret them. Keep scaling outside trainable network layers.
+4. Extend TOML resolution independently for actor and critic with input_scaling defaulting to none. Resolve each option into its observation definition and recorded metadata; update generated transform descriptions. Do not couple scaling to architecture, initialization, learning settings or the critic action input.
+5. Trace observation construction through collection, replay batch rebuilding, actor/critic updates, performance evaluation and inference. Ensure each path uses the declared per-network builder exactly once. Add integration coverage for all four combinations, including a coordinate-only critic with an unchanged chi actor and the reverse where supported by existing feature rules.
+6. Preserve scaling definitions and fixed bounds through model exports, checkpoint validation/resume and reload. Add prediction-parity tests, legacy unscaled compatibility tests, and TASK-71 format regression tests. Avoid changes to historical artifacts.
+7. Update docs/training-toml.md with options, defaults, formulas, independent examples and chi limitations. Run focused and relevant regression tests; record commands/results, inspect the diff and report remaining limitations. Use the finalization guide to verify criteria and completion only after implementation is separately approved and finished.
+<!-- SECTION:PLAN:END -->
