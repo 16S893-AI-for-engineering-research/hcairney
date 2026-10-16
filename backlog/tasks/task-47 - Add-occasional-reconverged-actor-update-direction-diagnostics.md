@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-16 21:18'
+updated_date: '2026-10-16 21:19'
 labels: []
 milestone: m-7
 dependencies:
@@ -73,20 +73,13 @@ Minimal diagnostic file I/O (user-approved): publish only one JSON and one .pt f
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Planning only — implementation and experiment execution are not authorized by this task update.
-
-1. Re-read current TOML/configuration, training/performance-evaluation scheduling, actor/critic update, state-only collection, work-ledger and checkpoint paths, plus their tests. Read the test-first skill before implementation. Use TASK-71 only as a source of reusable isolation/provenance patterns; do not inherit its hypothetical-step or multi-probe protocol. Preserve TASK-46 feature/context contracts and existing default behavior.
-2. Test-first, add optional [actor_update_diagnostics].enabled (default false), strict boolean/configuration validation and the requirement for performance evaluations. Expose the resolved flag, inherited cadence and additional solve cost through inspection/dry-run. Establish disabled/omitted parity before adding execution behavior.
-3. Design a small explicit pending-comparison state machine. Successful existing initial/periodic/final unperturbed evaluations can supply references under the existing schedule; retain the latest reference for an unchanged actor. Persist reference actor identity, direct objective/E_volume and numerical/initialization provenance. Record an unpaired outcome if no later actor update occurs.
-4. Hook the first subsequent individual scheduled actor update. Capture the pre-update actor plus frozen matching critic and exact batch; calculate pre-update mean Q, perform only the real scheduled update, then calculate post-update mean Q using the same critic/batch/observations. Retain actual before/after identities/displacement and counters. Run the post-update diagnostic before another actor step, including within multi-step learner schedules. No hypothetical additional optimizer step is allowed.
-5. Reuse the shared unperturbed collection/callback path to solve an independent post-update actor copy from the same study initial velocity with identical case/forcing and numerical controls. Reuse the prior reference result, requiring only one additional solve. Support the state-only actor and its three critic contexts; do not freeze the flow-dependent observations during the solve. Keep diagnostic outcomes out of replay and avoid changing existing policy-selection/promotion paths.
-6. Add machine-readable paired reports with raw mean-Q, directly measured matching objective and E_volume before/after/differences, explicit sign/weighting conventions, actor/update/evaluation/critic/batch provenance and separate diagnostic attempt/work accounting. Include zero, worsening, unpaired and failed outcomes. Pause on unexpected failure without retries or advancing further updates; worsening is a normal result. State the same-tolerance/no-noise-qualification limitation explicitly.
-7. Extend compatible checkpoint/resume handling for pending reference, update and result stages. Ensure resume does not silently duplicate solves, lose comparisons, mismatch actors or change future training draws. Define durable attempt/result boundaries and report uncertain interrupted work honestly. Preserve omitted/disabled compatibility; document any necessary explicit checkpoint schema changes rather than silently misreading old state.
-8. Build focused tests incrementally for configuration, schedule/identity, multiple actor steps, same-batch critic comparisons, numerical/initialization matching, state-only contexts, raw objective signs/zero changes, failure/budget handling, non-mutation and checkpoint/resume. Use bounded solver software fixtures only when implementation is authorized; do not run a scientific campaign as a test. Run relevant existing regressions and record commands/results and known work-accounting limitations.
-9. During authorized implementation, align implementation_guide.md Section 6.5 and state-equilibrium/training TOML documentation/examples with this user-approved simplification. Explain automatic execution, one extra solve, failure pause, checkpoint behavior and limitations. Do not freeze TASK-48 study choices or launch experiments.
-10. Review against every acceptance criterion and Definition of Done item using objective evidence and the finalization guide. Record a concise implementation handoff and remaining limitations; only then check verified items and close the task.
-
-Minimal-I/O requirement applying to steps 3–9: keep pending/reference/intermediate data in memory and ordinary checkpoints; publish only update_diagnostics/update-NNNNNN.json and matching .pt per actual check. Store metrics/status/work in JSON and actor/critic/batch/reconstruction data plus any retained fields in .pt; omit optimizer state from diagnostic payloads. Reuse reference artifacts and suppress separate post-update solver-output publication. Use safe file replacement and pair identity/validation so partial writes are never accepted as successful results; keep failed/incomplete evidence in the same pair. Test success/failure/interruption/resume file inventories and payload reloads, minimize repeated writes, and document the layout. Existing normal logs/checkpoints may update; unpaired references need no diagnostic pair.
+Implementation authorized by the user request (supersedes the earlier planning-only restriction).
+1. Test-first add optional strict diagnostics configuration and inspection, preserving disabled compatibility.
+2. Capture successful scheduled selection evidence as a checkpoint-owned pending reference; hook each individual real actor step and preserve matching critic/batch.
+3. Run the shared in-memory evaluation path once after the first matching step, with separate accounting and no replay/selection effects.
+4. Publish a hash-linked JSON/PT pair; checkpoint references/results and validate existing pairs on resume. Failed or uncertain interrupted attempts require review rather than retries.
+5. Add bounded state-context, timing, isolation, failure, publication and resume tests; run existing regressions.
+6. Update examples and protocol documentation, then verify criteria and record evidence.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
