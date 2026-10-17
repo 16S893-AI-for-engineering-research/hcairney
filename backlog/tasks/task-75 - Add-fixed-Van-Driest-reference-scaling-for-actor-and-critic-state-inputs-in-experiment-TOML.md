@@ -3,9 +3,11 @@ id: TASK-75
 title: >-
   Add fixed Van Driest reference scaling for actor and critic state inputs in
   experiment TOML
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-17 02:01'
+updated_date: '2026-10-17 02:27'
 labels: []
 dependencies: []
 references:
@@ -57,3 +59,9 @@ Authorization: task creation and the requested planning only. No source edits, i
 5. Carry exact scaling metadata through model/export/checkpoint compatibility and all inference/training paths; test parity and rejection of incompatible observations or resumes.
 6. Update configuration examples and affected feature/decision documentation. Run focused and relevant regressions, inspect scope/default preservation, and provide a reproducible handoff. No experimental solves or RL launches are part of this task.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User explicitly approved implementation in this conversation; historical planning-only restriction is superseded. No experiments or RL launches.
+<!-- SECTION:NOTES:END -->
