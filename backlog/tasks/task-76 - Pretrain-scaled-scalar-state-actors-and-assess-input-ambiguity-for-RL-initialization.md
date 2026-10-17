@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-17 02:02'
-updated_date: '2026-10-17 03:47'
+updated_date: '2026-10-17 03:51'
 labels: []
 dependencies:
   - TASK-75
@@ -93,4 +93,6 @@ Verification: 377 tests passed in 45.94s; runs/task-76/development/regressions-v
 STOPPED before dense solves, the six experimental fits and reconvergence checks; no RL experiment launched. No qualified actor or scientific conclusion exists yet. Task remains In Progress and experimental criteria remain unchecked. Request explicit approval of docs/task-76-readiness.md launch proposal before proceeding.
 
 Explicit experimental continuation approval received: “I approve continuation of task 76 through completion excepting for a specified pause reason”. This approves the documented launch proposal and all remaining phases within unchanged budgets, seeds, gates and stop conditions; no RL training. Each phase approval will bind its then-current input hashes before launch. Pause on stated reference/representability invalidation, unexpected failure, watchdog or storage cap; no automatic retries or protocol relaxation.
+
+Approved reference phase completed successfully: N256 and N128 each steady_converged, no retries; retained N64 reused. Approval and exact input/source identities retained in runs/task-76/approval-references.json and pretrain-v1/references/manifest.json. N128 coefficient outcomes remain sealed. Development audit: no exact repeated-input conflict (bound 0); N256 has nearby scalar inputs at y+=11.6100 and 544.5237 separated by 0.00382208 scaled units with target difference 0.255936. This is a difficulty indicator, not an impossibility proof or the frozen exact-conflict pause condition. Six-fit phase launched once under approval-fit.json and unchanged sources/budgets. Software regression rerun completed with exit 0, stored separately in development/execution-regressions-v1.log.
 <!-- SECTION:NOTES:END -->
