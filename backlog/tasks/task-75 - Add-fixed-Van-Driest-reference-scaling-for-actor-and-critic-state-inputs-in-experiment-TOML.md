@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-17 02:01'
-updated_date: '2026-10-17 02:27'
+updated_date: '2026-10-17 02:38'
 labels: []
 dependencies: []
 references:
@@ -63,4 +63,6 @@ Authorization: task creation and the requested planning only. No source edits, i
 
 <!-- SECTION:NOTES:BEGIN -->
 User explicitly approved implementation in this conversation; historical planning-only restriction is superseded. No experiments or RL launches.
+
+Implemented exact fixed reference metadata and shared post-log1p mapping; TOML input_scaling=van_driest_reference per chi role and independent mixed-critic coordinate_input_scaling=none|minus_one_one. Existing schema identifiers retained with strict optional metadata, so full-definition model/record/replay/checkpoint checks preserve compatibility without changes to persistence code. Added read-only reference checker and configuration/decision/feature documentation plus complete example. Initial red: missing state_scaling module; subsequent focused mapping/path checks pass. Baseline coordinate suite first had 14 environment failures from missing thread-limit variables; corrected environment passes. Broad first regression: 586 passed, 2 test-fixture failures (critic TOML replacement missed coordinate line), corrected; no production compatibility bypass. Final regression pending; no experiments launched.
 <!-- SECTION:NOTES:END -->
