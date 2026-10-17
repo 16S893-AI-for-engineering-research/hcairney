@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-17 02:02'
-updated_date: '2026-10-17 03:16'
+updated_date: '2026-10-17 03:17'
 labels: []
 dependencies:
   - TASK-75
@@ -72,6 +72,13 @@ Authorization: task creation and requested planning only. Obtain implementation 
 6. Execute six fits sequentially within at most 300000 Adam updates; retain curves, selected/best states and failure/stop records. Freeze activation winners or explicit no-qualifier outcomes using N64 validation alone.
 7. Assess all six per-fit selected or diagnostic checkpoints on N128, then perform the separately declared N64 reconvergence checks for eligible frozen winners. Report failed gates without seed substitution, relaxed tolerances or additional unauthorized experiments.
 8. Independently reload qualified actor exports through normal observation/action and TOML initialization paths. Publish all-seed fitting/ambiguity/flow evidence, qualified handoff or supported failure/inconclusive conclusion, complete accounting and follow-up recommendations. Do not implement a wider stencil or launch RL.
+
+Implementation phase (approved in current conversation):
+1. Reuse TASK-72 checkpoint tracker/Adam/gates without changing historical files; add separate state-pretraining module and phase-separated CLI.
+2. Freeze centre-membership near-region rule: include full widths of cells whose centres have y_plus<=50, normalize within each region, intentional overlap. Add analytic weighting, ambiguity, selection and isolation tests first.
+3. Implement retained N64 identity verification, own-state N256/N128 dataset preparation, six-fit protocol, immutable selection, held-out/flow assessment and actor-only state exports.
+4. Extend existing initial_weights path by export schema, requiring exact state definition/scaling and matching physics; preserve coordinate behavior and fresh-state lifecycle.
+5. Prepare configuration/readiness record and inspect-only commands; run bounded software fixtures/regressions. Stop before any experimental solves/fits and request separate launch approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
