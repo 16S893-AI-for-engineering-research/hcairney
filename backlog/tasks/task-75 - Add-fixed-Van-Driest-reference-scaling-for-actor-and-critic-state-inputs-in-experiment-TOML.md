@@ -52,12 +52,11 @@ Authorization: task creation and the requested planning only. No source edits, i
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. After implementation approval, re-read TASK-43/73 and inspect current TOML parsing, observation schemas, callbacks, replay, model persistence and resume paths; revalidate this plan without rewriting historical evidence.
-2. Verify the retained reference identities and reproduce its full-precision maximum using the authoritative feature definition; freeze reference metadata and the physical-zero mapping.
-3. Add test-first coverage for the scalar mapping, finite excursions and invalid scales, then extend shared observation handling without duplicating the C++ shear/chi/log1p reconstruction.
-4. Expose independent actor/critic state scaling in TOML and resolved configuration, specifying mixed-column behavior while preserving existing defaults and coordinate controls.
-5. Carry exact scaling metadata through model/export/checkpoint compatibility and all inference/training paths; test parity and rejection of incompatible observations or resumes.
-6. Update configuration examples and affected feature/decision documentation. Run focused and relevant regressions, inspect scope/default preservation, and provide a reproducible handoff. No experimental solves or RL launches are part of this task.
+1. Freeze TASK-43 van_driest z_ref=6.262665028195739 with artifact/input hashes; verify against retained values and current C++ builder without solving.
+2. Test-first add input_scaling="van_driest_reference" for chi roles, independently; mixed critics additionally accept coordinate_input_scaling="none" or "minus_one_one". Keep minus_one_one coordinate-only and all existing defaults.
+3. Extend existing strict observation definitions with optional exact state_scaling and mixed coordinate_scaling metadata, retaining schema identities and shared callback/equilibrium builders; existing metadata equality enforces persistence/replay compatibility.
+4. Test endpoints/excursions/errors, independent mixed settings, callbacks, exports and resume incompatibility; run relevant regressions.
+5. Document reference reproduction, TOML examples, decisions and pretraining handoff; report unrun checks.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
