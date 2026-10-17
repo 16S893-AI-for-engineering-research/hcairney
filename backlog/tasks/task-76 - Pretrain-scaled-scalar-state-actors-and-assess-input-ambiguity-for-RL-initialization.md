@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-17 02:02'
-updated_date: '2026-10-17 03:17'
+updated_date: '2026-10-17 03:31'
 labels: []
 dependencies:
   - TASK-75
@@ -85,4 +85,8 @@ Implementation phase (approved in current conversation):
 
 <!-- SECTION:NOTES:BEGIN -->
 Implementation approved by user in this conversation. Authorization remains software infrastructure and bounded tests only; separate explicit approval required for reference solves, six fits, reconvergence checks. No RL launch authorized.
+
+Implementation-only handoff complete; no launch authorization recorded and no experimental output directory created. Added state_pretrain module, exact task76 config, separately approval-gated references/fit/assess/flow CLI, report tooling, strict state actor-only export/TOML loading and readiness record docs/task-76-readiness.md. Centre-membership/full-width near weighting frozen; .01 scaled-input ambiguity pairs plus exact-conflict bound; deterministic earlier-update then seed ties; N128 assessment blocked until hash-verified selection freeze. Proposed budgets: 2 new references, 6 fits <=300000 updates, <=4 coupled checks, 600s/solve, 21600s/phase, 1 GiB task storage. Flow delivery proposal includes velocity RMSE<=0.1 U+, max<=0.5 U+ and existing convergence/coefficient gates; these await launch approval, not physical-validation claims.
+Verification: 377 tests passed in 45.94s; runs/task-76/development/regressions-v2.log and retained v2 fixtures. Baseline 76 passed before edits. Existing CUDA driver warning only on final run. Earlier missing-thread-environment invocation failed the environment guard then passed with required settings. Bounded tests include 101-update nonexperimental fixture, six untrained candidate assessments/reporting, blocked solver checks, export/TOML/fresh-state rejection/parity. Existing regressions include tiny solver/learner software fixtures, not experimental or RL launches. Approval-free CLI refused exit 2 with no experiment output; final safe inspect identity at runs/task-76/development/inspection-final-v2.json. git diff --check and compilation passed.
+STOPPED before dense solves, the six experimental fits and reconvergence checks; no RL experiment launched. No qualified actor or scientific conclusion exists yet. Task remains In Progress and experimental criteria remain unchecked. Request explicit approval of docs/task-76-readiness.md launch proposal before proceeding.
 <!-- SECTION:NOTES:END -->
