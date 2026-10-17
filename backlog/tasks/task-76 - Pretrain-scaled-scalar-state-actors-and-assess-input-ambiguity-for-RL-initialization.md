@@ -3,9 +3,11 @@ id: TASK-76
 title: >-
   Pretrain scaled scalar-state actors and assess input ambiguity for RL
   initialization
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-17 02:02'
+updated_date: '2026-10-17 03:16'
 labels: []
 dependencies:
   - TASK-75
@@ -71,3 +73,9 @@ Authorization: task creation and requested planning only. Obtain implementation 
 7. Assess all six per-fit selected or diagnostic checkpoints on N128, then perform the separately declared N64 reconvergence checks for eligible frozen winners. Report failed gates without seed substitution, relaxed tolerances or additional unauthorized experiments.
 8. Independently reload qualified actor exports through normal observation/action and TOML initialization paths. Publish all-seed fitting/ambiguity/flow evidence, qualified handoff or supported failure/inconclusive conclusion, complete accounting and follow-up recommendations. Do not implement a wider stencil or launch RL.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation approved by user in this conversation. Authorization remains software infrastructure and bounded tests only; separate explicit approval required for reference solves, six fits, reconvergence checks. No RL launch authorized.
+<!-- SECTION:NOTES:END -->
