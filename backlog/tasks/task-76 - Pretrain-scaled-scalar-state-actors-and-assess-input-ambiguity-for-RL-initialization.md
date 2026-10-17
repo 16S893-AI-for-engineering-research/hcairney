@@ -3,11 +3,11 @@ id: TASK-76
 title: >-
   Pretrain scaled scalar-state actors and assess input ambiguity for RL
   initialization
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-17 02:02'
-updated_date: '2026-10-17 03:51'
+updated_date: '2026-10-17 03:59'
 labels: []
 dependencies:
   - TASK-75
@@ -17,6 +17,8 @@ references:
   - TASK-43
   - TASK-45
 documentation:
+  - docs/task-76-results.md
+  - docs/task-76-readiness.md
   - docs/task-72-results.md
 type: task
 ordinal: 75000
@@ -40,25 +42,25 @@ Authorization: task creation and requested planning only. Obtain implementation 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 N256 training, N64 validation and N128 held-out reference datasets use matching physics/mesh family and their own converged cell-average states, with production feature reconstruction and the unchanged TASK-75 N64 scale; inputs, targets, geometry and convergence evidence are retained.
-- [ ] #2 Scalar-input ambiguity diagnostics examine nearby or repeated inputs with conflicting targets and spatial locations on declared development data; held-out diagnostics occur only after selection freeze. Results distinguish input limitations from fitting/capacity uncertainty and exclude exact boundary coefficient requirements.
-- [ ] #3 All six declared [16,16] tanh/ReLU fits use the same frozen regional cell-width weighting, target, action bounds, seed list, optimizer and stopping protocol; raw/applied whole/near metrics and pointwise maxima are reported.
-- [ ] #4 Checkpoint/seed selection uses only N64 validation, declared score/gates and deterministic ties; best-overall and best-qualifying states are separate, tiny improvements are retained, and held-out or reconvergence results cannot alter selection or trigger undeclared retries.
-- [ ] #5 Activation selections are frozen before N128 assessment; all six selected or failed diagnostic candidates receive held-out reporting. Qualified exports require raw and applied whole/near RMSE<=0.005 and maximum error<=0.02 on validation and held-out meshes; failure never silently relaxes gates.
-- [ ] #6 Each eligible frozen activation winner receives separate N64 reconvergence checks from both declared initial states using prelaunch-frozen settings and pass criteria; convergence, velocity and coefficient changes are reported, including failures or blocked checks.
-- [ ] #7 State actor exports and TOML initialization preserve architecture, weights, action bounds, exact scaling/feature definition and provenance; normal observation/action paths reproduce predictions after reload, reject incompatible inputs or exports, and initialize fresh critic/optimizer/replay/counters without launching RL.
-- [ ] #8 All-seed reports include learning curves, chosen updates, stopping reasons, raw/applied ranges, clipping, input coverage and excursions, spatial errors, ambiguity evidence and failure accounting; conclusions separate coefficient fitting, coupled flow behavior and physical validity.
-- [ ] #9 Automated tests cover weighting, scoring, stopping/selection, held-out isolation, export reload parity, TOML initialization compatibility and failure handling; relevant regressions preserve TASK-72 artifacts, existing coordinate initialization and production defaults.
-- [ ] #10 Implementation and experimental launch approvals are separately recorded before their phases; work remains within frozen budgets, reports all attempts, adds no wider stencil and launches no RL experiments. Outcome explicitly distinguishes completed investigation, qualified actors and unresolved limitations.
+- [x] #1 N256 training, N64 validation and N128 held-out reference datasets use matching physics/mesh family and their own converged cell-average states, with production feature reconstruction and the unchanged TASK-75 N64 scale; inputs, targets, geometry and convergence evidence are retained.
+- [x] #2 Scalar-input ambiguity diagnostics examine nearby or repeated inputs with conflicting targets and spatial locations on declared development data; held-out diagnostics occur only after selection freeze. Results distinguish input limitations from fitting/capacity uncertainty and exclude exact boundary coefficient requirements.
+- [x] #3 All six declared [16,16] tanh/ReLU fits use the same frozen regional cell-width weighting, target, action bounds, seed list, optimizer and stopping protocol; raw/applied whole/near metrics and pointwise maxima are reported.
+- [x] #4 Checkpoint/seed selection uses only N64 validation, declared score/gates and deterministic ties; best-overall and best-qualifying states are separate, tiny improvements are retained, and held-out or reconvergence results cannot alter selection or trigger undeclared retries.
+- [x] #5 Activation selections are frozen before N128 assessment; all six selected or failed diagnostic candidates receive held-out reporting. Qualified exports require raw and applied whole/near RMSE<=0.005 and maximum error<=0.02 on validation and held-out meshes; failure never silently relaxes gates.
+- [x] #6 Each eligible frozen activation winner receives separate N64 reconvergence checks from both declared initial states using prelaunch-frozen settings and pass criteria; convergence, velocity and coefficient changes are reported, including failures or blocked checks.
+- [x] #7 State actor exports and TOML initialization preserve architecture, weights, action bounds, exact scaling/feature definition and provenance; normal observation/action paths reproduce predictions after reload, reject incompatible inputs or exports, and initialize fresh critic/optimizer/replay/counters without launching RL.
+- [x] #8 All-seed reports include learning curves, chosen updates, stopping reasons, raw/applied ranges, clipping, input coverage and excursions, spatial errors, ambiguity evidence and failure accounting; conclusions separate coefficient fitting, coupled flow behavior and physical validity.
+- [x] #9 Automated tests cover weighting, scoring, stopping/selection, held-out isolation, export reload parity, TOML initialization compatibility and failure handling; relevant regressions preserve TASK-72 artifacts, existing coordinate initialization and production defaults.
+- [x] #10 Implementation and experimental launch approvals are separately recorded before their phases; work remains within frozen budgets, reports all attempts, adds no wider stencil and launches no RL experiments. Outcome explicitly distinguishes completed investigation, qualified actors and unresolved limitations.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Persist exact reference/solver configurations, source/software identities, commands, seeds, initialization details, data hashes, weights, selection freeze and all experiment attempts in a new task-specific location.
-- [ ] #2 Retain all-seed metrics and plots, reference convergence evidence, reconvergence results and export-reload checks; enforce and report the declared storage and computational budgets.
-- [ ] #3 Record software-test results separately from reference solves, pretraining and post-fit solver checks; explicitly list missing evidence, blocked checks and failed candidates.
-- [ ] #4 Publish an investigation report with a justified scalar-input conclusion or explicit uncertainty, and a qualified-actor handoff with usable TOML initialization examples when actors pass; diagnostic failures must not be presented as RL-ready.
-- [ ] #5 Review scope and compatibility, preserve historical artifacts/defaults, and document any proposed stencil follow-up without implementing it or running RL.
+- [x] #1 Persist exact reference/solver configurations, source/software identities, commands, seeds, initialization details, data hashes, weights, selection freeze and all experiment attempts in a new task-specific location.
+- [x] #2 Retain all-seed metrics and plots, reference convergence evidence, reconvergence results and export-reload checks; enforce and report the declared storage and computational budgets.
+- [x] #3 Record software-test results separately from reference solves, pretraining and post-fit solver checks; explicitly list missing evidence, blocked checks and failed candidates.
+- [x] #4 Publish an investigation report with a justified scalar-input conclusion or explicit uncertainty, and a qualified-actor handoff with usable TOML initialization examples when actors pass; diagnostic failures must not be presented as RL-ready.
+- [x] #5 Review scope and compatibility, preserve historical artifacts/defaults, and document any proposed stencil follow-up without implementing it or running RL.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -95,4 +97,14 @@ STOPPED before dense solves, the six experimental fits and reconvergence checks;
 Explicit experimental continuation approval received: “I approve continuation of task 76 through completion excepting for a specified pause reason”. This approves the documented launch proposal and all remaining phases within unchanged budgets, seeds, gates and stop conditions; no RL training. Each phase approval will bind its then-current input hashes before launch. Pause on stated reference/representability invalidation, unexpected failure, watchdog or storage cap; no automatic retries or protocol relaxation.
 
 Approved reference phase completed successfully: N256 and N128 each steady_converged, no retries; retained N64 reused. Approval and exact input/source identities retained in runs/task-76/approval-references.json and pretrain-v1/references/manifest.json. N128 coefficient outcomes remain sealed. Development audit: no exact repeated-input conflict (bound 0); N256 has nearby scalar inputs at y+=11.6100 and 544.5237 separated by 0.00382208 scaled units with target difference 0.255936. This is a difficulty indicator, not an impossibility proof or the frozen exact-conflict pause condition. Six-fit phase launched once under approval-fit.json and unchanged sources/budgets. Software regression rerun completed with exit 0, stored separately in development/execution-regressions-v1.log.
+
+Approved experimental execution and independent audit completed without any specified pause condition. Both new references converged; all six fixed-seed fits stopped on patience, totaling 120000/300000 updates. Neither activation produced any validation-qualified checkpoint; freeze SHA256 9a0ca167b6c523e2250da9b962598676af862faa1d10a71c88d5c076f65810db records both winners null. All six best-overall diagnostics received held-out N128 assessment after freeze and all failed coefficient gates. Flow phase records blocked_no_validation_qualifier for both activations: zero coupled solves, no failed-candidate promotion, no RL-ready exports. Six actor-only diagnostic exports are explicitly labelled diagnostic_only_not_rl_ready; normal state/action reload and initial_weights compatibility independently verified without RL launch.
+Evidence: docs/task-76-results.md; runs/task-76/pretrain-v1/report (24 plots and all-seed JSON); audit/independent-audit.json and interpretation-evidence.json; phase approvals/manifests, requests/results, every best snapshot and curves. Independent NumPy metric recomputation and curve replay verified weighting, gates, cadence, every best snapshot, tiny improvements vs patience references, selected updates, optimizer settings, freeze identity, solve/update counts and normal-path parity. Execution software regression: 377 passed in 47.45s, existing CUDA warning only, separately retained development/execution-regressions-v1.log. Source-integrity audit confirms every approved production source/config unchanged throughout execution; git diff --check passed. Historical TASK-72 tracked code/docs untouched; its ignored binary run directory is absent in this checkout, so historical binary rehash was unavailable (documented, no deletion by this task).
+Counts: 2 new reference solves, 6 fits, 120000 Adam updates, 0 coupled solves, 0 retries/replacements, 0 experimental RL launches; final inventory 196542663 task bytes, under 1073741824 cap. No watchdog/cap breach or failed experimental phase. Nearby inputs with conflicting spatial targets support difficulty of the declared scalar initialization; no exact sampled conflicts, so fundamental scalar representability versus optimizer/capacity limits remains explicitly inconclusive. Velocity/coupled behavior unmeasured because checks were blocked. The investigation is complete, not successful actor qualification. No stencil follow-up created/implemented.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed TASK-76 as an unsuccessful qualification investigation with explicit uncertainty, not as RL-ready actor delivery. Two new converged references and all six declared fits completed within budget (120000 updates); no candidate passed N64 or N128 coefficient gates. Both activation no-qualifier outcomes were frozen before held-out assessment; coupled checks correctly blocked, no reselection/retries/RL experiments. Retained all-seed evidence, 24 plots, standalone clearly labelled diagnostic actors, approvals, source identities and independent audit. 377 software tests passed; approved production sources/config unchanged. Findings and limitations: docs/task-76-results.md. Fundamental scalar-input insufficiency versus optimization/capacity remains inconclusive; no velocity or physical-validation claim.
+<!-- SECTION:FINAL_SUMMARY:END -->
