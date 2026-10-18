@@ -1,10 +1,11 @@
 ---
 id: TASK-78
 title: Assess three-cell state-input stencils for Van Driest actor pretraining
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-18 17:41'
-updated_date: '2026-10-18 18:33'
+updated_date: '2026-10-18 18:54'
 labels: []
 dependencies:
   - TASK-77
@@ -76,4 +77,6 @@ Authorization: the user has reviewed TASK-77 and agreed to proceed with this spe
 
 <!-- SECTION:NOTES:BEGIN -->
 Specification and plan update approved in this conversation. TASK-77 is complete: all 12 cases were nonconverged (six retries_exhausted reference starts and six callback_budget_exhausted production starts). User review supports proceeding to TASK-78, without claiming scalar impossibility or stencil success. Agreed N256 training strides 1-4 with equal per-centre stride averaging, adjacent-only evaluation/inference, explicit TOML actor selection/loading and unchanged critic inputs. This request authorizes Backlog updates only; implementation and experimental launch remain separately unapproved.
+
+User explicitly approved implementation in the current conversation, through the separate launch approval gate only. No experimental launch is approved. Executing existing plan steps 1–5; preserve TASK-76/77 evidence.
 <!-- SECTION:NOTES:END -->
