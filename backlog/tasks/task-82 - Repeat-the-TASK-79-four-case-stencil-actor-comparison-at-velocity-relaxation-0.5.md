@@ -7,6 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-18 23:49'
+updated_date: '2026-10-18 23:53'
 labels: []
 dependencies:
   - TASK-79
@@ -70,4 +71,12 @@ User requested this plan, not implementation or launch. In Progress denotes acti
 5. Present readiness and frozen prelaunch record, then STOP for separate identity-bound launch approval. No real solve before that approval; changed identities require reinspection/review.
 6. Only after approval, reinspect, reserve exclusive output and execute the four original-start cases once within original TASK-79 budgets. Monitor periodically, continue ordinary nonconvergence/timeouts, pause software/invalid/nonfinite/storage problems and preserve partial/unattempted evidence. No tuning, relaunch or extra solve.
 7. Produce solver-free report within the same launch-through-report deadline. Show independent convergence/velocity/coefficient outcomes, component coverage and final summaries, profiles, paired-start differences, original 0.7 comparison and TASK-80 context; disclose missing evidence and budget issues. Verify historical bytes unchanged, review criteria with evidence and return for user outcome review before closure.
+
+Implementation detail: add TASK-82-only runner/config/reporter/tests and readiness records. Reuse retained inspection, worker and supervision without changing historical scripts; use a task-specific launch accounting function so the correct prelaunch record is copied. Keep historical byte inventory outside the experimental root.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User instruction received: “go ahead and implement and launch backlog task 82. return to me once the task is complete”. Implementation is now authorized. The existing acceptance criterion requires a separate approval bound to the completed frozen prelaunch record; this cannot yet be recorded because that record does not exist. Implement and freeze first; retain the separate identity-bound approval gate.
+<!-- SECTION:NOTES:END -->
