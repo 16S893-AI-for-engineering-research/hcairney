@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-18 17:40'
-updated_date: '2026-10-18 18:03'
+updated_date: '2026-10-18 18:09'
 labels: []
 dependencies:
   - TASK-76
@@ -52,6 +52,8 @@ The overall time budget and storage cap remain to be proposed and explicitly fro
 2. Add separate TASK-77 monitoring/metrics and approval-bound subprocess runner with 600-second solve guards, unchanged controls, no retries, retained partial histories and pause/continue accounting. Propose 10800 seconds total and 1 GiB storage; require explicit approval before launch.
 3. Add read-only all-case reporting and a prelaunch review document with exact commands and implementation/launch approval boundary.
 4. Test metrics, evolving frozen inference, checkpoint compatibility, approval refusal and failure accounting using software fixtures only. Run relevant existing regressions; leave TASK-77 in progress without launching experimental solves.
+
+5. Launch approved fixed 12-case matrix with 10800 seconds total and 1073741824 bytes storage; retain frozen inspection/approval, monitor for pause, and report all outcomes for user review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -61,4 +63,6 @@ Implementation approved by user: "Go ahead and implement the infrastructure need
 
 Infrastructure implementation ready for user review; launch remains unapproved. Added fixed six-checkpoint/two-start identity inspection, separate approval and explicit budget/storage binding, evolving frozen inference, callback excursion/clipping logs, scalar iteration histories, 600-second watchdogs, exclusive attempts/no retry, pause/continue accounting, separate convergence/velocity/coefficient outcomes and read-only all-12-case reporting. Proposal: total 10800 seconds and 1073741824 bytes across runs/task-77, requiring explicit agreement before launch.
 Verification: 393 focused tests passed in 48.71 s; Python compilation and git diff --check passed. Tests include real retained diagnostic loading, exact 12-case matrix, hand-computed metrics, separate gates, approval refusal, subprocess software-error pause vs ordinary-nonconvergence continuation, no relaunch, partial history reporting and nested numerical-failure pause. Only test subprocesses and safe inspection ran, not experimental solves. Existing CUDA-driver warning only. Safe final inspection saved to /tmp/task77-inspection-final.json (temporary, not an approved launch record). runs/task-77/coupled-v1 does not exist. No launch approval file was created. Review docs/task-77-readiness.md before deciding budgets and granting launch approval. Task remains In Progress; execution-dependent criteria remain unchecked.
+
+User separately authorized launch: "go ahead and launch the task 77 runs", then explicitly approved the proposed 3-hour total and 1 GiB storage limits: "yes both limits are fine". Fresh inspection passed; exact 12-case source/input identity frozen in runs/task-77/inspection.json and approval.json. Launch command and controls are as documented in docs/task-77-readiness.md. No RL or stencil runs authorized.
 <!-- SECTION:NOTES:END -->
