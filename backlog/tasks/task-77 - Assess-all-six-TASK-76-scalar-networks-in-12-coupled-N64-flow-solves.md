@@ -1,11 +1,11 @@
 ---
 id: TASK-77
 title: Assess all six TASK-76 scalar networks in 12 coupled N64 flow solves
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-18 17:40'
-updated_date: '2026-10-18 18:16'
+updated_date: '2026-10-18 18:30'
 labels: []
 dependencies:
   - TASK-76
@@ -35,14 +35,14 @@ The overall time budget and storage cap remain to be proposed and explicitly fro
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All six retained best-overall diagnostic checkpoint identities and both N64 initial-state identities are recorded before launch; the matrix contains exactly 12 declared solves without outcome-driven checkpoint selection.
-- [ ] #2 Normal coupled inference recomputes state inputs and coefficients as velocity evolves, with fixed actor weights, no exploration or learning, and unchanged physics, mesh, scaling, action bounds and declared solver controls.
-- [ ] #3 An approved prelaunch record freezes commands, source and input identities, output location, convergence criteria, velocity comparison criteria, the confirmed 20000 step attempts and 600 seconds per solve, total budget, storage cap, and failure/pause rules; implementation and launch approvals are recorded separately. The total time budget and storage cap require explicit agreement before launch.
-- [ ] #4 Every attempted solve has retained status, convergence history, steps, elapsed time and failure accounting. Ordinary nonconvergence, per-solve timeout and budget exhaustion do not block other independent cases; software errors, invalid inputs and nonfinite outputs pause execution. Failed or incomplete runs are not represented as converged and no undeclared retries occur.
-- [ ] #5 For converged runs, report whole-channel and near-wall width-weighted velocity errors, maximum error, bulk velocity and U+ profiles against the matching Van Driest reference. Apply velocity gates only to whole-channel RMSE <=0.1 U+ and maximum error <=0.5 U+; near-wall errors and comparison of final solutions from both starts for each checkpoint are descriptive only, with no additional agreement threshold.
-- [ ] #6 Report final coefficients and turbulent viscosity, coefficient changes from reference-state predictions, and coefficient clipping at existing action bounds. Monitor input excursions throughout each solve against both [-1,1] and the exact observed N256 training-input range, retaining input minima/maxima and fractions of cells outside each range, with a separate final-state summary. Do not clip or rescale inputs or treat finite excursions alone as failure/pause conditions. Convergence, whole-channel velocity agreement and coefficient gates have separate outcomes.
-- [ ] #7 Automated checks cover diagnostic checkpoint loading, evolving-state inference, metric calculations, failure reporting and retained TASK-76 compatibility; historical artifacts, frozen selections and qualification rules remain unchanged.
-- [ ] #8 Publish all 12 case outcomes and limitations for user review without declaring coefficient-failing actors RL-ready or claiming physical validation; no RL or stencil experiment is launched under this task.
+- [x] #1 All six retained best-overall diagnostic checkpoint identities and both N64 initial-state identities are recorded before launch; the matrix contains exactly 12 declared solves without outcome-driven checkpoint selection.
+- [x] #2 Normal coupled inference recomputes state inputs and coefficients as velocity evolves, with fixed actor weights, no exploration or learning, and unchanged physics, mesh, scaling, action bounds and declared solver controls.
+- [x] #3 An approved prelaunch record freezes commands, source and input identities, output location, convergence criteria, velocity comparison criteria, the confirmed 20000 step attempts and 600 seconds per solve, total budget, storage cap, and failure/pause rules; implementation and launch approvals are recorded separately. The total time budget and storage cap require explicit agreement before launch.
+- [x] #4 Every attempted solve has retained status, convergence history, steps, elapsed time and failure accounting. Ordinary nonconvergence, per-solve timeout and budget exhaustion do not block other independent cases; software errors, invalid inputs and nonfinite outputs pause execution. Failed or incomplete runs are not represented as converged and no undeclared retries occur.
+- [x] #5 For converged runs, report whole-channel and near-wall width-weighted velocity errors, maximum error, bulk velocity and U+ profiles against the matching Van Driest reference. Apply velocity gates only to whole-channel RMSE <=0.1 U+ and maximum error <=0.5 U+; near-wall errors and comparison of final solutions from both starts for each checkpoint are descriptive only, with no additional agreement threshold.
+- [x] #6 Report final coefficients and turbulent viscosity, coefficient changes from reference-state predictions, and coefficient clipping at existing action bounds. Monitor input excursions throughout each solve against both [-1,1] and the exact observed N256 training-input range, retaining input minima/maxima and fractions of cells outside each range, with a separate final-state summary. Do not clip or rescale inputs or treat finite excursions alone as failure/pause conditions. Convergence, whole-channel velocity agreement and coefficient gates have separate outcomes.
+- [x] #7 Automated checks cover diagnostic checkpoint loading, evolving-state inference, metric calculations, failure reporting and retained TASK-76 compatibility; historical artifacts, frozen selections and qualification rules remain unchanged.
+- [x] #8 Publish all 12 case outcomes and limitations for user review without declaring coefficient-failing actors RL-ready or claiming physical validation; no RL or stencil experiment is launched under this task.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -69,4 +69,12 @@ User separately authorized launch: "go ahead and launch the task 77 runs", then 
 Approved matrix launched in background using nohup, launcher PID 115609. Output reservation and manifest created at runs/task-77/coupled-v1; first case tanh-s7600111-reference started. Logs: runs/task-77/launch.stdout.log and launch.stderr.log. No retries or follow-up experiments launched.
 
 All 12 declared cases have terminated; matrix_completed in 381.788 seconds (~6 min 22 s). No case converged. All six reference-start cases ended retries_exhausted; all six production-start cases ended callback_budget_exhausted. No pause, automatic relaunch, RL or stencil runs. Read-only all-case reporting generated at runs/task-77/coupled-v1/report/report.md and all-cases.json. Nonconverged final-state comparisons do not qualify as passing velocity results. Task remains In Progress pending user review and acceptance review.
+
+Final acceptance review: verified manifest identity equals explicit approval, all 12 report entries have attempt/completion/result/metrics/history/input evidence, and all convergence gates are false. Re-ran TASK-77 automated checks: 16 passed in 3.19 s. Earlier compatibility suite: 393 passed. Criterion 5 is conditional on convergence: no converged cases exist, so no passing velocity comparisons or paired converged-state comparisons are claimed. User reviewed the all-case outcome and requested closure. No follow-up experiment started.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed all 12 approved N64 diagnostic solves using six fixed TASK-76 networks and two starts, within the approved 3-hour/1-GiB limits. None converged: six reference starts exhausted solver retries; six production starts exhausted callback budgets. All outcomes, histories, input excursions and final diagnostics retained under runs/task-77/coupled-v1; report/report.md and report/all-cases.json publish all cases and limitations. Verified frozen approval and complete 12-case evidence; 16 TASK-77 checks passed at closure, with 393 focused checks passed before launch. User reviewed outcomes and authorized closure. No actors declared RL-ready, no physical validation claimed, and no RL/stencil experiments launched.
+<!-- SECTION:FINAL_SUMMARY:END -->
