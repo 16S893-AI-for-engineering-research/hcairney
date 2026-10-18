@@ -1,7 +1,7 @@
 ---
 id: TASK-78
 title: Assess three-cell state-input stencils for Van Driest actor pretraining
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-18 17:41'
@@ -88,3 +88,9 @@ Approved six-fit launch and read-only report completed without failures or retri
 
 User reviewed the coefficient-fitting report and authorized TASK-78 closure. Final review: verified approval/manifest/prelaunch identities, unchanged retained input hashes, six attempt records and selected checkpoint hashes, all six complete curves with initialization/cadence/termination, immutable N64 freeze and six N128 assessments, report comparisons, zero failed updates/failure files, 135600 attempted/completed updates, 393.24 s worker, 26044205 bytes total and exit codes 0/0. Reviewed unexpected N256 last-cell adjacent error and per-stride variation in docs/task-78-results.md; original readiness source snapshot retained in run inputs/72. Bounded tests remain 391 passed/31 deselected. No coupled-flow or RL inference follows.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented and reviewed three-cell actor pretraining and actor-only TOML loading. All six controlled fits completed (135600 updates, no failures); both frozen activation winners and all six selected checkpoints passed N64 and previously inspected N128 coefficient gates. Verified against retained scalar baselines and source/data identities; 391 bounded tests passed. See docs/task-78-results.md and runs/task-78/pretrain-v1/report/report.md for comparisons, N256 endpoint caveat and limits. Not coupled-flow-tested or RL-ready; later experiments need separate approval.
+<!-- SECTION:FINAL_SUMMARY:END -->
