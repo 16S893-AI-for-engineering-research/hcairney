@@ -41,6 +41,15 @@ The overall time budget and storage cap remain to be proposed and explicitly fro
 - [ ] #8 Publish all 12 case outcomes and limitations for user review without declaring coefficient-failing actors RL-ready or claiming physical validation; no RL or stencil experiment is launched under this task.
 <!-- AC:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reuse and verify all six retained TASK-76 best-overall checkpoints, N64 reference and production starts; declare a fixed 12-case matrix in read-only inspection.
+2. Add separate TASK-77 monitoring/metrics and approval-bound subprocess runner with 600-second solve guards, unchanged controls, no retries, retained partial histories and pause/continue accounting. Propose 10800 seconds total and 1 GiB storage; require explicit approval before launch.
+3. Add read-only all-case reporting and a prelaunch review document with exact commands and implementation/launch approval boundary.
+4. Test metrics, evolving frozen inference, checkpoint compatibility, approval refusal and failure accounting using software fixtures only. Run relevant existing regressions; leave TASK-77 in progress without launching experimental solves.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
