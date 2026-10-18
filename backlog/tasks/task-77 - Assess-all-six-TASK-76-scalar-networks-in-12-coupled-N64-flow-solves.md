@@ -5,15 +5,19 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-18 17:40'
-updated_date: '2026-10-18 17:55'
+updated_date: '2026-10-18 18:03'
 labels: []
 dependencies:
   - TASK-76
 references:
   - scripts/run_task76_pretrain.py
+  - scripts/run_task77_coupled.py
+  - scripts/report_task77_coupled.py
+  - python/channel_rans/coupled_assessment.py
 documentation:
   - docs/task-76-results.md
   - docs/task-76-readiness.md
+  - docs/task-77-readiness.md
 ordinal: 76000
 ---
 
@@ -54,4 +58,7 @@ The overall time budget and storage cap remain to be proposed and explicitly fro
 
 <!-- SECTION:NOTES:BEGIN -->
 Implementation approved by user: "Go ahead and implement the infrastructure needed to complete task 77 but do no launch the runs until I review". Launch remains unapproved; total time and storage limits remain proposals.
+
+Infrastructure implementation ready for user review; launch remains unapproved. Added fixed six-checkpoint/two-start identity inspection, separate approval and explicit budget/storage binding, evolving frozen inference, callback excursion/clipping logs, scalar iteration histories, 600-second watchdogs, exclusive attempts/no retry, pause/continue accounting, separate convergence/velocity/coefficient outcomes and read-only all-12-case reporting. Proposal: total 10800 seconds and 1073741824 bytes across runs/task-77, requiring explicit agreement before launch.
+Verification: 393 focused tests passed in 48.71 s; Python compilation and git diff --check passed. Tests include real retained diagnostic loading, exact 12-case matrix, hand-computed metrics, separate gates, approval refusal, subprocess software-error pause vs ordinary-nonconvergence continuation, no relaunch, partial history reporting and nested numerical-failure pause. Only test subprocesses and safe inspection ran, not experimental solves. Existing CUDA-driver warning only. Safe final inspection saved to /tmp/task77-inspection-final.json (temporary, not an approved launch record). runs/task-77/coupled-v1 does not exist. No launch approval file was created. Review docs/task-77-readiness.md before deciding budgets and granting launch approval. Task remains In Progress; execution-dependent criteria remain unchecked.
 <!-- SECTION:NOTES:END -->
