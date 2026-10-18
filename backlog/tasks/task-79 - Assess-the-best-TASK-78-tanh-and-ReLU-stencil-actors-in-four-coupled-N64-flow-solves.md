@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-18 20:03'
-updated_date: '2026-10-18 20:31'
+updated_date: '2026-10-18 20:39'
 labels: []
 dependencies:
   - TASK-78
@@ -105,4 +105,6 @@ Planning-only research requested by the user: reviewed completed TASK-78 and cur
 User approved TASK-79 implementation in this conversation, explicitly requiring return for review before launching solves. This supersedes the earlier implementation-not-approved note only; experimental launch remains NOT APPROVED.
 
 Implementation through the prelaunch gate is complete; experimental launch remains NOT APPROVED. Added configs/task79-coupled-v1.json, task-specific runner/reporter, component-aware backward-compatible shared monitoring/assessment, bounded tests, and docs/task-79-readiness.md. Strict inspection verifies the two fixed TASK-78 checkpoint/export bytes, provenance, weight/prediction parity, retained N64/N256 and production starts; execution is exactly four declared cases, with no reselection. Runner enforces exclusive attempts/no rerun, 600 s/case, one 3600 s launch-to-report deadline, 1 GiB monitored storage threshold, group termination, ordinary timeout/nonconvergence continuation, error/storage pause and all-slot accounting. Reporter retains independent outcomes, component coverage, partial histories, available viscosity/profile data, plots and descriptive paired-start comparisons. It cannot reset an expired deadline or overwrite/retry a report. Bounded verification: 437 passed, 31 RL/coupled-flow fixtures deliberately deselected; exact command/results/collection audit in docs/task-79/. Existing NVIDIA-driver warning only, CPU fixtures. Compilation and git diff --check pass. Frozen docs/task-79/prelaunch.json SHA256 1a1a8a6e4694924f31c7d7c90c260a421303ca4142b1b5bd8ffa83fd51f0205d contains 134 source/test/extension identities, 15 input identities, software/thread identities, exact commands/starts/controls/budgets and an unapproved launch template. Repeat inspection and actual CLI inspection exactly match the record. runs/task-79/coupled-v1 and approval-launch.json remain absent. No experimental solves, new references, N128 assessment/solve, RL, refits or historical evidence changes. Returning for user review; task remains In Progress and scientific criteria remain open.
+
+User explicitly approved experimental launch: “go ahead and launch the task 79 experiments. probe the runs periodically and return to me once they complete.” Reinspection matches frozen prelaunch SHA256 1a1a8a6e4694924f31c7d7c90c260a421303ca4142b1b5bd8ffa83fd51f0205d exactly. Separate identity-bound approval retained at runs/task-79/approval-launch.json; executing only the four approved cases under unchanged limits, monitoring periodically, no reruns.
 <!-- SECTION:NOTES:END -->
