@@ -3,10 +3,11 @@ id: TASK-79
 title: >-
   Assess the best TASK-78 tanh and ReLU stencil actors in four coupled N64 flow
   solves
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-18 20:03'
-updated_date: '2026-10-18 20:09'
+updated_date: '2026-10-18 20:18'
 labels: []
 dependencies:
   - TASK-78
@@ -92,10 +93,14 @@ Concrete reuse/gaps: FrozenActor and ActorCoordinates.build already support evol
 7. Reinspect and compare identities immediately before launch; reserve the exclusive directory and retain source/input bytes, working-tree patch, manifest, user approval and commands. Execute the four declared slots once under the shared budgets and rules above. Do not launch an extra solve to debug, replace, tune or recover an outcome. On interruption/cap/pause, preserve available evidence and mark every remaining slot appropriately; no automatic rerun.
 
 8. Generate a solver-free reproducible report from retained evidence within the same total deadline/storage cap. Publish all four slots, attempts, status/reason, residual histories, counts, elapsed/storage accounting, coverage by component throughout callbacks and separately at the final state, and independent convergence/velocity/coefficient outcomes. Plot available U+ and raw/applied coefficient profiles against retained reference/target with nonconverged states visibly diagnostic; never invent missing profiles. Provide paired-start differences when final states exist, qualifying comparisons by convergence and marking missing pairs unavailable, without new thresholds. Retain machine-readable metrics and plot data alongside Markdown. Use exploratory plot styling consistent with existing reports; publication styling is not required. Report completed/nonconverged/incomplete/unattempted cases and missing evidence or cap breaches even if findings are inconclusive. Review acceptance criteria/DoD against actual evidence and obtain user outcome review before closure. Conclusions apply only to these four N64 cases: no general stability, physical validation or RL-readiness claim, and no N128 solves, new references, refitting, critic changes or expanded experiment follows automatically.
+
+Activation: user explicitly approved implementation and requested return before solves. Execute researched steps 1–6 above only; re-review current production and TASK-78 completion evidence before changes. Launch remains unapproved.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Planning-only research requested by the user: reviewed completed TASK-78 and current production/assessment code, verified both frozen winner checkpoint/export hashes against retained records, and recorded the implementation sequence and identified gaps. No code changed, tests or solves launched, status/assignee changed, or implementation/launch approval inferred.
+
+User approved TASK-79 implementation in this conversation, explicitly requiring return for review before launching solves. This supersedes the earlier implementation-not-approved note only; experimental launch remains NOT APPROVED.
 <!-- SECTION:NOTES:END -->
