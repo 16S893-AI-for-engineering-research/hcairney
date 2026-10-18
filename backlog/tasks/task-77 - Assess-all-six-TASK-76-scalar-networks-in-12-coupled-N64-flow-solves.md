@@ -1,10 +1,11 @@
 ---
 id: TASK-77
 title: Assess all six TASK-76 scalar networks in 12 coupled N64 flow solves
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-18 17:40'
-updated_date: '2026-10-18 17:53'
+updated_date: '2026-10-18 17:55'
 labels: []
 dependencies:
   - TASK-76
@@ -39,3 +40,9 @@ The overall time budget and storage cap remain to be proposed and explicitly fro
 - [ ] #7 Automated checks cover diagnostic checkpoint loading, evolving-state inference, metric calculations, failure reporting and retained TASK-76 compatibility; historical artifacts, frozen selections and qualification rules remain unchanged.
 - [ ] #8 Publish all 12 case outcomes and limitations for user review without declaring coefficient-failing actors RL-ready or claiming physical validation; no RL or stencil experiment is launched under this task.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation approved by user: "Go ahead and implement the infrastructure needed to complete task 77 but do no launch the runs until I review". Launch remains unapproved; total time and storage limits remain proposals.
+<!-- SECTION:NOTES:END -->
