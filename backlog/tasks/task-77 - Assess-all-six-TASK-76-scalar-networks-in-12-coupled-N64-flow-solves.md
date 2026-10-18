@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-18 17:40'
-updated_date: '2026-10-18 18:10'
+updated_date: '2026-10-18 18:16'
 labels: []
 dependencies:
   - TASK-76
@@ -67,4 +67,6 @@ Verification: 393 focused tests passed in 48.71 s; Python compilation and git di
 User separately authorized launch: "go ahead and launch the task 77 runs", then explicitly approved the proposed 3-hour total and 1 GiB storage limits: "yes both limits are fine". Fresh inspection passed; exact 12-case source/input identity frozen in runs/task-77/inspection.json and approval.json. Launch command and controls are as documented in docs/task-77-readiness.md. No RL or stencil runs authorized.
 
 Approved matrix launched in background using nohup, launcher PID 115609. Output reservation and manifest created at runs/task-77/coupled-v1; first case tanh-s7600111-reference started. Logs: runs/task-77/launch.stdout.log and launch.stderr.log. No retries or follow-up experiments launched.
+
+All 12 declared cases have terminated; matrix_completed in 381.788 seconds (~6 min 22 s). No case converged. All six reference-start cases ended retries_exhausted; all six production-start cases ended callback_budget_exhausted. No pause, automatic relaunch, RL or stencil runs. Read-only all-case reporting generated at runs/task-77/coupled-v1/report/report.md and all-cases.json. Nonconverged final-state comparisons do not qualify as passing velocity results. Task remains In Progress pending user review and acceptance review.
 <!-- SECTION:NOTES:END -->
