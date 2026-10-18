@@ -5,6 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-18 20:51'
+updated_date: '2026-10-18 20:53'
 labels: []
 dependencies: []
 references:
@@ -33,3 +34,9 @@ TASK-79 production-start tanh and ReLU cases stopped at 100000 callbacks with ve
 <!-- SECTION:PLAN:BEGIN -->
 1. Reuse TASK-79 worker/supervision and solver-free reporting in task-specific entry points without changing historical files. 2. Test scope and identity/approval gates with bounded inference only. 3. Freeze new commands and identities and record the explicit user launch authorization. 4. Launch exactly two original-production-start cases once, probe periodically, report and compare with TASK-79; leave outcome review to user.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Task-specific runner reuses unchanged TASK-79 worker and supervision; task-specific solver-free reporter compares the two new production states with retained original production states. 49 bounded tests passed in 6.00 s, compilation and git diff --check passed; no approval-free solves. Frozen docs/task-80/prelaunch.json SHA256 d11110f1c49e69d5458285486082337132354dc94a7b6fe0a7ef129597d572b1 binds exact starts, actors, sources, inputs, commands and all controls; includes hashes of all 211 historical TASK-79 files. User explicit implementation/launch instruction recorded in separate runs/task-80/approval-launch.json. Launching two cases only, no additional approval gate requested by user; retain 600 s/case, 3600 s total including reporting, 1 GiB across runs/task-80, no retries. Backlog remote refresh reports missing GitHub SSH credentials; local CLI task creation/update succeeded.
+<!-- SECTION:NOTES:END -->
