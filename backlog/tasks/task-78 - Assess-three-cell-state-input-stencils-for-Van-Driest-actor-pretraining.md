@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-18 17:41'
-updated_date: '2026-10-18 19:10'
+updated_date: '2026-10-18 19:27'
 labels: []
 dependencies:
   - TASK-77
@@ -83,4 +83,6 @@ Specification and plan update approved in this conversation. TASK-77 is complete
 User explicitly approved implementation in the current conversation, through the separate launch approval gate only. No experimental launch is approved. Executing existing plan steps 1–5; preserve TASK-76/77 evidence.
 
 Implementation steps 1–5 complete; stopped at launch gate. Shared ordered stencil builder, equal-stride loss using retained scalar features, normal TOML actor selection/strict actor-only loading, preserved scalar defaults and critic inputs, reused TASK-76 optimizer/checkpoint loop, exclusive approval-gated runner, N64 freeze before all-six N128 assessment, and paired reporting implemented. docs/task-78-readiness.md documents exact commands and proposed caps (21600 s fitting+assessment, 1800 s report, 1 GiB task storage). Declared development pairs: zero-based N256 [29,255], N64 [18,63]; no additional nearby scan or exact-conflict pause rule. Bounded checks: 391 passed, 31 deliberately deselected to avoid RL/coupled-flow execution; command and output in docs/task-78/. Prelaunch record docs/task-78/prelaunch.json SHA256 4973909759fb3228c9825b24cd969795d4ab9624edd97fbe40020f0bc8654e15 freezes 71 source and 18 input identities, software, budgets and approval template=false. Verified identity still matches and runs/task-78/pretrain-v1 does not exist. No TASK-78 scientific fits, new references, coupled stencil solves, scalar refits or RL were launched; TASK-76/77 evidence unchanged. Earlier plan-only authorization note is superseded only for implementation by current user approval; separate experimental launch remains NOT APPROVED. Remaining scientific acceptance criteria/DoD stay open.
+
+User separately approved TASK-78 experimental launch and proposed caps (six fits/300000 updates, 21600 s worker, 1800 s report, 1 GiB total). Prelaunch SHA256 4973909759fb3228c9825b24cd969795d4ab9624edd97fbe40020f0bc8654e15 and safe inspection matched exactly; output absent. Launch approval recorded in runs/task-78/approval-launch.json. Starting approved worker, no retries.
 <!-- SECTION:NOTES:END -->
