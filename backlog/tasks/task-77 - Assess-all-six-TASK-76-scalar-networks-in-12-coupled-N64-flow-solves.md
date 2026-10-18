@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-18 17:40'
-updated_date: '2026-10-18 18:09'
+updated_date: '2026-10-18 18:10'
 labels: []
 dependencies:
   - TASK-76
@@ -65,4 +65,6 @@ Infrastructure implementation ready for user review; launch remains unapproved. 
 Verification: 393 focused tests passed in 48.71 s; Python compilation and git diff --check passed. Tests include real retained diagnostic loading, exact 12-case matrix, hand-computed metrics, separate gates, approval refusal, subprocess software-error pause vs ordinary-nonconvergence continuation, no relaunch, partial history reporting and nested numerical-failure pause. Only test subprocesses and safe inspection ran, not experimental solves. Existing CUDA-driver warning only. Safe final inspection saved to /tmp/task77-inspection-final.json (temporary, not an approved launch record). runs/task-77/coupled-v1 does not exist. No launch approval file was created. Review docs/task-77-readiness.md before deciding budgets and granting launch approval. Task remains In Progress; execution-dependent criteria remain unchecked.
 
 User separately authorized launch: "go ahead and launch the task 77 runs", then explicitly approved the proposed 3-hour total and 1 GiB storage limits: "yes both limits are fine". Fresh inspection passed; exact 12-case source/input identity frozen in runs/task-77/inspection.json and approval.json. Launch command and controls are as documented in docs/task-77-readiness.md. No RL or stencil runs authorized.
+
+Approved matrix launched in background using nohup, launcher PID 115609. Output reservation and manifest created at runs/task-77/coupled-v1; first case tanh-s7600111-reference started. Logs: runs/task-77/launch.stdout.log and launch.stderr.log. No retries or follow-up experiments launched.
 <!-- SECTION:NOTES:END -->
