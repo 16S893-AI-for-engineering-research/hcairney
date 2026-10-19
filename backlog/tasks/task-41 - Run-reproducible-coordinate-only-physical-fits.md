@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 02:08'
+updated_date: '2026-10-19 02:11'
 labels:
   - implementation
 milestone: m-6
@@ -71,4 +71,6 @@ Before closing, read backlog instructions task-finalization, objectively verify 
 Preliminary audit paused for user review; see docs/task-41-execution-audit.md. All 18 original LLSUB.650666 logs report exit 0; saved histories report 1000 boundaries/run, 101 selection checks/run at 0:10:1000 and combined 19,818 attempted/returned solves with zero reported solver failures. These are inventory/reported totals, not completed evidence reconciliation. Found a later LLSUB.404794 submission: all 18 duplicate launches exit 2 because output directories already exist; each rank continues to its remaining configs after errors. Do not count these as solver failures or silently omit them from pause-on-failure review. Need user confirmation whether this was an accidental separate resubmission rather than an automatic retry/original workflow. No saved data/configuration modified, no training/resume/solve run, no acceptance criteria checked. Full auditor, actor/checkpoint integrity verification, regressions and criterion mapping remain. Project interpreter import succeeded with one-thread settings; default shell Python lacks package. Task remains In Progress pending review.
 
 User confirmed LLSUB.404794 was an accidental resubmission. Retain its rejected-launch evidence separately, exclude it from original solve accounting, and resume the approved read-only audit. This resolves the submission-intent question, not the remaining integrity checks.
+
+Submission review resolved by user confirmation. Continued with direct read-only checkpoint loading: representative original task40-local-replay-cells-s1 normal load_checkpoint fails required environment/software/build mismatch. Recorded CPU Platinum 8260 vs current Gold 6130; recorded extension e390db27... differs from both retained build candidates (098f1599... and 4de406e1...). Python source identity also differs. Best/final actor-only loads pass recorded hashes at boundaries 910/1000. No solves/training or bypasses performed. Per approved stop condition, request original compatible environment or approval to revise to offline artifact/source/structural-state integrity checks while explicitly leaving exact-resume compatibility uncertified. Updated docs/task-41-execution-audit.md; all criteria remain open.
 <!-- SECTION:NOTES:END -->
