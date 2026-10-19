@@ -1,11 +1,11 @@
 ---
 id: TASK-85
 title: Build a tested summary script for RL training sweeps
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-19 19:47'
-updated_date: '2026-10-19 20:23'
+updated_date: '2026-10-19 21:32'
 labels: []
 dependencies: []
 references:
@@ -53,24 +53,24 @@ We want a specialised pi agent that reviews finished RL training sweeps and prop
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Running `scripts/summarize_runs.py <sweep_dir>` on both `runs/task-40_scaled_inputs_sweep` and `runs/task-40_pretrained_actor_sweep` writes `summary.json`, `summary.md` and plots to an output folder outside the run folders, without modifying any run data
-- [ ] #2 Runs are grouped into seed groups by the final `-s<number>` suffix, and groups whose members differ in anything other than seeds are flagged
-- [ ] #3 For each seed group the summary reports best `E_volume` per seed and its mean, standard deviation, minimum and maximum, using the same definition as `scripts/rank_training_runs.py`
-- [ ] #4 Group ordering by mean best `E_volume` matches the existing `training_run_ranking_seeds.txt` for both test sweeps (checked by a test or documented check)
-- [ ] #5 For each run the summary reports when the best `E_volume` occurred, the final `E_volume`, and a trend label (improving, flat, worse) using a documented rule
-- [ ] #6 For each run the summary reports convergence health: rejected steps, failed solves, nonlinear iterations, unavailable solver work, stop reason and completeness; group values use the worst seed
-- [ ] #7 Health limits are stored in an editable file, derived from the distribution across both test sweeps with the method written down, and groups over any limit are flagged unreliable
-- [ ] #8 Groups with missing seeds, no successful results, unreadable files or no stop record are flagged incomplete instead of crashing the script
-- [ ] #9 The settings that vary between groups are detected automatically and shown per group
-- [ ] #10 `summary.md` is short enough to be read whole by an agent (ranked top groups, best per family, all flagged groups) and readable by a person
-- [ ] #11 Unit tests on small synthetic run folders cover grouping, statistics, trend labels, health flags and incomplete cases, and pass with the project test command
-- [ ] #12 `docs/summarize-runs.md` documents usage, field definitions, the trend rule and health limits
+- [x] #1 Running `scripts/summarize_runs.py <sweep_dir>` on both `runs/task-40_scaled_inputs_sweep` and `runs/task-40_pretrained_actor_sweep` writes `summary.json`, `summary.md` and plots to an output folder outside the run folders, without modifying any run data
+- [x] #2 Runs are grouped into seed groups by the final `-s<number>` suffix, and groups whose members differ in anything other than seeds are flagged
+- [x] #3 For each seed group the summary reports best `E_volume` per seed and its mean, standard deviation, minimum and maximum, using the same definition as `scripts/rank_training_runs.py`
+- [x] #4 Group ordering by mean best `E_volume` matches the existing `training_run_ranking_seeds.txt` for both test sweeps (checked by a test or documented check)
+- [x] #5 For each run the summary reports when the best `E_volume` occurred, the final `E_volume`, and a trend label (improving, flat, worse) using a documented rule
+- [x] #6 For each run the summary reports convergence health: rejected steps, failed solves, nonlinear iterations, unavailable solver work, stop reason and completeness; group values use the worst seed
+- [x] #7 Health limits are stored in an editable file, derived from the distribution across both test sweeps with the method written down, and groups over any limit are flagged unreliable
+- [x] #8 Groups with missing seeds, no successful results, unreadable files or no stop record are flagged incomplete instead of crashing the script
+- [x] #9 The settings that vary between groups are detected automatically and shown per group
+- [x] #10 `summary.md` is short enough to be read whole by an agent (ranked top groups, best per family, all flagged groups) and readable by a person
+- [x] #11 Unit tests on small synthetic run folders cover grouping, statistics, trend labels, health flags and incomplete cases, and pass with the project test command
+- [x] #12 `docs/summarize-runs.md` documents usage, field definitions, the trend rule and health limits
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Summary outputs for both test sweeps reviewed with the user and judged correct and readable
-- [ ] #2 Full summary of each test sweep completes in a reasonable time (time recorded in implementation notes)
+- [x] #1 Summary outputs for both test sweeps reviewed with the user and judged correct and readable
+- [x] #2 Full summary of each test sweep completes in a reasonable time (time recorded in implementation notes)
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -92,4 +92,12 @@ Implemented scripts/summarize_runs.py, scripts/propose_health_limits.py, agent_d
 Timing: ~11-14 s per 972-run sweep with 32 workers (history.jsonl is never scanned; only its final run_stop line is read). Ranking check: match for both sweeps (324 groups each).
 Findings: all rejected steps / failed solves / unavailable work / failed checks are 0 in all 1944 runs; only nonlinear iterations per solve varies (median 209, p99 444, max 538) -> limit 450, flags 15 groups (all tanh, sigma 0.03, scaled-inputs sweep). Pretrained sweep: 0 flagged. Activation, actor.initial_weights and critic.activation always change together; capacity and warmup also change together (reported as linked_settings).
 Summaries written to <sweep>/agent_summary/ (outside run folders). AWAITING USER REVIEW of summary outputs; ACs and DoD not checked, task not closed.
+
+Final validation: tests/test_summarize_runs.py 36 tests OK (incl. real-sweep ranking check), test_rank_training_runs.py 8 OK, test_task_40_summary_plots.py OK. Run folders unmodified (only agent_summary/ added). Summary time ~10-14 s per sweep. User reviewed trend rule, 450 it/solve limit, summary.md layout; subplot titles of training_curves_top_groups.png changed to 'Rank N, Average Best E_volume = ...'. Docs note added that scores come from unperturbed checks.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added scripts/summarize_runs.py (seed-group scores, trend, health, flags, varied settings, summary.json/md, plots), scripts/propose_health_limits.py, agent_development/health_limits.json (iterations/solve limit 450, others 0), docs/summarize-runs.md and tests/test_summarize_runs.py; refactored rank_training_runs.py to share successful_score(). Verified: 36 new tests plus existing ranking tests pass; ranking matches training_run_ranking_seeds.txt for both TASK-40 sweeps (324 groups each); each sweep summarised in ~10-14 s; outputs reviewed with the user.
+<!-- SECTION:FINAL_SUMMARY:END -->
