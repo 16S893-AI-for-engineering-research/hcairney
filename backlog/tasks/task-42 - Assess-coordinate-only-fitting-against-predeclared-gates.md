@@ -74,10 +74,12 @@ Approved refinement: use existing follow-up plots and text summaries for supplem
 
 <!-- SECTION:NOTES:BEGIN -->
 User approved using existing follow-up plots/text summaries instead of exhaustive raw follow-up folder analysis. Delivered docs/task-42-coordinate-only-assessment.md, offline scripts/report_task42_coordinate_fits.py, generated original selection/run/diagnostic/collection tables and six PDF curves under docs/task-42. Original 18 verified against existing TASK-41 audit and saved array hashes; supplementary ranking snapshots explicitly lack completion/final/unique-work certification. Validation: OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=1 /home/gridsan/hcairney/.conda/envs/channel-rans-dev/bin/python -m pytest tests/python/test_task42_report.py -q (5 passed); same interpreter scripts/report_task42_coordinate_fits.py --output docs/task-42 --plots (18 reported); git diff --check passed. pdfinfo unavailable for optional figure metadata inspection; PDF generation succeeded. No campaign solve/training run.
+
+Final hardening: offline report rejects destinations beneath runs/ or configs/ before reading inputs; added regression test. Final focused suite 6 passed (1.08s), regenerated 18-run report, git diff --check passed. Replaces earlier 5-test count.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Assessed all 18 original runs against unchanged TASK-24 gates: every selected best beats C=0.4, none beats optional van Driest, and three final policies regress beyond C=0.4. Published full-precision seed/selection diagnostics, six learning curves, audited work and separate limited follow-up ranking summaries. Five offline tests pass; no new campaign solves or physical-validation claim.
+Assessed all 18 original runs against unchanged TASK-24 gates: all selected best policies beat C=0.4, none beats optional van Driest, and three final policies regress beyond C=0.4. Published full-precision seed/selection diagnostics, six learning curves, audited work and clearly limited follow-up ranking summaries. Six offline tests pass; no new campaign solves or physical-validation claim.
 <!-- SECTION:FINAL_SUMMARY:END -->
