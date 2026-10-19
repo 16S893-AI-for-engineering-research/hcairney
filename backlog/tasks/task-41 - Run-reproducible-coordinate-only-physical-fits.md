@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 02:12'
+updated_date: '2026-10-19 13:01'
 labels:
   - implementation
 milestone: m-6
@@ -65,6 +65,8 @@ No replacement runs, new training, campaign reconvergence/diagnostic solves, con
 Before closing, read backlog instructions task-finalization, objectively verify each criterion, record the report/check commands and limitations in implementation notes, check only proven criteria, add a concise final summary and mark Done only if justified. Leave unresolved execution criteria open for user review. No new Definition of Done items or scientific gates are imposed by this plan.
 
 User-approved revision: proceed with offline historical-source/artifact/structural-state integrity checks despite normal-loader environment mismatch. Do not patch environment identity, edit historical manifests or weaken production loaders. Verify payload/model/optimizer/replay/RNG structure without training; explicitly leave exact resume on this machine uncertified. Accidental LLSUB.404794 resubmission is separately documented and excluded from original solve accounting.
+
+Closeout: review the completed docs/task-41/execution-audit.json against its unchanged auditor and original evidence, run focused offline-audit/selection/checkpoint/failure regressions, replace the preliminary report with final criterion mapping and per-run handoff, and finalize TASK-41 only within the approved offline-integrity scope. Exact resume remains explicitly uncertified; no campaign solves or TASK-42 analysis.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
