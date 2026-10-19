@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@agent'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 14:25'
+updated_date: '2026-10-19 14:30'
 labels:
   - implementation
 milestone: m-6
@@ -69,3 +69,9 @@ Before closing, read backlog instructions task-finalization. Map report sections
 
 Approved refinement: use existing follow-up plots and text summaries for supplementary evidence; do not inventory huge raw follow-up folders exhaustively. Flag unsupported work and duplicates as unknown. Keep original 18-run evidence fully assessed.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User approved using existing follow-up plots/text summaries instead of exhaustive raw follow-up folder analysis. Delivered docs/task-42-coordinate-only-assessment.md, offline scripts/report_task42_coordinate_fits.py, generated original selection/run/diagnostic/collection tables and six PDF curves under docs/task-42. Original 18 verified against existing TASK-41 audit and saved array hashes; supplementary ranking snapshots explicitly lack completion/final/unique-work certification. Validation: OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=1 /home/gridsan/hcairney/.conda/envs/channel-rans-dev/bin/python -m pytest tests/python/test_task42_report.py -q (5 passed); same interpreter scripts/report_task42_coordinate_fits.py --output docs/task-42 --plots (18 reported); git diff --check passed. pdfinfo unavailable for optional figure metadata inspection; PDF generation succeeded. No campaign solve/training run.
+<!-- SECTION:NOTES:END -->
