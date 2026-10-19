@@ -1,9 +1,11 @@
 ---
 id: TASK-85
 title: Build a tested summary script for RL training sweeps
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-19 19:47'
+updated_date: '2026-10-19 19:59'
 labels: []
 dependencies: []
 references:
