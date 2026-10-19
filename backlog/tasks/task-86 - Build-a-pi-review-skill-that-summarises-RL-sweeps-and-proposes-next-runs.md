@@ -95,3 +95,9 @@ Moved summarize_runs.py, propose_health_limits.py (from scripts/), check_review.
 
 No skill changes were needed after feedback: user inspected both reviews and found them sound. Re-ran wrapper from agent_development/scripts/ after the move on the pretrained sweep: saved, checker OK (kept as review-rerun-after-move.md; the inspected review stays as review.md).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the rl-run-review pi skill (.pi/skills/rl-run-review with proposal-form reference), a wrapper (agent_development/scripts/review_sweep.sh: Opus 5.5, high thinking, read+bash, saves report with model/thinking/date), and a format checker (agent_development/scripts/check_review.py, 24 tests). Summary and health-limit scripts from TASK-85 moved into agent_development/scripts/ with docs and tests updated (36 tests pass). Reviews of both TASK-40 sweeps pass the checker and were inspected and accepted by the user. README documents usage and outputs.
+<!-- SECTION:FINAL_SUMMARY:END -->
