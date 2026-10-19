@@ -1,7 +1,7 @@
 ---
 id: TASK-42
 title: Assess coordinate-only fitting against predeclared gates
-status: In Progress
+status: Done
 assignee:
   - '@agent'
 created_date: '2026-10-05 21:56'
@@ -30,9 +30,9 @@ Scope guard: preserve the guide contracts and this milestone gate. Add focused t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Report common spatial/absolute velocity metrics, baseline improvement, convergence reliability, saturation and variation across all declared seeds.
-- [ ] #2 Observed outcomes are assessed against predeclared thresholds; unresolved numerical/data/bounds/model/learner causes are distinguished without changing success criteria post hoc.
-- [ ] #3 Any failed gate or scope revision is explicit; single-case fitting is not claimed as coefficient identification, transfer or LES validation.
+- [x] #1 Report common spatial/absolute velocity metrics, baseline improvement, convergence reliability, saturation and variation across all declared seeds.
+- [x] #2 Observed outcomes are assessed against predeclared thresholds; unresolved numerical/data/bounds/model/learner causes are distinguished without changing success criteria post hoc.
+- [x] #3 Any failed gate or scope revision is explicit; single-case fitting is not claimed as coefficient identification, transfer or LES validation.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -75,3 +75,9 @@ Approved refinement: use existing follow-up plots and text summaries for supplem
 <!-- SECTION:NOTES:BEGIN -->
 User approved using existing follow-up plots/text summaries instead of exhaustive raw follow-up folder analysis. Delivered docs/task-42-coordinate-only-assessment.md, offline scripts/report_task42_coordinate_fits.py, generated original selection/run/diagnostic/collection tables and six PDF curves under docs/task-42. Original 18 verified against existing TASK-41 audit and saved array hashes; supplementary ranking snapshots explicitly lack completion/final/unique-work certification. Validation: OMP_NUM_THREADS=MKL_NUM_THREADS=OPENBLAS_NUM_THREADS=1 /home/gridsan/hcairney/.conda/envs/channel-rans-dev/bin/python -m pytest tests/python/test_task42_report.py -q (5 passed); same interpreter scripts/report_task42_coordinate_fits.py --output docs/task-42 --plots (18 reported); git diff --check passed. pdfinfo unavailable for optional figure metadata inspection; PDF generation succeeded. No campaign solve/training run.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Assessed all 18 original runs against unchanged TASK-24 gates: every selected best beats C=0.4, none beats optional van Driest, and three final policies regress beyond C=0.4. Published full-precision seed/selection diagnostics, six learning curves, audited work and separate limited follow-up ranking summaries. Five offline tests pass; no new campaign solves or physical-validation claim.
+<!-- SECTION:FINAL_SUMMARY:END -->
