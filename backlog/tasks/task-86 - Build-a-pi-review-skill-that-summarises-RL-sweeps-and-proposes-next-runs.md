@@ -1,7 +1,7 @@
 ---
 id: TASK-86
 title: Build a pi review skill that summarises RL sweeps and proposes next runs
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-19 19:47'
