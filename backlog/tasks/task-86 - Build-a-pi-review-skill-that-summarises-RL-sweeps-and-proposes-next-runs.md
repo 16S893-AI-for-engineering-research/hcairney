@@ -92,4 +92,6 @@ The user wants a specialised agent that reviews a finished RL sweep and proposes
 Implemented: .pi/skills/rl-run-review (SKILL.md, references/proposal-form.md), agent_development/check_review.py + tests/test_check_review.py (24 tests pass), agent_development/review_sweep.sh, agent_development/README.md. First reviews of both TASK-40 sweeps saved in agent_development/reviews/ and pass the checker. Waiting for user comparison with own conclusions (DoD #1); no AC checked yet.
 
 Moved summarize_runs.py, propose_health_limits.py (from scripts/), check_review.py and review_sweep.sh into agent_development/scripts/. health_limits.json stays in agent_development/. Updated paths in docs, README, SKILL.md, plan and both test files; all 36 tests pass. Note: TASK-85 text still mentions the old scripts/ paths.
+
+No skill changes were needed after feedback: user inspected both reviews and found them sound. Re-ran wrapper from agent_development/scripts/ after the move on the pretrained sweep: saved, checker OK (kept as review-rerun-after-move.md; the inspected review stays as review.md).
 <!-- SECTION:NOTES:END -->
