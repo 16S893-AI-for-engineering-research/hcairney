@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-19 19:47'
-updated_date: '2026-10-19 20:10'
+updated_date: '2026-10-19 20:23'
 labels: []
 dependencies: []
 references:
@@ -84,3 +84,12 @@ We want a specialised pi agent that reviews finished RL training sweeps and prop
 6. Add summary.md/json, plots; add check script/test comparing ordering with training_run_ranking_seeds.txt for both sweeps.
 7. Write docs/summarize-runs.md; record timings. Leave task open for user review of summary output.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented scripts/summarize_runs.py, scripts/propose_health_limits.py, agent_development/health_limits.json, docs/summarize-runs.md, tests/test_summarize_runs.py (35 tests incl. slow RealSweeps ranking check). rank_training_runs.py: extracted successful_score() (behaviour unchanged; its 8 tests pass).
+Timing: ~11-14 s per 972-run sweep with 32 workers (history.jsonl is never scanned; only its final run_stop line is read). Ranking check: match for both sweeps (324 groups each).
+Findings: all rejected steps / failed solves / unavailable work / failed checks are 0 in all 1944 runs; only nonlinear iterations per solve varies (median 209, p99 444, max 538) -> limit 450, flags 15 groups (all tanh, sigma 0.03, scaled-inputs sweep). Pretrained sweep: 0 flagged. Activation, actor.initial_weights and critic.activation always change together; capacity and warmup also change together (reported as linked_settings).
+Summaries written to <sweep>/agent_summary/ (outside run folders). AWAITING USER REVIEW of summary outputs; ACs and DoD not checked, task not closed.
+<!-- SECTION:NOTES:END -->
