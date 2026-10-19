@@ -2,8 +2,10 @@
 id: TASK-83
 title: Add optional three-cell state stencils to critic inputs
 status: In Progress
-assignee: []
+assignee:
+  - '@coding-agent'
 created_date: '2026-10-19 02:14'
+updated_date: '2026-10-19 02:22'
 labels: []
 dependencies: []
 references:
@@ -62,4 +64,12 @@ Status reflects researched planning only. This request authorizes task creation 
 4. Audit downstream observation-width and schema assumptions; update collection, records/replay, model loading, evaluation, and resume checks only where needed. Preserve legacy scalar identities and reject mismatched stencil contracts.
 5. Add bounded integration and compatibility tests covering state-only and mixed stencil critics, actor scalar/stencil independence, learning, replay, model reload, and exact resume.
 6. Update TOML documentation and a current example. Run focused tests and relevant regressions, then record evidence, limitations, and any follow-up work before completion. Do not launch scientific studies or alter retained artifacts.
+
+7. Implement against current interfaces with tests first; preserve scalar authored defaults and serialized identities, use shared ordered_stencil through ActorCoordinates for critic state, and adjust only state-only/mixed routing where expanded widths invalidate assumptions.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation authorized by user. Interface audit: model and learner widths and state-record shapes derive from feature_names; preserve existing scalar definitions by adding stencil metadata only when requested. Critic semantic features remain chi plus optional coordinate; expanded feature_names describe network columns. State-only routing must use semantic features rather than expanded width. Existing complete observation definitions drive model and resume compatibility; no schema version change planned.
+<!-- SECTION:NOTES:END -->
