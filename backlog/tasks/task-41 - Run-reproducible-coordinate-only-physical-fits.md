@@ -1,10 +1,11 @@
 ---
 id: TASK-41
 title: Run reproducible coordinate-only physical fits
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 01:55'
+updated_date: '2026-10-19 01:59'
 labels:
   - implementation
 milestone: m-6
