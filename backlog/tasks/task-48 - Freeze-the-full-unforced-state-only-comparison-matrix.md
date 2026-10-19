@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 14:45'
+updated_date: '2026-10-19 16:25'
 labels:
   - implementation
 milestone: m-7
@@ -60,6 +60,8 @@ User investigations here and on another machine are the accepted decision basis:
 2. Add a focused matrix/compatibility validation check and tests against the approved 2x3x18 contract. Generate 108 configurations using existing production options; do not alter learner/solver behavior.
 3. Document full run table, exact input/pretraining provenance, settings, budgets/diagnostics, launch/check commands, failure policy, unchanged assessment and Task49/50 handoff. Update guide/decision references to this approved scope without rewriting historical evidence.
 4. Run matrix validation, production CLI dry-runs and relevant bounded regressions; verify no campaign outputs. Record objective evidence and finalize through Backlog CLI.
+
+User correction after initial freeze: switch outputs.training_evidence to checkpoint_only in all108 configs; update the strict matrix checker, add drift rejection coverage and clarify retention/final-only recovery limits in the study/verification docs; revalidate without training.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -70,6 +72,8 @@ Full Python attempt:1474 passed,1 skipped,9 failures in503.88s. Eight failures a
 
 Final verification: corrected-environment focused production/compatibility suite613 passed in156.89s, including all eight earlier missing-runner failures. Matrix-only14 passed in8.98s; all108 production CLI dry-runs passed; final read-only matrix check and git diff --check pass. One existing CPU Torch CUDA-driver warning. Broad-suite historical TASK-80 fresh-output assertion remains disclosed, not fixed or hidden; no full-suite-green claim. docs/task-48-verification.md records exact commands/results and limitations. No C++/production source edits, rebuild or campaign solves.
 AC evidence: #1/#2 exact108 production-loaded configs and strict independent 2x3x18 matrix, schema/scaling/order/pretrained hash checks plus mutation tests; #3 full authored/resolved settings, unchanged numerical source except effective relaxation .5, E_volume/final-only/diagnostics/cadence/budget checks and documented accounting; #4 production dry-runs and613 bounded regressions for transfer/fresh state, replay/checkpoint incompatibility, exact resume, relaxation and diagnostics; #5 full checked108-row run table, seeds/identities, unchanged TASK-24 assessment, explicit removed TASK-42 gate and TASK-49/50 handoff in study document. Normal plan10201 solves/run,1101708 campaign; actual TASK-48 campaign work/output directories zero. All six direct dependencies complete; historical evidence/input/export bytes preserved.
+
+Applied user-requested correction: all108 configs now set training_evidence="checkpoint_only"; save_debug_state=false and every other scientific/operational setting unchanged. Strict matrix checker verifies authored and effective evidence mode; new drift case rejects full. Updated study/verification docs: training rows live in memory/retained final-checkpoint replay, no per-evaluation training files, selection/paired diagnostic evidence unchanged, no interrupted-run recovery under final-only. Revalidation: all108 production-loaded configurations pass,15 matrix tests passed in8.67s, git diff --check passed, no runs/task-48 directory or campaign training. Existing Done status retained for this completed mechanical correction.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -86,4 +90,6 @@ Dependency gate adjusted for parallel work: TASK-43 implementation may proceed w
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Updated the user-approved scope and removed TASK-42 as a blocker. Delivered108 validated TOMLs for two fixed-scaled three-cell pretrained TASK-78 networks x three matched seeds x18 critic/reward/replay combinations, exact approved settings and relaxation .5. Published docs/task-48-state-only-experiment.md with full run table, pinned identities, budgets, unchanged assessment and execution handoff; added strict matrix checker and14 tests. All108 CLI dry-runs, matrix checks and613 focused regressions pass; git diff --check clean. Broader suite limitation: unchanged TASK-80 test assumes its historical output is absent; eight missing-environment failures pass with corrected runner setting. No learner/solver source change or campaign training launched. Task49 execution and Task50 assessment remain separate.
+
+User correction applied: training_evidence="checkpoint_only" in all108 configs. Checker/tests/docs updated; all108 production loads and15 matrix tests pass. Other settings unchanged; no training launched.
 <!-- SECTION:FINAL_SUMMARY:END -->
