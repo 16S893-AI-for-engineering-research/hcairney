@@ -1,10 +1,11 @@
 ---
 id: TASK-42
 title: Assess coordinate-only fitting against predeclared gates
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@agent'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 01:55'
+updated_date: '2026-10-19 14:25'
 labels:
   - implementation
 milestone: m-6
@@ -65,4 +66,6 @@ Prior inspection of terminal records found original best E_volume between 0.0046
 No new training, campaign solver/reconvergence runs, replacement evidence, altered thresholds/tolerances, seed search or production-learning changes are authorised. TASK-24 requires tenfold-tighter candidate/reference rescoring only if a claimed gain is comparable to numerical stopping differences; it is not an automatic requirement for every fit. If that condition or another evidence gap arises, report it and ask for approval before new solves; otherwise assess with existing evidence and state limits. Do not silently expand the supplementary section into a new full study or claim reused seeds establish independent validation.
 
 Before closing, read backlog instructions task-finalization. Map report sections and objective checks to AC #1-3, retain unresolved scientific causes explicitly, record validation commands/limitations in implementation notes, check only supported criteria, add a concise evidence-based final summary and mark Done if the assessment is complete. A negative scientific finding does not by itself block completion; an unreported or waived requirement does. Preserve acceptance criteria and existing dependencies unchanged.
+
+Approved refinement: use existing follow-up plots and text summaries for supplementary evidence; do not inventory huge raw follow-up folders exhaustively. Flag unsupported work and duplicates as unknown. Keep original 18-run evidence fully assessed.
 <!-- SECTION:PLAN:END -->
