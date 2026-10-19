@@ -3,11 +3,11 @@ id: TASK-82
 title: >-
   Repeat the TASK-79 four-case stencil-actor comparison at velocity relaxation
   0.5
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-18 23:49'
-updated_date: '2026-10-19 00:16'
+updated_date: '2026-10-19 00:18'
 labels: []
 dependencies:
   - TASK-79
@@ -58,7 +58,7 @@ Authorization: user approved task creation and requested acceptance criteria, co
 - [x] #2 Retain exact test commands/results and collection limits; focused and relevant compatibility checks, compilation and diff checks pass without launching experimental solves. Tests must remain safe to rerun after experimental output exists.
 - [x] #3 Retain reproducible source/config/build/input identities, exact commands, approvals, attempt records and report in an exclusive task-specific location; verify historical TASK-79/80 and sweep hashes unchanged.
 - [x] #4 Review all four slots, independent outcome checks and actual time/storage against limits, disclosing failures, missing data and any cap breach without invented counters or erased evidence.
-- [ ] #5 Present results for user outcome review and record limitations and follow-up suggestions without automatically launching further work; close only after evidence-backed criterion review.
+- [x] #5 Present results for user outcome review and record limitations and follow-up suggestions without automatically launching further work; close only after evidence-backed criterion review.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -88,4 +88,12 @@ Implementation completed without experimental solves. Added configs/task82-coupl
 Separate launch approval received verbatim: “yes I approve, go ahead and launch the runs. probe the runs periodically and return to me once they are complete”. Approval recorded at runs/task-82/approval-launch.json, bound to the unchanged docs/task-82/prelaunch.json SHA256 8475b407b736a7d7b481a20f1b513c853a4293dde1ae2f32900af2a4114e1292 and exact freshly verified identity. All 540 historical files match. Authorized four original-start cases once, 600 seconds/case, 3600 seconds launch-through-report, 1 GiB monitored storage; no tuning or automatic rerun. Frozen readiness document remains unchanged as historical prelaunch evidence; this note and approval supersede its pending-approval wording.
 
 Approved launch completed successfully, with periodic probes retained at runs/task-82/agent-probes.jsonl. All four slots attempted exactly once and steady_converged, zero rejected steps, all independent convergence/velocity/coefficient gates pass. TASK-79 order: tanh reference 12 accepted/326 callbacks/residual 8.30775e-10/whole U+ RMSE 0.0139175621; tanh production 16/560/7.45958e-10/0.0139175623; ReLU reference 11/227/6.88087e-10/0.00223619726; ReLU production 16/476/8.54592e-10/0.00223619725. All raw/applied whole/near coefficient gates pass, zero action clipping. Small finite nominal/training excursions disclosed, complete component aggregates and separate final summaries retained. Paired-start U+ RMSE 1.58555e-10 tanh and 1.56984e-11 ReLU. Total launch-through-report 27.0488344/3600 seconds; case wall times 5.37,5.48,5.10,5.33/600 seconds; post-probe storage 5357699/1073741824 bytes. No timeout, cap breach, partial slot, rerun, continuation, tuning or missing terminal counters. Timed report and all four profile PNG/JSON files exist; report process returned 0. Later independent read-only audit docs/task-82/verify-results.py -> results-verification.txt confirms copied/current identities, approval/record bytes, all 540 historical files unchanged, gates recalculated from profiles/retained reference, complete histories and component aggregates. Postlaunch focused safe software tests: 61 passed in 20.53 seconds, no experimental solves. Full outcome review and limitations: docs/task-82-results.md. All acceptance criteria evidence reviewed; DoD5/task terminal closure remains pending user outcome review per retained plan. No follow-up work launched.
+
+User outcome review and explicit closure approval received: “I have reviewed, go ahead and close task 82”. All nine acceptance criteria and five completion checks are satisfied using the retained results, bounded tests and final read-only evidence audit. Updated docs/task-82-results.md to record reviewed closure; frozen prelaunch and experimental evidence remain unchanged. No additional runs or follow-up work launched.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented and executed the four original N64 stencil-actor cases at velocity relaxation 0.5, changing no other scientific controls from TASK-79. All four converged with zero rejected steps and independently passed velocity and raw/applied whole/near coefficient gates; callbacks in declared order: 326, 560, 227, 476. Launch-through-report completed in 27.05 seconds with about 5.11 MiB storage, within approved limits. Evidence: docs/task-82-results.md and runs/task-82/coupled-v1/report/; 454 prelaunch software checks and 61 postlaunch focused checks passed. Final read-only audit verified independent metrics, complete accounting and all 540 historical files unchanged. User reviewed outcomes and approved closure. Conclusions remain limited to these four N64 cases; no general stability, physical validation or RL-readiness claim, and no further runs authorized.
+<!-- SECTION:FINAL_SUMMARY:END -->
