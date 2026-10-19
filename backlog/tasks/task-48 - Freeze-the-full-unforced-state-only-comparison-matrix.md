@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 14:25'
+updated_date: '2026-10-19 14:40'
 labels:
   - implementation
 milestone: m-7
@@ -13,10 +13,15 @@ dependencies:
   - TASK-46
   - TASK-47
   - TASK-78
-  - TASK-83
   - TASK-82
+  - TASK-83
+  - TASK-84
 references:
   - implementation_guide.md
+  - scripts/check_task48_matrix.py
+documentation:
+  - docs/task-48-state-only-experiment.md
+  - docs/task-48-verification.md
 ordinal: 48000
 ---
 
@@ -56,6 +61,13 @@ User investigations here and on another machine are the accepted decision basis:
 3. Document full run table, exact input/pretraining provenance, settings, budgets/diagnostics, launch/check commands, failure policy, unchanged assessment and Task49/50 handoff. Update guide/decision references to this approved scope without rewriting historical evidence.
 4. Run matrix validation, production CLI dry-runs and relevant bounded regressions; verify no campaign outputs. Record objective evidence and finalize through Backlog CLI.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Updated scope as explicitly approved: 108 runs, pretrained tanh/ReLU winners, actor/critic stencils, scaled y_plus, exact settings/cadence and no TASK-42 prerequisite. Existing TASK-83 and TASK-84 support the requested interfaces; no learner/solver source changes are needed. Delivered configurations and read-only checker; initial matrix test failed as intended (0 configs versus108), then all14 new tests passed (8.98s). Full production-loader matrix and108 CLI dry-runs pass, no runs/task-48 output. Pretrained export hashes and frozen winner provenance verified.
+Full Python attempt:1474 passed,1 skipped,9 failures in503.88s. Eight failures are missing TASK25_RUN_SOLVER environment configuration; one unchanged TASK-80 test assumes its already-completed retained output directory does not exist. No historical output deletion or unrelated test edits. Will rerun missing-environment tests with the matched existing runner and run focused regressions; record the full-suite limitation honestly.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
