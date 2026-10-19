@@ -74,3 +74,14 @@ The user wants a specialised agent that reviews a finished RL sweep and proposes
 - [ ] #1 The user has compared both test reviews with their own conclusions and agreed they are sound, or the remaining differences are recorded
 - [ ] #2 Changes made to the skill after feedback are recorded in implementation notes
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read docs, run summary on both sweeps (summaries already exist in runs/<sweep>/agent_summary).
+2. Write references/proposal-form.md + agent_development/check_review.py (layout, JSON block, changes keys vs base submitted.toml, solve limit, kind, runs=3) with tests in tests/test_check_review.py.
+3. Write .pi/skills/rl-run-review/SKILL.md (report is the final answer text; wrapper saves it; agent writes no files except optional summary output).
+4. Write agent_development/review_sweep.sh (pi -p, Opus 5.5, high thinking, read,bash) saving review.md + metadata.
+5. Run on both sweeps, run checker, hand reports to user; refine after feedback.
+6. Document in agent_development/README.md.
+<!-- SECTION:PLAN:END -->
