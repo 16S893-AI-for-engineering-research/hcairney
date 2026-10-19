@@ -5,6 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-19 03:18'
+updated_date: '2026-10-19 03:25'
 labels: []
 dependencies: []
 references:
@@ -69,3 +70,9 @@ Planning-only research completed during the conversation: training_config.resolv
 7. Update docs/training-toml.md with a 0.5 example, defaults/range, solve scope, unchanged baseline initialization, restart restrictions and limited TASK-82 interpretation. Run focused and relevant bounded compatibility tests and diff checks; record commands/results and verify historical inputs/outputs unchanged.
 8. Return an evidence-backed implementation summary for review. Do not launch RL, new convergence studies, sweeps or other experiments under this task without separate authorization.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation explicitly approved by the user in this conversation. Reviewed TOML resolution, shared scripted loading, solver construction, evaluation evidence, state protocol/readers, checkpoint compatibility and existing tests. Proceeding with the recorded plan; effective numerical settings will be passed in memory while source-file paths/hashes and saved initialization remain unchanged.
+<!-- SECTION:NOTES:END -->
