@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 02:11'
+updated_date: '2026-10-19 02:12'
 labels:
   - implementation
 milestone: m-6
@@ -63,6 +63,8 @@ A prior read-only inspection found 18 normal run_stop records at boundary 1000, 
 No replacement runs, new training, campaign reconvergence/diagnostic solves, configuration changes, relaxed tolerances, seed changes or rewriting saved evidence are authorised. Use the compatible recorded environment/code for loading where necessary; if unavailable or evidence cannot be verified, document the blocker and ask the user. Do not regenerate missing physical inputs or treat current software tests as proof of historical execution. Changes to production behaviour or expanded study scope require review.
 
 Before closing, read backlog instructions task-finalization, objectively verify each criterion, record the report/check commands and limitations in implementation notes, check only proven criteria, add a concise final summary and mark Done only if justified. Leave unresolved execution criteria open for user review. No new Definition of Done items or scientific gates are imposed by this plan.
+
+User-approved revision: proceed with offline historical-source/artifact/structural-state integrity checks despite normal-loader environment mismatch. Do not patch environment identity, edit historical manifests or weaken production loaders. Verify payload/model/optimizer/replay/RNG structure without training; explicitly leave exact resume on this machine uncertified. Accidental LLSUB.404794 resubmission is separately documented and excluded from original solve accounting.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
