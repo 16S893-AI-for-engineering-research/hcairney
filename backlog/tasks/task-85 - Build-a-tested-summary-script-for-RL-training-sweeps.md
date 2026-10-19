@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-19 19:47'
-updated_date: '2026-10-19 19:59'
+updated_date: '2026-10-19 20:10'
 labels: []
 dependencies: []
 references:
@@ -72,3 +72,15 @@ We want a specialised pi agent that reviews finished RL training sweeps and prop
 - [ ] #1 Summary outputs for both test sweeps reviewed with the user and judged correct and readable
 - [ ] #2 Full summary of each test sweep completes in a reasonable time (time recorded in implementation notes)
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Research done: run_stop record has actual_work (training+selection) totals; stop reasons attempted_solve_limit/interrupted/error; settings differ in submitted.toml (seeds, run.name, run.output ignored).
+2. Refactor rank_training_runs.py slightly so the summary script reuses its score rule (successful_score) and seed_group.
+3. Write failing tests first (tests/test_summarize_runs.py) on synthetic run folders: grouping, stats, trend labels, health flags, incomplete cases, varied settings, ordering vs rank script.
+4. Implement scripts/summarize_runs.py (parallel workers, streaming, tail-read of history for run_stop).
+5. Compute health measure distributions across both sweeps, propose limits in agent_development/health_limits.json (method written down), rerun with limits.
+6. Add summary.md/json, plots; add check script/test comparing ordering with training_run_ranking_seeds.txt for both sweeps.
+7. Write docs/summarize-runs.md; record timings. Leave task open for user review of summary output.
+<!-- SECTION:PLAN:END -->
