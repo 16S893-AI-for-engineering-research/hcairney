@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-19 19:47'
-updated_date: '2026-10-19 21:52'
+updated_date: '2026-10-19 21:57'
 labels: []
 dependencies:
   - TASK-85
@@ -85,3 +85,9 @@ The user wants a specialised agent that reviews a finished RL sweep and proposes
 5. Run on both sweeps, run checker, hand reports to user; refine after feedback.
 6. Document in agent_development/README.md.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented: .pi/skills/rl-run-review (SKILL.md, references/proposal-form.md), agent_development/check_review.py + tests/test_check_review.py (24 tests pass), agent_development/review_sweep.sh, agent_development/README.md. First reviews of both TASK-40 sweeps saved in agent_development/reviews/ and pass the checker. Waiting for user comparison with own conclusions (DoD #1); no AC checked yet.
+<!-- SECTION:NOTES:END -->
