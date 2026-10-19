@@ -1,11 +1,11 @@
 ---
 id: TASK-48
 title: Freeze the full unforced state-only comparison matrix
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-19 14:40'
+updated_date: '2026-10-19 14:45'
 labels:
   - implementation
 milestone: m-7
@@ -39,18 +39,18 @@ User investigations here and on another machine are the accepted decision basis:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Deliver exactly 108 validated TOML configurations: two frozen TASK-78 activation winners x three matched TASK-40 seed groups x 18 unique critic/reward/replay combinations, with unique run IDs/output paths and pinned pretrained artifact identities.
-- [ ] #2 Automated checks verify three critic contexts and independent local/global reward/replay coverage; local reward has no global weighting. Actors and state-dependent critics use adjacent three-cell fixed-scaled state inputs; coordinate inputs use consistently fixed-scaled log1p(y_plus).
-- [ ] #3 Document and verify all user-approved common learner/exploration/replay/numerical settings, 10000-training budgets, interval100 checks, final-only resumable saving, enabled diagnostics, fixed C=kappa solve start, E_volume selection and separate solve accounting.
-- [ ] #4 Validate production configuration/loading and pretrained architecture/schema compatibility without launching campaign solves; focused regressions verify incompatible coordinate/scalar/state/stencil replay/checkpoint/initial-weight combinations are rejected.
-- [ ] #5 Publish reproducible study instructions and full run table, unchanged TASK-24 criteria and limitations, seed/pretraining provenance and Task49/50 handoff. Task42 is not a blocker and no calibration pilot or study launch is required.
+- [x] #1 Deliver exactly 108 validated TOML configurations: two frozen TASK-78 activation winners x three matched TASK-40 seed groups x 18 unique critic/reward/replay combinations, with unique run IDs/output paths and pinned pretrained artifact identities.
+- [x] #2 Automated checks verify three critic contexts and independent local/global reward/replay coverage; local reward has no global weighting. Actors and state-dependent critics use adjacent three-cell fixed-scaled state inputs; coordinate inputs use consistently fixed-scaled log1p(y_plus).
+- [x] #3 Document and verify all user-approved common learner/exploration/replay/numerical settings, 10000-training budgets, interval100 checks, final-only resumable saving, enabled diagnostics, fixed C=kappa solve start, E_volume selection and separate solve accounting.
+- [x] #4 Validate production configuration/loading and pretrained architecture/schema compatibility without launching campaign solves; focused regressions verify incompatible coordinate/scalar/state/stencil replay/checkpoint/initial-weight combinations are rejected.
+- [x] #5 Publish reproducible study instructions and full run table, unchanged TASK-24 criteria and limitations, seed/pretraining provenance and Task49/50 handoff. Task42 is not a blocker and no calibration pilot or study launch is required.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Study document, 108 configurations and automated matrix checker exist and agree.
-- [ ] #2 Relevant checks pass with commands/results recorded; no campaign training or study outputs created.
-- [ ] #3 Acceptance criteria verified; handoff separates configuration freeze from Task49 execution and Task50 assessment.
+- [x] #1 Study document, 108 configurations and automated matrix checker exist and agree.
+- [x] #2 Relevant checks pass with commands/results recorded; no campaign training or study outputs created.
+- [x] #3 Acceptance criteria verified; handoff separates configuration freeze from Task49 execution and Task50 assessment.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -67,6 +67,9 @@ User investigations here and on another machine are the accepted decision basis:
 <!-- SECTION:NOTES:BEGIN -->
 Updated scope as explicitly approved: 108 runs, pretrained tanh/ReLU winners, actor/critic stencils, scaled y_plus, exact settings/cadence and no TASK-42 prerequisite. Existing TASK-83 and TASK-84 support the requested interfaces; no learner/solver source changes are needed. Delivered configurations and read-only checker; initial matrix test failed as intended (0 configs versus108), then all14 new tests passed (8.98s). Full production-loader matrix and108 CLI dry-runs pass, no runs/task-48 output. Pretrained export hashes and frozen winner provenance verified.
 Full Python attempt:1474 passed,1 skipped,9 failures in503.88s. Eight failures are missing TASK25_RUN_SOLVER environment configuration; one unchanged TASK-80 test assumes its already-completed retained output directory does not exist. No historical output deletion or unrelated test edits. Will rerun missing-environment tests with the matched existing runner and run focused regressions; record the full-suite limitation honestly.
+
+Final verification: corrected-environment focused production/compatibility suite613 passed in156.89s, including all eight earlier missing-runner failures. Matrix-only14 passed in8.98s; all108 production CLI dry-runs passed; final read-only matrix check and git diff --check pass. One existing CPU Torch CUDA-driver warning. Broad-suite historical TASK-80 fresh-output assertion remains disclosed, not fixed or hidden; no full-suite-green claim. docs/task-48-verification.md records exact commands/results and limitations. No C++/production source edits, rebuild or campaign solves.
+AC evidence: #1/#2 exact108 production-loaded configs and strict independent 2x3x18 matrix, schema/scaling/order/pretrained hash checks plus mutation tests; #3 full authored/resolved settings, unchanged numerical source except effective relaxation .5, E_volume/final-only/diagnostics/cadence/budget checks and documented accounting; #4 production dry-runs and613 bounded regressions for transfer/fresh state, replay/checkpoint incompatibility, exact resume, relaxation and diagnostics; #5 full checked108-row run table, seeds/identities, unchanged TASK-24 assessment, explicit removed TASK-42 gate and TASK-49/50 handoff in study document. Normal plan10201 solves/run,1101708 campaign; actual TASK-48 campaign work/output directories zero. All six direct dependencies complete; historical evidence/input/export bytes preserved.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -78,3 +81,9 @@ created: 2026-10-14 17:22
 Dependency gate adjusted for parallel work: TASK-43 implementation may proceed while TASK-41/42 run elsewhere, but TASK-48 directly waits for TASK-42 so the state-only comparison cannot be frozen before coordinate-only assessment.
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Updated the user-approved scope and removed TASK-42 as a blocker. Delivered108 validated TOMLs for two fixed-scaled three-cell pretrained TASK-78 networks x three matched seeds x18 critic/reward/replay combinations, exact approved settings and relaxation .5. Published docs/task-48-state-only-experiment.md with full run table, pinned identities, budgets, unchanged assessment and execution handoff; added strict matrix checker and14 tests. All108 CLI dry-runs, matrix checks and613 focused regressions pass; git diff --check clean. Broader suite limitation: unchanged TASK-80 test assumes its historical output is absent; eight missing-environment failures pass with corrected runner setting. No learner/solver source change or campaign training launched. Task49 execution and Task50 assessment remain separate.
+<!-- SECTION:FINAL_SUMMARY:END -->
