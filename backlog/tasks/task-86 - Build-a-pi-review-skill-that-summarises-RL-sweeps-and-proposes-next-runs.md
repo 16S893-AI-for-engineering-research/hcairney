@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-19 19:47'
-updated_date: '2026-10-19 23:08'
+updated_date: '2026-10-19 23:15'
 labels: []
 dependencies:
   - TASK-85
@@ -57,22 +57,22 @@ The user wants a specialised agent that reviews a finished RL sweep and proposes
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A project skill exists at `.pi/skills/rl-run-review/SKILL.md`, loads without warnings in pi, and is usable as `/skill:rl-run-review <sweep_dir>`
-- [ ] #2 A wrapper command runs the review non-interactively with Claude Opus 5.5 at high thinking and read/bash tools only, and saves the report outside the run folders with the model, thinking level and date recorded
-- [ ] #3 The skill uses the TASK-85 summary output as its source of numbers and does not compute statistics from raw logs itself
-- [ ] #4 Each report follows the fixed layout: what was tested, key results with seed spread, health concerns, verdict, 1–3 proposals, and a final JSON proposal block
-- [ ] #5 Reports compare setups only by seed-group statistics, call differences smaller than the seed spread unclear, and never present an unreliable or incomplete group as best without saying so
-- [ ] #6 Every proposal uses the fixed form with kind "settings", changes only settings that exist in the base group submitted.toml, uses one seed group (3 runs) per setup, and takes its solve limit from the base run
-- [ ] #7 A checker script verifies report layout and the proposal block, with tests covering valid and invalid examples
-- [ ] #8 The skill instructs the agent never to edit run data, write outside the review output folder, or launch jobs
-- [ ] #9 Reviews of `runs/task-40_scaled_inputs_sweep` and `runs/task-40_pretrained_actor_sweep` are produced, pass the checker, and are saved for comparison
-- [ ] #10 `agent_development/README.md` documents how to run a review and where outputs go
+- [x] #1 A project skill exists at `.pi/skills/rl-run-review/SKILL.md`, loads without warnings in pi, and is usable as `/skill:rl-run-review <sweep_dir>`
+- [x] #2 A wrapper command runs the review non-interactively with Claude Opus 5.5 at high thinking and read/bash tools only, and saves the report outside the run folders with the model, thinking level and date recorded
+- [x] #3 The skill uses the TASK-85 summary output as its source of numbers and does not compute statistics from raw logs itself
+- [x] #4 Each report follows the fixed layout: what was tested, key results with seed spread, health concerns, verdict, 1–3 proposals, and a final JSON proposal block
+- [x] #5 Reports compare setups only by seed-group statistics, call differences smaller than the seed spread unclear, and never present an unreliable or incomplete group as best without saying so
+- [x] #6 Every proposal uses the fixed form with kind "settings", changes only settings that exist in the base group submitted.toml, uses one seed group (3 runs) per setup, and takes its solve limit from the base run
+- [x] #7 A checker script verifies report layout and the proposal block, with tests covering valid and invalid examples
+- [x] #8 The skill instructs the agent never to edit run data, write outside the review output folder, or launch jobs
+- [x] #9 Reviews of `runs/task-40_scaled_inputs_sweep` and `runs/task-40_pretrained_actor_sweep` are produced, pass the checker, and are saved for comparison
+- [x] #10 `agent_development/README.md` documents how to run a review and where outputs go
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The user has compared both test reviews with their own conclusions and agreed they are sound, or the remaining differences are recorded
-- [ ] #2 Changes made to the skill after feedback are recorded in implementation notes
+- [x] #1 The user has compared both test reviews with their own conclusions and agreed they are sound, or the remaining differences are recorded
+- [x] #2 Changes made to the skill after feedback are recorded in implementation notes
 <!-- DOD:END -->
 
 ## Implementation Plan
