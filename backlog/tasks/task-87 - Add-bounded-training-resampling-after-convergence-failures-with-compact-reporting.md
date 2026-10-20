@@ -48,3 +48,12 @@ An isolated exploratory training solve that fails to converge currently pauses t
 - [ ] #4 Document TOML examples, limit semantics, failure eligibility, attempted-budget accounting, output trade-offs and checkpoint-only resume semantics. Update conflicting training pause-on-first-failure documentation without weakening standalone, selection or diagnostic contracts.
 - [ ] #5 Run relevant configuration, training, replay/exclusion, checkpoint/resume and reporting regression tests plus git diff --check; record exact commands/results and review scope before completion. Passing tests are software/numerical checks, not physical-model validation.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add validated failure-recovery settings and focused tests for defaults and limits.
+2. Defer training evidence publication until convergence, report eligible failures compactly, and implement bounded fresh-noise replacement with attempted-budget precedence.
+3. Retain lifetime reporting and exploration state in checkpoints; reset enforcement counters on selected-checkpoint resume.
+4. Add failure, output, budget, state-exclusion and resume coverage; update documentation and run relevant regression tests.
+<!-- SECTION:PLAN:END -->
