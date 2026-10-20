@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-20 18:44'
-updated_date: '2026-10-20 22:28'
+updated_date: '2026-10-20 22:44'
 labels: []
 dependencies: []
 references:
@@ -57,3 +57,10 @@ An isolated exploratory training solve that fails to converge currently pauses t
 3. Retain lifetime reporting and exploration state in checkpoints; reset enforcement counters on selected-checkpoint resume.
 4. Add failure, output, budget, state-exclusion and resume coverage; update documentation and run relevant regression tests.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented validated recovery settings, deferred full-mode training publication, compact eligible failure entries, budget-first bounded replacement, and checkpoint lifetime counts with reset enforcement counters. Focused recovery/output/error tests passed apart from an expected interruption-output assertion, now updated to retain the existing interrupt artifact contract. Resume reporting no longer scans discarded history; actual_work report is explicitly retained-lineage scoped, while the offline audit helper remains available.
+Environment discovery: base Python lacks pytest; channel-rans-dev editable install points at another checkout. Tests use this checkout via PYTHONPATH=$PWD/python with build/task-4-dev-venv/bin/python and a temporary local extension symlink, plus all three fixed-thread variables. Initial wrong-environment runs are not implementation regression results.
+<!-- SECTION:NOTES:END -->
