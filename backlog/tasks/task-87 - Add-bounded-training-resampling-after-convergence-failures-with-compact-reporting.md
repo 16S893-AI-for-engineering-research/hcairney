@@ -3,9 +3,11 @@ id: TASK-87
 title: >-
   Add bounded training resampling after convergence failures with compact
   reporting
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-20 18:44'
+updated_date: '2026-10-20 22:28'
 labels: []
 dependencies: []
 references:
