@@ -1,9 +1,11 @@
 ---
 id: TASK-89
 title: Add optional fixed Van Driest velocity initialization to RL training
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-21 20:06'
+updated_date: '2026-10-21 20:11'
 labels: []
 dependencies: []
 references:
