@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-assistant'
 created_date: '2026-10-21 00:00'
-updated_date: '2026-10-21 00:00'
+updated_date: '2026-10-21 00:18'
 labels: []
 dependencies: []
 type: bug
@@ -36,3 +36,9 @@ Fresh git worktrees omit ignored study inputs. All 361 unsuccessful M8 tests sto
 3. Declare dependencies for the audited tests without blanket module skips or exception interception; preserve deliberate missing-input tests.
 4. Document usage and rerun the 361-test set plus the full Python suite.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Added explicit per-test retained-input markers and an early pytest preflight. First regression run: all original 361 unsuccessful tests skipped. Initial full suite: 1119 passed, 391 skipped, one existing CUDA-driver warning; narrowing mixed parameterized validation cases to retain the prior passing coverage.
+<!-- SECTION:NOTES:END -->
