@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 21:32'
+updated_date: '2026-10-21 23:52'
 labels:
   - decision-needed
 milestone: m-8
@@ -74,6 +74,8 @@ Boundaries: preserve zero discrete integral, existing implicit-only forcing supp
 2. Implement strict TOML pilot configuration, frozen-actor independent solves, saved fields and complete/failure reporting with optional tight checks.
 3. Add LES comparison outputs, focused tests and a minimal documented example.
 4. Run relevant tests and bounded smoke checks only; record Stage 1 evidence and leave Stage 2/open task untouched.
+
+User-approved configuration-only follow-up: create configs/task-53/forcing-pilot-initial.toml with the four discussed Gaussian candidates, seed 53, counts [2,4,8], tight_checks=2, and user-selected original_best/s3 selection-00005900.pt actor. Check TOML and relative paths without solves. Do not launch experiments or freeze production settings.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
