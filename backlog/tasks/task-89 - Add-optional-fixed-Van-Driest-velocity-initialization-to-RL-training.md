@@ -1,0 +1,58 @@
+---
+id: TASK-89
+title: Add optional fixed Van Driest velocity initialization to RL training
+status: To Do
+assignee: []
+created_date: '2026-10-21 20:06'
+labels: []
+dependencies: []
+references:
+  - python/channel_rans/training_config.py
+  - python/channel_rans/initialization.py
+  - scripts/baselines.py
+  - python/channel_rans/scripted.py
+  - python/channel_rans/run_scripted.py
+  - python/channel_rans/state_protocol.py
+  - python/channel_rans/train.py
+  - python/channel_rans/checkpoint.py
+  - python/channel_rans/selection.py
+  - python/channel_rans/update_diagnostics.py
+  - docs/task-22/physical/re550_van_driest_main/solver
+documentation:
+  - docs/task-22-baselines.md
+  - docs/training-toml.md
+  - DECISIONS.md
+type: feature
+ordinal: 87000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+RL training currently starts every solve from the saved unforced constant C=0.4 equilibrium. The user approved adding an optional start from the velocity obtained by solving with the sampled Van Driest coefficient profile, while retaining the current default. This enables controlled comparisons of solver work and training behavior without chaining solutions between evaluations.
+
+Agreed scope: the existing re550-n64-a2-v1 training case; kappa=0.4, A_plus=26, outer_model=none; a saved, independently converged unforced velocity profile, not a new solve at training startup. The retained source is docs/task-22/physical/re550_van_driest_main/solver, with the tighter-control comparison documented in docs/task-22-baselines.md. The proposed user-facing choice is [initialization] mode="constant"|"van_driest", with omission preserving constant initialization.
+
+Van Driest determines only the initial cell-average velocity. Learned coefficients, coefficient bounds, rewards, target data, nonlinear controls and convergence requirements remain unchanged. This intentionally extends the current documented fixed C=kappa initialization contract; historical evidence and existing package meanings must remain unchanged. Arbitrary imported profiles, other meshes/cases, configurable Van Driest parameters, previous-solve warm starts, and a large training comparison study are outside scope. Passing software tests must not be presented as proof of improved learning, general convergence, or physical accuracy.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Training TOML accepts [initialization] mode="constant" or mode="van_driest"; invalid modes and unknown keys are rejected. Omitting the table preserves existing constant-start behavior, resolved identities and legacy JSON/scripted behavior.
+- [ ] #2 The Van Driest choice uses a separately identified saved package of cell-average velocities from the retained unforced kappa=0.4, A_plus=26, outer_model=none steady solve. Existing constant packages and historical evidence are not overwritten or reinterpreted.
+- [ ] #3 Initialization validation rejects altered packages, invalid or nonfinite velocity data, incompatible physics or actual faces, and source evidence that does not satisfy the declared sustained steady-convergence checks. Existing constant-package rejection checks remain effective.
+- [ ] #4 All training solves, bounded convergence-failure resamples, unperturbed performance/selection checks, and enabled paired update-diagnostic solves start from a fresh owned copy of the selected saved velocity, never from a preceding solve result.
+- [ ] #5 The selected start works for both coordinate-only and state-only actors. State-only initial observations are reconstructed from the selected velocity, and the learned actor still supplies coefficients during the solve.
+- [ ] #6 Resolved configuration, inspection output, saved evaluation evidence and state-feedback protocol metadata consistently identify the selected initialization and its package/content identity; no Van Driest run is mislabeled as a C=kappa start.
+- [ ] #7 Checkpoint/replay compatibility includes the selected initialization identity. Same-choice resume is supported, changing the choice is rejected, and existing compatible default-start resumes remain supported.
+- [ ] #8 Dry-run and inspection remain solve-free and create no run output or initialization package. Training startup does not generate or recompute a missing package; missing or inconsistent retained inputs produce a clear error.
+- [ ] #9 Automated regression tests cover unchanged defaults, both choices, invalid inputs, fresh-copy isolation, actual velocities delivered to solver entry points, state observations, truthful metadata, and compatible/incompatible resume.
+- [ ] #10 A bounded real-solver smoke check demonstrates that the Van Driest option reaches the training and performance-check solve paths without changing solver controls or acceptance requirements; results and any limitations are recorded without claiming broad convergence or learning benefits.
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Update docs/training-toml.md with the option, default, supported case/parameters, saved-input requirements and an example; record the approved extension to the fixed-start contract in DECISIONS.md and relevant implementation guidance.
+- [ ] #2 Record the new package source, content identities and convergence/tightening evidence; verify retained historical inputs remain unchanged.
+- [ ] #3 Record commands and results for focused tests, relevant existing regression tests and the bounded smoke check, including any tests not run and why.
+<!-- DOD:END -->
