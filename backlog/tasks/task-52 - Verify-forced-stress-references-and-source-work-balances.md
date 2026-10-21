@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 17:56'
+updated_date: '2026-10-21 18:08'
 labels:
   - implementation
 milestone: m-8
@@ -80,4 +80,6 @@ Initial inspection only; no source or documentation changes. Paused for user rev
 User approved channel-rans-dev; import succeeds there. Inspection found a TASK-51/TASK-52 mesh handoff issue before implementation: on configs/production_steady_re180.json (N64 tanh a=2, h=1), forcing._case faces and Solver.geometry faces differ in 45 entries, max absolute difference 5.551115123125783e-16 m. Python forcing.py and C++ Grid.cpp evaluate equivalent tanh formulas with different arithmetic, so exact face equality would reject an otherwise matching existing artifact. Pausing for requested review of actual-face compatibility policy; propose a documented scale-aware roundoff allowance plus integral revalidation on solver widths, without changing saved arrays or mesh hashes. Alternative exact saved-face geometry needs an explicit geometry-input extension. Baseline Python invocation: 86 tests passed; six standalone parity cases failed only because TASK25_RUN_SOLVER was not supplied, not a solver failure; rerun with a matched build is pending. No source changes.
 
 User approved the tolerance-based mesh compatibility approach. The allowance is dimensional (64*eps64*h); it is not a mesh-accuracy allowance and does not authorize field reprojection.
+
+Implemented initial forcing/implicit/diagnostic slice and signed independent reference integration. Red tests confirmed prior rejection/missing API; current focused results: 101 Python forcing/solver tests, 7 standalone artifact tests, 6 C++ implicit/balance/reference regressions passed. Native TASK-51 stored-NPZ reading with OpenSSL SHA-256 verifies saved arrays without RNG or Python at execution. Standalone checks actual faces with approved 64*eps*h allowance and rechecks forcing integral on solver widths. Prequalification exploratory runs with TASK-22 relaxation 0.7 converged at all meshes/amplitudes/closures, main and tenfold tighter. Qualification plan now explicitly names current TASK-48 tanh-state-local-replay-cells-s1 RL configuration (relaxation override 0.5); pass rules recorded in docs/task-52-verification.md before the full qualification campaign. Running reproducible scripts/verify_forced.py next.
 <!-- SECTION:NOTES:END -->
