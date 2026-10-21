@@ -1,10 +1,11 @@
 ---
 id: TASK-51
 title: Implement discrete zero-integral manufactured forcing artifacts
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 03:43'
+updated_date: '2026-10-21 03:46'
 labels: []
 milestone: m-8
 dependencies: []
