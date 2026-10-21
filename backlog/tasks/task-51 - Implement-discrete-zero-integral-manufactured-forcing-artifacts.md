@@ -61,6 +61,15 @@ Development may proceed in parallel with TASK-49/TASK-50 on another machine; TAS
 - [ ] #4 Implementation notes identify the final configuration/artifact schema, numerical tolerance policy, any remaining limitations and verification evidence; production amplitudes, mode spectrum, ensemble sizes and LES comparison statistics remain explicitly unfrozen.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a standalone version-1 forcing TOML resolver referencing an existing numerical case (physics/grid), with strict coefficient validation and no solver dependency.
+2. Implement analytic cell averages, mandatory weighted projection, signed face stress, independent PCG64 sampling and owned realization arrays.
+3. Persist and validate fixed JSON/NPZ artifacts plus original/resolved inputs and RNG provenance; add CLI examples and consumer documentation.
+4. Verify focused numerical, configuration, RNG, ownership and artifact tests, run relevant regressions, and record evidence and task-52/task-53 boundaries.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
