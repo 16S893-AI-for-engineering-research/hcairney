@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 21:17'
+updated_date: '2026-10-21 21:32'
 labels:
   - decision-needed
 milestone: m-8
@@ -48,20 +48,20 @@ Boundaries: preserve zero discrete integral, existing implicit-only forcing supp
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Stage 1: one TOML plus output-path command runs explicit named forcing candidates using the existing generator conventions; validates paths/settings/counts and refuses output overwrites. No automatic parameter grid or unnecessary configuration framework.
-- [ ] #2 Stage 1: the recorded representative actor can be reloaded with compatible run settings and its saved C=kappa initializer; checkpoint identity/hash and baseline are retained. The actor stays frozen, and every forced/tight solve resets independently from the same initializer.
-- [ ] #3 Stage 1: saved fields and reports include individual profiles, complete-ensemble means/spread, prefix-mean RMS/max changes, chi/action ranges and saturation, stress signs, convergence/retries/work/timing and reproducibility information. Optional tight_checks=N repeats only the first N fields under recorded stricter tolerances without replacing ordinary results or changing ensemble membership.
-- [ ] #4 Stage 1: qualitative LES comparisons retain separate upper/lower halves mapped by d/h=1-|y|, show the agreed normalized LES deviations and both generated-response definitions, and disclose instantaneous-LES versus steady-ensemble and centreline-symmetry limitations. No per-realization amplitude normalization or pointwise LES-fit acceptance requirement is introduced.
-- [ ] #5 Stage 1: a failed realization is preserved without redraw or field modification; the candidate has no accepted complete mean/score. Other candidates may proceed. All-success acceptance and bounded-work reporting are tested; negative stress is reported, not forbidden or clipped.
+- [x] #1 Stage 1: one TOML plus output-path command runs explicit named forcing candidates using the existing generator conventions; validates paths/settings/counts and refuses output overwrites. No automatic parameter grid or unnecessary configuration framework.
+- [x] #2 Stage 1: the recorded representative actor can be reloaded with compatible run settings and its saved C=kappa initializer; checkpoint identity/hash and baseline are retained. The actor stays frozen, and every forced/tight solve resets independently from the same initializer.
+- [x] #3 Stage 1: saved fields and reports include individual profiles, complete-ensemble means/spread, prefix-mean RMS/max changes, chi/action ranges and saturation, stress signs, convergence/retries/work/timing and reproducibility information. Optional tight_checks=N repeats only the first N fields under recorded stricter tolerances without replacing ordinary results or changing ensemble membership.
+- [x] #4 Stage 1: qualitative LES comparisons retain separate upper/lower halves mapped by d/h=1-|y|, show the agreed normalized LES deviations and both generated-response definitions, and disclose instantaneous-LES versus steady-ensemble and centreline-symmetry limitations. No per-realization amplitude normalization or pointwise LES-fit acceptance requirement is introduced.
+- [x] #5 Stage 1: a failed realization is preserved without redraw or field modification; the candidate has no accepted complete mean/score. Other candidates may proceed. All-success acceptance and bounded-work reporting are tested; negative stress is reported, not forbidden or clipped.
 - [ ] #6 Stage 2: separately agreed targeted pilots support qualitative LES variation, reliable all-realization convergence, profile-spread/solve-uncertainty separation and sensibly stable ensemble mean profiles, including a second independent pilot seed. D16 records evidence-based distribution/modes/amplitudes, training and final-test sizes/seeds and any explicitly versioned feature changes.
 - [ ] #7 Stage 2: actual fixed training and independently generated fixed final-test fields are saved with hashes and separate RNG provenance. Final-test fields remain sealed from tuning/checkpoint selection; only documented integrity checks precede final use. No adaptive case-wide preprocessing is added.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Stage 1: focused automated tests cover strict configuration/path validation, generator integration/reproducibility, artifact identity, actor/settings ownership and independent resets, prefix statistics, tight-check accounting, complete/failure reporting and LES coordinate/normalization formulas.
-- [ ] #2 Stage 1: document one minimal TOML example and one invocation, amplitude conventions, counts/tight_checks semantics, output layout, representative checkpoint provenance, relocated-record loading and LES/reliability limitations. Example amplitudes remain explicitly illustrative.
-- [ ] #3 Stage 1: run relevant tests and only bounded smoke checks needed to verify the tool; record commands, outcomes and limitations. Report Stage 1 readiness separately and leave task 53 open; do not launch Stage 2 targeted experiments or freeze production choices without agreement.
+- [x] #1 Stage 1: focused automated tests cover strict configuration/path validation, generator integration/reproducibility, artifact identity, actor/settings ownership and independent resets, prefix statistics, tight-check accounting, complete/failure reporting and LES coordinate/normalization formulas.
+- [x] #2 Stage 1: document one minimal TOML example and one invocation, amplitude conventions, counts/tight_checks semantics, output layout, representative checkpoint provenance, relocated-record loading and LES/reliability limitations. Example amplitudes remain explicitly illustrative.
+- [x] #3 Stage 1: run relevant tests and only bounded smoke checks needed to verify the tool; record commands, outcomes and limitations. Report Stage 1 readiness separately and leave task 53 open; do not launch Stage 2 targeted experiments or freeze production choices without agreement.
 - [ ] #4 Stage 2: record agreed experiment settings and decision rules before targeted runs, preserve all attempts and field hashes, and document qualitative comparisons, convergence/work, numerical uncertainty and mean-profile stabilization supporting final selections.
 - [ ] #5 Stage 2: reconcile DECISIONS.md D16, implementation_guide.md and docs/manufactured-forcing.md with selected production settings and signed-stress policy; publish reproducible frozen training/final-test identities and a clear final-test sealing/handoff procedure.
 - [ ] #6 Before closing task 53, verify both stages against retained evidence and document unresolved limitations; confirm no ensemble-learning/replay expansion, physical-objective substitution or physical-validation claims.
@@ -80,4 +80,16 @@ Boundaries: preserve zero discrete integral, existing implicit-only forcing supp
 
 <!-- SECTION:NOTES:BEGIN -->
 Specification updated from user discussion only. Stage 1 interface and two-stage delivery agreed; no source changes, sweeps or task completion authorized by this update. Status remains To Do.
+
+Stage 1 implemented: scripts/sweep_forcing.py and python/channel_rans/forcing_pilot.py provide strict single-TOML named candidates, TASK-51 field artifacts, frozen selection-actor reload, independent saved-C=0.4 resets, unforced baseline verification, complete-only means/spread/prefix statistics, optional first-N tight repeats, individual convergence/work/stress/input/action/timing reports, and separate-half LES comparisons with both agreed response definitions. Minimal illustrative and zero-field smoke TOMLs added; docs/forcing-pilot.md documents interface, output layout, conventions, relocation, limitations and retained verification. Historical absolute paths are not followed: run-owned completion artifacts are checked by committed hashes. Baseline reload allowance is explicitly 1e-7*u_tau, not a physical/LES/production-selection threshold.
+Read-only ranking of 802 available successful individual selection artifacts confirms the specified selection-00006400.pt representative has the minimum E_volume and expected SHA-256. No actor search/training/perturbations, adaptive feature scaling, production freeze or held-out generation added.
+Final verification (channel-rans-dev Python, OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1): python -m pytest tests/python/test_forcing_pilot.py tests/python/test_forcing.py tests/python/test_forced_solver.py tests/python/test_selection.py tests/python/test_state_features.py -q => 137 passed, one existing CPU-test PyTorch CUDA-driver warning. git diff --check passed. Broader optional command including test_forced_verification.py/test_initial_actor.py returned 136 passed, 21 optional-input skips and one setup failure from missing TASK25_RUN_SOLVER; no TASK-52 refinement campaign was launched.
+Bounded software-only smoke: timeout 120 python scripts/sweep_forcing.py configs/forcing-pilot-smoke.toml --output runs/task-53-stage1-smoke-v2 => all three solves converged, complete 1/1 candidate; baseline maximum historical-profile difference 8.881784197001252e-14 m/s; ordinary/tight maximum difference 6.785327855141077e-11 m/s. Ordinary accepted/rejected/nonlinear counts 1205/7/33430; tight 2428/8/70186. Figure inspected. An earlier identical zero-field three-solve smoke is preserved under runs/task-53-stage1-smoke; v2 verifies final-state telemetry and raw-profile archives. No nonzero targeted pilots were run.
+Stage 1 ready for user exploration. Task deliberately remains In Progress with Stage 2 criteria/DoD unchecked. Stage 2 needs separately agreed targeted experiments, second pilot seed, production distribution/size decision and independent sealed final-test fields. Finite solver work limits are retained; binding wall-clock enforcement remains unsupported and disclosed. Smoke zero spread is not forcing-selection evidence.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Stage 1 ready: configurable forcing pilot, frozen-actor reload/reset checks, retained fields/results, complete/failure and prefix/tight reports, qualitative LES plots, examples and documentation. Verified by 137 focused passing tests and retained three-solve zero-field smoke at runs/task-53-stage1-smoke-v2. Task remains open; no Stage 2 targeted experiments or production/final-test choices made.
+<!-- SECTION:FINAL_SUMMARY:END -->
