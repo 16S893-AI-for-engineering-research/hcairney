@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 17:54'
+updated_date: '2026-10-21 17:56'
 labels:
   - implementation
 milestone: m-8
@@ -61,10 +61,23 @@ Documentation reconciliation is implementation work: update the guide/decision r
 - [ ] #5 Review confirms no explicit-solver forcing expansion, ensemble learning/aggregation, production forcing selection or physical-validation claims were introduced; record numerical limitations and any genuine follow-up work.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Record baseline configuration and pass rules before qualification; use channel-rans-dev. Accept actual-face differences only within 64*eps*h, with physical case checks and forcing-integral revalidation on solver widths; preserve saved values and hashes (user-approved).
+2. Test and implement owned per-solve forcing for implicit prescribed/callback advancement, shared residual/stress/momentum/energy diagnostics, input rejection and zero/reset parity; leave explicit advancement unchanged.
+3. Extend independent reference integration to signed stress with piecewise-constant forcing; test signed inversion and analytic laminar cases.
+4. Add standalone saved-artifact selection, integrity/mesh/case checks and identity output, with detailed balance verification and standalone parity.
+5. Qualify laminar and constant C=0.4 k=2 sine A/G=1,2 on N64/128/256 tanh a=2, using independently generated/projected averages, tighter solver/reference repeats and smooth-reference comparisons; retain measured evidence.
+6. Reconcile guide, decisions and forcing handoff; run focused and relevant unforced regressions, and finalize only verified criteria.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Initial inspection only; no source or documentation changes. Paused for user review as requested after the active Python could not import channel_rans (ModuleNotFoundError). A channel-rans-dev Conda environment exists and README.md identifies it as the persistent development environment; proposing to use it without changing the active/base environment. Implementation plan and qualification remain pending.
 
 User approved channel-rans-dev; import succeeds there. Inspection found a TASK-51/TASK-52 mesh handoff issue before implementation: on configs/production_steady_re180.json (N64 tanh a=2, h=1), forcing._case faces and Solver.geometry faces differ in 45 entries, max absolute difference 5.551115123125783e-16 m. Python forcing.py and C++ Grid.cpp evaluate equivalent tanh formulas with different arithmetic, so exact face equality would reject an otherwise matching existing artifact. Pausing for requested review of actual-face compatibility policy; propose a documented scale-aware roundoff allowance plus integral revalidation on solver widths, without changing saved arrays or mesh hashes. Alternative exact saved-face geometry needs an explicit geometry-input extension. Baseline Python invocation: 86 tests passed; six standalone parity cases failed only because TASK25_RUN_SOLVER was not supplied, not a solver failure; rerun with a matched build is pending. No source changes.
+
+User approved the tolerance-based mesh compatibility approach. The allowance is dimensional (64*eps64*h); it is not a mesh-accuracy allowance and does not authorize field reprojection.
 <!-- SECTION:NOTES:END -->
