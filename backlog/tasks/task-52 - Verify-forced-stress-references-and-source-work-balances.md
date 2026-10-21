@@ -4,6 +4,7 @@ title: Verify forced stress references and source-work balances
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:56'
+updated_date: '2026-10-21 17:36'
 labels:
   - implementation
 milestone: m-8
@@ -12,24 +13,49 @@ dependencies:
   - TASK-15
 references:
   - implementation_guide.md
+  - docs/manufactured-forcing.md
 ordinal: 52000
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Source: implementation_guide.md, Sections 2.5; 4.3; 7 Phase 7b.
+Source: implementation_guide.md, Sections 2.5; 4.3; 7 Phase 7b; docs/manufactured-forcing.md (TASK-51 handoff).
 
-Zero integrated momentum forcing still supplies nonzero work and changes interior stress.
+Purpose: bridge saved TASK-51 forcing artifacts to the implicit solver and independent steady references, and verify forced profiles, stress, momentum and energy accounting. Zero integrated momentum forcing changes interior stress and can supply nonzero work. These are numerical/software checks, not physical-model validation.
 
-Decision status: no additional design choice is resolved by this task; use the versioned decisions and validated settings from its dependencies.
+User-approved design:
+- Support implicit advancement only in this task, for prescribed coefficients and closure callbacks, through Python and standalone configuration. Explicit forcing support is out of scope.
+- Standalone configuration selects an existing TASK-51 artifact directory and realization index. Validate actual faces and physical case, consume saved arrays without resampling, and record artifact identity/index in outputs.
+- Accept an owned, finite, mesh-sized cell-average forcing array. None explicitly means zero on every solve; no retained forcing between solves. Reject nonzero weighted integral beyond TASK-51's existing dimensional, scale-aware binary64 allowance; do not silently reproject solver inputs.
+- Interpret saved forcing as piecewise constant and cumulative stress as piecewise linear. Extend independent reference inversion of nu*s + ell^2*abs(s)*s = T to signed stress/shear, without clipping. Use matching cumulative forcing in stress diagnostics.
+- Include forcing throughout implicit assembly, refreshed residuals and convergence checks. Share correct diagnostic calculations; detailed balance fields need not enter learning observations, rewards or replay. Exercise detailed output in standalone verification.
+- Refinement uses laminar and constant C=kappa closures, with a separate constant-returning callback parity check. Fix f(y)=A*sin(2*pi*y/h), provisionally A/G=1 and 2 for ordinary and negative-interior-stress fixtures. On N64/N128/N256, all tanh a=2, calculate analytic cell averages separately and apply TASK-51 projection on each mesh. Thus all grids represent the same smooth forcing, not transfers of an N64 staircase field. Compare each solve with its matching saved-field reference and check those references approach the smooth-forcing reference.
+- Verify zero-forcing single-realization parity without implementing ensemble learning or full aggregation. Keep synthetic matched-closure fixtures separate from the physical objective. Production amplitudes, distributions, ensemble sizes and tuning remain TASK-53 work; ensemble aggregation remains TASK-54 work.
 
-Scope guard: preserve the guide contracts and this milestone gate. Add focused tests for the stated behavior; test success is not physical-model validation.
+Implementation-time qualification: select and record a named current RL numerical configuration as the starting point, including physics, kappa, implicit controls, stopping criteria, work limits and reproducible initialization. Qualify tighter solve/reference controls and defensible pass thresholds during implementation; no further user design decision is required unless qualification exposes a scope or method change. Define checks before qualification, investigate failures rather than weakening thresholds to pass, and do not infer exact convergence order without assessing the existing method/wall treatment.
+
+Documentation reconciliation is implementation work: update the guide/decision record and TASK-51 handoff as needed to reflect approved signed-stress support, implicit/configuration scope and resolved ownership. Do not retain the older unconditional initial nonnegative-stress restriction. No source or documentation edits are authorized by this task-specification update alone.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Forced reference integration uses T_j=G(h-y)+integral_y^h f_j and PDE stress diagnostics use matching cumulative discrete forcing.
-- [ ] #2 Wall stress remains Gh, integrated momentum forcing vanishes and energy diagnostics include sum(delta_y*f*U).
-- [ ] #3 Forced refinement fixtures and M=1,f=0 parity pass; synthetic matched-closure ensembles remain separate from the physical objective.
+- [ ] #1 Implicit prescribed-coefficient and closure-callback solves accept owned finite mesh-sized cell-average forcing through the Python interface; None resets to zero on each solve. Wrong shape/size/nonfinite inputs and weighted integrals outside TASK-51 tolerance are rejected without silent reprojection; ownership and forced/unforced/re-forced reuse are tested.
+- [ ] #2 Standalone configuration loads a saved TASK-51 artifact realization, validates actual mesh faces and physical case, uses saved arrays without regeneration, and records artifact identity and realization index for reproducibility.
+- [ ] #3 Forcing enters implicit right-hand-side assembly, refreshed nonlinear/steady residuals and convergence checks consistently. Constant-returning callback results agree with the corresponding prescribed-coefficient forced solve.
+- [ ] #4 Independent forced references use T(y)=G(h-y)+integral_y^h f with piecewise-constant saved forcing and support signed inversion of nu*s+ell^2*abs(s)*s=T. Positive, zero and negative stress/shear cases are verified without clipping or unsigned-reference misuse; PDE stress diagnostics use matching cumulative discrete forcing.
+- [ ] #5 Momentum diagnostics verify sum(dy*R)=Gh+sum(dy*f)-T_wall for arbitrary states; converged zero-integral cases recover wall stress Gh within source-roundoff and solve tolerances, without requiring that equality during transients.
+- [ ] #6 Energy diagnostics expose separate pressure work and forcing work sum(dy*f*U), and verify dE/dt=pressure_work+forcing_work-dissipation, including a zero-integral field with nonzero work and signed-shear cases. Shared calculations remain correct; no new learning observation/reward/replay fields are required.
+- [ ] #7 Laminar and constant C=kappa forced fixtures use a fixed k=2 sine with provisional A/G=1 and 2 on N64/N128/N256 tanh a=2 meshes. Each mesh receives separately calculated/projected cell averages of the same smooth forcing and satisfies the zero-integral allowance; include observable profile changes and verified negative interior stress.
+- [ ] #8 Forced refinement compares solver cell averages with matching independent saved-field references using width-weighted RMS, maximum and bulk velocity errors normalized by sqrt(Gh). Check reference tightening/subdivision, a smooth laminar analytic solution, and approach of mesh-specific references to the smooth-forcing reference; demonstrate solve/reference uncertainty is smaller than measured mesh error using documented qualified thresholds.
+- [ ] #9 None and explicit zero forcing preserve unforced results in Python and standalone single-realization checks. Full ensemble aggregation/learning is not added, and synthetic matched-closure references are not substituted for the physical target.
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Record the exact baseline RL configuration, physical case, closure/forcing settings, initialization, implicit and stopping controls, work limits, mesh definitions and tighter qualification runs needed to reproduce the checks.
+- [ ] #2 Document pass rules before qualification and retain measured evidence: TASK-51 integral allowance, scale-aware rounding-level balance tolerances, independent reference checks, solve/reference accuracy separation, refinement changes/rates and observable forcing effects. Explain any absolute floors or departures from expected refinement; investigate failures rather than relaxing gates to pass.
+- [ ] #3 Focused C++/Python and standalone tests pass, including input validation/ownership/reset, signed reference, implicit callback parity, momentum/energy identities, forced refinement and zero-forcing regression. Run relevant existing implicit/unforced regressions and record commands/results.
+- [ ] #4 As part of implementation, reconcile implementation_guide.md, DECISIONS.md and docs/manufactured-forcing.md as needed with approved signed-stress policy and TASK-52 interface/configuration ownership; document standalone usage and reproducible verification fixtures/results.
+- [ ] #5 Review confirms no explicit-solver forcing expansion, ensemble learning/aggregation, production forcing selection or physical-validation claims were introduced; record numerical limitations and any genuine follow-up work.
+<!-- DOD:END -->
