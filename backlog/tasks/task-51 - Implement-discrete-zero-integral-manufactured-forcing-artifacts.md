@@ -37,7 +37,7 @@ Save JSON metadata plus NPZ arrays, the original TOML and resolved configuration
 Task boundaries and remaining decisions
 TASK-51 owns generation, analytic projection, characterization, storage and ownership tests. TASK-52 owns prescribed-array solver/binding support, signed reference inversion of nu*s + ell^2*abs(s)*s = T, reverse-shear solution tests, forced momentum/energy diagnostics and unforced parity. Its solver interface should accept an owned finite mesh-sized cell-average array, use None for zero forcing, and explicitly reset forcing for each solve. Until signed support is verified, unsigned-reference consumers must reject unsupported fields rather than calculate an incorrect reference.
 TASK-53 owns evidence-based selection of production mode content, amplitudes, ensemble sizes and separate fixed training/final-test ensembles. Its selection protocol should assess signed-stress cases rather than impose nonnegative stress. No production forcing distribution or LES matching metric is frozen here. Detailed updates to TASK-52/TASK-53 and reconciliation of the guide's initial nonnegative-stress restriction remain follow-through work; this edit changes TASK-51 only.
-Preserve the existing TASK-50 dependency and milestone gate. Focused tests establish implementation correctness, not physical-model validation.
+Development may proceed in parallel with TASK-49/TASK-50 on another machine; TASK-50 is no longer a prerequisite for TASK-51. This does not replace the unforced-study evidence needed for later production study decisions. Focused tests establish implementation correctness, not physical-model validation.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
