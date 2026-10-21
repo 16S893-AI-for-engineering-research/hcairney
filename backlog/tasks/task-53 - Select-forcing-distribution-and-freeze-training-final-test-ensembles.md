@@ -1,10 +1,11 @@
 ---
 id: TASK-53
 title: Select forcing distribution and freeze training/final-test ensembles
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 21:10'
+updated_date: '2026-10-21 21:17'
 labels:
   - decision-needed
 milestone: m-8
@@ -65,6 +66,15 @@ Boundaries: preserve zero discrete integral, existing implicit-only forcing supp
 - [ ] #5 Stage 2: reconcile DECISIONS.md D16, implementation_guide.md and docs/manufactured-forcing.md with selected production settings and signed-stress policy; publish reproducible frozen training/final-test identities and a clear final-test sealing/handoff procedure.
 - [ ] #6 Before closing task 53, verify both stages against retained evidence and document unresolved limitations; confirm no ensemble-learning/replay expansion, physical-objective substitution or physical-validation claims.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Inspect forcing, checkpoint reload, solver and LES interfaces and retained actor records.
+2. Implement strict TOML pilot configuration, frozen-actor independent solves, saved fields and complete/failure reporting with optional tight checks.
+3. Add LES comparison outputs, focused tests and a minimal documented example.
+4. Run relevant tests and bounded smoke checks only; record Stage 1 evidence and leave Stage 2/open task untouched.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
