@@ -4,6 +4,7 @@ title: Select forcing distribution and freeze training/final-test ensembles
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:56'
+updated_date: '2026-10-21 21:10'
 labels:
   - decision-needed
 milestone: m-8
@@ -11,24 +12,62 @@ dependencies:
   - TASK-52
 references:
   - implementation_guide.md
+  - DECISIONS.md
+  - docs/manufactured-forcing.md
+  - fluctuation_data/
+  - runs/task-48-retry-enabled/
 ordinal: 53000
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Source: implementation_guide.md, Sections 1.4; 2.5; 6.5; 7 Phase 7b.
+Source: implementation_guide.md, Sections 1.4; 2.5; 6.5; 7 Phase 7b; DECISIONS.md D16.
 
-Forcing settings must demonstrably vary actor states without destabilizing equilibrium solves.
+Purpose: choose fixed manufactured forcing ensembles that meaningfully vary a frozen state-dependent actor's inputs and velocity profiles while retaining reliable equilibrium solves. Qualitative comparison with the supplied LES examples guides useful variation; it is not a physical-validation or pointwise-fitting claim.
 
-Open decisions / blockers: D16 structure, amplitude, smoothness, M and final-test size await sweeps; training/final-test seed lists and evidence criteria must be recorded before study runs.
+User-approved two-stage scope:
+Stage 1 builds a simple configurable pilot sweeper, reports and tests. The user can explore settings themselves. Do not freeze production settings or launch targeted experiments as part of this stage; task 53 remains open.
+Stage 2 runs separately agreed targeted experiments, selects forcing settings and sufficiently converged ensemble sizes from evidence, records D16 and freezes independent training/final-test ensembles before study runs.
 
-Scope guard: preserve the guide contracts and this milestone gate. Add focused tests for the stated behavior; test success is not physical-model validation.
+Stage 1 interface: one TOML file and one command, proposed as python scripts/sweep_forcing.py configs/forcing-pilot.toml --output runs/forcing-pilot-01. Configuration contains version, actor checkpoint, les_directory, seed, increasing counts, optional tight_checks, and explicit named candidate blocks containing distribution, modes, sine and cosine scales. Reuse TASK-51 conventions: amplitudes relative to G before mandatory width-weighted zero-integral projection; Gaussian scales are standard deviations, uniform scales are half-ranges. Start with the existing Fourier generator and different mode spectra/amplitudes; leave a focused extension point for other families, not a general plugin framework. No automatic Cartesian grid, actor-search flags or separate plotting configuration. Relative paths resolve against the TOML; output directory must be new. Use one pilot seed across candidates for comparable draws and save actual fields. Generate/solve the maximum count once per candidate and report prefix means at requested counts. tight_checks=N repeats the first N ordinary realizations with documented stricter solver tolerances, identical saved fields/actor/initialization; zero skips checks. Repeats neither replace ordinary results nor add ensemble members.
+
+Actor: select the lowest successful unperturbed selection E_volume among available runs under runs/task-48-retry-enabled, not the lowest group-average score. Verified representative is reduce_velocity_relaxation_factor/task48-retry-enabled-reduce_velocity_relaxation_factor-s3/selection/selection-00006400.pt, E_volume=3.2363303300379686e-05; SHA-256 176d0aede22548c3e14b672f3495f6fdceec2e90ea3273f243685b135ec8fe20 matches its performance.jsonl record. Incomplete training does not invalidate this successful representative checkpoint or close milestone 7. Load physics, mesh, solver controls, feature definitions and saved unforced C=kappa initializer from accompanying records; account explicitly for relocated historical absolute paths, and fail clearly on missing/incompatible inputs. Freeze the actor; no learner updates or parameter perturbations. Perform an unforced reload-and-solve baseline check before forced sweeps. Every solve resets from the same saved C=kappa initializer, never the preceding realization or a forcing-matched baseline.
+
+LES: use CSV instantaneous/time-average velocities in fluctuation_data. User confirms walls y=-1,+1 and centreline y=0. Keep the two halves separate and map to wall distance d/h=1-|y|. Compare (U_instantaneous-U_time_average)/max(U_time_average) per file with generated (a) deviations from the same actor's unforced profile, retaining mean shift, and (b) deviations from the forced ensemble mean. Normalize generated deviations by the fixed maximum unforced actor velocity, never each realization's own deviation amplitude. Report qualitative magnitude, spatial structure/smoothness and variation locations without numerical LES-fit acceptance thresholds. These spatial samples at one timestep do not establish converged LES fluctuation statistics; half-channel centreline symmetry need not match instantaneous LES profiles. LES is supporting comparison data, not a replacement for the physical mean-profile objective.
+
+Reliability: accept a candidate ensemble only when every prescribed realization converges under fixed settings and finite work limits. Retain failed attempts and do not replace, weaken, clip or omit failed fields. Exploratory sweeps may continue to other candidates, but incomplete candidates receive no accepted ensemble mean/score. Internal bounded solver retries are allowed and reported, not automatically classified as failure. Report stress signs including reverse shear, work, convergence, retries, chi/action ranges and saturation. Signed stress support from TASK-52 supersedes the old nonnegative-stress requirement. Tighter-control comparisons estimate solve uncertainty versus observed profile spread; qualify any quantitative separation rule before Stage 2 selection rather than inventing a production threshold now.
+
+Ensemble sizes: inspect prefix-mean stability using width-weighted RMS and maximum profile changes; use an additional independent pilot seed in Stage 2 to assess whether stabilization is repeatable. Exact counts, convergence thresholds, amplitudes, spectra, final-test size/seeds and any feature-scaling change remain evidence-dependent. Initial feature scaling remains unchanged; report measured input ranges and require explicit versioned configuration/schema for changes, never adaptive case-wide preprocessing.
+
+Final-test protection: tune only on pilot/training data. After distribution and sizes are agreed, generate independently seeded fixed held-out fields, save hashes and separate RNG provenance, and seal them from tuning/checkpoint selection. Integrity checks mean hashes, finite arrays/shapes, mesh/physics compatibility, zero integral and provenance, not judging profile agreement or solve outcomes and revising settings from them.
+
+Boundaries: preserve zero discrete integral, existing implicit-only forcing support and numerical contracts. Ensemble training/evaluation lifecycle and replay belong to tasks 54-55; full comparison/study protocol belongs to task 56. Software tests and LES resemblance do not validate the physical model. This update authorizes task specification only: no source edits or solves yet.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Scripted training/pilot sweeps report chi/action ranges, profile spread versus solver error, nonnegative stress and convergence across candidate structures/amplitudes/sizes.
-- [ ] #2 D16 settings are recorded from evidence; fixed training and independently generated fixed held-out fields are saved with hashes and separate RNG provenance.
-- [ ] #3 Held-out ensemble is sealed from tuning and checkpoint selection; feature changes require a new explicit schema/configuration, not adaptive case-wide preprocessing.
+- [ ] #1 Stage 1: one TOML plus output-path command runs explicit named forcing candidates using the existing generator conventions; validates paths/settings/counts and refuses output overwrites. No automatic parameter grid or unnecessary configuration framework.
+- [ ] #2 Stage 1: the recorded representative actor can be reloaded with compatible run settings and its saved C=kappa initializer; checkpoint identity/hash and baseline are retained. The actor stays frozen, and every forced/tight solve resets independently from the same initializer.
+- [ ] #3 Stage 1: saved fields and reports include individual profiles, complete-ensemble means/spread, prefix-mean RMS/max changes, chi/action ranges and saturation, stress signs, convergence/retries/work/timing and reproducibility information. Optional tight_checks=N repeats only the first N fields under recorded stricter tolerances without replacing ordinary results or changing ensemble membership.
+- [ ] #4 Stage 1: qualitative LES comparisons retain separate upper/lower halves mapped by d/h=1-|y|, show the agreed normalized LES deviations and both generated-response definitions, and disclose instantaneous-LES versus steady-ensemble and centreline-symmetry limitations. No per-realization amplitude normalization or pointwise LES-fit acceptance requirement is introduced.
+- [ ] #5 Stage 1: a failed realization is preserved without redraw or field modification; the candidate has no accepted complete mean/score. Other candidates may proceed. All-success acceptance and bounded-work reporting are tested; negative stress is reported, not forbidden or clipped.
+- [ ] #6 Stage 2: separately agreed targeted pilots support qualitative LES variation, reliable all-realization convergence, profile-spread/solve-uncertainty separation and sensibly stable ensemble mean profiles, including a second independent pilot seed. D16 records evidence-based distribution/modes/amplitudes, training and final-test sizes/seeds and any explicitly versioned feature changes.
+- [ ] #7 Stage 2: actual fixed training and independently generated fixed final-test fields are saved with hashes and separate RNG provenance. Final-test fields remain sealed from tuning/checkpoint selection; only documented integrity checks precede final use. No adaptive case-wide preprocessing is added.
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Stage 1: focused automated tests cover strict configuration/path validation, generator integration/reproducibility, artifact identity, actor/settings ownership and independent resets, prefix statistics, tight-check accounting, complete/failure reporting and LES coordinate/normalization formulas.
+- [ ] #2 Stage 1: document one minimal TOML example and one invocation, amplitude conventions, counts/tight_checks semantics, output layout, representative checkpoint provenance, relocated-record loading and LES/reliability limitations. Example amplitudes remain explicitly illustrative.
+- [ ] #3 Stage 1: run relevant tests and only bounded smoke checks needed to verify the tool; record commands, outcomes and limitations. Report Stage 1 readiness separately and leave task 53 open; do not launch Stage 2 targeted experiments or freeze production choices without agreement.
+- [ ] #4 Stage 2: record agreed experiment settings and decision rules before targeted runs, preserve all attempts and field hashes, and document qualitative comparisons, convergence/work, numerical uncertainty and mean-profile stabilization supporting final selections.
+- [ ] #5 Stage 2: reconcile DECISIONS.md D16, implementation_guide.md and docs/manufactured-forcing.md with selected production settings and signed-stress policy; publish reproducible frozen training/final-test identities and a clear final-test sealing/handoff procedure.
+- [ ] #6 Before closing task 53, verify both stages against retained evidence and document unresolved limitations; confirm no ensemble-learning/replay expansion, physical-objective substitution or physical-validation claims.
+<!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Specification updated from user discussion only. Stage 1 interface and two-stage delivery agreed; no source changes, sweeps or task completion authorized by this update. Status remains To Do.
+<!-- SECTION:NOTES:END -->
