@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-21 20:06'
-updated_date: '2026-10-21 20:11'
+updated_date: '2026-10-21 20:38'
 labels: []
 dependencies: []
 references:
@@ -68,3 +68,9 @@ Van Driest determines only the initial cell-average velocity. Learned coefficien
 4. Test real solver entry velocities, fresh copies, state observations, selection/diagnostics/resampling, validation errors and resume.
 5. Run focused and existing regression tests plus a bounded real-solver smoke; document evidence, limitations and the approved contract extension.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation uses the existing shared collection path: no new solver-start branches in selection, retries or diagnostics. Added a separately versioned/pinned Van Driest package and state protocol identity; default experiment/checkpoint identities remain unchanged. Historical scripts/baselines.py and TASK-22 inputs are untouched. Focused tests: 47 passed (51.65s). Existing TOML/state/diagnostic/checkpoint/training/evidence/failure/baseline regressions: 271 passed plus 8 subtests (455.54s). Earlier combined test invocations hit outer 120s/300s command limits; the complete 900s-budget rerun passed. Bounded real solver smoke: one training + two performance solves for each actor mode, all six converged with unchanged controls, 14 accepted/0 rejected steps and three sustained intervals each; no learning updates before warmup. Summary retained at docs/task-89/smoke.json.
+<!-- SECTION:NOTES:END -->
