@@ -1,10 +1,11 @@
 ---
 id: TASK-52
 title: Verify forced stress references and source-work balances
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 17:36'
+updated_date: '2026-10-21 17:42'
 labels:
   - implementation
 milestone: m-8
