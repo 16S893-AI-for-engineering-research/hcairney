@@ -60,3 +60,9 @@ Documentation reconciliation is implementation work: update the guide/decision r
 - [ ] #4 As part of implementation, reconcile implementation_guide.md, DECISIONS.md and docs/manufactured-forcing.md as needed with approved signed-stress policy and TASK-52 interface/configuration ownership; document standalone usage and reproducible verification fixtures/results.
 - [ ] #5 Review confirms no explicit-solver forcing expansion, ensemble learning/aggregation, production forcing selection or physical-validation claims were introduced; record numerical limitations and any genuine follow-up work.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Initial inspection only; no source or documentation changes. Paused for user review as requested after the active Python could not import channel_rans (ModuleNotFoundError). A channel-rans-dev Conda environment exists and README.md identifies it as the persistent development environment; proposing to use it without changing the active/base environment. Implementation plan and qualification remain pending.
+<!-- SECTION:NOTES:END -->
