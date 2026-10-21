@@ -4,11 +4,10 @@ title: Implement discrete zero-integral manufactured forcing artifacts
 status: To Do
 assignee: []
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 03:34'
+updated_date: '2026-10-21 03:43'
 labels: []
 milestone: m-8
-dependencies:
-  - TASK-50
+dependencies: []
 references:
   - implementation_guide.md
 ordinal: 51000
@@ -60,3 +59,9 @@ Preserve the existing TASK-50 dependency and milestone gate. Focused tests estab
 - [ ] #3 Task handoff/documentation records the TASK-52 signed-reference and solver-interface responsibilities and TASK-53 tuning responsibilities, including the agreed replacement of the initial nonnegative-stress restriction; no unsigned-reference compatibility or physical validation is claimed.
 - [ ] #4 Implementation notes identify the final configuration/artifact schema, numerical tolerance policy, any remaining limitations and verification evidence; production amplitudes, mode spectrum, ensemble sizes and LES comparison statistics remain explicitly unfrozen.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User approved removing the TASK-50 dependency so milestone 8 development can proceed in parallel with TASK-49 and TASK-50 work on another machine. This permits development of the forcing infrastructure; it does not freeze production forcing settings or replace the unforced-study evidence needed for later study decisions. This supersedes the earlier description's instruction to preserve the TASK-50 dependency.
+<!-- SECTION:NOTES:END -->
