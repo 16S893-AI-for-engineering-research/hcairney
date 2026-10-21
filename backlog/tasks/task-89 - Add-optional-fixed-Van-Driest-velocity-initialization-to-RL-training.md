@@ -58,3 +58,13 @@ Van Driest determines only the initial cell-average velocity. Learned coefficien
 - [ ] #2 Record the new package source, content identities and convergence/tightening evidence; verify retained historical inputs remain unchanged.
 - [ ] #3 Record commands and results for focused tests, relevant existing regression tests and the bounded smoke check, including any tests not run and why.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add regression tests for unchanged defaults and the opt-in saved Van Driest start.
+2. Publish a separate versioned package from retained TASK-22 Van Driest evidence; validate its identity, source convergence, physics and actual mesh without changing historical packages.
+3. Resolve the TOML option into the shared collection path and truthful state protocol metadata, preserving default identities and checkpoint compatibility.
+4. Test real solver entry velocities, fresh copies, state observations, selection/diagnostics/resampling, validation errors and resume.
+5. Run focused and existing regression tests plus a bounded real-solver smoke; document evidence, limitations and the approved contract extension.
+<!-- SECTION:PLAN:END -->
