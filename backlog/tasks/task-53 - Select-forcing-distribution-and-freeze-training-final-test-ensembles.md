@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-22 18:42'
+updated_date: '2026-10-22 18:43'
 labels:
   - decision-needed
 milestone: m-8
@@ -54,13 +54,13 @@ Boundaries: preserve zero discrete integral, existing implicit-only forcing supp
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Stage 1: one TOML plus output-path command runs explicit named forcing candidates using the existing generator conventions; validates paths/settings/counts and refuses output overwrites. No automatic parameter grid or unnecessary configuration framework.
-- [x] #2 Stage 1: the recorded representative actor can be reloaded with compatible run settings and its saved C=kappa initializer; checkpoint identity/hash and baseline are retained. The actor stays frozen, and every forced/tight solve resets independently from the same initializer.
-- [x] #3 Stage 1: saved fields and reports include individual profiles, complete-ensemble means/spread, prefix-mean RMS/max changes, chi/action ranges and saturation, stress signs, convergence/retries/work/timing and reproducibility information. Optional tight_checks=N repeats only the first N fields under recorded stricter tolerances without replacing ordinary results or changing ensemble membership.
-- [x] #4 Stage 1: qualitative LES comparisons retain separate upper/lower halves mapped by d/h=1-|y|, show the agreed normalized LES deviations and both generated-response definitions, and disclose instantaneous-LES versus steady-ensemble and centreline-symmetry limitations. No per-realization amplitude normalization or pointwise LES-fit acceptance requirement is introduced.
-- [x] #5 Stage 1: a failed realization is preserved without redraw or field modification; the candidate has no accepted complete mean/score. Other candidates may proceed. All-success acceptance and bounded-work reporting are tested; negative stress is reported, not forbidden or clipped.
-- [ ] #6 Stage 2: separately agreed targeted pilots support qualitative LES variation, reliable all-realization convergence, profile-spread/solve-uncertainty separation and sensibly stable ensemble mean profiles, including a second independent pilot seed. D16 records evidence-based distribution/modes/amplitudes, training and final-test sizes/seeds and any explicitly versioned feature changes.
-- [ ] #7 Stage 2: actual fixed training and independently generated fixed final-test fields are saved with hashes and separate RNG provenance. Final-test fields remain sealed from tuning/checkpoint selection; only documented integrity checks precede final use. No adaptive case-wide preprocessing is added.
+- [ ] #1 Stage 1: one TOML plus output-path command runs explicit named forcing candidates using the existing generator conventions; validates paths/settings/counts and refuses output overwrites. No automatic parameter grid or unnecessary configuration framework.
+- [ ] #2 Stage 1: the recorded representative actor can be reloaded with compatible run settings and its saved C=kappa initializer; checkpoint identity/hash and baseline are retained. The actor stays frozen, and every forced/tight solve resets independently from the same initializer.
+- [ ] #3 Stage 1: saved fields and reports include individual profiles, complete-ensemble means/spread, prefix-mean RMS/max changes, chi/action ranges and saturation, stress signs, convergence/retries/work/timing and reproducibility information. Optional tight_checks=N repeats only the first N fields under recorded stricter tolerances without replacing ordinary results or changing ensemble membership.
+- [ ] #4 Stage 1: qualitative LES comparisons retain separate upper/lower halves mapped by d/h=1-|y|, show the agreed normalized LES deviations and both generated-response definitions, and disclose instantaneous-LES versus steady-ensemble and centreline-symmetry limitations. No per-realization amplitude normalization or pointwise LES-fit acceptance requirement is introduced.
+- [ ] #5 Stage 1: a failed realization is preserved without redraw or field modification; the candidate has no accepted complete mean/score. Other candidates may proceed. All-success acceptance and bounded-work reporting are tested; negative stress is reported, not forbidden or clipped.
+- [ ] #6 Stage 2 user-approved selection: retained original and independent second-seed Van Driest pilots support accepted qualitative LES variation, all-realization convergence, sampled profile-spread/solve-uncertainty separation and practical prefix-mean stability. D16 records exact construction, training/final-test sizes/seeds and unchanged feature scaling; retrospective decision rules and waived frozen-actor production confirmation are explicit.
+- [ ] #7 Stage 2: actual 96-member training and independently reserved 96-member final-test fields are saved with hashes and separate RNG provenance. Disclose the final test's pre-existing Van Driest evaluation and user-confirmed independence from selection; closeout checks integrity only and seals fields/reference targets/results from tuning/checkpoint selection. No adaptive case-wide preprocessing is added.
 <!-- AC:END -->
 
 ## Definition of Done
