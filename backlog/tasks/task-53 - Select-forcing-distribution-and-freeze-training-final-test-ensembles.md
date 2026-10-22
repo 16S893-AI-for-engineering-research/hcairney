@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-22 18:37'
+updated_date: '2026-10-22 18:42'
 labels:
   - decision-needed
 milestone: m-8
@@ -17,12 +17,18 @@ references:
   - docs/manufactured-forcing.md
   - fluctuation_data/
   - runs/task-48-retry-enabled/
+  - docs/task-53-forcing-freeze.md
+  - docs/task-53-forcing-freeze.json
 ordinal: 53000
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+User-approved Stage 2 closeout (supersedes the original actor-selection and pre-run/fresh-generation requirements below): select bounded velocity inversion epsilon=0.10, max_mode=4, 96 training fields from runs/forcing-pilot-velocity-count96 (PCG64 seed532); seed533/count96-seed2 is independent confirmation only; use 96 final-test fields from count96-seed3 (seed534). User confirms seed534 was independently reserved and neither its results nor seed choice informed settings/size selection. Its pre-existing Van Driest evaluation is disclosed; closeout checks only integrity/provenance, never its outcomes. User explicitly accepts Van Driest-only selection evidence and waives frozen-actor production confirmation; learned-actor reliability/input/action ranges remain later-study evidence. Selection and decision rules are retrospective from user-run pilots, not preregistered; this replaces the original before-run decision-rule requirement without claiming it occurred. No feature-scaling/adaptive preprocessing change. Exact frozen hashes, evidence/limits and workflow seal/handoff: docs/task-53-forcing-freeze.md and docs/task-53-forcing-freeze.json. The retained fields and all historical attempts remain unchanged. Ensemble learning/replay belongs to TASK-54/55 and study operations to TASK-56; physical ensemble-mean objective, signed stress and all-member convergence remain unchanged.
+
+Original specification and Stage 1 history:
+
 Source: implementation_guide.md, Sections 1.4; 2.5; 6.5; 7 Phase 7b; DECISIONS.md D16.
 
 Purpose: choose fixed manufactured forcing ensembles that meaningfully vary a frozen state-dependent actor's inputs and velocity profiles while retaining reliable equilibrium solves. Qualitative comparison with the supplied LES examples guides useful variation; it is not a physical-validation or pointwise-fitting claim.
@@ -62,9 +68,9 @@ Boundaries: preserve zero discrete integral, existing implicit-only forcing supp
 - [x] #1 Stage 1: focused automated tests cover strict configuration/path validation, generator integration/reproducibility, artifact identity, actor/settings ownership and independent resets, prefix statistics, tight-check accounting, complete/failure reporting and LES coordinate/normalization formulas.
 - [x] #2 Stage 1: document one minimal TOML example and one invocation, amplitude conventions, counts/tight_checks semantics, output layout, representative checkpoint provenance, relocated-record loading and LES/reliability limitations. Example amplitudes remain explicitly illustrative.
 - [x] #3 Stage 1: run relevant tests and only bounded smoke checks needed to verify the tool; record commands, outcomes and limitations. Report Stage 1 readiness separately and leave task 53 open; do not launch Stage 2 targeted experiments or freeze production choices without agreement.
-- [ ] #4 Stage 2: record agreed experiment settings and decision rules before targeted runs, preserve all attempts and field hashes, and document qualitative comparisons, convergence/work, numerical uncertainty and mean-profile stabilization supporting final selections.
-- [ ] #5 Stage 2: reconcile DECISIONS.md D16, implementation_guide.md and docs/manufactured-forcing.md with selected production settings and signed-stress policy; publish reproducible frozen training/final-test identities and a clear final-test sealing/handoff procedure.
-- [ ] #6 Before closing task 53, verify both stages against retained evidence and document unresolved limitations; confirm no ensemble-learning/replay expansion, physical-objective substitution or physical-validation claims.
+- [ ] #4 Stage 2: reconcile DECISIONS.md D16, implementation_guide.md and docs/manufactured-forcing.md with selected production settings and signed-stress policy; publish reproducible frozen training/final-test identities and a clear final-test sealing/handoff procedure.
+- [ ] #5 Before closing task 53, verify both stages against retained evidence and document unresolved limitations; confirm no ensemble-learning/replay expansion, physical-objective substitution or physical-validation claims.
+- [ ] #6 Stage 2 user-approved retrospective selection: retain user-run settings, all attempts and field hashes; record qualitative comparisons, convergence/work, sampled numerical uncertainty and two-seed prefix stability. Explicitly disclose that decision rules were not preregistered, accept Van Driest-only selection evidence, and disclose independently reserved final-test fields with a pre-existing Van Driest evaluation.
 <!-- DOD:END -->
 
 ## Implementation Plan
