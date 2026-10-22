@@ -1,10 +1,11 @@
 ---
 id: TASK-53.4
 title: Add wall-unit velocity comparisons to forcing sweeps
-status: To Do
+status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-22 16:52'
+updated_date: '2026-10-22 16:52'
 labels: []
 dependencies: []
 parent_task_id: TASK-53
