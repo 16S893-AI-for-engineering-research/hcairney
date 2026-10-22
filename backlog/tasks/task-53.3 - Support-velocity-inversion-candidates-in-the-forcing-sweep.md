@@ -1,9 +1,11 @@
 ---
 id: TASK-53.3
 title: Support velocity-inversion candidates in the forcing sweep
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-22 16:10'
+updated_date: '2026-10-22 16:15'
 labels: []
 milestone: m-8
 dependencies:
