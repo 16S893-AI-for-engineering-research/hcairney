@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-22 03:36'
-updated_date: '2026-10-22 03:53'
+updated_date: '2026-10-22 04:11'
 labels: []
 milestone: m-8
 dependencies: []
@@ -65,12 +65,12 @@ Scope excludes training/replay integration, guarantees under other closures, pro
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Scope authorized now: implement stage 1 only and stop at Gate 1. No exploratory settings are assumed approved.
-1. Expose construction-only fixed Van Driest discrete reference and transport inspection using the existing C++ coefficient/transport operators; no iterative solves.
-2. Add strict stage-1 TOML configuration, analytic shifted/normalized cell-average modes and the agreed dedicated-PCG64 sampling.
-3. Save versioned, hash-checked baseline/mesh/closure/modes/coefficients/deviations/targets and submitted/resolved settings; load saved arrays for preview figures and report Gate 1 pending. Keep this distinct from existing Fourier forcing artifacts.
-4. Add focused test-first checks, an illustrative configuration and workflow documentation; run bounded software tests only. Leave stages 2/3 and whole-task completion pending.
-5. Hand off for explicit agreement on preview settings and review of saved deviations before any forcing calculation.
+Authorized scope: stage 2 through Gate 2 only; stage 3 and confirmation settings remain pending.
+1. Record explicit user Gate 1 approval against the saved runs/velocity-design-preview manifest; preserve stage-1 files unchanged.
+2. Add tested stage-2 calculation consuming saved targets and fixed coefficient field in saved order using core transport, with no mean subtraction or resampling.
+3. Save a distinct versioned fixed-field artifact with source manifest identity, arrays/hashes, closure/physics/mesh, per-profile integral and boundary diagnostics and Gate 1 approval; Gate 2 pending.
+4. Add reload-derived forcing plots/reports, CLI, focused tests and documentation while preserving existing Fourier consumers.
+5. Calculate all 12 approved saved targets, report magnitudes and checks, and stop for explicit Gate 2 review. No iterative solves or automatically selected confirmation budget.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -80,4 +80,6 @@ Stage-1-only implementation completed at user-requested boundary. Added python/c
 Stage 1 strictly validates config, generates exactly count saved targets with analytic shifted/normalized cosine cell averages and dedicated PCG64 exponential/sign/uniform-budget sampling, and retains coefficients, modes, budgets, achieved deviations, baseline balance, mesh/physics/closure, submitted/resolved settings and content hashes. Distinct channel-rans-velocity-design-v1 schema; existing Fourier forcing consumers unchanged. Preview/report reload saved arrays; gate_1 remains pending. Original TOML line endings retained. Degenerate/unresolvable shifted modes are rejected, never replaced.
 Verification: test-first failures observed for the missing core reference API and missing design module before implementation. Rebuilt editable compiled package via channel-rans-dev Python pip install -e . --no-build-isolation and built matched run_solver via cmake --build build/python/cp311-cp311-linux_x86_64/Release --target run_solver -j2. Final command (OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1, TASK25_RUN_SOLVER=$PWD/build/python/cp311-cp311-linux_x86_64/Release/run_solver): python -m pytest tests/python/test_velocity_design.py tests/python/test_forcing.py tests/python/test_forced_solver.py tests/python/test_forcing_pilot_sources.py tests/python/test_solver.py -q => 193 passed in 6.73 s (27 new stage-1 tests). git diff --check passed. Illustrative configuration resolved/validated only; no profiles generated from it. A temporary test preview was visually inspected. An earlier regression invocation had 186 passes and six setup failures solely because TASK25_RUN_SOLVER was unset; rerun with the matched fresh runner passed.
 Only small temporary software fixtures and existing bounded regression solves ran; no exploratory ensemble, forcing calculation, confirmation campaign, production/held-out freeze or training integration was launched. Gates are not passed by tests. AC 1-4 verified; later/combined stage criteria and DoD remain unchecked because stages 2/3 are deliberately pending. Task 53.2 remains In Progress and parent TASK-53 remains open. Next user action: agree preview settings (case/mesh, fixed closure, epsilon, N, positive count, seed), then generate/review saved stage-1 deviations. Explicit Gate 1 approval against the saved manifest is still required before advancing to forcing calculation.
+
+User explicitly approved stage 1 and requested stage 2 through the next review gate. Reviewed source: runs/velocity-design-preview, manifest SHA-256 ae10acf7f262f21a423d8c5a20f5a9c0cbe463bce53297af2cec65cabcd2dcc8. Saved original.toml matches current configs/velocity-design-example.toml: Re550 case, epsilon 0.10, N=4, count=12, seed=532, kappa=0.4, A_plus=26. Gate 1 approval applies to these saved targets; stage-1 immutable metadata remains its historical pending state. Gate 2 and all confirmation settings remain unapproved.
 <!-- SECTION:NOTES:END -->
