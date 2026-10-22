@@ -4,6 +4,7 @@ title: Generate zero-integral forcing from bounded Van Driest velocity deviation
 status: To Do
 assignee: []
 created_date: '2026-10-22 03:36'
+updated_date: '2026-10-22 03:43'
 labels: []
 milestone: m-8
 dependencies: []
@@ -48,6 +49,7 @@ Scope excludes training/replay integration, guarantees under other closures, pro
 - [ ] #9 Confirmation capability loads saved forcing fields and independently solves each with the same fixed Van Driest coefficients and unforced reference initializer. It saves recovered profiles, convergence/failure status and solver work, maximum and width-weighted RMS target differences, and actual maximum relative deviation using the fixed baseline denominator.
 - [ ] #10 Confirmation measures differences without a required profile-error tolerance or an epsilon-based acceptance threshold. Existing solver and integral checks are retained; all failed fields/attempts remain visible without clipping, weakening, replacement or redraw. Reports clearly separate construction guarantees from measured solver recovery and do not claim a bound for other closures.
 - [ ] #11 Focused automated tests and user documentation cover the three-stage workflow, two approval gates, reproducibility, discrete boundary/bound contracts, artifact identity and failure reporting. Exploratory runs, production choices and training integration are not launched or added implicitly.
+- [ ] #12 The stage-1 design configuration explicitly controls the number of generated deviation profiles (a positive integer). Stage 1 saves exactly that many deviations and target profiles, their coefficients, baseline, mesh, fixed closure and resolved settings, and visualizes example deviations from those saved profiles. After Gate 1 approval, this saved stage-1 output is the direct input to stage 2: calculate one forcing for every saved target, retaining profile identities and ordering, without resampling, regeneration from the seed, or a second independently specified design configuration.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -56,4 +58,5 @@ Scope excludes training/replay integration, guarantees under other closures, pro
 - [ ] #2 Provide a minimal illustrative configuration and documented stage invocations/output layout, sampling equations and units, fixed normalization, cell-average-only bound, reference-closure dependence, and potential for large forcing from detailed profiles.
 - [ ] #3 Record test commands/results and any bounded software-verification solves separately from exploratory runs. Record user approvals at the two gates before advancing user-selected ensembles; leave larger runs pending if approval is absent.
 - [ ] #4 Document the artifact/schema compatibility decision and downstream handoff for fixed fields without expanding into training integration or freezing production/held-out ensembles. Keep parent TASK-53 open for its remaining decisions.
+- [ ] #5 Tests verify that the configured profile count matches saved stage-1 arrays and the number of stage-2 forcing fields, that stage 2 uses the saved target values and ordering without resampling, and that preview plots are derived from the saved stage-1 profiles.
 <!-- DOD:END -->
