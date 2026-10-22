@@ -3,9 +3,11 @@ id: TASK-90
 title: >-
   Pretrain ensemble Van Driest actors and assess coupled-solver robustness in
   two reviewed stages
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-22 20:44'
+updated_date: '2026-10-22 21:11'
 labels: []
 milestone: m-8
 dependencies:
