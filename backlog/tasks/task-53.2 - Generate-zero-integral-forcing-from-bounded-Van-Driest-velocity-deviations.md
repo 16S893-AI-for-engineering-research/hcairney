@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-22 03:36'
-updated_date: '2026-10-22 04:16'
+updated_date: '2026-10-22 04:35'
 labels: []
 milestone: m-8
 dependencies: []
@@ -65,12 +65,11 @@ Scope excludes training/replay integration, guarantees under other closures, pro
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Authorized scope: stage 2 through Gate 2 only; stage 3 and confirmation settings remain pending.
-1. Record explicit user Gate 1 approval against the saved runs/velocity-design-preview manifest; preserve stage-1 files unchanged.
-2. Add tested stage-2 calculation consuming saved targets and fixed coefficient field in saved order using core transport, with no mean subtraction or resampling.
-3. Save a distinct versioned fixed-field artifact with source manifest identity, arrays/hashes, closure/physics/mesh, per-profile integral and boundary diagnostics and Gate 1 approval; Gate 2 pending.
-4. Add reload-derived forcing plots/reports, CLI, focused tests and documentation while preserving existing Fourier consumers.
-5. Calculate all 12 approved saved targets, report magnitudes and checks, and stop for explicit Gate 2 review. No iterative solves or automatically selected confirmation budget.
+Authorized final stage: user approved Gate 2 outputs and the saved finite confirmation settings for one attempt for each of 12 fields.
+1. Add test-first confirmation capability reading immutable stage-2 arrays and explicit manifest/settings approval. Each independent solver uses the fixed coefficients and same baseline; preserve successes, nonconvergence and exceptions without reruns.
+2. Persist input identity, settings, all fields, recovered arrays, statuses/work and measured target/deviation metrics; add reload-derived report and CLI, no recovery acceptance threshold.
+3. Extend focused tests and three-stage documentation.
+4. Record Gate 2 approval and run the 12 saved fields once with approved settings; review outputs, run regressions and finalize this subtask only.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -88,4 +87,6 @@ Distinct self-contained channel-rans-inverse-forcing-v1 schema (saved-target-dis
 Verification: baseline stage-1 suite 27 passed; initial stage-2 test collection failed for the intentionally missing velocity_forcing module (red). Editable compiled package rebuilt with channel-rans-dev Python pip install -e . --no-build-isolation, matched run_solver target rebuilt. Final regression: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TASK25_RUN_SOLVER=$PWD/build/python/cp311-cp311-linux_x86_64/Release/run_solver /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python/test_velocity_forcing.py tests/python/test_velocity_design.py tests/python/test_forcing.py tests/python/test_forced_solver.py tests/python/test_forcing_pilot_sources.py tests/python/test_solver.py -q => 206 passed in 6.72 s, including 13 new stage-2 tests. Tests include independently known laminar diffusion stencil, exact unprojected transport fields, zero-deviation roundoff, saved edited-target/order consumption rather than coefficient reconstruction, approval identity rejection, invalid-field retention, corruption/schema/array identity rejection, self-contained reload and CLI Gate 2 stop. Existing bounded regression solves are software checks only, not ensemble confirmation. git diff --check passed; generated stage-2 plot visually inspected.
 Approved exploratory stage-2 invocation (no iterative solves): python scripts/calculate_velocity_forcing.py runs/velocity-design-preview --approval runs/velocity-design-gate-1-approval.json --output runs/velocity-forcing-preview. Exactly 12 fixed fields saved. Output manifest SHA-256 cf9c04423f8e841cc39e283914ef69a2bc95bae1f73b02cebbda61024c1fae6e. Source stage-1 manifest remains unchanged at ae10acf7f262f21a423d8c5a20f5a9c0cbe463bce53297af2cec65cabcd2dcc8. Approval JSON and stage artifacts are in locally ignored runs/, with review identity retained here. All 12 fields pass the exact core integral check; max absolute integral 2.047e-16 m^2/s^2. Wall/centreline stresses are 1/0 m^2/s^2 for every field; boundary balance is zero. Forcing RMS range 0.02847697–12.23133 m/s^2; absolute peak range 0.05086752–27.07138 m/s^2 versus G=1 m/s^2. Some target stresses change sign; all fields retained unchanged for review.
 Handoff: review runs/velocity-forcing-preview/preview.png and review.md. Gate 2 is pending explicit user approval of forcing profiles/magnitudes/integral checks AND finite confirmation solver settings/budgets. Saved numerical-case settings are provenance, not approval. No confirmation solves were launched. AC 8-11 and combined remaining DoD stay pending because confirmation capability/settings/failure accounting and complete three-stage coverage remain future work. Task 53.2 and parent TASK-53 remain open.
+
+User explicitly approved Gate 2 outputs and proposed saved confirmation settings: backward Euler dt=40 s (reductions permitted), relaxation 0.7, Picard tolerance 1e-9, 100 iterations/step, 12 retries, steady residual/profile-change tolerances 1e-8, observations every 40 s, 3 consecutive intervals, max elapsed simulated time 1000 s, max 20000 step attempts. Exactly one independent attempt for each of the 12 fields; no replacement or reruns. Approval applies to runs/velocity-forcing-preview manifest cf9c04423f8e841cc39e283914ef69a2bc95bae1f73b02cebbda61024c1fae6e.
 <!-- SECTION:NOTES:END -->
