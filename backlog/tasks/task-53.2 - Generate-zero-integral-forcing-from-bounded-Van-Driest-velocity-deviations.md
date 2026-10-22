@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-22 03:36'
-updated_date: '2026-10-22 04:35'
+updated_date: '2026-10-22 04:40'
 labels: []
 milestone: m-8
 dependencies: []
@@ -89,4 +89,6 @@ Approved exploratory stage-2 invocation (no iterative solves): python scripts/ca
 Handoff: review runs/velocity-forcing-preview/preview.png and review.md. Gate 2 is pending explicit user approval of forcing profiles/magnitudes/integral checks AND finite confirmation solver settings/budgets. Saved numerical-case settings are provenance, not approval. No confirmation solves were launched. AC 8-11 and combined remaining DoD stay pending because confirmation capability/settings/failure accounting and complete three-stage coverage remain future work. Task 53.2 and parent TASK-53 remain open.
 
 User explicitly approved Gate 2 outputs and proposed saved confirmation settings: backward Euler dt=40 s (reductions permitted), relaxation 0.7, Picard tolerance 1e-9, 100 iterations/step, 12 retries, steady residual/profile-change tolerances 1e-8, observations every 40 s, 3 consecutive intervals, max elapsed simulated time 1000 s, max 20000 step attempts. Exactly one independent attempt for each of the 12 fields; no replacement or reruns. Approval applies to runs/velocity-forcing-preview manifest cf9c04423f8e841cc39e283914ef69a2bc95bae1f73b02cebbda61024c1fae6e.
+
+Stage-3 implementation and focused software checks complete before exploratory solves: new velocity_confirmation module/CLI preserves a byte-identical self-contained stage-2 snapshot and one checkpointed attempt per saved field with independent baseline initialization and fixed coefficients. Tests cover zero/nonzero recovery, metrics, actual integral-invalid fields, finite-budget exhaustion, nonlinear retry exhaustion, real core exceptions, approval/settings rejection, self-contained reload/content corruption and CLI. Test-first missing-module failure observed; baseline stage-1/2 checks 40 passed. Combined focused regression 222 passed in 7.45 s with matched TASK25_RUN_SOLVER and single-thread settings; git diff --check passed. Gate 2 explicit human approval is recorded in runs/velocity-forcing-gate-2-approval.json against cf9c04423f8e841cc39e283914ef69a2bc95bae1f73b02cebbda61024c1fae6e. Next: one approved exploratory confirmation attempt per each of the 12 saved fields, no automatic reruns.
 <!-- SECTION:NOTES:END -->
