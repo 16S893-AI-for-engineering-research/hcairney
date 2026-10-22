@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-22 20:44'
-updated_date: '2026-10-22 21:11'
+updated_date: '2026-10-22 21:12'
 labels: []
 milestone: m-8
 dependencies:
@@ -62,3 +62,14 @@ Scope boundaries: no final-test ensemble access (including reference outcomes), 
 - [ ] #5 Stage 2: retain per-case requests/results, convergence/work/failure evidence, comparisons and a reproducible report, separately identifying fitting/validation cases and unavailable actors. Verify preserved stage-1 selection/export identities and record stage-2 software tests and experimental resource use.
 - [ ] #6 Final handoff: provide both script instructions and reports, diagnostic actor locations and evidence-backed robustness limitations for TASK-54; distinguish coefficient fit, coupled-solver outcomes and physical validity. No RL launch or final-test inspection occurs; task completion does not require all actors to fit well or converge.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Stage 1 implementation only, authorized by the current user request; no experimental launch.
+1. Reuse the 96 retained converged analytic training references, verifying frozen training fields, mesh/physics, coefficient source, saved forcing and convergence evidence; never open confirmation/final-test data.
+2. Add task-specific seeded 72/24 split and shared fitting-only min/max scaling supported by production observation reconstruction without altering historical defaults.
+3. Implement 18 independent full-batch fits with inherited initialization/Adam/cadence/patience/ceiling, validation-MSE-only selection, strict tie handling, exports and independent reload checks.
+4. Add exclusive-output, identity-bound launch approval, finite time/storage/update budgets, failure accounting and stage-1 report generation. No stage-2 implementation.
+5. Verify with bounded synthetic software tests and read-only readiness inspection; document exact user launch commands. Leave task In Progress pending user-run experiments and later review.
+<!-- SECTION:PLAN:END -->
