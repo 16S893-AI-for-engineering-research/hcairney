@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-05 21:56'
-updated_date: '2026-10-21 23:52'
+updated_date: '2026-10-22 18:37'
 labels:
   - decision-needed
 milestone: m-8
@@ -76,6 +76,11 @@ Boundaries: preserve zero discrete integral, existing implicit-only forcing supp
 4. Run relevant tests and bounded smoke checks only; record Stage 1 evidence and leave Stage 2/open task untouched.
 
 User-approved configuration-only follow-up: create configs/task-53/forcing-pilot-initial.toml with the four discussed Gaussian candidates, seed 53, counts [2,4,8], tight_checks=2, and user-selected original_best/s3 selection-00005900.pt actor. Check TOML and relative paths without solves. Do not launch experiments or freeze production settings.
+
+Stage 2 closeout approved by user:
+5. Verify training seed532, confirmation seed533 and independently reserved final-test seed3 fields/settings/hashes; do not inspect final-test outcomes.
+6. Publish frozen identities and integrity-only verification/handoff, record accepted Van Driest evidence and retrospective decision limitations.
+7. Reconcile D16, implementation guide and forcing docs; run focused tests and close only after verification.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
