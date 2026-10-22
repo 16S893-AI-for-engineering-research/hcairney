@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-22 01:16'
-updated_date: '2026-10-22 01:21'
+updated_date: '2026-10-22 01:22'
 labels: []
 dependencies: []
 references:
@@ -47,3 +47,12 @@ The user-run pilot in runs/forcing-pilot-initial accepted no complete candidate 
 - [ ] #3 Relevant tests and configuration-only example checks pass; record commands and limitations. Only bounded automated solver tests needed for verification are permitted: do not launch the actual pilot/comparison sweep or alter runs/forcing-pilot-initial.
 - [ ] #4 Handoff lists changed files, verification results and how the user can launch a new sweep; explicitly states that training scaling and TASK-53 Stage 2 decisions remain unchanged.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Preserve legacy checkpoint loading; add explicit case/solver-record/initializer/callback-limit setup and a separate learned or fixed Van Driest source, validating all inputs before work.
+2. Add state-independent cell-centre Van Driest coefficients and source-aware diagnostics, with ordinary/tighter unforced baseline gates and independent bounded solves.
+3. Add pinned saved-field reuse with strict mesh/physics/seed/count/integrity checks before work; retain existing generation and ensemble semantics.
+4. Add focused tests and configuration-only examples using the initial pilot records; update documentation and verify without launching a pilot sweep.
+<!-- SECTION:PLAN:END -->
