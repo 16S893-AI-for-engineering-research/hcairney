@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-22 20:44'
-updated_date: '2026-10-22 21:28'
+updated_date: '2026-10-22 22:04'
 labels: []
 milestone: m-8
 dependencies:
@@ -72,6 +72,8 @@ Stage 1 implementation only, authorized by the current user request; no experime
 3. Implement 18 independent full-batch fits with inherited initialization/Adam/cadence/patience/ceiling, validation-MSE-only selection, strict tie handling, exports and independent reload checks.
 4. Add exclusive-output, identity-bound launch approval, finite time/storage/update budgets, failure accounting and stage-1 report generation. No stage-2 implementation.
 5. Verify with bounded synthetic software tests and read-only readiness inspection; document exact user launch commands. Leave task In Progress pending user-run experiments and later review.
+
+6. User-approved patience correction: keep validation-MSE checkpoint ranking, but reset the separate 5000-update patience reference only for a validation-RMSE drop of at least 1e-6; add regression tests, label metric units in configuration/curves/docs, and regenerate the read-only launch identity. Do not launch experiments or alter budgets.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
