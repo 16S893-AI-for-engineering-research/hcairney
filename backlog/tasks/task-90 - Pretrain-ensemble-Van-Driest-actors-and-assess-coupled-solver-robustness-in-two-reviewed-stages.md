@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-22 20:44'
-updated_date: '2026-10-22 21:12'
+updated_date: '2026-10-22 21:28'
 labels: []
 milestone: m-8
 dependencies:
@@ -73,3 +73,14 @@ Stage 1 implementation only, authorized by the current user request; no experime
 4. Add exclusive-output, identity-bound launch approval, finite time/storage/update budgets, failure accounting and stage-1 report generation. No stage-2 implementation.
 5. Verify with bounded synthetic software tests and read-only readiness inspection; document exact user launch commands. Leave task In Progress pending user-run experiments and later review.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Stage-1 implementation authorized by the current user request; user explicitly retained pretraining launch. Implemented scripts/run_task90_pretrain.py and scripts/report_task90_pretrain.py, task-specific ensemble fitting/data/scaling modules, frozen configs/task90-stage1-v1.json, docs/task-90-stage1.md, and focused tests. Historical defaults/exports remain unchanged; production ActorCoordinates has an explicit opt-in ensemble-scaling contract. No stage-2 assessment tooling was implemented.
+Reuses the 96 retained analytic training responses with frozen field/mesh/physics/source checks, transport-RHS linkage, coefficient and convergence checks. No new reference solves are required or authorized. Only the training ensemble is loaded; the standard forcing loader verifies its inverse-design arrays, but inverse/physical target velocities are never used for fitting or selection. No confirmation/final-test paths were opened.
+Reserved split seed 9000072; 72 fitting / 24 validation; initialization seeds 7600111, 7600121, 7600131 shared across widths 8/12/16 and tanh/ReLU. Inherited Adam lr=1e-4, betas=(0.9,0.999), eps=1e-8, no decay/clipping/dropout; cadence=100, patience=5000, ceiling=50000. Selection uses raw volume/equal-case validation MSE only, strict earlier-update ties and separate 1e-6 meaningful-improvement patience. Every strict best is retained; no quality gate or cross-seed exclusion. Actor-only exports have strict compatibility and independent metric/reload checks.
+Launch requires explicit --approve-stage1 identity, exclusive output runs/task-90/stage1-v1 and fixed limits: 18 single attempts / 900000 updates / 86400 worker seconds / 2147483648 bytes / zero new reference or coupled solves / zero retries. Reports account for all expected fits, including unavailable/failed fits, and stop for user review.
+Verification: baseline tests had 41 passed / 5 skipped. Expanded bounded software checks: 307 passed / 129 skipped / one existing Torch old-CUDA-driver warning in 156.41 seconds (the initial expanded invocation hit the 120-second shell timeout; rerun with sufficient test timeout completed). Command: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python/test_ensemble_pretrain.py tests/python/test_actor_pretrain.py tests/python/test_stencil_pretrain.py tests/python/test_state_pretrain.py tests/python/test_state_features.py tests/python/test_experiment.py tests/python/test_models.py tests/python/test_state_scaling.py tests/python/test_state_scaling_paths.py tests/python/test_input_scaling.py tests/python/test_critic_stencil.py tests/python/test_checkpoint.py -q. New tests use tiny synthetic data and at most two Adam updates, never retained-ensemble fits; cover data linkage/convergence rejection, split/scaling isolation, weighted loss, selection/patience, exports, report recomputation, failure retention and identity-bound approval. git diff --check passes.
+Read-only readiness inspection verified all 96 training references and produced docs/task-90-stage1-readiness.json. Fitting transformed extrema: [0.012242003272937157, 8.139578790242483]; validation scaled range [-0.9173976911698809, 0.8755223761297053], no excursions. Inspection identity SHA-256: 596385832348f539e06754ddd1a78fbca577f7efbd9773f33bf3bf83f0956d53. Output does not exist. No retained experimental fit/reference/coupled/RL work was launched. Stage-1 launch, experimental acceptance/DoD evidence, stage-1 user review and all stage-2 work remain pending; leave task In Progress and acceptance criteria unchecked.
+<!-- SECTION:NOTES:END -->
