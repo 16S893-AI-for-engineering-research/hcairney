@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-22 03:36'
-updated_date: '2026-10-22 03:44'
+updated_date: '2026-10-22 03:45'
 labels: []
 milestone: m-8
 dependencies: []
@@ -61,3 +61,14 @@ Scope excludes training/replay integration, guarantees under other closures, pro
 - [ ] #4 Document the artifact/schema compatibility decision and downstream handoff for fixed fields without expanding into training integration or freezing production/held-out ensembles. Keep parent TASK-53 open for its remaining decisions.
 - [ ] #5 Tests verify that the configured profile count matches saved stage-1 arrays and the number of stage-2 forcing fields, that stage 2 uses the saved target values and ordering without resampling, and that preview plots are derived from the saved stage-1 profiles.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Scope authorized now: implement stage 1 only and stop at Gate 1. No exploratory settings are assumed approved.
+1. Expose construction-only fixed Van Driest discrete reference and transport inspection using the existing C++ coefficient/transport operators; no iterative solves.
+2. Add strict stage-1 TOML configuration, analytic shifted/normalized cell-average modes and the agreed dedicated-PCG64 sampling.
+3. Save versioned, hash-checked baseline/mesh/closure/modes/coefficients/deviations/targets and submitted/resolved settings; load saved arrays for preview figures and report Gate 1 pending. Keep this distinct from existing Fourier forcing artifacts.
+4. Add focused test-first checks, an illustrative configuration and workflow documentation; run bounded software tests only. Leave stages 2/3 and whole-task completion pending.
+5. Hand off for explicit agreement on preview settings and review of saved deviations before any forcing calculation.
+<!-- SECTION:PLAN:END -->
