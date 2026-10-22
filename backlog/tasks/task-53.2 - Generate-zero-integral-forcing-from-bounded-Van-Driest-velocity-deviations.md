@@ -1,10 +1,11 @@
 ---
 id: TASK-53.2
 title: Generate zero-integral forcing from bounded Van Driest velocity deviations
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-22 03:36'
-updated_date: '2026-10-22 03:43'
+updated_date: '2026-10-22 03:44'
 labels: []
 milestone: m-8
 dependencies: []
