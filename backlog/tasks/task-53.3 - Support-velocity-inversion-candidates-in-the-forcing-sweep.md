@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-22 16:10'
-updated_date: '2026-10-22 16:16'
+updated_date: '2026-10-22 16:24'
 labels: []
 milestone: m-8
 dependencies:
@@ -61,3 +61,11 @@ User-approved workflow: invoking the forcing sweep with a referenced velocity-de
 3. Feed unchanged ordered arrays into existing pilot evaluation/reporting, retain source/configuration identities and failed attempts, and explicitly label reference-only bounds and cross-closure evaluation.
 4. Add focused configuration, integrity, failure-retention and bounded native integration tests; document the workflow and illustrative configuration. Run relevant regressions only, record evidence, and leave TASK-53 open.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented strict named velocity_inversion candidates, independent design seed/count ownership and preflight validation; shared saved-target inverse transport without human-approval fabrication or stage-3 calls. Saved design/inverse artifacts are retained before baseline work and exact reloaded fields feed existing pilot reports. Standalone approved outputs and approval-gated CLI behavior are preserved.
+Baseline before changes: 149 focused tests passed. Final regression command (single-threaded channel-rans-dev Python): python -m pytest tests/python/test_forcing_pilot_inverse.py tests/python/test_forcing_pilot.py tests/python/test_forcing_pilot_sources.py tests/python/test_forcing.py tests/python/test_velocity_design.py tests/python/test_velocity_forcing.py tests/python/test_velocity_confirmation.py tests/python/test_forced_solver.py tests/python/test_selection.py tests/python/test_state_features.py -q --require-retained-inputs. Result: 280 passed, one existing PyTorch CUDA-driver warning, 25.65 s. git diff --check passed.
+Added 27 inverse integration checks, including one real four-cell mixed sweep (two baselines and two prescribed fields) confined to pytest temporary output. All design/transport checks use actual native computations; orchestration/failure tests use explicit substitute evaluation responses. Illustrative config preflight passed for count=12, dedicated design seed=532, with no advancement. No exploratory campaign, tuning, production/held-out freezing, training integration or historical-run edits. TASK-53 remains open.
+<!-- SECTION:NOTES:END -->
