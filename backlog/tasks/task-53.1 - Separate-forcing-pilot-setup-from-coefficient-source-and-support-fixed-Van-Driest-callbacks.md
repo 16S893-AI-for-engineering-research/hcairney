@@ -3,9 +3,11 @@ id: TASK-53.1
 title: >-
   Separate forcing-pilot setup from coefficient source and support fixed Van
   Driest callbacks
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-22 01:16'
+updated_date: '2026-10-22 01:21'
 labels: []
 dependencies: []
 references:
