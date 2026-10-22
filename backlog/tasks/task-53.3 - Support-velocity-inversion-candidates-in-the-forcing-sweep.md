@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-22 16:10'
-updated_date: '2026-10-22 16:15'
+updated_date: '2026-10-22 16:16'
 labels: []
 milestone: m-8
 dependencies:
@@ -52,3 +52,12 @@ User-approved workflow: invoking the forcing sweep with a referenced velocity-de
 - [ ] #3 Record test commands, results and limitations. Run only bounded software-verification checks needed for integration; do not launch targeted exploratory sweeps, tune settings, generate sealed final-test ensembles or alter retained historical runs.
 - [ ] #4 Verify the task against retained software evidence and leave parent TASK-53 open for targeted pilots, second-seed evidence, production decisions, D16 updates and training/final-test field freezing.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add strict named velocity-inversion candidates with design-relative paths, independent seeds, exact counts, and preflight mesh/physics/mode checks. Preserve Fourier and legacy inputs.
+2. Share the existing saved-target transport calculation through a sweep-only entry point, without fabricated approvals; retain standalone gates. Save and reload distinct design/inverse artifacts before evaluation.
+3. Feed unchanged ordered arrays into existing pilot evaluation/reporting, retain source/configuration identities and failed attempts, and explicitly label reference-only bounds and cross-closure evaluation.
+4. Add focused configuration, integrity, failure-retention and bounded native integration tests; document the workflow and illustrative configuration. Run relevant regressions only, record evidence, and leave TASK-53 open.
+<!-- SECTION:PLAN:END -->
