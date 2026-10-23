@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 03:43'
-updated_date: '2026-10-23 03:48'
+updated_date: '2026-10-23 03:55'
 labels: []
 dependencies: []
 references:
@@ -84,3 +84,11 @@ Inspect current bindings/solver.cpp, src/MomentumFlux.cpp, src/CoefficientField.
 4. Verify smooth neighbouring callback derivatives, deterministic confirmation, array contracts and work accounting.
 5. Document defaults, units, precedence and fixed/frozen usage; run focused core-backed and existing binding/callback tests and diff checks. No actor experiments.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Reviewed the full agreed specification plus current solver binding, momentum flux, coefficient interpolation, implicit callback contract and existing regressions. Added independent discrete uniform/tanh laminar, constant-C and varying-C fixtures, including signed stress and zero-integral forcing. First red run failed on the intentionally absent module; initial core-backed slice passed 12 tests. Current expanded suite passes 145 tests.
+Baseline: /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python/test_binding_contract.py tests/python/test_flow_callback.py tests/python/test_forced_solver.py tests/python/test_solver.py -q: 82 passed, 6 failed solely because TASK25_RUN_SOLVER was not set (existing standalone parity tests); final run will set the matched Release run_solver path. No skips.
+Chosen local defaults: stress 1e-9 and momentum 1e-8 (dimensionless), forward-difference 1e-7, relative update 1e-12, Newton 50, residual/callback budgets 10000 each, agreed Armijo/backtracking/trial defaults unchanged. Result dictionary uses explicit direct-solver statuses, owned arrays and scalar trace. Identity allowance uses 64*binary64-epsilon times source/stress/accumulation magnitudes divided by G*dy; long-double arithmetic is used only for this bound/comparison and safe relative-update arithmetic, not root evaluation or derivatives. Boundary bookkeeping fixtures explicitly use fd_relative_step=1e-4 to avoid linear forward-difference cancellation setting their iteration counts; independent nonlinear fixtures exercise the shipped 1e-7 default.
+<!-- SECTION:NOTES:END -->
