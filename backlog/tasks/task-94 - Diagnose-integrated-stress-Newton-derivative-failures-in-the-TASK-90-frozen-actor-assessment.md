@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 05:57'
-updated_date: '2026-10-23 05:59'
+updated_date: '2026-10-23 06:00'
 labels: []
 dependencies: []
 references:
@@ -67,3 +67,14 @@ Inspect python/channel_rans/snapshots.py, python/channel_rans/ensemble_assessmen
 - [ ] #4 Document command usage, output schema/units, selection rule, reproduction tolerances, budget/error behaviour and how to reproduce the diagnostic report from retained inputs.
 - [ ] #5 Final handoff summarizes the supported diagnosis or remaining ambiguity and the recommended next experiment, explicitly distinguishing local derivative evidence from full convergence, stability, uniqueness, physical validity or actor robustness. No follow-up solver work or assessment is launched without separate approval.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a standalone diagnostic module/command; reuse the production zero-update residual path (max_newton_updates=0, no iterative solves), production frozen callback and original Jacobian routine. Do not alter production numerical code. Test against independent derivatives and core-backed parity first.
+2. Select failures 13,36,39,57,71,78,80,91 and the two lowest-ID converged cases (expected 0,1), before derivative evaluation. Verify requests against manifest/data and authoritative selected_actor loader; hash all source assessment files and actor artifacts before/after. Stop affected cases on identity, contract or reproduction discrepancy.
+3. Record strict reproduction tolerances before evaluation: coefficients atol=2e-14 rtol=2e-13; stress arrays atol=2e-13*(G*h) rtol=2e-13; normalized momentum atol=2e-10 rtol=2e-12 (roundoff amplified by smallest cells). Record actual errors; never adjust tolerances after results.
+4. Compare forward/central 1e-4..1e-8 matrices, SVD/solve evidence, all 25 original trial alphas for every valid direction, and independent central directional probes at normalized displacements 1e-4..1e-8. Save JSON and NPZ with explicit near-root denominator handling.
+5. Bounded run in new sibling task94-derivatives-v1: hard limits 20000 production transport evaluations AND 20000 callbacks total, 600 seconds elapsed, 64 MiB output. Reserve work before calls, persist partial cases, never escalate or overwrite. External wall timeout 660 seconds. Selection, tolerances, budgets and provenance written before diagnostics.
+6. Run focused and relevant core-backed regressions, retain exact commands/counts, generate concise report from saved diagnostics, verify immutable hashes and review diff. Read finalization guide before checking criteria or completing task.
+<!-- SECTION:PLAN:END -->
