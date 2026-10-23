@@ -1,9 +1,11 @@
 ---
 id: TASK-92
 title: Add configurable integrated-stress solves to TASK-90 actor assessments
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-23 04:55'
+updated_date: '2026-10-23 05:01'
 labels: []
 dependencies:
   - TASK-91
@@ -48,3 +50,13 @@ Creation records future implementation only. No experimental launch, actor selec
 - [ ] #2 Record exact test commands/environment/pass-fail-skip counts; actual core-backed checks must not be represented by unavailable-extension skips. Review historical-path regressions and repository diff checks.
 - [ ] #3 Retain a handoff distinguishing software delivery from later actor assessment and physical qualification, including separately reviewable numerical and resource budgets. No experimental launch or historical artifact modification is claimed.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a versioned assessment protocol with protected identities, configurable direct controls and separate resource limits; preserve v1. Test validation and approval binding first.
+2. Route frozen workers to the direct solver and retain method-specific results, traces, missing diagnostics and explicit failure classification.
+3. Make reporting and comparisons use recorded protocols; preserve historical reports and reject mixed methods/controls.
+4. Add bounded synthetic and real-core integration checks, including owned starts/frozen inference and failure accounting.
+5. Document JSON controls and inspect/approve/launch/report commands, run regressions and diff checks, and record software-only handoff.
+<!-- SECTION:PLAN:END -->
