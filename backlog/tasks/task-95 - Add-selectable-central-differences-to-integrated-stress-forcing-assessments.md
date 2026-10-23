@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 06:32'
-updated_date: '2026-10-23 06:32'
+updated_date: '2026-10-23 06:33'
 labels: []
 dependencies: []
 references:
@@ -28,3 +28,12 @@ TASK-94 found improved local derivative agreement with central differences but d
 - [ ] #3 Independent derivative and real-core solver/assessment tests cover accuracy, callback feedback, validation, probe failures, budgets and historical compatibility without weakening existing tests.
 - [ ] #4 Documentation and separate central-1e-8 example describe selection, doubled derivative work and unchanged budgets; no assessment is launched.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Preserve the existing forward path and add validated fd_scheme with two-sided full residual probes and unchanged work limits.
+2. Exercise analytic derivative accuracy first, then real-core feedback, failures and budgets.
+3. Reuse assessment control resolution and recorded protocols so selection binds approval and comparisons; test omitted historical forward settings and central routing.
+4. Add separate central-1e-8 config and document inspect/approve workflow and cost. Run core-backed regressions and finish software-only handoff; no assessment launch.
+<!-- SECTION:PLAN:END -->
