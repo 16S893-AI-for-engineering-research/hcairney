@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 03:43'
-updated_date: '2026-10-23 03:47'
+updated_date: '2026-10-23 03:48'
 labels: []
 dependencies: []
 references:
@@ -74,3 +74,13 @@ Inspect current bindings/solver.cpp, src/MomentumFlux.cpp, src/CoefficientField.
 - [ ] #4 Run repository whitespace/diff checks and review changed files for caller ownership, unchanged production paths and scope exclusions. Preserve existing tests instead of loosening them to accommodate the new solver.
 - [ ] #5 Final handoff lists API/example locations, verification evidence and known limitations; explicitly states that no actor comparison, reference-generation experiment or training run was performed and that experimental qualification requires separate approval.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pin local controls/result contracts after reviewing the core bindings, transport/interpolation code and callback regressions.
+2. Add independent discrete fixed-C fixtures first; implement stress integration, production residual/identity checks and owned inputs/results.
+3. Add scaled coupled finite differences, dense Newton/Armijo and explicit failure/budget handling; test each boundary with bounded fixtures.
+4. Verify smooth neighbouring callback derivatives, deterministic confirmation, array contracts and work accounting.
+5. Document defaults, units, precedence and fixed/frozen usage; run focused core-backed and existing binding/callback tests and diff checks. No actor experiments.
+<!-- SECTION:PLAN:END -->
