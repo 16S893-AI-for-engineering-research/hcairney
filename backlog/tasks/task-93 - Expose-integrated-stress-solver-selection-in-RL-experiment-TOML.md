@@ -4,9 +4,11 @@ title: Expose integrated-stress solver selection in RL experiment TOML
 status: To Do
 assignee: []
 created_date: '2026-10-23 04:55'
+updated_date: '2026-10-23 06:48'
 labels: []
 dependencies:
   - TASK-92
+  - TASK-95
 references:
   - TASK-91
   - python/channel_rans/training_config.py
@@ -14,6 +16,7 @@ references:
   - python/channel_rans/train.py
   - >-
     configs/task-48-vandriest-initialization/original_best/task48-vandriest-initialization-original_best-s1.toml
+  - TASK-95
 documentation:
   - docs/integrated-stress-solver.md
 type: feature
@@ -24,6 +27,8 @@ ordinal: 95000
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Users need the TASK-91 direct steady solver in RL experiments, including the TASK-48 Van Driest-initialized state-dependent configuration. Current TOML resolution and training evidence assume the time-advancement solver. Deliver this after TASK-92 frozen-actor assessment integration, reusing small common solver/control/result contracts where appropriate rather than maintaining conflicting interpretations.
+
+Include the TASK-95 selectable finite-difference scheme for the Newton update: RL experiment TOML must expose fd_scheme = "forward" or "central" and fd_relative_step in the integrated-stress solver section, using the authoritative solver defaults and validation. Omitted settings retain forward differences and fd_relative_step = 1e-7; selecting central alone must not silently change the step size. Central probes must preserve full callback feedback, honest failure handling and work accounting under unchanged explicit budgets. Provide a separate central example selecting fd_relative_step = 1e-8 without implying numerical or physical qualification.
 
 Support both coordinate-only fixed-field actors and state-dependent callbacks, preserving production features, scaling, stencils, bounds, initialization and frozen weights within each solve. Solver choice must be consistent across training, performance checks and selection evaluations. Direct root convergence is not evidence of time-dependent stability or physical validity.
 
@@ -42,6 +47,8 @@ This task records future software work only, with no source implementation or ex
 - [ ] #8 failed_descent, numerical_failure and internal_consistency_failure do not permit resampling initially. Invalid inputs, callback exceptions, nondeterministic coefficient confirmation and interruptions propagate or stop with honest evidence; they are not relabelled as recoverable convergence failures. No automatic tolerance/budget changes, retries with altered controls or fallback solver is used.
 - [ ] #9 Recovery honours explicitly configured consecutive/total caps; the supplied TASK-48 example retains its 3 consecutive and 12 total resample limits without changing historical defaults. Every failed solve consumes the attempted-solve allowance and retains reason/residual/work evidence. Performance checks and selection evaluations never replace a failed actor through resampling.
 - [ ] #10 Existing solver workflows, checkpoint behaviour and reporting remain compatible. Focused tests cover both actor modes, all evaluation paths, identities/resume rejection, successful replay admission, every direct failure class, missing diagnostics, recovery caps/work counts and both full and compact evidence paths.
+- [ ] #11 RL TOML exposes the TASK-95 fd_scheme (forward or central) and fd_relative_step through shared solver defaults/validation. Omission preserves forward and 1e-7; selecting central alone retains 1e-7. Invalid schemes and invalid step values are rejected before training. Both actor modes and training, performance-check and selection paths use the resolved settings.
+- [ ] #12 Resolved derivative scheme and step are retained in inspection, experiment/solver identities, saved configuration, provenance and checkpoint compatibility checks; incompatible resumes are rejected. Tests cover omitted/default and explicit forward compatibility, central routing in every solve path, full callback feedback, two-sided probe failures and partial-budget exhaustion, with honest evaluation/callback counts and unchanged recovery rules. Central differences use two probes per differentiated component without automatically increasing budgets or weakening convergence checks.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -50,4 +57,5 @@ This task records future software work only, with no source implementation or ex
 - [ ] #2 Record bounded synthetic and actual core-backed test commands, environment and pass/fail/skip counts, historical-path regressions and diff checks. Do not require or launch retained-actor training or assessment experiments to demonstrate software completion.
 - [ ] #3 Review all training/performance/selection and checkpoint/evidence consumers for old-solver assumptions; record that no fictitious timesteps, interval streaks or physical-time claims are introduced and that failed solves never enter replay.
 - [ ] #4 Handoff distinguishes implementation completion from numerical/physical qualification: direct-solver RL launches remain blocked on separate user review of frozen-actor assessment evidence and explicit launch approval, not on an invented all-cases-success gate. Preserve historical artifacts and record no experimental launch.
+- [ ] #5 Document TASK-95 forward/central TOML selection, unchanged forward/1e-7 defaults, and the doubled derivative-probe work for central differences. Supply a separate central-1e-8 opt-in example alongside the forward example, preserving historical configurations and explicit work/recovery caps (including the TASK-48 3 consecutive/12 total resample limits). No training or assessment launch is part of this update.
 <!-- DOD:END -->
