@@ -3,9 +3,11 @@ id: TASK-94
 title: >-
   Diagnose integrated-stress Newton derivative failures in the TASK-90
   frozen-actor assessment
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-23 05:57'
+updated_date: '2026-10-23 05:59'
 labels: []
 dependencies: []
 references:
