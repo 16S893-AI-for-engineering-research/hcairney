@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-22 20:44'
-updated_date: '2026-10-23 00:07'
+updated_date: '2026-10-23 00:09'
 labels: []
 milestone: m-8
 dependencies:
@@ -80,6 +80,12 @@ Stage 1 implementation only, authorized by the current user request; no experime
 Stage-2 scope amendment (specification only; implementation and launches remain unapproved): one explicitly chosen actor per launch, all 96 training cases per chosen actor, separate protected outputs and approved per-actor budgets. The user may choose any subset; all 18 are not required. Preserve common solver controls, frozen actors/checkpoints, case identities, independent resets and full failure accounting. Report assessed/not-assessed coverage and limit conclusions to assessed actors.
 
 Stage-2 reporting amendment (specification only): produce the agreed two-panel velocity and applied-coefficient profile figures per chosen actor, following runs/forcing-pilot-velocity-count96/bounded_reference/velocity-profiles.png. Left panels: forced profiles plus ensemble mean only; right panels: velocity mean versus DNS, coefficient mean versus exact Van Driest. No unforced curves or extra actor-driven unforced solve. Keep error summaries and solver diagnostics in report/tables, without separate figures; label plotted coverage and conditional means.
+
+Stage 2 implementation authorized by current user; no runner/experimental launch authorized.
+1. Add single-actor read-only readiness and identity-bound launch approval, preserving stage-1 identities and all 96 training cases.
+2. Reuse fresh production frozen-actor inference and standard baseline per case with reconciled finite solver/time/storage limits, protected outputs and no external retries.
+3. Retain requests/results, all-case failure/work/feature/saturation accounting, subset summaries and reproducible agreed two-panel figures.
+4. Add bounded synthetic tests (no solver launches), usage documentation and user launch commands. Keep experimental acceptance items open until user execution.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
