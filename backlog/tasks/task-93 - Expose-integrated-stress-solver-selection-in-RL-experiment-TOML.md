@@ -1,0 +1,53 @@
+---
+id: TASK-93
+title: Expose integrated-stress solver selection in RL experiment TOML
+status: To Do
+assignee: []
+created_date: '2026-10-23 04:55'
+labels: []
+dependencies:
+  - TASK-92
+references:
+  - TASK-91
+  - python/channel_rans/training_config.py
+  - python/channel_rans/run_scripted.py
+  - python/channel_rans/train.py
+  - >-
+    configs/task-48-vandriest-initialization/original_best/task48-vandriest-initialization-original_best-s1.toml
+documentation:
+  - docs/integrated-stress-solver.md
+type: feature
+ordinal: 95000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Users need the TASK-91 direct steady solver in RL experiments, including the TASK-48 Van Driest-initialized state-dependent configuration. Current TOML resolution and training evidence assume the time-advancement solver. Deliver this after TASK-92 frozen-actor assessment integration, reusing small common solver/control/result contracts where appropriate rather than maintaining conflicting interpretations.
+
+Support both coordinate-only fixed-field actors and state-dependent callbacks, preserving production features, scaling, stencils, bounds, initialization and frozen weights within each solve. Solver choice must be consistent across training, performance checks and selection evaluations. Direct root convergence is not evidence of time-dependent stability or physical validity.
+
+This task records future software work only, with no source implementation or experimental launch authorized by creation. Both integrations may be implemented and software-tested without experimental success. Before any direct-solver RL experiment, require separate user review of an approved frozen-actor assessment and explicit RL launch approval with finite controls/budgets. That review need not require all cases to converge. No automatic solver fallback, new reference generation, historical artifact changes or final-test access is in scope.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 RL TOML accepts an explicit solver method and method-specific numerical controls in a separate solver section. Both coordinate-only prescribed fields and state-dependent callbacks are supported. Omitting solver selection preserves existing behaviour and numerical defaults.
+- [ ] #2 All TASK-91 controls are configurable and fully resolved, with strict type/range validation and positive usable training work limits. Explicit old-method controls such as velocity_relaxation are rejected for integrated_stress rather than silently ignored. Required core compatibility-only settings are clearly distinguished from active direct controls.
+- [ ] #3 Solver method and resolved controls are retained in inspection, experiment/solver identities, saved configuration, provenance and checkpoint compatibility checks; incompatible resumes are rejected. New example TOMLs opt in without rewriting historical configurations or initialization packages.
+- [ ] #4 The selected method consistently governs training, performance-check and selection solves. Each invocation starts from the intended independent owned initial state with the production fixed-field or frozen callback interface; no learning, noise resampling or actor mutation occurs inside a solve.
+- [ ] #5 Direct success uses both stress and production-momentum tolerances plus final confirmation. Existing final actor/applied-coefficient equality and equilibrium feature reconstruction remain enforced before replay admission. Failed, interrupted or incomplete solves contribute no eligible replay samples or valid scores.
+- [ ] #6 Training evidence and work accounting retain direct status/reason, accepted-state fields, residuals, Newton updates, evaluations, callback calls and line-search counts. Time/step/interval diagnostics are explicitly not applicable; missing diagnostics remain unavailable rather than zero. Full and compact/checkpoint-only evidence paths preserve the same eligibility and failure semantics.
+- [ ] #7 Only exploratory training failures with statuses line_search_failure, stagnation, singular_system or budget_exhausted may enter the existing bounded resampling recovery mechanism. This is a fixed documented policy, not a user-configurable status whitelist. Invalid or unusable work limits fail before training, not through repeated budget-failure resampling.
+- [ ] #8 failed_descent, numerical_failure and internal_consistency_failure do not permit resampling initially. Invalid inputs, callback exceptions, nondeterministic coefficient confirmation and interruptions propagate or stop with honest evidence; they are not relabelled as recoverable convergence failures. No automatic tolerance/budget changes, retries with altered controls or fallback solver is used.
+- [ ] #9 Recovery honours explicitly configured consecutive/total caps; the supplied TASK-48 example retains its 3 consecutive and 12 total resample limits without changing historical defaults. Every failed solve consumes the attempted-solve allowance and retains reason/residual/work evidence. Performance checks and selection evaluations never replace a failed actor through resampling.
+- [ ] #10 Existing solver workflows, checkpoint behaviour and reporting remain compatible. Focused tests cover both actor modes, all evaluation paths, identities/resume rejection, successful replay admission, every direct failure class, missing diagnostics, recovery caps/work counts and both full and compact evidence paths.
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Document TOML usage, all active controls/defaults, rejected combinations, convergence semantics, recovery policy and launch-review prerequisite; provide a new opt-in example based on the requested Van Driest-initialized configuration.
+- [ ] #2 Record bounded synthetic and actual core-backed test commands, environment and pass/fail/skip counts, historical-path regressions and diff checks. Do not require or launch retained-actor training or assessment experiments to demonstrate software completion.
+- [ ] #3 Review all training/performance/selection and checkpoint/evidence consumers for old-solver assumptions; record that no fictitious timesteps, interval streaks or physical-time claims are introduced and that failed solves never enter replay.
+- [ ] #4 Handoff distinguishes implementation completion from numerical/physical qualification: direct-solver RL launches remain blocked on separate user review of frozen-actor assessment evidence and explicit launch approval, not on an invented all-cases-success gate. Preserve historical artifacts and record no experimental launch.
+<!-- DOD:END -->
