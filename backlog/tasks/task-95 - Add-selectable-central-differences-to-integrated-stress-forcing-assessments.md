@@ -1,10 +1,11 @@
 ---
 id: TASK-95
 title: Add selectable central differences to integrated-stress forcing assessments
-status: To Do
+status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 06:32'
+updated_date: '2026-10-23 06:32'
 labels: []
 dependencies: []
 references:
