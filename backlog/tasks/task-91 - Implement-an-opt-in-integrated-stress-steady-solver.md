@@ -1,9 +1,11 @@
 ---
 id: TASK-91
 title: Implement an opt-in integrated-stress steady solver
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-23 03:43'
+updated_date: '2026-10-23 03:47'
 labels: []
 dependencies: []
 references:
