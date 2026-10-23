@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 04:55'
-updated_date: '2026-10-23 05:01'
+updated_date: '2026-10-23 05:11'
 labels: []
 dependencies:
   - TASK-91
@@ -60,3 +60,10 @@ Creation records future implementation only. No experimental launch, actor selec
 4. Add bounded synthetic and real-core integration checks, including owned starts/frozen inference and failure accounting.
 5. Document JSON controls and inspect/approve/launch/report commands, run regressions and diff checks, and record software-only handoff.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented v2 integrated-stress JSON resolution with all TASK-91 controls and separate positive resource budgets, protected case/reference/initialization fields and unchanged v1 defaults. Direct workers now retain solver-specific results and scalar traces; reports use recorded protocols, preserve null diagnostics, and reject mixed-method/control comparisons. Added docs/task-92-direct-assessment.md with separate inspect/review/approve/launch/report commands; no experimental launch.
+Test-first evidence: baseline test_ensemble_assessment.py was 25 passed. New configuration tests initially failed on intentionally missing resolve_protocol/DIRECT_PROTOCOL; after implementation and expanded real-core/synthetic coverage, focused tests are 79 passed, 0 failed/skipped. Actual core-backed four-cell synthetic frozen actors exercise routing, independent starts, confirmation, result/history retention and unchanged weights. Numerical failures returned safely by TASK-91 continue; identity failures, exceptions, nonfinite retained states and software failures pause, documented explicitly.
+<!-- SECTION:NOTES:END -->
