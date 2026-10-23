@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 04:55'
-updated_date: '2026-10-23 06:56'
+updated_date: '2026-10-23 07:24'
 labels: []
 dependencies:
   - TASK-92
@@ -69,3 +69,10 @@ This task records future software work only, with no source implementation or ex
 3. Test configuration, routing, failures/recovery, evidence and resume compatibility with bounded synthetic and core-backed checks; run historical regressions.
 4. Document controls, recovery and launch-review restrictions; add separate forward and central-1e-8 TASK-48 examples without changing historical inputs. Record verification and remaining qualification limits.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented shared solver selection and authoritative direct controls, including usable RL work floors (N+3 forward / 2N+3 central; matching callback allowance for state actors), owned common-evaluator routing, a distinct direct feedback protocol/realization format, direct work/history/checkpoint accounting, fixed recovery statuses, and saved-inspection reconstruction without fallback. Added separate TASK-48 forward and central-1e-8 examples with unchanged 3/12 recovery caps. No retained-actor training/assessment experiment or reference-generation launch.
+New bounded core-backed/synthetic tests currently pass for both actor modes and schemes, full/compact evidence, performance/paired checks, recovery caps, identities/resume, exceptions and partial central budgets. Broad regression: 584 passed, 111 skipped, 1 deselected (known unrelated historical example mismatch); final verification pending. Initial unrestricted broad run exposed existing test_shipped_configuration_and_default_cli_are_separate: historical TASK-90 central JSON specifies 1e-7, test expects 1e-8. Its config/test/solver/assessment sources are unchanged from HEAD (git diff --quiet verified); historical artifact not edited. Retained TASK-29 inputs absent; marked tests skip honestly.
+<!-- SECTION:NOTES:END -->
