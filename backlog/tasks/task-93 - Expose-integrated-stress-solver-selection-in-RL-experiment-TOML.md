@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 04:55'
-updated_date: '2026-10-23 06:55'
+updated_date: '2026-10-23 06:56'
 labels: []
 dependencies:
   - TASK-92
@@ -60,3 +60,12 @@ This task records future software work only, with no source implementation or ex
 - [ ] #4 Handoff distinguishes implementation completion from numerical/physical qualification: direct-solver RL launches remain blocked on separate user review of frozen-actor assessment evidence and explicit launch approval, not on an invented all-cases-success gate. Preserve historical artifacts and record no experimental launch.
 - [ ] #5 Document TASK-95 forward/central TOML selection, unchanged forward/1e-7 defaults, and the doubled derivative-probe work for central differences. Supply a separate central-1e-8 opt-in example alongside the forward example, preserving historical configurations and explicit work/recovery caps (including the TASK-48 3 consecutive/12 total resample limits). No training or assessment launch is part of this update.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a shared resolved solver contract using TASK-91 defaults/validation; preserve omitted and explicit time-advancement identities. Reject inactive direct combinations and unusable training budgets.
+2. Route the common training/performance/selection evaluator through the selected method with owned inputs; add direct-specific evidence and honest work/checkpoint accounting without invented time diagnostics. Preserve frozen callbacks, final equality and replay gating.
+3. Test configuration, routing, failures/recovery, evidence and resume compatibility with bounded synthetic and core-backed checks; run historical regressions.
+4. Document controls, recovery and launch-review restrictions; add separate forward and central-1e-8 TASK-48 examples without changing historical inputs. Record verification and remaining qualification limits.
+<!-- SECTION:PLAN:END -->
