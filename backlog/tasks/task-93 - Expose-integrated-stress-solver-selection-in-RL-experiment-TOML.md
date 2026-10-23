@@ -1,10 +1,11 @@
 ---
 id: TASK-93
 title: Expose integrated-stress solver selection in RL experiment TOML
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-23 04:55'
-updated_date: '2026-10-23 06:48'
+updated_date: '2026-10-23 06:55'
 labels: []
 dependencies:
   - TASK-92
