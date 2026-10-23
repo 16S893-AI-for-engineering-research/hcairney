@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 06:32'
-updated_date: '2026-10-23 06:33'
+updated_date: '2026-10-23 06:38'
 labels: []
 dependencies: []
 references:
@@ -37,3 +37,9 @@ TASK-94 found improved local derivative agreement with central differences but d
 3. Reuse assessment control resolution and recorded protocols so selection binds approval and comparisons; test omitted historical forward settings and central routing.
 4. Add separate central-1e-8 config and document inspect/approve workflow and cost. Run core-backed regressions and finish software-only handoff; no assessment launch.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Baseline: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python/test_steady_solver.py tests/python/test_steady_solver_contract.py tests/python/test_direct_assessment.py tests/python/test_ensemble_assessment.py -q: 245 passed in 20.18s. Test-first analytic polynomial test failed as intended because _jacobian lacked scheme; implementation then passed. Existing assessment resolution already uses authoritative solver defaults/validation, so no duplicate assessment parser or schema change is required. Added central feedback/root, budget, approval, inspection, comparison and historical-report checks. Focused suite including diagnostics now 303 passed, zero skips in 21.97s. No assessment launched.
+<!-- SECTION:NOTES:END -->
