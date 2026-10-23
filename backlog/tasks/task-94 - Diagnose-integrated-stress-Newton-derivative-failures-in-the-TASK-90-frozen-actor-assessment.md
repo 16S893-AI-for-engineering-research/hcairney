@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-23 05:57'
-updated_date: '2026-10-23 06:00'
+updated_date: '2026-10-23 06:03'
 labels: []
 dependencies: []
 references:
@@ -78,3 +78,9 @@ Inspect python/channel_rans/snapshots.py, python/channel_rans/ensemble_assessmen
 5. Bounded run in new sibling task94-derivatives-v1: hard limits 20000 production transport evaluations AND 20000 callbacks total, 600 seconds elapsed, 64 MiB output. Reserve work before calls, persist partial cases, never escalate or overwrite. External wall timeout 660 seconds. Selection, tolerances, budgets and provenance written before diagnostics.
 6. Run focused and relevant core-backed regressions, retain exact commands/counts, generate concise report from saved diagnostics, verify immutable hashes and review diff. Read finalization guide before checking criteria or completing task.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Baseline actual-core command: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /home/hcairney/miniforge3/envs/channel-rans-dev/bin/python -m pytest tests/python/test_steady_solver.py tests/python/test_steady_solver_contract.py tests/python/test_direct_assessment.py -q: 220 passed, 0 skipped, 10.48s. First test-first diagnostic run failed on deliberately absent channel_rans.stress_diagnostics module; implemented slice then passed 5 tests in 2.56s. Production residual reuse is via max_newton_updates=0 (with possible root confirmation counted), not a second physics implementation; production files unchanged. Next command executes only the authorized ten-state local diagnostics with recorded finite defaults and external 660s timeout; output task94-derivatives-v1 is new/protected.
+<!-- SECTION:NOTES:END -->
