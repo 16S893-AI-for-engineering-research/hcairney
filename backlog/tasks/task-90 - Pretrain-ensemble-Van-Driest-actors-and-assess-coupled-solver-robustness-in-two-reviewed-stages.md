@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-22 20:44'
-updated_date: '2026-10-23 00:24'
+updated_date: '2026-10-23 00:39'
 labels: []
 milestone: m-8
 dependencies:
@@ -86,6 +86,11 @@ Stage 2 implementation authorized by current user; no runner/experimental launch
 2. Reuse fresh production frozen-actor inference and standard baseline per case with reconciled finite solver/time/storage limits, protected outputs and no external retries.
 3. Retain requests/results, all-case failure/work/feature/saturation accounting, subset summaries and reproducible agreed two-panel figures.
 4. Add bounded synthetic tests (no solver launches), usage documentation and user launch commands. Keep experimental acceptance items open until user execution.
+
+User-approved stage-2 initial-state amendment: replace C=kappa starts with fresh owned copies of the same saved converged UNFORCED Van Driest profile (TASK-89 package). Do not use per-case forced reference states.
+1. Add regression checks for package selection/identity, rejection of constant/forced/incompatible starts, owned-copy resets and changed approval identity.
+2. Reuse the shared initialization validator at inspection and in each worker; pin saved Van Driest content identity, and retain initial-state evidence in reports. Keep all actor/forcing/settings/budget controls unchanged.
+3. Update task agreement, configuration and usage/launch instructions; run bounded software tests and read-only readiness only. No reference solves, experimental runners or RL launches.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
