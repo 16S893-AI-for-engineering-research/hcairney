@@ -1,10 +1,11 @@
 ---
 id: TASK-001
 title: Establish local project boundaries and strict run configuration
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:12'
-updated_date: '2026-10-24 22:48'
+updated_date: '2026-10-24 22:51'
 labels:
   - stage-1
   - contracts
@@ -60,6 +61,16 @@ At clarification time, channel_sgs/ contains the implementation plan and backlog
 - [ ] #1 Record changed paths, exact test commands/results and resolved contracts for a fresh-context successor; distinguish implemented, small-test verified, long-run verified and blocked checks.
 - [ ] #2 Document any longer-run handoff with validated configuration, launch/resume commands, resources/budget, expected artifacts and success/failure checks; expensive runs require explicit approval.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Inspect environment and external CharLES build; document boundaries.
+2. Add Python 3.11+ package and test extra; test-first strict TOML parsing and read-only inspection.
+3. Document schema, extension rules, adapter/build locations, and reproducible setup.
+4. Run bounded CPU tests, wheel build and isolated clean installation/test/inspection; review dependencies.
+Budget: at most 5 minutes per CPU test/install command, no GPU/CFD or scientific runs. Use a temporary root with only copied project inputs and a clean venv to hide reference projects if OS sandboxing permits.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
