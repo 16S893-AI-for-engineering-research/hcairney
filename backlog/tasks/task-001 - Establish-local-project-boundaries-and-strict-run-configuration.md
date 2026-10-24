@@ -1,11 +1,11 @@
 ---
 id: TASK-001
 title: Establish local project boundaries and strict run configuration
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:12'
-updated_date: '2026-10-24 23:01'
+updated_date: '2026-10-24 23:04'
 labels:
   - stage-1
   - contracts
@@ -48,18 +48,18 @@ At clarification time, channel_sgs/ contains the implementation plan and backlog
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Local Python package, pyproject.toml, pytest entry point and usage/build documentation exist under channel_sgs/. Python/third-party requirements are declared; CharLES/CUDA requirements and the intended external solver/adapter boundary are documented separately. Foundation installation and tests do not require a solver/GPU.
-- [ ] #2 TOML configuration has an explicit version, documented fields/defaults, config-directory-relative paths, and no setting-override layers. It rejects unknown fields, unsupported versions/capabilities and invalid basic values with clear errors. Versioning rules distinguish compatible additions from incompatible changes; a documented component-validation extension path does not silently accept unvalidated settings.
-- [ ] #3 Inspection supports readable and JSON output, reports resolved settings, a stable configuration identity and project revision/availability, and separates performed validation from unavailable/unimplemented checks. It performs no writes by default, solver/GPU startup, CFD advancement, exploration-noise draws or model updates.
-- [ ] #4 Bounded CPU tests cover valid minimal TOML, malformed/unknown/version/type/value/capability failures, documented defaults/path resolution, deterministic configuration identity, component-validation extension behavior and inspection side effects. Tests and documentation do not imply validation of unimplemented numerical components.
-- [ ] #5 Independence is checked by source/build/dependency review and an isolated clean installation/test/inspection run without RANS or smarties available, without modifying those directories. No reference-project files are imported, compiled, linked, loaded or symlinked; declared CharLES/third-party dependencies remain allowed.
-- [ ] #6 Python environment setup is documented using a Git-ignored local .venv without system-site-packages, a declared test extra and activation-optional commands. A separate temporary environment verifies clean installation (preferably from a built wheel); actual Python/dependency versions are recorded. Foundation setup requires neither Conda/uv nor a Python GPU stack; full learner-environment locking is explicitly deferred.
+- [x] #1 Local Python package, pyproject.toml, pytest entry point and usage/build documentation exist under channel_sgs/. Python/third-party requirements are declared; CharLES/CUDA requirements and the intended external solver/adapter boundary are documented separately. Foundation installation and tests do not require a solver/GPU.
+- [x] #2 TOML configuration has an explicit version, documented fields/defaults, config-directory-relative paths, and no setting-override layers. It rejects unknown fields, unsupported versions/capabilities and invalid basic values with clear errors. Versioning rules distinguish compatible additions from incompatible changes; a documented component-validation extension path does not silently accept unvalidated settings.
+- [x] #3 Inspection supports readable and JSON output, reports resolved settings, a stable configuration identity and project revision/availability, and separates performed validation from unavailable/unimplemented checks. It performs no writes by default, solver/GPU startup, CFD advancement, exploration-noise draws or model updates.
+- [x] #4 Bounded CPU tests cover valid minimal TOML, malformed/unknown/version/type/value/capability failures, documented defaults/path resolution, deterministic configuration identity, component-validation extension behavior and inspection side effects. Tests and documentation do not imply validation of unimplemented numerical components.
+- [x] #5 Independence is checked by source/build/dependency review and an isolated clean installation/test/inspection run without RANS or smarties available, without modifying those directories. No reference-project files are imported, compiled, linked, loaded or symlinked; declared CharLES/third-party dependencies remain allowed.
+- [x] #6 Python environment setup is documented using a Git-ignored local .venv without system-site-packages, a declared test extra and activation-optional commands. A separate temporary environment verifies clean installation (preferably from a built wheel); actual Python/dependency versions are recorded. Foundation setup requires neither Conda/uv nor a Python GPU stack; full learner-environment locking is explicitly deferred.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact test commands/results and resolved contracts for a fresh-context successor; distinguish implemented, small-test verified, long-run verified and blocked checks.
-- [ ] #2 Document any longer-run handoff with validated configuration, launch/resume commands, resources/budget, expected artifacts and success/failure checks; expensive runs require explicit approval.
+- [x] #1 Record changed paths, exact test commands/results and resolved contracts for a fresh-context successor; distinguish implemented, small-test verified, long-run verified and blocked checks.
+- [x] #2 Document any longer-run handoff with validated configuration, launch/resume commands, resources/budget, expected artifacts and success/failure checks; expensive runs require explicit approval.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -86,4 +86,14 @@ Agreed Python environment policy (required implementation guidance):
 This clarification changes documentation requirements only; implementation has not started.
 
 Implemented closed TOML v1 parser, CPU-only inspection/CLI, schema and CharLES boundary documentation. Initial test-first missing-API failures followed by 36 passing CPU tests. Clean isolation first attempt reached successful wheel build but host bubblewrap lacks --clearenv; adjusting sandbox invocation to use env -i (same isolation scope). No solver/GPU started.
+
+Completed foundation implementation and handoff in README.md and docs/{configuration,charles-boundary,verification}.md. Source paths: .gitignore, pyproject.toml, src/channel_sgs/, tests/, examples/, scripts/check_isolation.sh.
+Verification: .venv/bin/python -B -m pytest -q -p no:cacheprovider => 37 passed (latest 0.54 s) on Python 3.13.13; pip check passed. bash scripts/check_isolation.sh => wheel built with setuptools 84.2.1, clean offline installation into separate temporary venv under system Python 3.11.5, 37 passed in 0.34 s, both inspection formats succeeded and invalid examples returned 2. Bubblewrap hid /home, /mnt, checkout and all reference/solver directories; network disabled; directories not modified. Source/import/build/dependency and symlink review passed. Versions and exact commands recorded in docs/verification.md.
+Contract: strict TOML v1 with runtime/paths sections; no scientific placeholders; config-relative paths and explicit defaults; canonical JSON SHA-256 identity; read-only inspection reports validated/unavailable/not-implemented separately and never claims full-run readiness. Documented python -B invocation prevents interpreter bytecode writes. No GPU/CFD, numerical validation or long runs performed; no blocked foundation checks. No longer-run handoff applies; any future expensive run requires explicit approval.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented independent Python 3.11+ package, strict versioned TOML configuration, readable/JSON inspection, explicit validation-extension rules, examples and setup/CharLES-boundary documentation. Verified 37 CPU tests locally and 37 from a clean wheel install in a filesystem/network sandbox without reference projects or CharLES. Full commands, versions, paths and limitations: docs/verification.md. No solver/GPU changes or runs; scientific/runtime components remain explicitly unimplemented.
+<!-- SECTION:FINAL_SUMMARY:END -->
