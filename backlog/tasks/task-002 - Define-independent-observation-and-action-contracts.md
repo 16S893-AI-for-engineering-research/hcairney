@@ -1,10 +1,11 @@
 ---
 id: TASK-002
 title: Define independent observation and action contracts
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-24 23:52'
+updated_date: '2026-10-24 23:57'
 labels:
   - stage-1
 milestone: m-0
