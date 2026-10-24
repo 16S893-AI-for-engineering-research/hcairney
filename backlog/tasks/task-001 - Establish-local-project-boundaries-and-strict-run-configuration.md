@@ -4,7 +4,7 @@ title: Establish local project boundaries and strict run configuration
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:12'
-updated_date: '2026-10-24 22:36'
+updated_date: '2026-10-24 22:48'
 labels:
   - stage-1
   - contracts
@@ -52,6 +52,7 @@ At clarification time, channel_sgs/ contains the implementation plan and backlog
 - [ ] #3 Inspection supports readable and JSON output, reports resolved settings, a stable configuration identity and project revision/availability, and separates performed validation from unavailable/unimplemented checks. It performs no writes by default, solver/GPU startup, CFD advancement, exploration-noise draws or model updates.
 - [ ] #4 Bounded CPU tests cover valid minimal TOML, malformed/unknown/version/type/value/capability failures, documented defaults/path resolution, deterministic configuration identity, component-validation extension behavior and inspection side effects. Tests and documentation do not imply validation of unimplemented numerical components.
 - [ ] #5 Independence is checked by source/build/dependency review and an isolated clean installation/test/inspection run without RANS or smarties available, without modifying those directories. No reference-project files are imported, compiled, linked, loaded or symlinked; declared CharLES/third-party dependencies remain allowed.
+- [ ] #6 Python environment setup is documented using a Git-ignored local .venv without system-site-packages, a declared test extra and activation-optional commands. A separate temporary environment verifies clean installation (preferably from a built wheel); actual Python/dependency versions are recorded. Foundation setup requires neither Conda/uv nor a Python GPU stack; full learner-environment locking is explicitly deferred.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -64,4 +65,12 @@ At clarification time, channel_sgs/ contains the implementation plan and backlog
 
 <!-- SECTION:NOTES:BEGIN -->
 User-approved clarification: TOML configuration; versions track incompatible changes; compatible fields and validation may be added as needed. Confirmed target CharLES source and permitted future solver-hook exception to local-code placement. Remaining routine implementation choices are delegated; no further user decisions block TASK-001. Clarification only: task remains To Do, no implementation or verification has been performed.
+
+Agreed Python environment policy (required implementation guidance):
+- Use a project-local .venv/ excluded from Git, created with the selected interpreter via python -m venv .venv; do not enable system-site-packages or rely on reference-project environments.
+- Declare test dependencies as a test extra in pyproject.toml. Document editable development installation with .venv/bin/python -m pip install -e '.[test]' and test/inspection commands using .venv/bin/python so activation is optional.
+- Use a separate temporary virtual environment for the clean-install check; prefer installing a built wheel rather than the editable source. Keep the previously required reference-directory isolation checks: a virtual environment alone does not prove reference files are inaccessible.
+- Do not require Conda, uv, or a Python GPU stack for the foundation. Solver/CUDA dependencies remain separate.
+- Record the actual Python version and installed dependency versions used for foundation verification. pyproject.toml declares compatible dependencies, not a fully pinned environment. Full environment locking is deferred until learner framework and CPU/GPU requirements are settled; do not introduce speculative learner dependencies in this task.
+This clarification changes documentation requirements only; implementation has not started.
 <!-- SECTION:NOTES:END -->
