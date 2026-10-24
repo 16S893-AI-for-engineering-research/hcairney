@@ -4,7 +4,7 @@ title: Define independent observation and action contracts
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-24 23:43'
+updated_date: '2026-10-24 23:52'
 labels:
   - stage-1
 milestone: m-0
@@ -44,10 +44,11 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Clarification agreed with user (no implementation authorized or performed):
+Agreed implementation decisions (clarification only):
 - Fully connected MLPs with configurable hidden-layer widths and tanh or ReLU hidden activations; default ReLU and two hidden layers of 8 neurons each. Linear scalar actor output followed by direct action clipping.
 - Clipping derivative is zero at and outside both action bounds, and one strictly inside.
 - Default actor observation is pi5; default critic is coordinate-only Q(eta, a), with action a a separate argument. Other required independent pairings remain supported.
-- Precision remains unresolved: user requested an explanation of float64 learning versus float32 deployment and the conversion before deciding. Do not treat the proposed mixed-precision choice as approved.
-Task remains To Do; these are clarification notes, not implementation or verification evidence.
+- User approved float64 learning for actor and critic, with float32 actor deployment. Preserve float64 training weights and optimizer state. Form the parameter-perturbed behavior actor in float64, then export a separate float32 copy of its weights and biases for float32 deployment inference; do not round the training model in place. The critic remains learner-side.
+- Serialize learner/deployment precision and the conversion convention. Replay must retain actions actually executed by the deployed snapshot, not reconstructed float64 predictions. Later export/device tasks must explicitly check conversion and CPU/GPU output differences with documented tolerances; this task defines the contract and does not establish GPU parity.
+Task remains To Do. No implementation, tests, solver/GPU runs, or verification have been performed as part of this clarification.
 <!-- SECTION:NOTES:END -->
