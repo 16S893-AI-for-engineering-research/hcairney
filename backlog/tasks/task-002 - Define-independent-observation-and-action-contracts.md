@@ -4,6 +4,7 @@ title: Define independent observation and action contracts
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
+updated_date: '2026-10-24 23:43'
 labels:
   - stage-1
 milestone: m-0
@@ -39,3 +40,14 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Clarification agreed with user (no implementation authorized or performed):
+- Fully connected MLPs with configurable hidden-layer widths and tanh or ReLU hidden activations; default ReLU and two hidden layers of 8 neurons each. Linear scalar actor output followed by direct action clipping.
+- Clipping derivative is zero at and outside both action bounds, and one strictly inside.
+- Default actor observation is pi5; default critic is coordinate-only Q(eta, a), with action a a separate argument. Other required independent pairings remain supported.
+- Precision remains unresolved: user requested an explanation of float64 learning versus float32 deployment and the conversion before deciding. Do not treat the proposed mixed-precision choice as approved.
+Task remains To Do; these are clarification notes, not implementation or verification evidence.
+<!-- SECTION:NOTES:END -->
