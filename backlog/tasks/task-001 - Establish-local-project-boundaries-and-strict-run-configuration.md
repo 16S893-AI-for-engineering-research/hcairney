@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:12'
-updated_date: '2026-10-24 22:51'
+updated_date: '2026-10-24 23:01'
 labels:
   - stage-1
   - contracts
@@ -84,4 +84,6 @@ Agreed Python environment policy (required implementation guidance):
 - Do not require Conda, uv, or a Python GPU stack for the foundation. Solver/CUDA dependencies remain separate.
 - Record the actual Python version and installed dependency versions used for foundation verification. pyproject.toml declares compatible dependencies, not a fully pinned environment. Full environment locking is deferred until learner framework and CPU/GPU requirements are settled; do not introduce speculative learner dependencies in this task.
 This clarification changes documentation requirements only; implementation has not started.
+
+Implemented closed TOML v1 parser, CPU-only inspection/CLI, schema and CharLES boundary documentation. Initial test-first missing-API failures followed by 36 passing CPU tests. Clean isolation first attempt reached successful wheel build but host bubblewrap lacks --clearenv; adjusting sandbox invocation to use env -i (same isolation scope). No solver/GPU started.
 <!-- SECTION:NOTES:END -->
