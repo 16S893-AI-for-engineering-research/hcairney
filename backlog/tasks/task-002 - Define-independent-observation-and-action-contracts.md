@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-24 23:57'
+updated_date: '2026-10-24 23:58'
 labels:
   - stage-1
 milestone: m-0
@@ -41,6 +41,15 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Extend the closed TOML schema with independent observation/action settings and a versioned serialized contract; preserve established feature formulas by inspection only of reference/selected solver sources.
+2. Add test-first CPU contract helpers for signed eta, direct clipping and endpoint derivatives; define independent MLP layouts and float64-learning/float32-deployment conversion without model fitting or GPU arithmetic.
+3. Expose contract metadata/identity in read-only inspection and document all fields, numerical definitions, compatibility rules and successor checks.
+4. Run bounded CPU regression and CLI smoke tests; record commands, paths, limits and handoff. Budget: <=5 minutes per CPU command; no GPU/CharLES/CFD runs or expensive validation.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
