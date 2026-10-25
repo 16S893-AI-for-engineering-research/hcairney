@@ -1,10 +1,11 @@
 ---
 id: TASK-003
 title: Implement mesh-bin preprocessing and artifact validation
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 01:06'
+updated_date: '2026-10-25 01:12'
 labels:
   - stage-1
 milestone: m-0
@@ -65,6 +66,16 @@ This conversation authorizes task clarification only, not source changes or solv
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 - [ ] #4 Document standalone construct/reuse/validate commands with runnable TOML examples, artifact schema and identities, tolerance/grouping/representative rules, exact-edge and outer-bound rules, and downstream centreline-bin handling; align implementation_plan.md with the agreed layer-based design. Record bounded supplied-mesh results and supported unchanged-mesh ID persistence scope without claiming unperformed CharLES validation.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review prerequisite handoff, strict config/CLI, and read-only MLES/ID source evidence.
+2. Test-first CPU mesh reader and deterministic layer boundaries, then validated versioned JSON mappings and fixed-boundary reuse.
+3. Extend closed TOML and standalone construct/reuse/validate commands; document examples, schema/identity/ID limits, and align source plan.
+4. Run bounded CPU regression, corruption/edge fixtures, and supplied-mesh CLI smoke checks; record exact commands/results and unavailable solver checks.
+Budget: each CPU test/smoke command at most 120 seconds; total test execution at most 10 minutes, supplied mesh at most 6 reads for smoke verification beyond routine development. No GPU, solver initialization, CFD, or expensive validation.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
