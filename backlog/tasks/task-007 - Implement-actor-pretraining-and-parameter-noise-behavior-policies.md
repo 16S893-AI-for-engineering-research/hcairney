@@ -1,10 +1,11 @@
 ---
 id: TASK-007
 title: Implement actor pretraining and parameter-noise behavior policies
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 21:53'
+updated_date: '2026-10-25 22:00'
 labels:
   - stage-2
 milestone: m-1
@@ -56,6 +57,15 @@ Session boundary: future implementation plus small deterministic CPU tests and b
 - [ ] #5 Document full-snapshot resource estimates and all-eligible extraction semantics, test differing exclusion counts, and clearly separate infrastructure completion from production fitting, fit-quality acceptance and CFD qualification. Leave deferred production inputs/approvals explicit rather than inventing them.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add test-first all-eligible extraction while preserving fixed sampling and exclusions.
+2. Implement optional float64 CPU actor, isolated seeded initialization/noise, bounded Adam fitting and complete metrics/checkpoint stopping.
+3. Add integrity-checked actor-only training artifacts and CLI, dataset identities and strict compatibility.
+4. Run bounded manufactured, interface and existing-real smoke checks; document production four/one handoff, estimates and fresh-path restart. No production acquisition/training or GPU/solver work.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -106,4 +116,6 @@ User-approved architecture configurability clarification:
 - The 5→8→8→1 ReLU network is the default only. Honor the existing configurable hidden widths/depth and relu/tanh activation settings throughout construction, fitting, artifacts and behavior copies.
 - Test default and non-default architectures and both supported activations; validate saved architecture compatibility, not just input/output dimensions. Retain the small nonzero Xavier output initialization and training-only mean output bias for both activations.
 - No pi10 dataset implementation, arbitrary input/output semantics, new network families, source edits or execution are authorized by this task-text clarification. All earlier resource/production boundaries remain unchanged.
+
+User approved CPU-only PyTorch installation in .venv: <=2 GiB additional storage, <=10 minutes installation. Checks: one CPU thread, <=2 GiB memory, <=300 s per command, generated outputs <100 MiB.
 <!-- SECTION:NOTES:END -->
