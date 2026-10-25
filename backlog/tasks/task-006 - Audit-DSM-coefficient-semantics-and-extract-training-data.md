@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 06:38'
+updated_date: '2026-10-25 06:41'
 labels:
   - stage-2
 milestone: m-1
@@ -43,6 +43,15 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Audit the selected DSM kernel, host synchronization, WRITE_SNAPSHOT field support, mesh identity and existing local readers before implementing extraction. Stop for user review if required snapshot support is missing or source semantics conflict with contracts.
+2. Once the acquisition contract is confirmed, implement a local extractor and deterministic fixtures/tests; preserve source quantities and report exclusions and whole-snapshot split membership.
+3. Document bounded verification and user-owned acquisition handoff. CPU budget: <=5 minutes per test/smoke command, small synthetic fixtures only; no GPU/CFD execution or external solver changes.
+Current review gate: source audit found the snapshot writer cannot write the registered dudx tensor, and component selection does not support tensors. Await user approval of the next step before implementation.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
