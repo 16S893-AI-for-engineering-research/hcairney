@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 06:42'
+updated_date: '2026-10-25 06:48'
 labels:
   - stage-2
 milestone: m-1
@@ -78,4 +78,6 @@ Fresh-context handoff and review boundaries (user approved):
 Implementation session paused at mandatory user review gate. Audit recorded in docs/dsm-source-audit.md. Confirmed blocker: registered dudx is DN33_DATA, but common/cti_solver_sles.cpp writeSlesRecord supports only scalar/vector cell arrays and skips tensors; common/core/cti_register_core.cpp compFunc also rejects tensor component selection, so dudx[0][0] is not a repair. No verified collection recipe exists. Proposed review option: minimally expose three rows of synchronized dudx as snapshot-compatible owned-cell vectors in selected solver; alternative shared tensor writer extension has wider scope. Neither approved nor implemented.
 DSM audit: cdel2=-0.5*lijmij/(mijmij+1e-12); raw direct cs2=cdel2/Delta²; executed DSM viscosity uses min(cdel2*rho*|S|,0.25*powf(vol,2/3)*rho*|S|), not configurable absolute MU_SGS_CAP. Host c_smag is uncapped. Normal end-step path prepares consistent DSM RHS and syncToHost copies gradient/states before interval snapshots, but actual solver copy/precision/output remains unverified. Existing local reader is MLES-only; SLES reader/extractor/tests pending. Prerequisite artifact declares 133120 cells and mesh sha256:31da0b67a6cb23e687a739619326be109ccf91f8b231cdff5ff2d0d368fd7e34.
 Changed local documentation only, plus task metadata via CLI. Read-only source inspection and small metadata/hash commands only; no tests, solver modifications, GPU/CFD, acceptance checks or scientific validation. CPU fixture budget recorded as <=5 minutes per command for subsequent approved work. Await explicit user decision before proceeding.
+
+User declined proposed solver gradient-export change; no external change approved. Read-only alternatives audit added to docs/dsm-source-audit.md: WRITE_DATA diagnostic also rejects DN33 tensors (cti_solver_writeData.hpp addVarToVarVec); teacher_samples saves features plus legacy alpha, not DSM label/states, and helper arithmetic differs; legacy DUMP_FULL_FIELDS can save nine gradient components but lacks mu_lam/relaxation states/global IDs and is inside non-standalone RL communication gate; smarties full_field_dumps explicitly rejects DSM baseline in rollout_cuda.cu constructor. No existing route yet qualified as complete no-change acquisition. Possible further investigation: expression-based scalar/invariant exports, not ruled out by direct tensor rejection. No code changes, tests or solver runs.
 <!-- SECTION:NOTES:END -->
