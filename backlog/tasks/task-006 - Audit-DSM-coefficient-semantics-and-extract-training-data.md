@@ -4,7 +4,7 @@ title: Audit DSM coefficient semantics and extract training data
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 06:29'
+updated_date: '2026-10-25 06:35'
 labels:
   - stage-2
 milestone: m-1
@@ -33,6 +33,7 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 Out-of-bounds treatment and sampling/split policy are explicit; train/validation separation is checked and incompatible/nonfinite data rejected.
 - [ ] #4 Bounded extraction tests validate conversions and metadata; large DSM acquisition/extraction is handed off with commands and required inputs.
 - [ ] #5 Source audit establishes whether WRITE_SNAPSHOT .sles can provide synchronized DSM labels and compatible features; document exact required selectable fields, mesh/cell mapping, output timing/freshness and any missing instrumentation before user acquisition.
+- [ ] #6 If the audit identifies missing snapshot support, required solver instrumentation or conflicting source/contract semantics, obtain user review before scope expansion or external solver changes; record the finding and agreed next step.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -52,4 +53,15 @@ User clarification (scope/decisions; implementation not started):
 - Prefer excluding action-out-of-bounds rows rather than clipping them; exact policy/tolerances to be confirmed after data inspection. Keep raw data and report exclusion counts.
 - All owned cells eligible; uniform cell sampling. User expects approximately five snapshots: four training, one validation, separated by whole snapshot with explicit membership. Snapshot spacing/correlation remains a documented limitation, not independent-case validation.
 - Extraction format/interface, metadata and bounded CPU test/fixture budget remain local task responsibilities; CFD collection budget/launch is user-owned. No acceptance criteria verified by this clarification.
+
+Fresh-context handoff and review boundaries (user approved):
+- No further user decisions are required to begin the source audit and bounded local implementation. Leave task To Do for the next implementation session; this session only clarifies the task.
+- Start with the DSM source-to-label and WRITE_SNAPSHOT audit; produce exact supported field names/input example and a collection checklist before the user launches acquisition. Then implement the local extractor with deterministic fixtures/tests. Validate against user-provided snapshots when available; distinguish synthetic-fixture verification from real .sles/solver verification.
+- REVIEW POINT: if required data cannot be exposed through existing WRITE_SNAPSHOT support, or reliable conversion/cap exclusion requires new solver instrumentation, stop and present findings, missing fields, alternatives and proposed scope changes for explicit user approval. Do not modify the external solver or legacy smarties, silently substitute a different label, or broaden implementation scope. Likewise, seek clarification if source conventions conflict with the established action/feature contract.
+- Use the existing default pi5 actor contract unless explicitly changed; no actor fitting (TASK-007), GPU feature deployment (TASK-009) or CFD execution is included. Source/mesh identity must be confirmed from current prerequisite artifacts rather than inferred from case names.
+- Exact coefficient conversion, cap/degenerate-cell detection and exclusion tolerances must follow inspected source, not assumptions. Proposed action-bound exclusion details can be finalized after data inspection with the user. Preserve original source values and serialize/report exclusion rules and counts.
+- User will choose snapshot times and provide explicit whole-snapshot train/validation membership (expected 4/1 split); these are not blockers to starting implementation. Record spacing/correlation limitations and avoid claiming independent-case generalization.
+- Extractor interface/output format and a straightforward local implementation are engineering choices within task scope; serialize run-affecting settings and document bounded CPU resource limits before tests. User owns CFD collection resources and launch.
+- Preliminary inspection only: WRITE_SNAPSHOT dispatches to processWriteSnapshot; dudx, mu_sgs, lijmij and mijmij are registered in selected BFM_RL_HC_TEST sources. This does NOT verify snapshot selectability, GPU-to-host freshness, stage alignment, label recoverability or local .sles reading. No verified collection recipe exists yet; do not treat the provisional field list from discussion as launch-ready.
+- If real snapshots or required solver checks are unavailable, explicitly report the blocked validation and handoff prerequisites; do not claim task acceptance or scientific/solver validity from mocks alone.
 <!-- SECTION:NOTES:END -->
