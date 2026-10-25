@@ -1,11 +1,11 @@
 ---
 id: TASK-004
 title: Implement reference-profile preparation and interpolation
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 04:43'
+updated_date: '2026-10-25 04:47'
 labels:
   - stage-1
 milestone: m-0
@@ -29,17 +29,17 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Linear point interpolation supplies fixed U_ref per scored cell without silent extrapolation; explicit symmetry mapping preserves separate upper/lower statistics.
-- [ ] #2 Denominators equal max(abs(U_ref), U_floor); floor is finite, positive, fixed across episodes and defaults to 1.0 in scoring units, not friction velocity.
-- [ ] #3 Artifact records source hash, units, mapping, interpolation method and compatible mesh/population identity.
-- [ ] #4 Fixtures verify interpolation, coverage failures, nonfinite inputs, unit/mapping validation and normalization-floor behavior.
+- [x] #1 Linear point interpolation supplies fixed U_ref per scored cell without silent extrapolation; explicit symmetry mapping preserves separate upper/lower statistics.
+- [x] #2 Denominators equal max(abs(U_ref), U_floor); floor is finite, positive, fixed across episodes and defaults to 1.0 in scoring units, not friction velocity.
+- [x] #3 Artifact records source hash, units, mapping, interpolation method and compatible mesh/population identity.
+- [x] #4 Fixtures verify interpolation, coverage failures, nonfinite inputs, unit/mapping validation and normalization-floor behavior.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -80,4 +80,16 @@ Deliverables and boundary:
 Task remains To Do. No implementation or acceptance-criterion verification performed; only bounded read-only source inspection so far.
 
 Reviewed prerequisite handoffs and current mesh/config/CLI code; baseline 221 CPU tests passed (1.95 s). Test-first missing interpolation API and missing reference CLI failures reproduced. Implemented bin-independent per-cell JSON reference, strict settings and explicit prepare/validate. Current suite 300 passed (4.32 s). Bounded Re550 smoke succeeded with two supplied-mesh reads: 133120 cells, 2048 centreline cells at 20.990166, default scoring-unit floor 1.0, source/associated mesh verified, read-only validation preserved artifact bytes/mtime. No solver/GPU/CFD. Remaining documentation, clean-wheel regression and final review.
+
+Completed implementation authorized by the current request; earlier clarification-only/To Do statements are historical. Full changed paths, exact commands/results, serialized contracts and successor guidance: docs/reference-profile.md and docs/verification.md TASK-004 section. New src/channel_sgs/{reference_profile,reference_workflow}.py; tests/test_reference_{profile,cli}.py; examples/reference-{prepare,validate}.toml; scripts/check_reference.py; updated config/CLI/inspection, README/configuration/source plan/verification docs. No external source changes or new dependencies.
+Resolved contract: percent-comment whitespace source columns 1/3 = y/h and U+; explicit selected source, eta=1-abs(y), walls -1/+1 and h=1, reflection without sign change. Use numerical U+ directly as scoring units, no runtime friction conversion; default fixed positive floor 1.0. Reject malformed/nonfinite/unordered/duplicate source data, out-of-domain cells and coverage failures without extrapolation or endpoint correction. JSON v1 embeds source samples/hash and full unit/mapping/interpolation/floor contract plus complete sorted mesh-scoped global-ID/y/U_ref/denominator arrays. Separate population identity hashes mesh/conventions/IDs, independent of bin definitions. Distinct reflected IDs/signed positions preserve upper/lower separation; successors use existing bin labels for whole-centreline handling. Reads recompute relationships; CLI checks associated mesh/configured floor and optionally original source hash/samples, reporting absent source verification unavailable. Preparation refuses overwrite; inspect/validate are read-only.
+Verification: baseline 221 passed; final .venv/bin/python -B -m pytest -q -p no:cacheprovider => 300 passed in 3.66 s (79 added). .venv/bin/python -B scripts/check_reference.py => PASS, two supplied-mesh reads, 133120 aligned cells, 2048 centreline values at 20.990166, fixed denominator formula and unchanged bytes/mtime during validation; temporary artifacts removed. bash scripts/check_isolation.sh > /tmp/channel-sgs-task4-isolation.log 2>&1 => exit 0, clean wheel build/offline install/dependency checks, 300 passed in 2.87 s, both inspection formats and invalid examples passed with checkout/solver/reference data/RANS/smarties hidden and network disabled. Python 3.13.13 local / 3.11.5 isolated, pytest 9.1.1; pip check, git diff --check, new-file whitespace/symlink review and both example settings/input checks passed. All CPU checks within <=120s per command and <=10min total test execution budget.
+Real identities: source sha256:749324ca2317df49709463b350ea63da54334a19b6a81390a2a077e8441c62a8; mesh sha256:31da0b67a6cb23e687a739619326be109ccf91f8b231cdff5ff2d0d368fd7e34; population sha256:cc7d77ae3d2eb0e3588179a1c2ef7ce63d86ebf9319e2f1ea3699e9d9a6089f1; reference sha256:521c01438137e86532f254c4a6c33f2701a86ed6d4312d0f6cf6c4455038aae5.
+Implemented/small-test/supplied-mesh verified: all in-scope preparation/validation. Long-run verified: none. Blocked in-scope checks: none. No CharLES startup/ID comparison, GPU/CFD, flow-driving validation, returns or physical validity claimed; unchanged-mesh source-inspected ID limits remain. No deferred longer run applies to this CPU task; documented examples/commands reproduce bounded checks. Future expensive execution needs explicit approval and its owning task resource/config/launch/resume/analysis handoff; no later milestone gate claimed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented fixed per-cell reference preparation and read-only validation with strict TOML, bin-independent JSON identities/provenance, reusable reflected linear interpolation, fixed scoring-unit normalization floor and explicit Re550 examples. Verified 300 local and 300 clean-wheel isolated CPU tests plus real Re550 prepare/validate for all 133120 cells. Documentation and successor handoff: docs/reference-profile.md and docs/verification.md. No solver/GPU/CFD execution or physical-validity claim.
+<!-- SECTION:FINAL_SUMMARY:END -->
