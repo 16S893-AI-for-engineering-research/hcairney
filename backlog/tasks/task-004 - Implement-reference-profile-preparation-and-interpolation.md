@@ -1,10 +1,11 @@
 ---
 id: TASK-004
 title: Implement reference-profile preparation and interpolation
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 04:31'
+updated_date: '2026-10-25 04:38'
 labels:
   - stage-1
 milestone: m-0
@@ -40,6 +41,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reuse reviewed TASK-001/TASK-003 config, mesh reader and mesh-scoped IDs; add a bin-independent reference contract and strict optional TOML section.
+2. Test-first profile parsing, reflected linear interpolation and frozen normalization floor; prepare deterministic versioned JSON with source samples/provenance and complete scored-cell alignment.
+3. Add explicit reference-prepare and read-only reference-validate commands, associated-mesh checks, runnable Re550 examples and schema/successor documentation.
+4. Run deterministic CPU regression, corruption/coverage/settings fixtures and bounded real Re550 preparation/validation smoke; record exact results and limitations.
+Budget: <=120 seconds per CPU command, <=10 minutes total test execution, <=4 supplied-mesh reads. No GPU, CharLES startup, CFD or expensive/long validation.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
