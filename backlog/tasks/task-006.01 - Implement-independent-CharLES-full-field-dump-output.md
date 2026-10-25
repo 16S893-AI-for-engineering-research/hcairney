@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-10-25 07:21'
-updated_date: '2026-10-25 18:30'
+updated_date: '2026-10-25 18:59'
 labels:
   - stage-2
   - solver-io
@@ -75,6 +75,8 @@ Documentation reconciliation: docs/dsm-source-audit.md opens with an older propo
 6. For diagnostic noninterference, document three bounded user-owned runs (plain, source-samples-only, full export), each at most four new steps. Compare native scalar/vector whole-domain state snapshots exactly in addition to the independently sampled binary/source checks; no local SLES reader or GPU execution is added.
 
 7. Fix user-reported false CPU/HIP rejection: move the build guard from the host-compiled cti_solver_ig.cpp to charles_ig.cu after parameter initialization; preserve unsupported-build rejection, refresh the archived patch/identities and handoff, and check CUDA/CPU/HIP preprocessing with a standalone host fixture. No solver build or GPU launch.
+
+8. Review user-provided bounded run evidence, save reproducible CPU validation/comparison results and a criterion-by-criterion report, record user acceptance of unavailable provenance, reconcile documentation, and close only objectively verified criteria. No solver build or GPU launch.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
