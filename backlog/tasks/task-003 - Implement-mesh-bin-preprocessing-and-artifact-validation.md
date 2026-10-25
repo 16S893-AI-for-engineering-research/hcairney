@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 01:25'
+updated_date: '2026-10-25 04:09'
 labels:
   - stage-1
 milestone: m-0
@@ -92,6 +92,8 @@ Resolved contracts: absolute anchor/min grouping (default 1e-12), min/2+max/2 re
 Final local command .venv/bin/python -B -m pytest -q -p no:cacheprovider => 179 passed in 2.02 s (103 existing + 76 new); .venv/bin/python -m pip check passed; Python 3.13.13. bash scripts/check_isolation.sh > /tmp/channel-sgs-task3-isolation.log 2>&1 => exit 0, wheel build/clean offline install/dependency/CLI checks passed, 179 tests in 1.18 s on Python 3.11.5 with references/solver/checkout hidden and network disabled. git diff --check and explicit new-file whitespace/import/symlink review passed.
 .venv/bin/python -B scripts/check_mesh_bins.py => PASS for construct/validate/reuse/validate; 133120 cells, 47 nonempty bins = 23 lower + 1 centreline + 23 upper, centreline 2048 cells, volume 34.176414306856884. Mesh identity sha256:31da0b67a6cb23e687a739619326be109ccf91f8b231cdff5ff2d0d368fd7e34; boundary sha256:e664a3405184888526df9f11c4c6db1a043939c787798386f68b12df737fe10d; constructed mapping sha256:afaf60bd4651946f50520b05518788effe3607a0d641cd6ff7d8c013c00767a5. Temporary smoke artifacts removed. Five supplied-mesh reads total, all checks within recorded CPU budget. Different-mesh unchanged-boundary reuse tested with small real MLES fixtures.
 Implemented/small-test/supplied-mesh verified: all in-scope preprocessing and artifact workflows. Long-run verified: none. Blocked in-scope checks: none. No CharLES initialization/export comparison, GPU/CFD, physical validation, reward/tracking implementation or later milestone gate claimed. Source-inspected ID support only for unchanged-mesh startup/restart; remeshing/rewriting guarantees unavailable. No deferred longer-run requirement applies to this CPU task; expensive future execution requires explicit approval and owning-task resource/configuration/launch/resume/analysis handoff. Standalone commands, artifact identities, centreline downstream handling and exact test evidence are documented.
+
+User-approved follow-up TASK-031 is complete: recommended example now uses configurable power-law N=14,p=1.25 (29 bins), superseding layer-only recommendation. Legacy 47-bin construction/artifacts remain supported with unchanged identities; original Task3 evidence remains historical. See docs/mesh-bins.md and docs/verification.md TASK-031 for new saved-boundary v2 and successor handling.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
