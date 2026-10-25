@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 04:38'
+updated_date: '2026-10-25 04:43'
 labels:
   - stage-1
 milestone: m-0
@@ -78,4 +78,6 @@ Deliverables and boundary:
 - No further user decisions block implementation. Record an explicit bounded CPU test budget before execution; no GPU/CFD or expensive runs authorized. Review TASK-001/TASK-003 handoffs and current code before recording the implementation plan.
 
 Task remains To Do. No implementation or acceptance-criterion verification performed; only bounded read-only source inspection so far.
+
+Reviewed prerequisite handoffs and current mesh/config/CLI code; baseline 221 CPU tests passed (1.95 s). Test-first missing interpolation API and missing reference CLI failures reproduced. Implemented bin-independent per-cell JSON reference, strict settings and explicit prepare/validate. Current suite 300 passed (4.32 s). Bounded Re550 smoke succeeded with two supplied-mesh reads: 133120 cells, 2048 centreline cells at 20.990166, default scoring-unit floor 1.0, source/associated mesh verified, read-only validation preserved artifact bytes/mtime. No solver/GPU/CFD. Remaining documentation, clean-wheel regression and final review.
 <!-- SECTION:NOTES:END -->
