@@ -4,6 +4,7 @@ title: Implement independent CharLES full-field dump output
 status: To Do
 assignee: []
 created_date: '2026-10-25 07:21'
+updated_date: '2026-10-25 07:22'
 labels:
   - stage-2
   - solver-io
@@ -44,3 +45,9 @@ Session/resource boundary: task creation only now, no source edits or solver exe
 - [ ] #7 An independently implemented local reader/validator and small deterministic fixtures verify scalar/vector/tensor round trips, mixed precision, component ordering, metadata and failure cases without requiring the solver/GPU or reference code. Existing dump files are inspection-only examples, not dependencies. Solver integration is reported separately from fixture verification.
 - [ ] #8 Documentation provides exact selectable field names and input example, synchronization/cadence requirements, output layout, validation commands and a bounded real-output preflight handoff. Source/build/runtime checks actually performed and unavailable checks are recorded separately. No launch-ready acquisition or solver correctness claim is made without corresponding evidence; expensive or CFD execution requires explicit approval.
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Record changed solver/local paths, resolved format/settings, exact bounded test/build commands and results, and source/build identities so a fresh-context successor can reproduce the work.
+- [ ] #2 Distinguish implemented, CPU-fixture verified, actual solver/GPU verified and blocked checks; provide prerequisites, commands, resources, expected artifacts and failure checks for deferred validation without implying authorization for expensive execution.
+<!-- DOD:END -->
