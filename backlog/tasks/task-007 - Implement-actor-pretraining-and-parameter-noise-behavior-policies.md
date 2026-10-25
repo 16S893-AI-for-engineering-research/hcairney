@@ -4,7 +4,7 @@ title: Implement actor pretraining and parameter-noise behavior policies
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 21:40'
+updated_date: '2026-10-25 21:53'
 labels:
   - stage-2
 milestone: m-1
@@ -27,7 +27,7 @@ Proposal M2.2. Source: implementation_plan.md §§3–4, 7, 9, and §8 Stage 2.
 
 Bridge TASK-006 DSM datasets to a compatible pretrained base actor and frozen, reproducible parameter-noise behavior copies. Pretraining supplies a DSM-like starting policy for later learning; it does not establish CFD stability or physical validity.
 
-User-approved scope: optional CPU PyTorch training support, supervised actor fitting and validated pretrained artifacts, explicit Gaussian parameter perturbation, and a small supporting extractor extension to retain all eligible cells. Intended production data are four complete training snapshots and one complete validation snapshot after TASK-006 exclusions, not a fixed subsample. Production acquisition/full fitting are deferred and are not required for infrastructure completion.
+User-approved scope: optional CPU PyTorch training support, contract-configured actor fitting (configurable hidden widths/depth and relu/tanh activation; default pi5 5→8→8→1 ReLU) and validated pretrained artifacts, explicit Gaussian parameter perturbation, and a small supporting extractor extension to retain all eligible cells. Intended production data are four complete training snapshots and one complete validation snapshot after TASK-006 exclusions, not a fixed subsample. Production acquisition/full fitting are deferred and are not required for infrastructure completion.
 
 Exclude critic implementation/training, GPU execution/inference, solver integration, and TASK-008 deployment snapshot codecs. Keep pretrained training artifacts distinct from deployment snapshots; do not create a competing deployment format. RANS code is inspection-only: /home/hcairney/channel_rans/ may inform settings, but no imports, links, edits or copied reference implementation. Keep project-specific implementation local under channel_sgs; legacy smarties remains unchanged.
 
@@ -36,7 +36,7 @@ Session boundary: future implementation plus small deterministic CPU tests and b
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An optional CPU PyTorch actor implements the existing default pi5 5→8→8→1 ReLU/linear-output contract, float64 parameters and optimizer state, and exact widening of stored float32 features without recomputation or extra normalization. It fits a small manufactured supervised fixture using raw-output MSE against direct raw C_S² targets; clipping remains the separate action mapping.
+- [ ] #1 An optional CPU PyTorch actor is built from the resolved observation/action contract, with configurable hidden-layer widths/depth and hidden activation (relu or tanh); pi5 5→8→8→1 ReLU is the default, not a hard-coded restriction. Input width follows the validated feature schema and output remains one linear direct-C_S² scalar. Parameters and optimizer state are float64; stored float32 features are widened exactly without recomputation or extra normalization. It fits a small manufactured supervised fixture using raw-output MSE; clipping remains the separate action mapping. The current training-data pipeline accepts pi5 only and clearly rejects unsupported pi10 datasets rather than silently substituting features.
 - [ ] #2 Extraction has an explicit all-eligible-cells mode alongside existing fixed-count sampling. Tests cover different eligible counts per snapshot and show that all admitted owned cells are retained without bypassing exclusions or silently subsampling. Production configuration supports exactly four whole training snapshots and one whole validation snapshot; no cross-split leakage or validation-derived initialization is introduced.
 - [ ] #3 Serialized fitting settings implement the agreed starting initialization, Adam settings, batch/shuffle rules, update-count ceiling, evaluation cadence, checkpoint selection and RMSE-based patience described in the task notes. Tests cover final smaller batches, strict-best/tie handling, cumulative patience improvement, initial/final evaluation and nonfinite failure handling. Counts distinguish optimizer updates from epochs.
 - [ ] #4 Pretrained artifacts persist finite weights, feature/action/network/precision contracts, dataset identities, initialization and fitting settings, seeds, selected update, training provenance and train/validation metrics. Loading rejects incompatible, malformed, nonfinite or integrity-inconsistent artifacts; save/load preserves predictions. Pretrained weights transfer independently of pretraining optimizer state and any later critic initialization.
@@ -44,6 +44,7 @@ Session boundary: future implementation plus small deterministic CPU tests and b
 - [ ] #6 Tests establish zero-noise identity, repeatability for the same base/seed/scale, coverage of every weight and bias, and exploration RNG independence from actor initialization and data shuffling. Actor fitting neither constructs a critic nor consumes/couples a future critic initialization RNG stream.
 - [ ] #7 Full-split metrics are persisted at update zero, every 100 updates and termination: raw and clipped MSE/RMSE, maximum absolute errors and raw out-of-bounds fraction. The selected saved actor reproduces its recorded metrics. Bounded checks distinguish manufactured fitting success, dataset-interface fixtures and an existing-real-compatibility-dataset smoke fit from production/generalization evidence.
 - [ ] #8 A reproducible production extraction/fitting handoff supports the four-complete-training/one-complete-validation workflow, reports batch updates and epochs, and specifies explicit wall-time/memory/storage limits, commands, expected artifacts, failure checks and resume or fresh-path restart behavior. Full production acquisition/training, an accepted production fit-quality threshold and a CFD exploration-noise scale are not prerequisites for completing this infrastructure task.
+- [ ] #9 Tests cover the default actor and non-default hidden widths/depth with both relu and tanh, activation-appropriate initialization, fitting and artifact round-trips. Saved architecture metadata matches the resolved configuration; incompatible widths, activations or feature schemas are rejected on load. Parameter-noise behavior copies work across supported configured architectures.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -71,8 +72,8 @@ Data contract:
 - Existing real compatibility data are 768 training/256 validation rows from consecutive snapshots; they are pipeline/smoke inputs, not the intended collection or evidence of independent generalization.
 
 Agreed starting model and initialization:
-- Optional CPU PyTorch dependency; float64 actor parameters and optimizer state. Keep the foundation usable without the optional training dependency. Existing default actor: pi5 inputs, hidden widths [8,8], ReLU, one linear output; action is direct C_S² clipped to default [0,0.5]. Preserve exact stored-feature widening and no adaptive/additional normalization.
-- ReLU hidden weights: Kaiming uniform (fan_in/ReLU); hidden biases zero. Output weights: Xavier uniform with gain 0.01; output bias: mean target over the TRAINING split only, computed once and persisted. Output weights are nonzero, unlike the RANS constant-head scheme. Record initial prediction/error/range diagnostics; the small gain does not guarantee bounded predictions and is not a validated optimum.
+- Optional CPU PyTorch dependency; float64 actor parameters and optimizer state. Keep the foundation usable without the optional training dependency. Build the actor from the resolved contract: hidden-layer widths/depth and hidden activation (relu or tanh) are configurable using existing settings. The default is pi5 inputs, hidden widths [8,8], ReLU, one linear output; it is not a hard-coded architecture. Input width follows the feature schema; output remains a single linear scalar. Current dataset extraction/training supports pi5 only; reject unsupported pi10 data explicitly without expanding this task into pi10 extraction. Action is direct C_S² clipped to default [0,0.5]. Preserve exact stored-feature widening and no adaptive/additional normalization.
+- Hidden weights: Kaiming uniform (fan_in/ReLU) for relu; Xavier uniform with tanh gain 5/3 for tanh. Hidden biases zero. Output weights: Xavier uniform with gain 0.01; output bias: mean target over the TRAINING split only, computed once and persisted. Output weights are nonzero, unlike the RANS constant-head scheme. Record initial prediction/error/range diagnostics; the small gain does not guarantee bounded predictions and is not a validated optimum.
 - Minimize equal-row mean squared error of the raw linear output against admitted direct raw C_S² targets, not error through clipping. No volume weighting or RANS-specific overlapping/near-wall weighting. Report clipped metrics separately.
 
 Agreed optimizer and batching defaults:
@@ -100,4 +101,9 @@ Deferred user inputs/approval:
 - Provide validated templates and exact launch/validation/analysis and resume-or-restart instructions without fabricating unavailable production inputs. No production run is authorized by this clarification.
 
 Authorization for this update: Backlog task text only. No source/dependency/environment edits, tests/fits, solver builds, GPU/CFD, acquisition, acceptance checks or status changes. Task remains To Do; record the implementation plan only when work is actually picked up.
+
+User-approved architecture configurability clarification:
+- The 5→8→8→1 ReLU network is the default only. Honor the existing configurable hidden widths/depth and relu/tanh activation settings throughout construction, fitting, artifacts and behavior copies.
+- Test default and non-default architectures and both supported activations; validate saved architecture compatibility, not just input/output dimensions. Retain the small nonzero Xavier output initialization and training-only mean output bias for both activations.
+- No pi10 dataset implementation, arbitrary input/output semantics, new network families, source edits or execution are authorized by this task-text clarification. All earlier resource/production boundaries remain unchanged.
 <!-- SECTION:NOTES:END -->
