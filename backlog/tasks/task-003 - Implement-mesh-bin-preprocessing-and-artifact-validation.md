@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 01:12'
+updated_date: '2026-10-25 01:18'
 labels:
   - stage-1
 milestone: m-0
@@ -84,4 +84,6 @@ User-approved clarification only; implementation has not started and all accepta
 Read-only mesh inspection: mesh/level1/restart.mles, MLES v5, 133,120 physical cells; SHA-256 31da0b67a6cb23e687a739619326be109ccf91f8b231cdff5ff2d0d368fd7e34. x_cv and vol_cv are stored directly; all inspected coordinates are finite and all volumes finite/positive. Cell-centre y range approximately [-0.9775506639012146, +0.9775506639012146]; embedded mesh settings place walls at -1/+1. At anchor grouping tolerance 1e-12, observed 47 layers; maximum within-layer spread 1.22e-15, minimum between-layer gap 1.40e-5. Centreline layer: 2,048 cells spanning approximately [-7.68e-17, +7.75e-17], only six exactly zero. Raw sign assignment would split that layer, motivating the dedicated centreline bin. These are exploratory read-only findings, not tests of an implemented bin builder.
 ID source evidence under ../charles_sources/CharLES_Save_newNudging_BL_TensorSGS/: src/common/cti_solver_mles.cpp:1058-1113 reads cell arrays in global file ordering; src/common/cti_solver_loadBalance.cpp:4243-4259 preserves original global indices through redistribution into icv_global; src/common/cti_solver_sles.cpp:1651-1694 uses icv_global for global-order solution output. Reinspect relevant source paths during implementation; no solver initialization/export comparison or GPU/CFD run was performed.
 Agreed rules replace the original task equal-count binning language. No source/plan/docs edits were authorized in this clarification session. A successor must align implementation_plan.md and user documentation during implementation and clearly distinguish source-inspected ID support from solver-tested persistence.
+
+Baseline: 103 CPU tests passed (0.79 s). Test-first missing mesh API/reader/CLI failures reproduced; current suite 161 passed (1.54 s). Implemented standard-library-only MLES v5 reader, anchor-grouped layers, exact-edge assignment, self-consistent JSON artifact and fixed-boundary reuse, closed TOML and explicit CLI commands. One bounded supplied-mesh read verified expected SHA-256, 133120 cells, 47 bins (23/1/23), 2048 centreline cells, total volume 34.176414306856884. Read-only reinspection confirmed selected CharLES original-global-ID redistribution and output-restoration paths; no solver execution. Remaining: malformed-file fixtures, standalone supplied-mesh smoke and documentation/final review.
 <!-- SECTION:NOTES:END -->
