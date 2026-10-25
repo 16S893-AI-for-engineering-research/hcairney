@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 04:47'
+updated_date: '2026-10-25 05:43'
 labels:
   - stage-1
 milestone: m-0
@@ -86,6 +86,8 @@ Resolved contract: percent-comment whitespace source columns 1/3 = y/h and U+; e
 Verification: baseline 221 passed; final .venv/bin/python -B -m pytest -q -p no:cacheprovider => 300 passed in 3.66 s (79 added). .venv/bin/python -B scripts/check_reference.py => PASS, two supplied-mesh reads, 133120 aligned cells, 2048 centreline values at 20.990166, fixed denominator formula and unchanged bytes/mtime during validation; temporary artifacts removed. bash scripts/check_isolation.sh > /tmp/channel-sgs-task4-isolation.log 2>&1 => exit 0, clean wheel build/offline install/dependency checks, 300 passed in 2.87 s, both inspection formats and invalid examples passed with checkout/solver/reference data/RANS/smarties hidden and network disabled. Python 3.13.13 local / 3.11.5 isolated, pytest 9.1.1; pip check, git diff --check, new-file whitespace/symlink review and both example settings/input checks passed. All CPU checks within <=120s per command and <=10min total test execution budget.
 Real identities: source sha256:749324ca2317df49709463b350ea63da54334a19b6a81390a2a077e8441c62a8; mesh sha256:31da0b67a6cb23e687a739619326be109ccf91f8b231cdff5ff2d0d368fd7e34; population sha256:cc7d77ae3d2eb0e3588179a1c2ef7ce63d86ebf9319e2f1ea3699e9d9a6089f1; reference sha256:521c01438137e86532f254c4a6c33f2701a86ed6d4312d0f6cf6c4455038aae5.
 Implemented/small-test/supplied-mesh verified: all in-scope preparation/validation. Long-run verified: none. Blocked in-scope checks: none. No CharLES startup/ID comparison, GPU/CFD, flow-driving validation, returns or physical validity claimed; unchanged-mesh source-inspected ID limits remain. No deferred longer run applies to this CPU task; documented examples/commands reproduce bounded checks. Future expensive execution needs explicit approval and its owning task resource/config/launch/resume/analysis handoff; no later milestone gate claimed.
+
+TASK-005 supersedes the earlier per-cell scoring-denominator handoff, not reference artifact v1 or its historical verification. Retained per-cell denominators are legacy fields; profile scoring averages prepared U_ref with the same bin volumes as observed means, then uses max(abs(U_ref_b), U_floor). Do not use or average per-cell denominators. Reference identities/schema remain unchanged. See docs/returns.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
