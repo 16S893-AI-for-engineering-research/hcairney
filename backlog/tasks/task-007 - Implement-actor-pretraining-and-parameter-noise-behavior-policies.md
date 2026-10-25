@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 22:00'
+updated_date: '2026-10-25 22:19'
 labels:
   - stage-2
 milestone: m-1
@@ -118,4 +118,6 @@ User-approved architecture configurability clarification:
 - No pi10 dataset implementation, arbitrary input/output semantics, new network families, source edits or execution are authorized by this task-text clarification. All earlier resource/production boundaries remain unchanged.
 
 User approved CPU-only PyTorch installation in .venv: <=2 GiB additional storage, <=10 minutes installation. Checks: one CPU thread, <=2 GiB memory, <=300 s per command, generated outputs <100 MiB.
+
+Implemented optional CPU float64 actors/noise, all_eligible extraction, bounded Adam fitting, full raw/clipped metrics, strict-best and cumulative patience, integrity-checked actor-only artifacts and check/fit/verify CLI. Focused test-first failures confirmed missing APIs, all_eligible validation and malformed environment/batch-count acceptance before fixes. Current small tests include configured relu/tanh architectures, nonfinite optimizer/gradient failures, four/one complete-snapshot synthetic workflow and source-preserving widening. Existing real 768/256 compatibility fit completed 200 updates; selected actor reloaded and reproduced metrics. Production acquisition/full fitting, quality acceptance, GPU/solver/CFD checks remain deferred. Final regression/reporting in progress.
 <!-- SECTION:NOTES:END -->
