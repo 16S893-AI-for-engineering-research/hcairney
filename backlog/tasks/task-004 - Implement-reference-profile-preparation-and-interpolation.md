@@ -4,7 +4,7 @@ title: Implement reference-profile preparation and interpolation
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 04:29'
+updated_date: '2026-10-25 04:31'
 labels:
   - stage-1
 milestone: m-0
@@ -44,12 +44,27 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-User-approved reference contract (clarification only; implementation not started):
-- Source files are reference/Re*/profiles/*.prof. Inspected Re180, Re550, Re950 and Re2000: percent-comment headers; column 1 is y/h, column 3 is U+; all four span y/h = 0 to 1. Select the source file explicitly per configuration; no implicit Reynolds-number selection. Initial example/default case remains to be chosen.
-- Mesh walls are y = -1 and +1, h = 1, centre y = 0. Map a solver coordinate to the half-profile coordinate with eta = 1 - abs(y), then linearly interpolate column 3 against column 1. Reflect the same streamwise velocity onto both halves (no sign reversal); retain separate upper/lower statistics. Reject out-of-domain coordinates and insufficient source coverage; no silent extrapolation.
-- Do not use column 2 (y+) or derive coordinate/velocity scaling from solver wall stress: wall-model tau_wall is not reliable for this purpose. Although the source labels column 3 U+, use those numerical values directly as solver/scoring velocity units by the agreed driving convention. Record this explicit unit interpretation; do not apply a runtime friction-velocity conversion. The user intends to drive the flow to the selected reference centreline velocity; implementing that driving is outside task 4.
-- U_floor = 1.0 in these scoring units, finite, positive and fixed across episodes; denominator = max(abs(U_ref), U_floor).
-- Implement CPU preparation/validation and a reusable interpolation routine now. Actual interpolation at CharLES startup is the intended later integration; do not claim solver integration in this task. Serialize source identity, mapping, units interpretation, interpolation/floor settings and compatible mesh/population identity.
-- Source inspection found tiny nonzero wall values in some profiles (including a small negative value for Re180). Recommendation: preserve supplied finite values rather than silently clamp or rewrite endpoints; normalization already uses abs(U_ref).
-No implementation, GPU/CFD run, or acceptance-criterion verification performed. Only bounded read-only source inspection was run.
+Agreed implementation handoff (clarification only; implementation not started):
+
+Purpose: prepare fixed per-cell reference streamwise velocities and normalization denominators for TASK-005, independently of solver-time statistics.
+
+Source and example:
+- Read reference/Re*/profiles/*.prof: whitespace-separated numerical rows with percent-comment headers. Column 1 is y/h; column 3 is U+. Ignore column 2 (y+) and unrelated statistical columns. Inspected Re180, Re550, Re950 and Re2000; all span [0,1].
+- User selected reference/Re550/profiles/Re550.prof for the runnable example. Its centreline column-3 value is 20.990166. Select the source file explicitly in configuration; no implicit Reynolds-number selection or hard-coded universal Re550 default.
+
+Coordinates, scaling and interpolation:
+- Mesh walls y = -1,+1; h = 1; centre y = 0. For each scored cell use eta = 1 - abs(y), then linear point interpolation of column 3 against column 1. Reflect velocity without changing its sign; preserve separate upper/lower scoring statistics.
+- Reject out-of-domain cells, insufficient coverage, malformed/nonfinite required data and invalid interpolation coordinates (including duplicate or non-increasing source coordinates). Do not silently extrapolate, sort, merge, clamp or rewrite source samples. Retaining supplied finite near-zero wall values is the conservative implementation choice; no endpoint correction was requested.
+- Use column-3 numerical U+ values directly as solver/scoring velocity units under the user-approved driving convention. Record both the original source label and this explicit interpretation. Do not use solver tau_wall, y+, or runtime friction-velocity conversion. The user intends to drive the flow to the selected reference centreline velocity; implementing or validating that flow driving is outside TASK-004.
+- U_floor defaults to 1.0 in these scoring units; require finite positive values and freeze the selected floor across episodes. Denominator = max(abs(U_ref), U_floor).
+
+Deliverables and boundary:
+- CPU preparation/validation tool, reusable interpolation routine, closed TOML configuration extension, runnable Re550 example, documentation and deterministic tests. Actual CharLES startup connection is deferred; no GPU/solver work or scientific validation is required here.
+- Produce a versioned prepared artifact containing per-scored-cell U_ref and denominator values aligned to the existing mesh-scoped cell IDs, plus source hash/provenance, original and scoring unit interpretation, mapping, interpolation/floor settings, and compatible mesh/population identity. Retain enough profile information to support reuse of the same interpolation contract at later startup integration. Exact schema, file format, command names and module layout are implementation choices; document them.
+- Reuse existing mesh loading, cell-ID/population and identity conventions from TASK-003; inspect docs/mesh-bins.md and src/channel_sgs/{mesh_io,mesh_bins,mesh_workflow}.py before implementation. Do not introduce a second cell numbering convention or couple references unnecessarily to a particular bin partition. All physical owned cells are scored; exclude solver halos.
+- Read docs/configuration.md and existing config/inspection/CLI code; follow strict unknown-field rejection, config-relative paths, resolved settings/identity reporting and truthful validation status. Preparation writes only explicitly requested outputs; validation/inspection does not write.
+- Test hand-computed interpolation/endpoints, reflected equality with distinct cell IDs/sides, coverage failures, malformed/nonfinite/duplicate/unordered source coordinates, unit/mapping validation, floor behavior (including zero/negative reference values), deterministic artifacts and incompatible mesh/population rejection. Include a bounded real Re550 preparation/validation smoke test on the available mesh if practical.
+- No further user decisions block implementation. Record an explicit bounded CPU test budget before execution; no GPU/CFD or expensive runs authorized. Review TASK-001/TASK-003 handoffs and current code before recording the implementation plan.
+
+Task remains To Do. No implementation or acceptance-criterion verification performed; only bounded read-only source inspection so far.
 <!-- SECTION:NOTES:END -->
