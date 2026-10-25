@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 05:35'
+updated_date: '2026-10-25 05:36'
 labels:
   - stage-1
 milestone: m-0
@@ -80,6 +80,16 @@ This conversation authorizes clarification of TASK-005 only: no calculator imple
 - [ ] #4 Document the exact time-averaging input/interval convention, bin-mean/reference/normalization formulas, defaults, summary schema/version/identities, compatibility limits and successor obligations; include reproducible hand-calculated fixtures and their bounded CPU verification evidence.
 - [ ] #5 Record the documentation/example paths updated and downstream tasks reviewed or amended; remove active contradictory cell-error and partition-invariance requirements while preserving historical evidence. Clearly state that task clarification alone did not implement or verify the new objective.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Implement a binary64 CPU calculator using validated saved mappings and prepared references; accept complete ID-aligned cell means or post-step interval velocities with explicit positive durations. Use temporal means, then observed/reference volume-weighted bin means, then normalization/error and return aggregation.
+2. Test first against hand-calculated unequal-volume/duration fixtures, cancellation, floor/reference variation, all six modes, partition dependence, ordering/regrouping and both saved boundary versions.
+3. Add strict serialized return defaults and versioned JSON summaries bound to an externally expected scoring contract. Retain bin observed/reference weighted sums, volumes/counts and identities; permit only explicit error/aggregation changes, rejecting reference/floor/population/bin changes.
+4. Correct active documentation/examples and align downstream TASK-012/014/016 requirements through CLI, preserving historical evidence.
+5. Run bounded CPU regression, JSON round-trip/example smoke and isolated wheel tests, then record exact evidence and successor limits. Budget: <=120 seconds per command and <=10 minutes total test execution; tiny synthetic data only, no supplied-mesh runs required, no GPU/CharLES/CFD or expensive execution.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
