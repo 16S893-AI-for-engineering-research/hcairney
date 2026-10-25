@@ -1,11 +1,11 @@
 ---
 id: TASK-006
 title: Audit DSM coefficient semantics and extract training data
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 20:12'
+updated_date: '2026-10-25 20:13'
 labels:
   - stage-2
 milestone: m-1
@@ -32,19 +32,19 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Documented source-to-label audit distinguishes raw coefficient, mapped action and capped effective viscosity; chosen label conversion is explicit and justified.
-- [ ] #2 Local extractor produces a small traceable fixture with mesh/case, features, kernel conventions, label definition, bounds and provenance.
-- [ ] #3 Out-of-bounds treatment and sampling/split policy are explicit; train/validation separation is checked and incompatible/nonfinite data rejected.
-- [ ] #4 Bounded extraction tests validate conversions and metadata; large DSM acquisition/extraction is handed off with commands and required inputs.
-- [ ] #5 Source audit establishes whether WRITE_SNAPSHOT .sles can provide synchronized DSM labels and compatible features; document exact required selectable fields, mesh/cell mapping, output timing/freshness and any missing instrumentation before user acquisition.
-- [ ] #6 If the audit identifies missing snapshot support, required solver instrumentation or conflicting source/contract semantics, obtain user review before scope expansion or external solver changes; record the finding and agreed next step.
+- [x] #1 Documented source-to-label audit distinguishes raw coefficient, mapped action and capped effective viscosity; chosen label conversion is explicit and justified.
+- [x] #2 Local extractor produces a small traceable fixture with mesh/case, features, kernel conventions, label definition, bounds and provenance.
+- [x] #3 Out-of-bounds treatment and sampling/split policy are explicit; train/validation separation is checked and incompatible/nonfinite data rejected.
+- [x] #4 Bounded extraction tests validate conversions and metadata; large DSM acquisition/extraction is handed off with commands and required inputs.
+- [x] #5 Source audit establishes whether WRITE_SNAPSHOT .sles can provide synchronized DSM labels and compatible features; document exact required selectable fields, mesh/cell mapping, output timing/freshness and any missing instrumentation before user acquisition.
+- [x] #6 If the audit identifies missing snapshot support, required solver instrumentation or conflicting source/contract semantics, obtain user review before scope expansion or external solver changes; record the finding and agreed next step.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -108,3 +108,9 @@ Changed paths: src/channel_sgs/{dsm_training,dsm_dataset}.py; tests/test_dsm_{tr
 Resolved policies serialized in dataset manifests: pi5 working inputs/each elementary operation float32, host powf/logf without FMA; raw source values/types preserved. Direct raw C_S²=(-0.5*lijmij/(mijmij+1e-12))/float32(Delta*Delta), Delta=powf(float32(volume),float32(1/3)); separate float32 kernel cdel2 and powf(volume,2/3) cap diagnostics. Exclude denominator <=1e-12, zero/underflow strain, cap/near-cap using default 32*2^-23 relative guard, then raw targets outside inclusive float64 contract bounds with zero tolerance; never clip or invert viscosity. Invalid/nonfinite scientific inputs reject the extraction. Uniform per-snapshot hash ranking without replacement; explicit whole-snapshot membership and unique resolved paths/steps/times. User-attested pure DSM/no legacy correction, identical mesh/precision/filter/provenance enforced.
 Budget announced before checks: <=300 s per command, one CPU worker, <=1 GiB virtual memory, <100 MiB generated fixtures/datasets. Exact commands and results in docs/dsm-training-data-validation.md. Baseline 97 passed. Test-first missing APIs and invalid-policy failures observed before implementing fixes. First clean-wheel test exposed libm discovery dependency; focused regression plus standard loader fallback fixed it without replacing numerical computations. Final local command: timeout 300s bash -c 'ulimit -v 1048576; export CHANNEL_SGS_CHARLES_SOURCE=/mnt/cissnei_data1/hcairney/PyCharLES_SGS_HC_MOD/charles_sources/CharLES_Save_newNudging_BL_TensorSGS/src/BFM_RL_HC_TEST; .venv/bin/python -B -m pytest -q -p no:cacheprovider' => 459 passed in 4.37 s (65 new CPU cases). Clean wheel: timeout 300s bash -c 'ulimit -v 1048576; bash scripts/check_isolation.sh > /tmp/channel-sgs-task006-isolation.log 2>&1' => exit 0, Python 3.11.5, 454 passed/5 optional writer skips in 3.27 s, no checkout/solver/reference mounts and network disabled at test time. Logs retained at artifacts/dsm-task006-{pytest,isolation}.log. Dependency, CLI, dataset/source/code-hash and text-whitespace checks pass.\nBounded real check: timeout 300s bash -c 'ulimit -v 1048576; time .venv/bin/python -B -m channel_sgs.dsm_dataset extract examples/dsm-extraction-compatibility.json artifacts/dsm-task006-compatibility' => 15.520 s wall; four existing dumps x133120 owned cells, all 532480 source rows finite/eligible, all exclusion counts zero. 256 rows/snapshot, 768 train +256 validation; validate command passes. 1024 finite pi5 rows, selected raw C_S² range numerically 0..0.05154054087633679, output 1120127 bytes. These consecutive steps and 3/1 membership are compatibility evidence only, not the intended 4/1 production collection. Cap/degenerate/out-of-bounds branches are verified by manufactured cases, not real-branch coverage. Saved synthetic fixture validates/reproduces (2 train+2 validation rows). Manifests record source binary/static mesh/config/contract/implementation hashes and resolved policies; both saved fixture and real output implementation hashes match current code.\nFresh mesh SHA-256 matches prerequisite and retained acquisition input mesh: 31da0b67a6cb23e687a739619326be109ccf91f8b231cdff5ff2d0d368fd7e34; actual CSFD mapping identity 94ed28d9f35d5fc4 and 133120 cells verified. Current inspected kernel/feature hashes match audit. Prior unavailable historical provenance remains explicit/user-accepted; no metadata retrofitted.\nImplemented/synthetic-test verified and existing-real-output compatible: extractor, label conversion, policies, fixture, separation, traceability and handoff. No remaining blocked in-scope checks. NOT verified/performed: production acquisition/full dataset, GPU feature parity, DSM physics, temporal independence/independent-case validation, fitting or long CFD reliability. No assistant solver build, GPU allocation/run or new acquisition. docs/dsm-training-data.md supplies exact fields/options, configuration schema, extraction/validation commands, user-owned MPI launch form, fresh-path restart/resume limitations, expected resources/artifacts and success/failure checks. User must supply production schedule/four-one membership/case and approve CFD resources; do not fabricate a final production configuration or claim milestone gates. Full production generation is not required for this agreed task finish line; actor fitting remains TASK-007.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed local DSM/pi5 training-data extraction with unchanged raw sources, explicitly float32 feature working copies and direct raw C_S² targets. Strict compatibility/finite checks, cap/degenerate/bounds exclusions, uniform per-snapshot sampling, whole-snapshot splits, source/code hashes and saved independent fixture are implemented. Verification: 459 CPU tests pass; clean isolated wheel 454 pass/5 optional skips; existing four real dumps yield a validated 1024-row compatibility dataset in 15.520 s after checking 532480 source rows. Full report and reproducible production handoff: docs/dsm-training-data{,-validation}.md. No solver build, GPU/CFD run, new acquisition or actor fitting performed. Production data generation, GPU parity and scientific validation remain explicitly deferred, not milestone gates claimed passed.
+<!-- SECTION:FINAL_SUMMARY:END -->
