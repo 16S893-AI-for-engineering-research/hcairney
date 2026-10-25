@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 04:09'
+updated_date: '2026-10-25 05:43'
 labels:
   - stage-1
 milestone: m-0
@@ -36,7 +36,7 @@ Provide a standalone CPU-only preprocessing tool and validated saved mapping sha
 ## Saved definitions and per-mesh membership
 Freeze numerical edges and boundary rules for a run. Allow the same definitions to be reused with another mesh without rediscovering layers or moving boundaries. Generate fresh global-ID membership, counts, volumes, and mesh identity for each mesh; never reuse old IDs as a cross-mesh correspondence. Reused bins need not match the new mesh layers. Reject empty bins and incomplete/overlapping coverage. Record whether boundaries were constructed or reused, and retain a boundary-definition identity distinct from the mesh-specific mapping identity.
 
-The saved, versioned artifact must record mesh identity, ID convention, units/coordinate convention, population, construction settings/tolerance, layer representatives where relevant, explicit lower/centreline/upper labels, numerical boundaries and endpoint rules, global-ID membership, counts, and volume sums. Validate these relationships on read, not only during generation. All downstream consumers initially use this same mapping. Equal-bin reward gives equal weight to these layer-derived bins despite unequal cell counts/volumes; within-bin errors remain volume-weighted. Global volume-weighted reward is unchanged by repartitioning the same population.
+The saved, versioned artifact must record mesh identity, ID convention, units/coordinate convention, population, construction settings/tolerance, layer representatives where relevant, explicit lower/centreline/upper labels, numerical boundaries and endpoint rules, global-ID membership, counts, and volume sums. Validate these relationships on read, not only during generation. All downstream consumers initially use this same mapping. Equal-bin reward gives equal weight to all declared bins despite unequal cell counts/volumes. TASK-005 supersedes the original scoring handoff: volume-weighted observed and prepared-reference bin means precede normalization/error. Global-volume return may change with bin membership; freeze and identify the partition. Historical Task3 preprocessing verification remains historical, not verification of the new return objective.
 
 ## Standalone command-line workflow
 Provide documented standalone commands for (1) constructing bins from a mesh, (2) assigning another mesh to saved boundaries, and (3) read-only validation of an existing mapping. No CharLES/GPU startup is required. Use the existing strict TOML configuration system for settings and paths, with config-relative paths and no scientific setting overrides via command line or environment. Exact command names and artifact encoding are implementation choices. Separate explicit artifact-producing commands from read-only inspection/validation.
@@ -94,6 +94,8 @@ Final local command .venv/bin/python -B -m pytest -q -p no:cacheprovider => 179 
 Implemented/small-test/supplied-mesh verified: all in-scope preprocessing and artifact workflows. Long-run verified: none. Blocked in-scope checks: none. No CharLES initialization/export comparison, GPU/CFD, physical validation, reward/tracking implementation or later milestone gate claimed. Source-inspected ID support only for unchanged-mesh startup/restart; remeshing/rewriting guarantees unavailable. No deferred longer-run requirement applies to this CPU task; expensive future execution requires explicit approval and owning-task resource/configuration/launch/resume/analysis handoff. Standalone commands, artifact identities, centreline downstream handling and exact test evidence are documented.
 
 User-approved follow-up TASK-031 is complete: recommended example now uses configurable power-law N=14,p=1.25 (29 bins), superseding layer-only recommendation. Legacy 47-bin construction/artifacts remain supported with unchanged identities; original Task3 evidence remains historical. See docs/mesh-bins.md and docs/verification.md TASK-031 for new saved-boundary v2 and successor handling.
+
+TASK-005 corrected the active scoring handoff only; historical preprocessing evidence and completion remain unchanged. See docs/returns.md for the bin-profile objective and partition dependence.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
