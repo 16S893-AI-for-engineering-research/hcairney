@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-25 07:21'
-updated_date: '2026-10-25 07:49'
+updated_date: '2026-10-25 07:50'
 labels:
   - stage-2
   - solver-io
@@ -62,6 +62,16 @@ Documentation reconciliation: docs/dsm-source-audit.md opens with an older propo
 - [ ] #2 Distinguish implemented, CPU-fixture verified, actual solver/GPU verified and blocked checks; provide prerequisites, commands, resources, expected artifacts and failure checks for deferred validation without implying authorization for expensive execution.
 - [ ] #3 User-run build/GPU evidence is reviewed against the integration, source-value, freshness and exports-on/off criteria before marking the task Done. Until then, report implementation/CPU-test completion separately, retain pending criteria and provide the complete user-run handoff; do not imply a solver build/run was performed by the assistant.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add an independent header-only CSFD v1 binary writer in the selected solver and narrow GPU DSM hooks at the completed-step boundary, with strict single-rank/static mapping and settings checks. Preserve device computational types and existing filtered gradient; no closure calls for output.
+2. Add optional independent per-cell direct-source samples at that boundary, including a samples-only switch for matched exports-off/on runs.
+3. Implement a standard-library Python reader/validator and sample/state comparison commands with small independent deterministic fixtures and failure tests.
+4. Document format, exact settings, provenance capture and bounded user-owned build/GPU handoff; reconcile the historical audit.
+5. Run CPU checks only: each command <=300 seconds, one CPU process, <=1 GiB memory and <=100 MiB fixture storage; no solver compilation, GPU allocation, CFD or acquisition. Keep runtime criteria pending until user evidence is reviewed.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
