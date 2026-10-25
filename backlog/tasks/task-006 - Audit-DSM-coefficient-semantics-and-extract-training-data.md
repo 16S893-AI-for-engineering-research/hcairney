@@ -1,10 +1,11 @@
 ---
 id: TASK-006
 title: Audit DSM coefficient semantics and extract training data
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 06:35'
+updated_date: '2026-10-25 06:38'
 labels:
   - stage-2
 milestone: m-1
