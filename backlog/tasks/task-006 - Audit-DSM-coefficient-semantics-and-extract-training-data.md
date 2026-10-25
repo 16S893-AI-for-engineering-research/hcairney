@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 19:21'
+updated_date: '2026-10-25 19:34'
 labels:
   - stage-2
 milestone: m-1
@@ -56,6 +56,8 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 4. Produce a small traceable fixture and deterministic tests for conversions, exclusions, metadata, incompatible/nonfinite inputs, sampling and split separation. Perform a bounded extractor check against the existing real field dumps, separately reporting fixture correctness and real-output compatibility. CPU budget: <=5 minutes per command, small fixtures; document memory/storage limits before execution. No solver build, GPU/CFD run or new acquisition is authorized.
 5. Provide a reproducible user handoff: exact required fields/solver settings, extraction configuration and commands, acquisition/launch/resume/checking instructions as applicable, required identities/inputs, resources/budget, expected artifacts and success/failure checks. Full production acquisition, generation of the full pretraining dataset and actor fitting are not prerequisites for closing TASK-006.
 Current boundary: clarification only. Do not begin implementation in this conversation. Seek user review if new solver changes, conflicting source/contracts or broader scope are required.
+
+User-approved relocation preparation only: recreate the copied local virtual environment and install this checkout; remove implicit sibling solver lookup from optional writer tests; update current documentation and reference locations while preserving historical evidence and old run configurations. Leave evidence/ unchanged and document its archived script limitation. Verify local imports and bounded CPU tests (<=300 seconds per command, <=1 GiB test memory, no solver/GPU/CFD). Extractor implementation remains deferred.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
