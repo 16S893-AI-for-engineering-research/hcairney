@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 06:41'
+updated_date: '2026-10-25 06:42'
 labels:
   - stage-2
 milestone: m-1
@@ -74,4 +74,8 @@ Fresh-context handoff and review boundaries (user approved):
 - Extractor interface/output format and a straightforward local implementation are engineering choices within task scope; serialize run-affecting settings and document bounded CPU resource limits before tests. User owns CFD collection resources and launch.
 - Preliminary inspection only: WRITE_SNAPSHOT dispatches to processWriteSnapshot; dudx, mu_sgs, lijmij and mijmij are registered in selected BFM_RL_HC_TEST sources. This does NOT verify snapshot selectability, GPU-to-host freshness, stage alignment, label recoverability or local .sles reading. No verified collection recipe exists yet; do not treat the provisional field list from discussion as launch-ready.
 - If real snapshots or required solver checks are unavailable, explicitly report the blocked validation and handoff prerequisites; do not claim task acceptance or scientific/solver validity from mocks alone.
+
+Implementation session paused at mandatory user review gate. Audit recorded in docs/dsm-source-audit.md. Confirmed blocker: registered dudx is DN33_DATA, but common/cti_solver_sles.cpp writeSlesRecord supports only scalar/vector cell arrays and skips tensors; common/core/cti_register_core.cpp compFunc also rejects tensor component selection, so dudx[0][0] is not a repair. No verified collection recipe exists. Proposed review option: minimally expose three rows of synchronized dudx as snapshot-compatible owned-cell vectors in selected solver; alternative shared tensor writer extension has wider scope. Neither approved nor implemented.
+DSM audit: cdel2=-0.5*lijmij/(mijmij+1e-12); raw direct cs2=cdel2/Delta²; executed DSM viscosity uses min(cdel2*rho*|S|,0.25*powf(vol,2/3)*rho*|S|), not configurable absolute MU_SGS_CAP. Host c_smag is uncapped. Normal end-step path prepares consistent DSM RHS and syncToHost copies gradient/states before interval snapshots, but actual solver copy/precision/output remains unverified. Existing local reader is MLES-only; SLES reader/extractor/tests pending. Prerequisite artifact declares 133120 cells and mesh sha256:31da0b67a6cb23e687a739619326be109ccf91f8b231cdff5ff2d0d368fd7e34.
+Changed local documentation only, plus task metadata via CLI. Read-only source inspection and small metadata/hash commands only; no tests, solver modifications, GPU/CFD, acceptance checks or scientific validation. CPU fixture budget recorded as <=5 minutes per command for subsequent approved work. Await explicit user decision before proceeding.
 <!-- SECTION:NOTES:END -->
