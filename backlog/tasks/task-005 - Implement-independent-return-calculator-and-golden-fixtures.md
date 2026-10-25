@@ -1,10 +1,11 @@
 ---
 id: TASK-005
 title: Implement independent return calculator and golden fixtures
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 05:30'
+updated_date: '2026-10-25 05:35'
 labels:
   - stage-1
 milestone: m-0
