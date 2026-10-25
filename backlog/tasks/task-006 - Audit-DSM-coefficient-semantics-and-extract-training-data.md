@@ -1,11 +1,11 @@
 ---
 id: TASK-006
 title: Audit DSM coefficient semantics and extract training data
-status: Done
+status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 20:13'
+updated_date: '2026-10-25 21:00'
 labels:
   - stage-2
 milestone: m-1
@@ -55,6 +55,8 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 3. Implement closed JSON extraction configuration, explicit whole-snapshot split membership, deterministic uniform owned-cell sampling and dataset/provenance serialization with source hashes. Produce a small independently specified traceable fixture.
 4. Add failure/compatibility/split/sampling tests; run bounded CPU regression and extraction against already available real CSFD dumps. Per command <=300 s, one CPU worker, <=1 GiB memory, generated fixtures/output <100 MiB. No solver build, GPU/CFD or acquisition.
 5. Document exact acquisition/extraction inputs, commands, resources, resume limitations and success/failure checks; distinguish fixture verification, existing-real-output compatibility and deferred production/physical validation. Finalize only verified criteria.
+
+User-approved follow-up: make case.provenance_record optional with an explicit unavailable default, retain optional solver provenance support, remove its line from the standard acquisition recipe, add focused regression tests, and inspect runs/dsm_pretraining_collection/charles_ig.in without solver execution. CPU checks only, <=300 seconds per command and <=1 GiB memory.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
