@@ -1,10 +1,11 @@
 ---
 id: TASK-006.01
 title: Implement independent CharLES full-field dump output
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-25 07:21'
-updated_date: '2026-10-25 07:41'
+updated_date: '2026-10-25 07:49'
 labels:
   - stage-2
   - solver-io
