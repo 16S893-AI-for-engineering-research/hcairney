@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 07:22'
+updated_date: '2026-10-25 19:21'
 labels:
   - stage-2
 milestone: m-1
@@ -13,6 +13,9 @@ dependencies:
   - TASK-002
 references:
   - implementation_plan.md
+  - docs/dsm-field-output.md
+  - docs/dsm-field-output-validation.md
+  - src/channel_sgs/field_dump.py
 type: task
 ordinal: 6000
 ---
@@ -47,10 +50,12 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Audit the selected DSM kernel, host synchronization, WRITE_SNAPSHOT field support, mesh identity and existing local readers before implementing extraction. Stop for user review if required snapshot support is missing or source semantics conflict with contracts.
-2. Once the acquisition contract is confirmed, implement a local extractor and deterministic fixtures/tests; preserve source quantities and report exclusions and whole-snapshot split membership.
-3. Document bounded verification and user-owned acquisition handoff. CPU budget: <=5 minutes per test/smoke command, small synthetic fixtures only; no GPU/CFD execution or external solver changes.
-Current review gate: source audit found the snapshot writer cannot write the registered dudx tensor, and component selection does not support tensors. Await user approval of the next step before implementation.
+1. Review completed TASK-006.01 and its current output contract, reader and bounded real-output validation report, then reconcile the DSM source-to-label audit with the established default pi5/action contracts. Use the independent CSFD field dumps and existing local reader; the earlier gradient-export approval gate and proposed SLES-reader work are superseded.
+2. Implement the local training-data extractor: preserve source quantities/provenance, compute default pi5 features and explicitly named direct raw C_S² labels, enforce mesh/cell/precision compatibility, and serialize all run-affecting settings. Finalize and test cap/near-cap, degenerate-input and action-bound exclusion rules with explicit exclusion counts; do not silently clip targets.
+3. Implement uniform sampling over eligible owned cells and explicit whole-snapshot train/validation membership, with deterministic settings and separation checks. Snapshot times/membership remain user-supplied inputs; expected acquisition is four training snapshots and one validation snapshot. Record temporal-correlation and independent-case limitations.
+4. Produce a small traceable fixture and deterministic tests for conversions, exclusions, metadata, incompatible/nonfinite inputs, sampling and split separation. Perform a bounded extractor check against the existing real field dumps, separately reporting fixture correctness and real-output compatibility. CPU budget: <=5 minutes per command, small fixtures; document memory/storage limits before execution. No solver build, GPU/CFD run or new acquisition is authorized.
+5. Provide a reproducible user handoff: exact required fields/solver settings, extraction configuration and commands, acquisition/launch/resume/checking instructions as applicable, required identities/inputs, resources/budget, expected artifacts and success/failure checks. Full production acquisition, generation of the full pretraining dataset and actor fitting are not prerequisites for closing TASK-006.
+Current boundary: clarification only. Do not begin implementation in this conversation. Seek user review if new solver changes, conflicting source/contracts or broader scope are required.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -86,4 +91,10 @@ Freshness source checks: current cti_ffp is float; common/cti_utils_gpu.cu tenso
 Evidence level remains source audit only: no compiled expression-parser test, actual .sles, build verification or CFD/GPU run. No source/document files edited in this audit turn. Need bounded real-output preflight and local reader/extractor before a launch-ready recipe; source float arithmetic, near-cap exclusion tolerances, mesh/global mapping and metadata still require verification. Existing WRITE_DATA type checker also accepts resulting vectors, but full WRITE_DATA format/mapping path is not qualified here.
 
 Created child TASK-006.01 (To Do, unassigned), Implement independent CharLES full-field dump output, at user request. It owns general-purpose solver dumping, including filtered-gradient exposure, independent versioned field files/metadata and local format validation. Parent retains DSM label/feature extraction and dataset policies. No further user decisions needed to create it; exact syntax/header details are implementation-time engineering choices. Scope is initially single-rank/static mesh, no byte compatibility required, no legacy RL dependency or copied reference implementation. Creation does not start implementation or authorize CFD/GPU runs. Prefer this child as the intended acquisition route; earlier snapshot-expression audit remains an alternative, not a collection recipe.
+
+User-approved readiness and completion clarification (supersedes older review gates):
+- TASK-006.01 is Done and supplies the implemented independent CSFD output facility, local reader/validators and bounded real CUDA DSM/single-rank/static-mesh verification. References: docs/dsm-field-output.md, docs/dsm-field-output-validation.md and src/channel_sgs/field_dump.py. The old gradient-export approval blocker is resolved; a new SLES reader is not part of the chosen extraction route. Earlier notes about those blockers remain historical only.
+- TASK-006 is ready for a future implementation session. Its finish line is a fixture-tested extractor, a small traceable dataset fixture, a bounded compatibility check against already available real field dumps, explicit label/exclusion/sampling/split policies, and a documented reproducible way for the user to create the pretraining dataset. Full five-snapshot CFD acquisition or production dataset generation is not required for task closure; actor fitting belongs to TASK-007.
+- Remaining implementation decisions include near-cap/degenerate/action-bound tolerances, dataset/interface format, deterministic sampling settings and explicit snapshot split configuration. Preserve source precision distinctions and raw values, serialize settings and report exclusions. The existing four consecutive-step verification exports are compatibility inputs, not automatically the intended training/validation collection. User-selected snapshot times and expected four/one membership may remain required inputs to the later production workflow.
+- No acceptance criteria or Definition of Done items are checked by this clarification. Existing criteria remain in force; completed child evidence must be reviewed rather than assumed to complete parent extraction requirements. No implementation, tests, solver modifications, build, GPU execution or acquisition performed or authorized by this update.
 <!-- SECTION:NOTES:END -->
