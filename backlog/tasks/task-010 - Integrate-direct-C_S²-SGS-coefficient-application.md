@@ -58,6 +58,17 @@ Current authorization: Backlog edits only. Leave To Do; no source edits, builds,
 - [ ] #7 Update implementation_plan.md and affected documentation during implementation to reflect the optimized path and field-based verification replacing legacy-equivalence runs. For deferred longer validation, provide configuration and launch/resume/analysis handoff, prerequisites/resources/budget, expected artifacts and success/failure checks; expensive execution requires separate explicit approval.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Recheck native, solver SGS/RK/filter/output contracts and build prerequisites; retain external before-identities.
+2. Test-first add explicit optimized 5-8-8-1 ReLU evaluation, shared direct-C_S² viscosity application and all-cell failure gates, retaining generic evaluator.
+3. Add project-owned C++11-compatible adapter interface/C++14 implementation and separate opt-in external build/hooks, preserving legacy routes.
+4. Extend guarded field output for consistent local source fields and deployment metadata; implement independent CPU checker and tests.
+5. Export production deployment; qualify standalone fixtures, final solver link, four-new-step production/pi10 and matched diagnostics checks within recorded limits. Stop on inadequate budgets or unresolved semantics.
+6. Record exact commands, limits, identities, numerical comparisons, blocked checks, documentation and longer-validation handoff; review criteria against evidence.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -76,4 +87,6 @@ User-approved conversation decisions, superseding the prior clarification and fo
 - Source implementation_plan.md/docs changes are deliberately deferred to future implementation. No evidence has been generated or acceptance/Done items satisfied by this conversation.
 
 User authorized implementation within recorded limits and clarified pi10 verification: option 1, inspect actual velocity-filter then gradient stream ordering, independent direct-source samples of exported filtered gradients, and independent CPU pi10 reconstruction; no independent CPU filter/stencil reconstruction.
+
+Standalone fixture limits declared before execution: 300 seconds/command, one build job and one CPU numerical thread, <=2 GiB host RSS, <=256 MiB explicit GPU buffers, <=100 MiB new fixture/log files, one idle GPU (currently physical GPU 4). CUDA tests measure RSS rather than restricting virtual addressing. Existing TASK-009 feature/raw/clipped tolerances remain 3e-6+3e-5*abs(ref), 2e-6+2e-5*abs(ref), 1e-6+1e-5*abs(ref). Actual viscosity comparison predeclared 1e-9+1e-4*abs(ref), based on float32 feature/network and short closure arithmetic; direct-source samples and matched states require exact equality. No automatic tolerance relaxation.
 <!-- SECTION:NOTES:END -->
