@@ -4,7 +4,7 @@ title: Implement frozen-policy episode lifecycle
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 17:54'
+updated_date: '2026-10-26 17:56'
 labels:
   - stage-3
 milestone: m-2
@@ -32,6 +32,7 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 One immutable installed policy spans warmup and collection. Preserve the existing RK/retained-field schedule and recompute actions in normal per-step preparation; the first warmup step may consume the already prepared old-policy calculations. No replay rows or return statistics include warmup.
 - [ ] #3 Boundary activation validates and installs the next network without forcing prepared-RHS or retained-field refresh. Invalid replacement stops without further flow advancement and without silent old-policy fallback. Waiting retains flow state without advancement.
 - [ ] #4 Bounded state-machine/actual-solver smoke tests demonstrate correct transitions, post-step endpoint accounting and multiple episodes without physical reset. Real-solver test uses four actors: pretrained original plus three independently perturbed copies of the same original using existing parameter exploration with sigma=0.01 and recorded seeds/identities. Each episode has one warmup step plus three collection steps: 16 total CFD steps, four warmup steps and twelve collection contributions.
+- [ ] #5 Verify through inspection of actual solver ordering and bounded real-solver evidence that one completed warmup step after network replacement is sufficient to exclude old-policy calculations from collection. If this cannot be established or evidence contradicts it, stop and report; do not silently change warmup length, force prepared-field refresh, or proceed on an assumption. Mocks alone do not satisfy this verification gate.
 <!-- AC:END -->
 
 ## Definition of Done
