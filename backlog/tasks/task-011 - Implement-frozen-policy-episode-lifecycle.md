@@ -1,10 +1,11 @@
 ---
 id: TASK-011
 title: Implement frozen-policy episode lifecycle
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 17:58'
+updated_date: '2026-10-26 18:02'
 labels:
   - stage-3
 milestone: m-2
@@ -57,4 +58,6 @@ User decisions from clarification:
 Further user decision: bounded multi-episode test uses exactly four actors: the original pretrained actor plus three independently perturbed copies of that same pretrained base, generated with existing parameter exploration at sigma=0.01. Do not chain perturbations. Record three reproducible seeds and all deployment identities. Row cadence origin remains undecided pending explanation of training-row sampling; this is distinct from all-cell return accumulation and per-step actor inference.
 
 Latest user decisions supersede earlier timing notes: configure integer warmup_steps and collection_steps directly, not physical time intervals. No duration-to-step conversion or whole-step numerical tolerance is needed. Fixed CharLES TIMESTEP DT remains required; report derived physical durations. Minimum counts are one warmup step and one collection step. Collection-relative row cadence is agreed. Four-actor smoke test: four episodes, each with warmup_steps=1 and collection_steps=3 (four total steps per episode), giving exactly 16 CFD steps, four excluded warmup steps and twelve post-step collection contributions. Collection-start states are not extra contributions. No source implementation, tests or solver execution performed in this clarification.
+
+User approved fixed TIMESTEP DT 5e-5 for the bounded four-actor/16-step test.
 <!-- SECTION:NOTES:END -->
