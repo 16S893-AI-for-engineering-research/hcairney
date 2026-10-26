@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 18:02'
+updated_date: '2026-10-26 18:03'
 labels:
   - stage-3
 milestone: m-2
@@ -44,6 +44,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Inspect current solver preparation, timing and prerequisite handoffs; implement a project-owned native lifecycle with strict integer settings and fixed DT, plus a predetermined validated boundary sequence (no live communication).
+2. Test-first verify transitions, immutable policy phases, waiting/failure gates, endpoint/collection-relative cadence accounting and replacement without RHS refresh.
+3. Add minimal selected-solver hooks and archive their patch/identities; update timing documentation.
+4. Prepare four snapshots from the unchanged production base (seeds 1101,1102,1103; sigma .01), new dedicated run/output, DT=5e-5, 1+3 steps per episode. Build and run within declared budgets.
+5. Inspect and verify real prepared-policy ordering and all collection boundaries, record exact commands/hashes/results and deferred validation handoff. Stop on contradictions.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -60,4 +70,6 @@ Further user decision: bounded multi-episode test uses exactly four actors: the 
 Latest user decisions supersede earlier timing notes: configure integer warmup_steps and collection_steps directly, not physical time intervals. No duration-to-step conversion or whole-step numerical tolerance is needed. Fixed CharLES TIMESTEP DT remains required; report derived physical durations. Minimum counts are one warmup step and one collection step. Collection-relative row cadence is agreed. Four-actor smoke test: four episodes, each with warmup_steps=1 and collection_steps=3 (four total steps per episode), giving exactly 16 CFD steps, four excluded warmup steps and twelve post-step collection contributions. Collection-start states are not extra contributions. No source implementation, tests or solver execution performed in this clarification.
 
 User approved fixed TIMESTEP DT 5e-5 for the bounded four-actor/16-step test.
+
+Declared budgets: builds <=2 jobs/1800s/16 GiB host/5 GiB new files; small commands <=300s, one CPU numerical thread, <=2 GiB CPU RSS (GPU commands measured RSS, <=256 MiB explicit fixture device buffers), <=100 MiB fixture files. Solver one idle GPU/one MPI rank, 16 new steps per main run, <=300s/attempt, <=1200s total, <=1 GiB total outputs; fresh directory each attempt. No long validation authorized.
 <!-- SECTION:NOTES:END -->
