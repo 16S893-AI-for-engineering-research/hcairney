@@ -1,11 +1,11 @@
 ---
 id: TASK-009
 title: Implement local GPU features and actor inference
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 03:48'
+updated_date: '2026-10-26 03:49'
 labels:
   - stage-2
 milestone: m-1
@@ -31,23 +31,23 @@ Session boundary: future implementation plus small deterministic CPU and standal
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A small local C++/CUDA library and standalone test executable build and run without invoking/linking CharLES or depending on RANS/smarties files. CMake and host JSON/SHA-256 dependencies are explicitly declared/configured; no silent build-time downloads.
-- [ ] #2 An independent host reader validates the TASK-008 snapshot format, checksum, resource ceilings and actor compatibility before GPU eligibility; weights upload once per loaded snapshot. Malformed/incompatible/nonfinite snapshots fail before use. Standard JSON/crypto libraries are used rather than handwritten replacements.
-- [ ] #3 Device pi5/pi10 construction preserves the reference componentwise operation order, powf/logf, stabilization and conversion boundaries. Pi10 consumes supplied gradients of filtered velocity, not filtered gradients. The interface supports independent actor/critic feature needs, with filtered inputs required whenever either needs pi10, without deploying the critic.
-- [ ] #4 Float32 inference supports pi5/pi10 actors, relu/tanh and configurable widths/depth within TASK-008 deployment ceilings; default [8,8] alone is insufficient. Return raw predictions and directly clipped C_S² using serialized deployment bounds, never an additional square. Any proposed narrower support requires explicit agreement and pre-allocation rejection.
-- [ ] #5 A documented device-array interface uses actual inspected selected-solver field types/layouts without guessing or silent source-field pre-rounding, checks declared source precision, and accepts a caller-owned stream and fields. Local weights/work buffers have explicit ownership and lifetime. Normal evaluation has no per-cell Python callbacks, host field transfers, per-step allocations or device-wide synchronization.
-- [ ] #6 Bounded real Python/device fixtures separately test features, already prepared feature inference and combined evaluation; cover pi5/pi10, independent actor/critic selections, both activations, non-default widths/depth, clipping cases, supported source precision, invalid inputs and non-default-stream execution. CPU/stand-in tests do not establish actual GPU or solver integration.
-- [ ] #7 Initial implementation disables fast-math and uses explicit separate float32 network multiply/add ordering without FMA; device tanhf differences are allowed only within documented measured limits. Separate feature/raw/clipped absolute/relative tolerances are proposed before qualification and failures investigated rather than automatically widening limits.
-- [ ] #8 Invalid fields, nonfinite intermediate values or CUDA errors make evaluation fail and its outputs ineligible for application; no silent zero/lower-bound/previous-action fallback. Exact bounded build/parity commands, dependencies, GPU prerequisites and results are documented. Missing GPU checks remain explicitly blocked; actual CharLES stream/filter integration remains TASK-010 verification.
+- [x] #1 A small local C++/CUDA library and standalone test executable build and run without invoking/linking CharLES or depending on RANS/smarties files. CMake and host JSON/SHA-256 dependencies are explicitly declared/configured; no silent build-time downloads.
+- [x] #2 An independent host reader validates the TASK-008 snapshot format, checksum, resource ceilings and actor compatibility before GPU eligibility; weights upload once per loaded snapshot. Malformed/incompatible/nonfinite snapshots fail before use. Standard JSON/crypto libraries are used rather than handwritten replacements.
+- [x] #3 Device pi5/pi10 construction preserves the reference componentwise operation order, powf/logf, stabilization and conversion boundaries. Pi10 consumes supplied gradients of filtered velocity, not filtered gradients. The interface supports independent actor/critic feature needs, with filtered inputs required whenever either needs pi10, without deploying the critic.
+- [x] #4 Float32 inference supports pi5/pi10 actors, relu/tanh and configurable widths/depth within TASK-008 deployment ceilings; default [8,8] alone is insufficient. Return raw predictions and directly clipped C_S² using serialized deployment bounds, never an additional square. Any proposed narrower support requires explicit agreement and pre-allocation rejection.
+- [x] #5 A documented device-array interface uses actual inspected selected-solver field types/layouts without guessing or silent source-field pre-rounding, checks declared source precision, and accepts a caller-owned stream and fields. Local weights/work buffers have explicit ownership and lifetime. Normal evaluation has no per-cell Python callbacks, host field transfers, per-step allocations or device-wide synchronization.
+- [x] #6 Bounded real Python/device fixtures separately test features, already prepared feature inference and combined evaluation; cover pi5/pi10, independent actor/critic selections, both activations, non-default widths/depth, clipping cases, supported source precision, invalid inputs and non-default-stream execution. CPU/stand-in tests do not establish actual GPU or solver integration.
+- [x] #7 Initial implementation disables fast-math and uses explicit separate float32 network multiply/add ordering without FMA; device tanhf differences are allowed only within documented measured limits. Separate feature/raw/clipped absolute/relative tolerances are proposed before qualification and failures investigated rather than automatically widening limits.
+- [x] #8 Invalid fields, nonfinite intermediate values or CUDA errors make evaluation fail and its outputs ineligible for application; no silent zero/lower-bound/previous-action fallback. Exact bounded build/parity commands, dependencies, GPU prerequisites and results are documented. Missing GPU checks remain explicitly blocked; actual CharLES stream/filter integration remains TASK-010 verification.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
-- [ ] #4 Document the reusable native API, field types/layout/precision and validation, stream/buffer ownership/lifetime, failure reporting, build dependencies, supported deployment ceilings, arithmetic/compiler settings and separately justified feature/raw/clipped tolerances. Record exact bounded commands/results so TASK-010 can reuse the same implementation.
-- [ ] #5 Handoff to TASK-010 explicitly identifies required solver call sites and field/filter prerequisites without claiming they are implemented or verified. Standalone supplied-stream GPU verification is distinct from actual CharLES integration. No runnable CFD launch/resume handoff is required for this standalone task; missing GPU checks remain blocked and later solver/physical gates remain pending.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #4 Document the reusable native API, field types/layout/precision and validation, stream/buffer ownership/lifetime, failure reporting, build dependencies, supported deployment ceilings, arithmetic/compiler settings and separately justified feature/raw/clipped tolerances. Record exact bounded commands/results so TASK-010 can reuse the same implementation.
+- [x] #5 Handoff to TASK-010 explicitly identifies required solver call sites and field/filter prerequisites without claiming they are implemented or verified. Standalone supplied-stream GPU verification is distinct from actual CharLES integration. No runnable CFD launch/resume handoff is required for this standalone task; missing GPU checks remain blocked and later solver/physical gates remain pending.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -84,3 +84,9 @@ Final objective evidence: 112 native cases passed49.18s on real GPU4, peak115288
 Limits fixed before GPU qualification: features abs3e-6+rel3e-5; raw abs2e-6+rel2e-5; clipped abs1e-6+rel1e-5 (sum rule). Measured max feature abs2.384185791015625e-7; combined raw abs5.960464477539063e-8; clipped abs5.960464477539063e-8. Prepared ReLU exact; sparse tanh maxabs5.960464477539063e-8, dense tanh2.2351741790771484e-8. No tolerance widened. Broader tests caught/fixed hidden nu/Delta² overflow and alternate binary64 canonical spelling; strict integer shape semantics also tested. Fixture limits are not universal all-actor/all-flow guarantees.
 Implemented and small-test verified; long-run verified none; no in-scope blocked checks. Actual CharLES stream/filter integration, real C_S² SGS application, C++14 solver build/link qualification, performance at CFD scale, physical validity and later Stage2 gates remain pending TASK-010 or later, not claimed passed. Handoff docs identify computeRLSmagMuDevice/compute_stream, original float32 gradient/mu/sp_vol plus double volume, existing velocity filter then gradient path required for either model, caller failure gating and SGS/RK/cap prerequisites. No runnable CFD launch/resume handoff applies to this standalone task; no expensive/solver/CFD work or follow-up task started.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented the standalone reusable native snapshot reader, supplied-stream GPU pi5/pi10 construction and configurable float32 actor inference, with explicit source/working conversions, direct C_S² clipping and fail-closed output handling. Verified112 native/GPU tests,581 CPU regressions,530 clean no-PyTorch tests, isolated native build/read, two zero-error CUDA memchecks and fixed-tolerance feature/raw/clipped parity. Exact dependencies, numerical settings, hashes, commands/results and TASK-010 API/solver prerequisites are documented in docs/native-gpu{,-validation}.md. No CharLES integration, solver/CFD execution, production/performance/physical qualification or later milestone gate is claimed.
+<!-- SECTION:FINAL_SUMMARY:END -->
