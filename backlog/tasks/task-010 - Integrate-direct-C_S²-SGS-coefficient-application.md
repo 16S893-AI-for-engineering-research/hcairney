@@ -1,10 +1,11 @@
 ---
 id: TASK-010
 title: Integrate direct C_S² SGS coefficient application
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 04:50'
+updated_date: '2026-10-26 05:03'
 labels:
   - stage-2
 milestone: m-1
@@ -73,4 +74,6 @@ User-approved conversation decisions, superseding the prior clarification and fo
 - Agreed future limits: build <=2 concurrent jobs, <=30 minutes elapsed, <=16 GiB host memory, <=5 GiB new build/log files, no GPU needed for compilation. Solver <=1 GPU/1 rank, four new steps/run, <=5 minutes/run, <=20 minutes total solver execution, <=1 GiB test outputs. These are limits, not measured runtime estimates. Inspect rebuild scope rather than blanket cleaning; avoid stale affected objects. Stop/report when inadequate; no silent expansion. Standalone fixture CPU/GPU budgets and numerical comparison tolerances must be declared before execution. The present approval is to record this plan, not execute it.
 - Initial future inspection anchors: native/include/channel_sgs/evaluator.hpp, native/src/evaluator.cu, docs/native-gpu{,-validation}.md, docs/charles-boundary.md, docs/dsm-field-output{,-validation}.md; selected solver computeRLSmagMuDevice/compute_stream, prepareRLSmagFilteredFeaturesDevice, SGS/RK preparation and charles_ig.cu startup/cleanup/export hooks. Prior source audits establish float32 gradient/mu_lam/sp_vol and double cell volume; recheck actual source at implementation. Source precision differs from float32 feature working precision. Follow existing native numerical and fail-closed contracts.
 - Source implementation_plan.md/docs changes are deliberately deferred to future implementation. No evidence has been generated or acceptance/Done items satisfied by this conversation.
+
+User authorized implementation within recorded limits and clarified pi10 verification: option 1, inspect actual velocity-filter then gradient stream ordering, independent direct-source samples of exported filtered gradients, and independent CPU pi10 reconstruction; no independent CPU filter/stencil reconstruction.
 <!-- SECTION:NOTES:END -->
