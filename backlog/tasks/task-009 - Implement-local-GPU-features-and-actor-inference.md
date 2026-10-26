@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 03:07'
+updated_date: '2026-10-26 03:18'
 labels:
   - stage-2
 milestone: m-1
@@ -72,4 +72,6 @@ User-approved clarification only; leave To Do, with no implementation/tests/buil
 - This agreed boundary supersedes the original TASK-009 wording that assigned real filter construction and actual solver-stream execution to this task. Relevant implementation_plan.md/docs source updates are deferred to implementation; this request changes Backlog records only.
 
 Current conversation authorizes implementation and bounded standalone tests, superseding historical clarification-only restrictions. Agreed numerical rule: original source arrays remain unchanged and are checked against declared precision; separate working values explicitly convert to float32, matching Python dsm_training.pi5; final float32 features feed the float32 snapshot actor. Source precision is not feature-working precision. Inspected cti_ffp=float in common/cti_utils_gpu.hpp, row-major dudx[9*cell+3*i+j], scalar cti_ffp mu_lam and sp_vol_f, double vol_cv; existing density rule float(1.0/double(sp_vol)). CUDA12.4, GCC8.5, CMake3.26.5, nlohmann/json3.6.1, OpenSSL1.1.1k available; no installs/downloads planned.
+
+Test-first reader missing-executable failure, then analytical native roundtrip passed. Prepared inference first failed on unsupported request API; after implementation, 5 real native/GPU cases passed. Expanded parity/rejection suite exposed a real hidden intermediate overflow: nu/Delta^2 could become infinity while logf yielded a finite zero. Added explicit intermediate checks rather than relaxing limits; 82 real native tests now pass in34.91s. No solver/reference edits or dependencies. GPU qualification measures RSS instead of address-space ulimit because CUDA reserves a large virtual address range; measured peak117016KiB, host budget unchanged.
 <!-- SECTION:NOTES:END -->
