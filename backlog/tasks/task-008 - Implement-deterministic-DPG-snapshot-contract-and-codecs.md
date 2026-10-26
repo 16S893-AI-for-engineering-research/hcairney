@@ -1,10 +1,11 @@
 ---
 id: TASK-008
 title: Implement deterministic DPG snapshot contract and codecs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 00:44'
+updated_date: '2026-10-26 00:50'
 labels:
   - stage-2
 milestone: m-1
