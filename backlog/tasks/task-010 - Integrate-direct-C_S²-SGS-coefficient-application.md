@@ -1,11 +1,11 @@
 ---
 id: TASK-010
 title: Integrate direct C_S² SGS coefficient application
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 05:53'
+updated_date: '2026-10-26 05:54'
 labels:
   - stage-2
 milestone: m-1
@@ -13,6 +13,34 @@ dependencies:
   - TASK-009
 references:
   - implementation_plan.md
+documentation:
+  - docs/local-actor.md
+  - docs/local-actor-validation.md
+modified_files:
+  - README.md
+  - docs/charles-boundary.md
+  - docs/dsm-field-output.md
+  - docs/local-actor-validation.md
+  - docs/local-actor.md
+  - docs/native-gpu.md
+  - docs/verification.md
+  - implementation_plan.md
+  - native/CMakeLists.txt
+  - native/adapter/adapter.cpp
+  - native/include/channel_sgs/adapter.h
+  - native/include/channel_sgs/evaluator.hpp
+  - native/src/evaluator.cu
+  - native/tests/adapter_fixture.cpp
+  - native/tests/standalone.cpp
+  - scripts/check_native_isolation.sh
+  - scripts/check_task010_samples.py
+  - scripts/prepare_task010_checks.py
+  - scripts/solver_patches/task-010-identities.json
+  - scripts/solver_patches/task-010.patch
+  - src/channel_sgs/field_dump.py
+  - src/channel_sgs/local_actor_check.py
+  - tests/test_local_actor.py
+  - tests/test_native_local.py
 type: task
 ordinal: 10000
 ---
@@ -35,27 +63,27 @@ Current authorization: the user explicitly authorized implementation and bounded
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A separate explicit local adapter/build option connects the TASK-009 native component to actual CharLES fields and compute_stream without RANS/smarties dependencies or altered legacy behavior. Keep solver C++11 settings where possible, build local objects separately as C++14 behind a compatible interface, and qualify the final link. Verify actual field types/layouts/source precision, owned-cell ranges and stream/buffer lifetime; no per-cell Python callbacks or normal per-step host field transfers.
-- [ ] #2 The reusable native component provides a one-thread-per-cell optimized path initially for the production 5→8→8→1 ReLU actor, sharing existing snapshot/feature/clipping/numerical contracts. Other supported architectures retain the existing evaluator; execution-path selection is explicit and recorded. Standalone GPU fixtures compare features, raw predictions, clipped actions and failures against existing references. Adapter code does not contain a separate inference implementation.
-- [ ] #3 Existing CharLES velocity filtering followed by gradient construction is scheduled whenever either independently configured model needs pi10. Local pi10 consumes grad(filtered velocity), never filter(gradient). A short actual-solver check covers the production pi5 actor with pi10 critic-input requirements, validates filtered inputs independently, and establishes real stream ordering; no critic is executed in CharLES.
-- [ ] #4 The new path consumes clipped C_S² directly, with no second square, and preserves inspected strain, filter-width, density, MU_SGS_CAP and RK/retained-field conventions. Standalone deterministic fixtures cover zero/positive actions, below/near/above-cap cases, zero strain, density/volume variation and partial blocks/cell offsets. These test the new calculation independently; matched legacy constant-coefficient solver runs are no longer required.
-- [ ] #5 The existing field-output infrastructure gains explicit local-actor support without weakening DSM safeguards. Exports contain the source gradient, mu_lam, density/specific volume, cell volume, filtered gradient when required, and applied mu_sgs, with source precision, owned-cell mapping, step/time, deployment identity and action/viscosity-cap settings recorded. Source fields and mu_sgs belong to the same evaluation, established by inspecting completed-step preparation/capture order and bounded real-solver evidence. No raw prediction or coefficient export is required; stage exports are added only if consistent completed-step capture proves insufficient and the change is reviewed.
-- [ ] #6 An independent CPU checker reconstructs features from exported source fields, evaluates the exact deployed float32 actor with the Python reference, clips to serialized bounds and computes expected viscosity using inspected solver arithmetic including the viscosity cap. Compare expected versus exported mu_sgs across owned cells using separate predeclared feature/inference/viscosity tolerances; report errors and cap activity. Coefficient inversion is optional and restricted to uncapped cells with a safely nonzero denominator; never label capped effective viscosity as the actor output. Do not relax tolerances automatically after failures.
-- [ ] #7 Bounded actual-solver checks use the collection case only as a template, the exported production actor, one GPU and one MPI rank, with separate new run/output directories. Verify the restart step and set four NEW steps, not NSTEPS 4 blindly. Include production-actor and independent pi10-input checks, plus matched output-disabled/output-enabled checks demonstrating diagnostics do not alter selected whole-domain solver states. Preserve the original collection run and actor artifact; disable unrelated collection dumps/images/probes.
-- [ ] #8 Invalid deployments fail before use. Nonfinite source/intermediate/output values, evaluation failures and CUDA errors prevent invalid action consumption and flow advancement without zero/lower-bound/previous-action fallback. All-cell failure gating is verified, including the case where some threads or earlier batches have already written outputs; those writes cannot authorize advancement. Fixtures cover failure paths, with bounded real-solver evidence of error propagation where feasible and any unavailable checks explicitly blocked.
-- [ ] #9 Normal execution uses solver-owned fields/stream and explicitly owned reusable weights/work/output storage, without per-step allocations or device-wide synchronization. For the retained batched evaluator, consume or copy each result before buffer reuse and define persistent coefficient storage only where retention/diagnostics require it. Same-stream ordering or explicit cross-stream dependencies ensure inputs are ready before inference and viscosity is ready before solver use.
-- [ ] #10 Exact hooks, build settings, execution selection, test commands/results, tolerances, hashes and artifacts are documented. Distinguish standalone fixtures, real solver integration, and deferred performance/physical validation. Preserve applicable legacy regressions or state concrete blocks. Missing GPU/CharLES evidence is blocked, never inferred from mocks. Execute only within the agreed future budgets after authorization to proceed; stop and report rather than silently increasing limits.
+- [x] #1 A separate explicit local adapter/build option connects the TASK-009 native component to actual CharLES fields and compute_stream without RANS/smarties dependencies or altered legacy behavior. Keep solver C++11 settings where possible, build local objects separately as C++14 behind a compatible interface, and qualify the final link. Verify actual field types/layouts/source precision, owned-cell ranges and stream/buffer lifetime; no per-cell Python callbacks or normal per-step host field transfers.
+- [x] #2 The reusable native component provides a one-thread-per-cell optimized path initially for the production 5→8→8→1 ReLU actor, sharing existing snapshot/feature/clipping/numerical contracts. Other supported architectures retain the existing evaluator; execution-path selection is explicit and recorded. Standalone GPU fixtures compare features, raw predictions, clipped actions and failures against existing references. Adapter code does not contain a separate inference implementation.
+- [x] #3 Existing CharLES velocity filtering followed by gradient construction is scheduled whenever either independently configured model needs pi10. Local pi10 consumes grad(filtered velocity), never filter(gradient). A short actual-solver check covers the production pi5 actor with pi10 critic-input requirements, validates filtered inputs independently, and establishes real stream ordering; no critic is executed in CharLES.
+- [x] #4 The new path consumes clipped C_S² directly, with no second square, and preserves inspected strain, filter-width, density, MU_SGS_CAP and RK/retained-field conventions. Standalone deterministic fixtures cover zero/positive actions, below/near/above-cap cases, zero strain, density/volume variation and partial blocks/cell offsets. These test the new calculation independently; matched legacy constant-coefficient solver runs are no longer required.
+- [x] #5 The existing field-output infrastructure gains explicit local-actor support without weakening DSM safeguards. Exports contain the source gradient, mu_lam, density/specific volume, cell volume, filtered gradient when required, and applied mu_sgs, with source precision, owned-cell mapping, step/time, deployment identity and action/viscosity-cap settings recorded. Source fields and mu_sgs belong to the same evaluation, established by inspecting completed-step preparation/capture order and bounded real-solver evidence. No raw prediction or coefficient export is required; stage exports are added only if consistent completed-step capture proves insufficient and the change is reviewed.
+- [x] #6 An independent CPU checker reconstructs features from exported source fields, evaluates the exact deployed float32 actor with the Python reference, clips to serialized bounds and computes expected viscosity using inspected solver arithmetic including the viscosity cap. Compare expected versus exported mu_sgs across owned cells using separate predeclared feature/inference/viscosity tolerances; report errors and cap activity. Coefficient inversion is optional and restricted to uncapped cells with a safely nonzero denominator; never label capped effective viscosity as the actor output. Do not relax tolerances automatically after failures.
+- [x] #7 Bounded actual-solver checks use the collection case only as a template, the exported production actor, one GPU and one MPI rank, with separate new run/output directories. Verify the restart step and set four NEW steps, not NSTEPS 4 blindly. Include production-actor and independent pi10-input checks, plus matched output-disabled/output-enabled checks demonstrating diagnostics do not alter selected whole-domain solver states. Preserve the original collection run and actor artifact; disable unrelated collection dumps/images/probes.
+- [x] #8 Invalid deployments fail before use. Nonfinite source/intermediate/output values, evaluation failures and CUDA errors prevent invalid action consumption and flow advancement without zero/lower-bound/previous-action fallback. All-cell failure gating is verified, including the case where some threads or earlier batches have already written outputs; those writes cannot authorize advancement. Fixtures cover failure paths, with bounded real-solver evidence of error propagation where feasible and any unavailable checks explicitly blocked.
+- [x] #9 Normal execution uses solver-owned fields/stream and explicitly owned reusable weights/work/output storage, without per-step allocations or device-wide synchronization. For the retained batched evaluator, consume or copy each result before buffer reuse and define persistent coefficient storage only where retention/diagnostics require it. Same-stream ordering or explicit cross-stream dependencies ensure inputs are ready before inference and viscosity is ready before solver use.
+- [x] #10 Exact hooks, build settings, execution selection, test commands/results, tolerances, hashes and artifacts are documented. Distinguish standalone fixtures, real solver integration, and deferred performance/physical validation. Preserve applicable legacy regressions or state concrete blocks. Missing GPU/CharLES evidence is blocked, never inferred from mocks. Execute only within the agreed future budgets after authorization to proceed; stop and report rather than silently increasing limits.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded commands/results, deployment/source/executable identities and serialized run-affecting settings so a fresh-context successor can reproduce the checks. Keep all checklist items unchecked until objective implementation evidence exists.
-- [ ] #2 Document the optimized kernel's supported architecture and comparison results, fallback evaluator selection, buffer ownership/lifetime, all-cell failure gating, actual field precision/layout, stream/filter ordering and exact RK/completed-step invocation/retention contract. Qualify the C++11-solver/C++14-local interface and final link without unnecessary legacy build changes.
-- [ ] #3 Document local-actor field-output schema/guards, completed-step source/output consistency evidence, independent viscosity checker and predeclared tolerances. Retain full-cell comparison reports, independent source-sample checks and output-disabled/enabled state comparisons. Distinguish action clipping from solver viscosity capping and document inversion exclusions.
-- [ ] #4 Preserve runs/dsm_pretraining_collection and artifacts/production-actor.json unchanged. Record exported snapshot/hash, trusted contract, restart/mesh dependencies and each new run directory/configuration, including how four new steps and reduced diagnostic output were selected. Record production pi5 and independent pi10-input preparation results separately.
-- [ ] #5 Record implemented, standalone-small-test verified, actual-solver verified, long-run verified and blocked checks separately. Do not claim TASK-009 standalone evidence proves solver integration, or short runs prove physical accuracy, long-run reliability, throughput or later lifecycle/scientific milestone gates.
-- [ ] #6 Before future execution, confirm authorization to proceed and prerequisites, publish exact commands and enforce agreed budgets: build at most 2 concurrent compilation jobs, 30 minutes elapsed, 16 GiB host memory and 5 GiB new build/log files; solver one GPU/one MPI rank, four new steps per run, 5-minute timeout per run, 20-minute total solver-execution time and 1 GiB total test outputs. Inspect required rebuilds, avoid blanket external-tree clean, and rebuild all affected objects. Standalone CPU/GPU fixture budgets must also be explicitly stated before execution. Stop and report if limits or prerequisites are inadequate; current request authorizes task-text edits only.
-- [ ] #7 Update implementation_plan.md and affected documentation during implementation to reflect the optimized path and field-based verification replacing legacy-equivalence runs. For deferred longer validation, provide configuration and launch/resume/analysis handoff, prerequisites/resources/budget, expected artifacts and success/failure checks; expensive execution requires separate explicit approval.
+- [x] #1 Record changed paths, exact bounded commands/results, deployment/source/executable identities and serialized run-affecting settings so a fresh-context successor can reproduce the checks. Keep all checklist items unchecked until objective implementation evidence exists.
+- [x] #2 Document the optimized kernel's supported architecture and comparison results, fallback evaluator selection, buffer ownership/lifetime, all-cell failure gating, actual field precision/layout, stream/filter ordering and exact RK/completed-step invocation/retention contract. Qualify the C++11-solver/C++14-local interface and final link without unnecessary legacy build changes.
+- [x] #3 Document local-actor field-output schema/guards, completed-step source/output consistency evidence, independent viscosity checker and predeclared tolerances. Retain full-cell comparison reports, independent source-sample checks and output-disabled/enabled state comparisons. Distinguish action clipping from solver viscosity capping and document inversion exclusions.
+- [x] #4 Preserve runs/dsm_pretraining_collection and artifacts/production-actor.json unchanged. Record exported snapshot/hash, trusted contract, restart/mesh dependencies and each new run directory/configuration, including how four new steps and reduced diagnostic output were selected. Record production pi5 and independent pi10-input preparation results separately.
+- [x] #5 Record implemented, standalone-small-test verified, actual-solver verified, long-run verified and blocked checks separately. Do not claim TASK-009 standalone evidence proves solver integration, or short runs prove physical accuracy, long-run reliability, throughput or later lifecycle/scientific milestone gates.
+- [x] #6 Before future execution, confirm authorization to proceed and prerequisites, publish exact commands and enforce agreed budgets: build at most 2 concurrent compilation jobs, 30 minutes elapsed, 16 GiB host memory and 5 GiB new build/log files; solver one GPU/one MPI rank, four new steps per run, 5-minute timeout per run, 20-minute total solver-execution time and 1 GiB total test outputs. Inspect required rebuilds, avoid blanket external-tree clean, and rebuild all affected objects. Standalone CPU/GPU fixture budgets must also be explicitly stated before execution. Stop and report if limits or prerequisites are inadequate; current request authorizes task-text edits only.
+- [x] #7 Update implementation_plan.md and affected documentation during implementation to reflect the optimized path and field-based verification replacing legacy-equivalence runs. For deferred longer validation, provide configuration and launch/resume/analysis handoff, prerequisites/resources/budget, expected artifacts and success/failure checks; expensive execution requires separate explicit approval.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -102,3 +130,9 @@ Final verification and acceptance evidence (supersedes historical text-only hold
 - Explicit blocks: no injected asynchronous CUDA/device-source fault inside the full solver (real standalone adapter device/late-batch errors and real solver startup propagation are separate evidence). Real legacy RL_SMAG/DSM/smarties solver regressions not rerun: authorized solver checks use the production local actor; reference projects remain inspection-only. Existing legacy branches/build-off separation and DSM CPU/generic native regressions preserved; no missing solver evidence inferred.
 - docs/local-actor.md and docs/local-actor-validation.md document exact hooks, field precision/layout, actual zero-initialized default compute_stream ordering, reusable buffers and all-batch status gate, RK retained fields and completed-step capture, schema/checker, identities, budgets, corrections and longer launch/resume/analysis handoff. Updated implementation_plan.md, README and related native/solver/output/verification docs. Long-run/performance/physical validity and later episode/live tasks remain unverified and were not started.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented and bounded-verified direct C_S² CharLES integration with an independent opt-in C++11/C++14 bridge, optimized shared 5→8→8→1 ReLU evaluation, explicit generic path, reusable same-stream buffers and all-batch failure gate. Extended guarded field output and added independent CPU/source-sample checkers. Verification: 132 real native/GPU tests, 626 CPU/regression tests, clean native+adapter and no-PyTorch wheel isolation, four four-new-step solver cases, 1064960 passing all-cell viscosity comparisons, exact independent samples and byte-identical whole-domain plain/off/on/pi10 states. Preserved production actor and collection template. Exact patches/hashes/commands/reports and longer-validation handoff are in docs/local-actor{,-validation}.md and evidence/task010/. Explicitly unrun: full-solver injected CUDA fault, real legacy solver regressions, long-run/performance/physical validation; no missing evidence inferred and no later task started.
+<!-- SECTION:FINAL_SUMMARY:END -->
