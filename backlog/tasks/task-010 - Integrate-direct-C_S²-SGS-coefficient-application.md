@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 05:23'
+updated_date: '2026-10-26 05:50'
 labels:
   - stage-2
 milestone: m-1
@@ -30,7 +30,7 @@ Extend the existing DSM_FIELD_OUTPUT infrastructure with explicit local-actor su
 
 Use runs/dsm_pretraining_collection only as an unchanged template and artifacts/production-actor.json as the pretrained source, exported through the existing deployment-snapshot exporter. Every new solver check gets a new run/output directory. One environment, one MPI rank and one GPU are the initial execution boundary. Exclude episode collection, live orchestration, policy replacement and expensive scientific validation.
 
-Current authorization: Backlog edits only. Leave To Do; no source edits, builds, tests or runs now. The agreed future budgets and verification approach are recorded below; implementation/execution still requires authorization to proceed. Review prerequisite handoffs and current code before implementation. Keep project-owned code under channel_sgs; only necessary hooks/build integration go into the selected external CharLES source. Reference projects remain inspection-only. Update implementation_plan.md and related source documentation during future implementation, not in this task-text change.
+Current authorization: the user explicitly authorized implementation and bounded execution, superseding the earlier text-only hold and its historical To Do/no-execution clauses. The user also selected pi10 verification by inspected filter/gradient ordering, independent direct-source samples and CPU feature reconstruction, without an independent CPU filter implementation. Keep project-owned code under channel_sgs and only necessary hooks/build integration in the selected external CharLES source; reference projects remain inspection-only. Preserve the recorded budgets and source artifacts. Implementation and evidence are documented in docs/local-actor.md and docs/local-actor-validation.md.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
