@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 00:50'
+updated_date: '2026-10-26 00:51'
 labels:
   - stage-2
 milestone: m-1
@@ -57,6 +57,15 @@ Session boundary: future implementation plus small deterministic CPU tests and b
 - [ ] #4 Document the exact minimal file schema/byte order, identity/checksum coverage and canonicalization, actor-only compatibility projection, source-field precision representation, resource ceilings, float32 evaluation arithmetic and numerical acceptance limits so TASK-009 can implement an independent reader/inference path. Clearly distinguish file format version, learner base version, selected pretraining update, training origin hash, behavior identity and deployment hash.
 - [ ] #5 Record portable TASK-007 integration commands/results and the bounded retained-actor smoke input/hash, noise fixture settings, exported snapshot identities and raw/clipped conversion errors. Verify core reader/evaluator availability without PyTorch and keep optional training tests explicit. Retain training history only in the source artifact; do not claim production quality, GPU parity, solver activation or physical validity. No long-run handoff is required if none is applicable; state that explicitly rather than fabricating runnable CFD/checkpoint commands.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add dependency-free actor-only contract projection, canonical identities and a single bounded little-endian v1 snapshot codec, with test-first analytical fixtures.
+2. Add immutable loading, explicit float32 reference arithmetic and validated exclusive temporary-file publication; exercise malformed and interrupted/conflicting inputs.
+3. Add a thin optional TASK-007 load/behavior_copy/export adapter and small actual training-artifact integrations for both activations; constructed pi10 fixtures only.
+4. Run portable tests, clean no-PyTorch isolation and retained qualified-smoke actor export/evaluation; record exact schema, ceilings, identities, fixture error limits and successor handoff. Limits: one CPU thread, <=2 GiB address space, <=300 seconds per command, <100 MiB generated output. No production fit, GPU, solver build or CFD.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
