@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 05:03'
+updated_date: '2026-10-26 05:23'
 labels:
   - stage-2
 milestone: m-1
@@ -89,4 +89,6 @@ User-approved conversation decisions, superseding the prior clarification and fo
 User authorized implementation within recorded limits and clarified pi10 verification: option 1, inspect actual velocity-filter then gradient stream ordering, independent direct-source samples of exported filtered gradients, and independent CPU pi10 reconstruction; no independent CPU filter/stencil reconstruction.
 
 Standalone fixture limits declared before execution: 300 seconds/command, one build job and one CPU numerical thread, <=2 GiB host RSS, <=256 MiB explicit GPU buffers, <=100 MiB new fixture/log files, one idle GPU (currently physical GPU 4). CUDA tests measure RSS rather than restricting virtual addressing. Existing TASK-009 feature/raw/clipped tolerances remain 3e-6+3e-5*abs(ref), 2e-6+2e-5*abs(ref), 1e-6+1e-5*abs(ref). Actual viscosity comparison predeclared 1e-9+1e-4*abs(ref), based on float32 feature/network and short closure arithmetic; direct-source samples and matched states require exact equality. No automatic tolerance relaxation.
+
+Native 125 real-device tests passed. C++11 CharLES/C++14 local final link passed (76.97 s, max measured child RSS 429652 KiB). Real plain/on/off/pi10 runs each completed steps 2000001..2000004 on GPU4/one rank in 28.53/30.65/33.45/33.91 s. First launch incorrectly supplied a positional input argument; solver rejected it before initialization (6.68 s); corrected launch uses default charles_ig.in in a fresh plain_v2 directory. Full-domain native snapshots u/rho/rhoE/mu_lam/mu_sgs are byte-identical at all four steps across all four successful cases. Direct-source samples pass exactly; initial all-133120-cell CPU viscosity reconstruction passes, max abs 4.424e-9, max nonzero relative 4.120e-6; 543 capped cells. Remaining full-field checks will run sequentially, each <=300 s, one CPU numerical thread, 2 GiB host limit, report-only outputs.
 <!-- SECTION:NOTES:END -->
