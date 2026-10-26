@@ -1,7 +1,7 @@
 ---
 id: TASK-011
 title: Implement frozen-policy episode lifecycle
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
@@ -16,6 +16,27 @@ references:
 documentation:
   - docs/episodes.md
   - docs/episodes-validation.md
+modified_files:
+  - README.md
+  - docs/configuration.md
+  - docs/episodes-validation.md
+  - docs/episodes.md
+  - docs/local-actor.md
+  - docs/verification.md
+  - implementation_plan.md
+  - native/adapter/adapter.cpp
+  - native/adapter/episodes.inc
+  - native/include/channel_sgs/adapter.h
+  - native/include/channel_sgs/episode.hpp
+  - native/tests/adapter_fixture.cpp
+  - native/tests/episode.cpp
+  - scripts/check_task011_trace.py
+  - scripts/prepare_task011_check.py
+  - scripts/solver_patches/task-011-identities.json
+  - scripts/solver_patches/task-011.patch
+  - tests/test_episode_native.py
+  - tests/test_episode_trace.py
+  - tests/test_native_local.py
 type: task
 ordinal: 11000
 ---
