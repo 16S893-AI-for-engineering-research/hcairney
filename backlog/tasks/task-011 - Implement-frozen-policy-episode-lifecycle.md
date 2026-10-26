@@ -4,7 +4,7 @@ title: Implement frozen-policy episode lifecycle
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 17:42'
+updated_date: '2026-10-26 17:48'
 labels:
   - stage-3
 milestone: m-2
@@ -51,4 +51,6 @@ User decisions from clarification:
 - Use a predetermined validated snapshot sequence or a small boundary test interface; live communication remains TASK-023. First actor is pretrained; later actors use existing parameter exploration with sigma=0.01. Record reproducible seeds and whether perturbations are relative to the same base or chained; the latter choice remains open.
 - Short real-solver multi-episode verification is agreed in principle; publish concrete commands and resource/time/output limits before execution. No implementation or execution performed in this clarification.
 - Row cadence origin is still under discussion: collection-relative cadence versus alignment with global solver step numbers. Exact solver step/time IDs should be retained regardless.
+
+Further user decision: bounded multi-episode test uses exactly four actors: the original pretrained actor plus three independently perturbed copies of that same pretrained base, generated with existing parameter exploration at sigma=0.01. Do not chain perturbations. Record three reproducible seeds and all deployment identities. Row cadence origin remains undecided pending explanation of training-row sampling; this is distinct from all-cell return accumulation and per-step actor inference.
 <!-- SECTION:NOTES:END -->
