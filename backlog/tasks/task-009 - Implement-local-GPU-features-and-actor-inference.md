@@ -1,10 +1,11 @@
 ---
 id: TASK-009
 title: Implement local GPU features and actor inference
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 02:40'
+updated_date: '2026-10-26 03:07'
 labels:
   - stage-2
 milestone: m-1
@@ -49,6 +50,15 @@ Session boundary: future implementation plus small deterministic CPU and standal
 - [ ] #5 Handoff to TASK-010 explicitly identifies required solver call sites and field/filter prerequisites without claiming they are implemented or verified. Standalone supplied-stream GPU verification is distinct from actual CharLES integration. No runnable CFD launch/resume handoff is required for this standalone task; missing GPU checks remain blocked and later solver/physical gates remain pending.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Implement an independent bounded native snapshot reader with declared nlohmann/json and OpenSSL dependencies; test analytical Python-written snapshots and rejection paths first.
+2. Implement reusable supplied-stream device features and configurable float32 dense inference with explicit ownership, reusable bounded buffers and device failure status.
+3. Qualify separate features, prepared inference and combined paths against Python across supported contracts, precision, independent critic needs and non-default streams; document exact results and TASK-010 integration handoff.
+Budget: <=300 seconds per command; one CPU thread; <=2 GiB host memory; <=256 MiB device buffers; <100 MiB generated files; one idle GPU (currently index4). No solver builds, source edits or CFD.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -60,4 +70,6 @@ User-approved clarification only; leave To Do, with no implementation/tests/buil
 - Retain TASK-008 architecture ceilings by default; consider reusable bounded cell batches rather than default-network hard-coding. A smaller supported subset needs explicit user agreement.
 - TASK-009 proves supplied-stream behavior using standalone CUDA tests. TASK-010 proves actual CharLES scheduling/stream use, real velocity filtering/gradient preparation and action application. Neither standalone arrays nor mocks prove a real solver filtering path.
 - This agreed boundary supersedes the original TASK-009 wording that assigned real filter construction and actual solver-stream execution to this task. Relevant implementation_plan.md/docs source updates are deferred to implementation; this request changes Backlog records only.
+
+Current conversation authorizes implementation and bounded standalone tests, superseding historical clarification-only restrictions. Agreed numerical rule: original source arrays remain unchanged and are checked against declared precision; separate working values explicitly convert to float32, matching Python dsm_training.pi5; final float32 features feed the float32 snapshot actor. Source precision is not feature-working precision. Inspected cti_ffp=float in common/cti_utils_gpu.hpp, row-major dudx[9*cell+3*i+j], scalar cti_ffp mu_lam and sp_vol_f, double vol_cv; existing density rule float(1.0/double(sp_vol)). CUDA12.4, GCC8.5, CMake3.26.5, nlohmann/json3.6.1, OpenSSL1.1.1k available; no installs/downloads planned.
 <!-- SECTION:NOTES:END -->
