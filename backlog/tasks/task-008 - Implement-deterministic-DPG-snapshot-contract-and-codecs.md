@@ -4,13 +4,20 @@ title: Implement deterministic DPG snapshot contract and codecs
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
+updated_date: '2026-10-26 00:44'
 labels:
   - stage-2
 milestone: m-1
 dependencies:
   - TASK-002
+  - TASK-007
 references:
   - implementation_plan.md
+  - docs/actor-pretraining.md
+  - docs/actor-pretraining-validation.md
+  - docs/observations-actions.md
+  - src/channel_sgs/actor_pretraining.py
+  - src/channel_sgs/pretraining.py
 type: task
 ordinal: 8000
 ---
@@ -20,17 +27,25 @@ ordinal: 8000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Proposal M2.3. Source: implementation_plan.md §§3, 6–7, 9, and §8 Stage 2.
 
-Deployment requires immutable, independently identifiable DPG snapshots rather than legacy stochastic metadata. Own schema version, local codec, safe publication and validation. Exclude live framing/session management. Reference actor_device/protocol anchors in §7 are inspection-only.
+Turn a TASK-007 float64 behavior actor into a minimal, immutable, independently identifiable DPG deployment snapshot. Own the deployment format, actor-only compatibility contract, float32 conversion, local writer/reader/validator, safe publication, Python reference evaluation and actual TASK-007 integration checks. This is a policy package, not a CFD field dump, training artifact or restart checkpoint.
 
-Session boundary: implementation plus small deterministic tests and bounded smoke tests. Document the relevant CPU/GPU/CFD budget before running; long validation is a handoff, not implicit authorization. Review prerequisite task handoffs and actual current code before planning. Keep project-specific implementation local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged.
+User agreed to wait for TASK-007 and include its completed implementation in TASK-008 verification. Reuse its artifact loader and behavior_copy function; do not expand TASK-007 or create an intermediate actor format. Training artifacts retain detailed history; deployment snapshots contain only policy execution/validation information and compact identity/provenance references.
+
+Exclude actor fitting, implementing parameter noise, production training or noise-scale selection, critic implementation, CFD feature extraction, GPU inference/parity, solver activation, live delivery/session management, episode orchestration and restart checkpoints. Reference actor_device/protocol anchors in §7 are inspection-only; keep legacy smarties formats/behavior unchanged.
+
+Session boundary: future implementation plus small deterministic CPU tests and bounded smoke checks. Announce/document resource limits before execution. No production fit, solver build, GPU/CFD run or expensive validation is authorized. Review prerequisite handoffs and current code before planning. Keep implementation local under channel_sgs and reference projects inspection-only. This update records agreed scope/settings only; leave To Do until implementation is requested.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Snapshot records supported MLP layout/activations, weights, precision, feature/action metadata, bounds, versions and integrity hashes; base version, behavior identity and deployment hash are distinct.
-- [ ] #2 Local export and decode round-trip a deterministic fixture, with documented quantization tolerance and Python evaluation of exported weights.
-- [ ] #3 Malformed, truncated, nonfinite, unsupported or hash-inconsistent snapshots fail before activation; immutable publication cannot expose partial artifacts.
-- [ ] #4 Contract identifies DPG explicitly, contains no meaningless action likelihood/sigma fields and leaves legacy schemas untouched.
+- [ ] #1 A single self-contained DPG snapshot uses a fixed header with magic identifier, format version and section lengths, JSON metadata, an explicitly byte-ordered float32 weight/bias block, and a trailing SHA-256 checksum covering all preceding bytes. It records supported MLP layout/activations, ordered feature schema/numerical definitions, action mapping/bounds and precision. No compression, alternative encodings or legacy-format emulation is introduced.
+- [ ] #2 Snapshots remain minimal: retain explicit base actor version, behavior identity, source actor artifact hash, noise rule/seed/scale and compact contract identities, but exclude pretraining history/metrics, dataset paths, initialization/optimizer settings or state, critic configuration and machine-specific/timestamp metadata. Meaningless action likelihood or learned action-sigma fields are absent; parameter-noise scale remains valid provenance.
+- [ ] #3 Identity rules are explicit and tested: base actor version is a caller-supplied nonnegative integer distinct from selected pretraining update; behavior identity hashes actual float64 behavior weights plus the actor-deployment contract before conversion; deployment hash hashes the complete snapshot file including its checksum. Source artifact hash references retained training origin, not current base weights after learner updates. Identical behavior contents share an identity irrespective of seed; zero-noise and repeat-export cases have documented behavior.
+- [ ] #4 A thin TASK-007 adapter loads pretrained artifacts with the existing full expected-contract checks and calls the existing behavior_copy function with explicit seed/scale. It supplies ordered weights/biases and provenance to the exporter without changing TASK-007 scope or introducing a second training artifact. Base version and noise metadata are supplied explicitly rather than inferred from selected_update or assumed attached to the behavior actor.
+- [ ] #5 Export makes a separate float32 copy using the settled round-to-nearest ties-to-even conversion, preserves the float64 base and behavior actors, rejects nonfinite/overflowing conversion and invalid deployment bounds, and saves/loads exported weights exactly. A separate actor-deployment compatibility contract includes execution-relevant actor/features/action/precision semantics and source-field precision declarations, excludes unrelated critic settings, and preserves the existing full training-contract identity/checks as provenance.
+- [ ] #6 A PyTorch-free Python reference evaluator accepts already prepared pi5/pi10 float32 features and returns raw network output plus directly clipped C_S² actions using explicit float32 arithmetic and serialized deployment bounds. Tests cover relu/tanh, default/non-default widths/depth, both feature dimensions and clipping cases. Document float64-to-float32 prediction differences and fixture-specific acceptance limits; do not claim bitwise GPU equivalence or impose one universal conversion-output tolerance.
+- [ ] #7 Malformed, truncated, trailing-byte, nonfinite, unsupported, incompatible or checksum/hash-inconsistent snapshots fail validation before eligibility for activation. Check section sizes, shapes, parameter counts and explicit metadata/file/layer/parameter ceilings before allocations based on untrusted lengths. Publication writes and validates a temporary file beside the destination, exposes only a complete artifact using an exclusive publication operation, and rejects existing destinations without overwriting; interruption/conflict cases are tested.
+- [ ] #8 Automated integration creates a small TASK-007 training artifact in a temporary directory, reloads it, creates zero/nonzero-noise behavior copies, exports/reloads/evaluates snapshots and checks reproducibility, unchanged source actors, exact exported weights and documented raw/clipped prediction differences. Include both activations and non-default architectures. Also perform a bounded smoke export/evaluation using an available retained TASK-007 actor, without production fitting; the normal test suite must not depend on an untracked artifact. Pi10 uses constructed fixtures, not an expanded training-data pipeline. Core codec/evaluator tests run without PyTorch; integration tests use the optional training dependency.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -38,4 +53,24 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [ ] #4 Document the exact minimal file schema/byte order, identity/checksum coverage and canonicalization, actor-only compatibility projection, source-field precision representation, resource ceilings, float32 evaluation arithmetic and numerical acceptance limits so TASK-009 can implement an independent reader/inference path. Clearly distinguish file format version, learner base version, selected pretraining update, training origin hash, behavior identity and deployment hash.
+- [ ] #5 Record portable TASK-007 integration commands/results and the bounded retained-actor smoke input/hash, noise fixture settings, exported snapshot identities and raw/clipped conversion errors. Verify core reader/evaluator availability without PyTorch and keep optional training tests explicit. Retain training history only in the source artifact; do not claim production quality, GPU parity, solver activation or physical validity. No long-run handoff is required if none is applicable; state that explicitly rather than fabricating runnable CFD/checkpoint commands.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User-approved clarification (requirements only; no implementation started):
+- Agreed minimal on-disk structure: fixed header + JSON metadata + float32 binary weights/biases + SHA-256 trailer. Format version describes file-reading rules, not learner revision. Section lengths locate/bound parts of the file. Embedded checksum detects accidental corruption; deployment hash identifies the complete file externally. Neither establishes authenticity.
+- Parameter layout remains forward layer order with separate row-major W[out,in] and b[out]. Both relu and tanh and configurable hidden widths/depth remain supported. Linear output is clipped directly to C_S², never squared again. Learner bounds and explicitly rounded deployment bounds remain distinct.
+- Derive actor-only deployment compatibility from the validated full resolved contract; do not weaken pretraining.load_artifact checks. Preserve the full training-contract identity as a compact provenance reference, not the entire critic/training document in the snapshot. Decide/document exact minimal feature metadata and source-field precision representation during implementation.
+- Hash the source artifact file with an explicitly documented byte-level rule. Define unambiguous canonical bytes/order for the float64 behavior identity; the source artifact hash and selected pretraining update are not substitutes for behavior identity or learner base version. Avoid dependence on training artifact paths or timestamps.
+- actor_pretraining.behavior_copy(base, scale=..., seed=...) already produces frozen independent float64 parameters but does not attach seed/scale metadata. TASK-008 should pass these settings explicitly, preferably through one small load/copy/export wrapper, and compute identity from actual weights. No TASK-007 changes are currently needed.
+- Actor.forward produces raw float64 outputs. TASK-008 must evaluate raw float32 outputs AND separately clipped actions; clipped-only comparisons can hide conversion differences. No CFD feature computation belongs in the evaluator. Actual CPU/GPU tolerances remain TASK-009 work.
+- Keep PyTorch confined to the optional training integration/adapter. Snapshot reading, validation and reference evaluation should not require PyTorch or reference projects. Do not introduce handwritten JSON/cryptographic implementations for the later C++ consumer; choose available explicitly declared standard third-party support when needed. TASK-009 owns GPU implementation.
+- Current integration anchors: src/channel_sgs/actor_pretraining.py (Actor.layers, Actor.contract, behavior_copy), src/channel_sgs/pretraining.py (load_artifact and exclusive-publication pattern), tests/test_actor_{pretraining,workflow}.py, docs/actor-pretraining{,-validation}.md. Reinspect actual code at pickup.
+- Retained bounded smoke candidate currently exists at artifacts/task007-qualified-smoke-actor.json; user also referenced artifacts/production-actor.json while clarifying that full training history must NOT be embedded. Inspect availability/provenance and choose a retained actor at execution time; do not require either path in portable tests or assume a production-quality qualification.
+- Production CFD exploration scale and production fit quality remain deferred user decisions, not blockers to deterministic fixture/integration checks. Test scales are fixture settings, not recommendations for CFD.
+- Still to resolve and serialize during implementation: exact field names/magic/version numbers, explicit byte order, canonical identity encoding, conservative allocation ceilings, reference arithmetic order and measured fixture tolerances, publication durability/failure cleanup details. Keep one simple format/path rather than adding variants or a mutable latest-policy mechanism.
+Authorization: Backlog TASK-008 text/criteria/dependency update only. No source, environment or dependency-package edits, tests/fits, solver builds, GPU/CFD or task completion/status changes authorized.
+<!-- SECTION:NOTES:END -->
