@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-26 00:51'
+updated_date: '2026-10-26 01:12'
 labels:
   - stage-2
 milestone: m-1
@@ -83,4 +83,7 @@ User-approved clarification (requirements only; no implementation started):
 - Production CFD exploration scale and production fit quality remain deferred user decisions, not blockers to deterministic fixture/integration checks. Test scales are fixture settings, not recommendations for CFD.
 - Still to resolve and serialize during implementation: exact field names/magic/version numbers, explicit byte order, canonical identity encoding, conservative allocation ceilings, reference arithmetic order and measured fixture tolerances, publication durability/failure cleanup details. Keep one simple format/path rather than adding variants or a mutable latest-policy mechanism.
 Authorization: Backlog TASK-008 text/criteria/dependency update only. No source, environment or dependency-package edits, tests/fits, solver builds, GPU/CFD or task completion/status changes authorized.
+
+Implemented dependency-free snapshots.py (bounded little-endian v1 codec, actor-only projection, float64-content behavior identity, immutable loading, float32 reference evaluation and exclusive/fsynced sibling publication), optional snapshot_export.py adapter, 67 core tests and 6 TASK-007 integrations, plus scripts/check_snapshot_export.py. Baseline 111 related tests passed. Test-first missing-module failure recorded; analytical first slice then 53 and finally 73 focused cases passed. Full bounded regression: 581 passed/5 optional external writer skips in 7.86s. Clean no-PyTorch isolated wheel: 530 passed/8 skips (3 torch modules +5 external writer cases) in 4.18s. pip check passed. No dependency installation or GPU/solver work. Documentation/final review in progress.
+Bounded retained smoke succeeded: artifacts/task007-qualified-smoke-actor.json literal SHA256 f25d242d5786b4b951e28cc1ffb872fded00d3b83628bd935481b4f0aa9e4527; 256 retained validation rows; base_version=0 (selected_update=200), noise seed23/scales0 and0.01. Output artifacts/task008-smoke/report.json records snapshot/behavior/contract hashes and raw/clipped errors. This is conversion/integrity evidence, not production quality or CFD sigma selection.
 <!-- SECTION:NOTES:END -->
