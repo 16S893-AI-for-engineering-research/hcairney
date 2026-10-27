@@ -58,8 +58,20 @@ This conversation authorizes clarification and task updates only, not implementa
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review current mesh/mapping handoff and strict configuration; baseline CPU checks.
+2. Test-first global selection API with versioned SHA-256 stream and explicit fixed/episode identity; balanced bins and strict reproducible records.
+3. Add strict tracking TOML, explicit CPU select/validate commands, examples and aligned documentation.
+4. Run small fixture/regression checks and supplied-mesh smoke; record successor handoff.
+Budget: CPU only; each test command <=120 seconds, total test/smoke execution <=10 minutes; at most 4 supplied-mesh reads and 4 selections of 128 cells. No GPU, CharLES, CFD or long-run execution.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 Clarification-only update: user approved the selection contract recorded in the description and acceptance criteria. In particular, undersized bins fail rather than redistributing; balance refers to tracked counts, not underlying mesh-bin populations. Uniform-bin N < B is rejected. Routine seed/versioning/output-order/validation details were accepted. No further selection-policy decisions are blocking; implementation must still review current code and record its bounded test budget. No implementation, tests, source edits or solver execution performed in this clarification session; TASK-012 is unaffected.
+
+Current user authorizes implementation, superseding historical clarification-only boundary. Prerequisite TASK-003 and TASK-031 handoffs reviewed; mapping v1 supports boundary definitions v1/v2 with dynamic bin count. Baseline: 151 relevant CPU tests passed in 1.11s. Fixed lifetime will use seed only (environment/episode excluded); episode lifetime requires explicit nonempty string environment_id/episode_id, hashed with seed and algorithm domain. Routine encoding/stream and saved-record rules will be documented.
 <!-- SECTION:NOTES:END -->
