@@ -1,10 +1,11 @@
 ---
 id: TASK-012
 title: Implement all-cell device means and terminal bin reductions
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 17:59'
+updated_date: '2026-10-27 18:05'
 labels:
   - stage-3
 milestone: m-2
