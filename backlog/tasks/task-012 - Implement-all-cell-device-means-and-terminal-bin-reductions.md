@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 20:41'
+updated_date: '2026-10-27 20:42'
 labels:
   - stage-3
 milestone: m-2
@@ -81,4 +81,6 @@ Prepared current runs/task012_four_actors_v2 is UNLAUNCHED: final executable SHA
 Next: obtain idle/reserved GPU, publish its index, run all27 new device tests and existing native regression before the authorized fresh four-actor/16-step one-rank solver check; require exact equality of16 source snapshots,16 native snapshots and37 final restart numerical fields, separately from all6 scoring modes within a-priori bounds. Stop/ask on numerical/flow/timing contradictions, never relax tolerances/DT/warmup. Every solver attempt gets a fresh output directory; validate inputs again before execution. No collector restart checkpoint or validated longer-run config exists; long/multi-rank work needs its agreed future authorization/resources, not an inferred pass.
 
 Continuation preflight: reread task and device-returns validation/contracts. All18 prepared input hashes, all37 recorded source/build identities and all186 historical TASK011 artifact hashes match. All4 final frozen episode budgets exactly recomputed from baseline; acceptance limits unchanged. v2 remains unlaunched with empty native/returns outputs. GPU2 is NOT idle: GPU-3d54fdf1-0815-750f-57d7-570994eee6f5 has hcairney PID1990072, 7028MiB compute allocation and99% utilization, running level3_mesh/initial_run_width0p2_Re550. Recorded no-sharing constraint blocks device/solver execution pending idle/reserved GPU2 or explicit user clarification; no existing job stopped, no CUDA tests/CFD launched. Evidence: evidence/task012/continuation-preflight.json. Task remains In Progress; no pending acceptance gate claimed passed.
+
+User explicitly authorizes sharing occupied GPU2 for the already approved bounded continuation. This overrides only the idle/no-sharing restriction; do not stop existing jobs or change acceptance limits, solver settings, time/output budgets or deferred multi-rank scope.
 <!-- SECTION:NOTES:END -->
