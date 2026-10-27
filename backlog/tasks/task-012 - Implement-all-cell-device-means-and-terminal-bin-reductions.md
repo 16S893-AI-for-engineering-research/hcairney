@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 18:06'
+updated_date: '2026-10-27 18:48'
 labels:
   - stage-3
 milestone: m-2
@@ -43,6 +43,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Finish read-only mesh/velocity/MPI integration audit. Record bounded budgets and derive rounding bounds for the selected deterministic per-bin device sum before comparisons. Stop for new conflicts.
+2. Test first and implement a project-owned native CUDA collector: double interval accumulators, CSR bin reductions over all owned cells, bounded/frozen ID-aligned inputs, device scoring after global MPI source reductions; leave legacy statistics untouched.
+3. Add strict Python startup preparation using existing mapping/reference validators and summary-v1 reconstruction, and minimal opt-in solver/lifecycle hooks; retain reproducible patch and identities.
+4. Verify tiny independent CPU/device fixtures, all six modes and failures, then full bounded regression. Publish exact resources and solver commands before execution.
+5. Prepare a fresh TASK-011-equivalent four-actor/16-step case, preserve baseline/inputs, run only on an idle GPU within budget, independently verify scoring and exact matching flow fields/restart; defer real multi-rank execution. Record implemented/tested/blocked distinctions and continuation handoff.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -57,4 +67,6 @@ MANDATORY STOP / USER CLARIFICATION GATE: Audit findings requiring clarification
 Read-only audit / clarification gate (current implementation request): reviewed TASK-005/011 handoffs and actual selected solver. No source edits, builds, tests or solver execution. Existing rl_accum_u_d is not a compliant collector: charles_ig.cu:3204-3220 samples each RK stage under RL_SGS, uses a global-step warmup threshold and increments a stage count; :2000-2050 copies all cell sums to host, divides by count, uses factor_x_ym/group_data and legacy reference/floor/aggregation. Allocation/reset at cti_solver_ig_gpu.cu:3346-3349 belongs to legacy initialization; legacy resets also exist at charles_ig.cu:4082-4085,4164-4167. Reusing/changing this would conflict with post-completed-step, episode-relative, duration-weighted TASK-005/011 semantics and legacy-preservation requirements. Mandatory gate: recommend a separate opt-in project-owned LOCAL_EPISODES collector, leave legacy accumulation/consumers unchanged, sample read-only completed u_f_d immediately after advanceSolutionGpu (cti_solver_ig_gpu.cu:6300-6306), using lifecycle eligibility, zero at collection start and finalize before next policy activation. Alternative is invasive retiming/replacement of legacy collector, not recommended and not authorized. Await explicit user resolution before affected implementation/execution.
 Other still-unresolved settings from prior task notes: recommend binary64 accumulation with solver-native velocity converted on input; startup bridge loads and validates saved mapping/prepared-reference against actual mesh, freezes their TASK-005 identities, matches owned cells by original global ID, transfers only local bin/reference/volume arrays to device, with global source-sum/volume/count reduction before errors. Do not use legacy runtime groups/reference interpolation. Native artifact loading/bridge details must preserve independent expected identities and reject missing/duplicate/mismatched owned coverage; multi-rank execution remains deferred as already agreed.
 Baseline audit: runs/task011_four_actors_v1 retains per-step full owned u/dudx/rho/mu_lam/mu_sgs binary snapshots for all16 steps, native snapshots with u/rho/rhoE/mu_lam/mu_sgs, plus result.02000016.sles. docs/episodes-validation.md:88-91 documents coverage. No baseline insufficiency established by this inspection. Proposed unchanged-flow acceptance: exact numerical equality of retained flow arrays at all matching steps plus parsed final restart flow fields (not byte equality of whole files with potentially different metadata); score agreement is separate. Stop for clarification rather than silently relaxing if exact equality fails. CPU/device arithmetic tolerance proposed separately: abs(actual-CPU) <= 1e-12 + 1e-11*abs(CPU) for tiny binary64 fixtures; native velocity rounding must be reflected in CPU inputs. These precision choices await user approval. Concrete resource/launch commands will be published before execution after these gates are resolved.
+
+User explicitly approved separate legacy-independent collector, binary64 accumulation of solver-native velocity, validated/frozen mapping/reference and exact numerical unchanged-flow comparison. User also approved deriving an a-priori scoring comparison bound from implemented arithmetic/fixture sizes rather than the earlier heuristic 1e-12+1e-11 relative proposal; that heuristic is withdrawn. Thresholds must be fixed before comparisons and not relaxed to pass.
 <!-- SECTION:NOTES:END -->
