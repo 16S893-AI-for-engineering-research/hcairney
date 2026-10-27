@@ -1,10 +1,11 @@
 ---
 id: TASK-013
 title: Implement deterministic tracked-cell selection
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 20:53'
+updated_date: '2026-10-27 21:49'
 labels:
   - stage-3
 milestone: m-2
