@@ -1,10 +1,11 @@
 ---
 id: TASK-014
 title: Implement tracked rows and bounded offline episode artifacts
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 23:08'
+updated_date: '2026-10-27 23:11'
 labels:
   - stage-3
 milestone: m-2
