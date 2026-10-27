@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 18:48'
+updated_date: '2026-10-27 19:24'
 labels:
   - stage-3
 milestone: m-2
@@ -71,4 +71,6 @@ Baseline audit: runs/task011_four_actors_v1 retains per-step full owned u/dudx/r
 User explicitly approved separate legacy-independent collector, binary64 accumulation of solver-native velocity, validated/frozen mapping/reference and exact numerical unchanged-flow comparison. User also approved deriving an a-priori scoring comparison bound from implemented arithmetic/fixture sizes rather than the earlier heuristic 1e-12+1e-11 relative proposal; that heuristic is withdrawn. Thresholds must be fixed before comparisons and not relaxed to pass.
 
 Declared execution budgets before checks: CPU commands <=300s each, <=10min total, one numerical thread, <=2GiB RSS; builds <=2 jobs/1800s/16GiB host/5GiB files. Device fixtures only on idle GPU, <=256MiB explicit device storage, <=300s/command and <=10min total. Actual solver only on idle GPU/one rank, exactly16 new steps per main attempt, <=300s/attempt, <=1200s total, <=1GiB output, fresh run/output each attempt. All five visible GPUs busy at initial audit; no device/solver execution while occupied. Multi-rank execution deferred, not verified by one-rank evidence.
+
+Implementation progress, not acceptance: separate native CUDA collector, strict Python preparation, C bridge/lifecycle hooks and MPI global source reduction path implemented; native and selected solver compile successfully. Coherent startup agreement now covers prepared-file hash, episode settings and policy-hash sequence; global original-ID coverage checked exactly once. Existing legacy collector/consumers unchanged. Read-only baseline audit found all133120 actual owned centres/volumes exactly equal to MLES and all186 TASK-011 artifact hashes preserved. Existing baseline reader self-comparison tests parsing only, NOT candidate flow preservation. Four-actor configs prepared in fresh runs/task012_four_actors_v1 (superseded/unlaunched) and v2 (current/unlaunched); no solver/device execution. All5 GPUs remain occupied. Final pre-comparison bounds recorded in evidence/task012/a-priori-bounds-final.json, derived only from baseline inputs and operation counts; mathematical review includes perturbed magnitudes in subsequent rounded divisions/squares/global sums near zero. Earlier a-priori-bounds.json is an intermediate pre-comparison calculation, not the final threshold. No device output was seen or tolerance fitted.
 <!-- SECTION:NOTES:END -->
