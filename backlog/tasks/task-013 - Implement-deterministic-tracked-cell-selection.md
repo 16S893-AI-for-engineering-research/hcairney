@@ -4,6 +4,7 @@ title: Implement deterministic tracked-cell selection
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
+updated_date: '2026-10-27 20:53'
 labels:
   - stage-3
 milestone: m-2
@@ -20,17 +21,33 @@ ordinal: 13000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Proposal M3.3. Source: implementation_plan.md §§5–6, 9, and §8 Stage 3.
 
-Tracking should control data volume without altering the scored population. Own uniform and uniform-bin allocation, remainder/undersized-bin rules and fixed versus episode-wise resampling. Exclude GPU row gathering.
+## Purpose and boundaries
+Provide CPU-side deterministic selection of cells whose training observations/actions will be saved, limiting data volume without changing policy coverage or the full scored population. TASK-012 owns all-cell scoring; TASK-014 owns GPU row gathering and bounded episode artifacts. This task depends on the completed mesh mapping, not TASK-012, and can be implemented independently.
 
-Session boundary: implementation plus small deterministic tests and bounded smoke tests. Document the relevant CPU/GPU/CFD budget before running; long validation is a handoff, not implicit authorization. Review prerequisite task handoffs and actual current code before planning. Keep project-specific implementation local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged.
+## User-approved selection contract
+- Default: uniform selection of 128 eligible cells without replacement. Count is configurable and must be a positive integer; reject requests above the eligible population. The value 128 is a starting default, not a validated optimal training-data budget; TASK-014 must consider it alongside recording cadence and storage limits.
+- Optional uniform-bin mode uses the same validated frozen mapping as scoring. Treat every declared bin, including the centreline, normally; do not assume 29 or any other fixed bin count. Ordinary uniform selection has no per-bin allocation or balance guarantee.
+- In uniform-bin mode, require requested count N >= bin count B. Allocate floor(N/B) to every bin and distribute the N mod B extra slots using a deterministic, seed-derived bin order. Assigned counts must differ by at most one. Select uniformly without replacement within each bin.
+- An undersized bin must cause an explicit failure identifying its ID, eligible count and assigned count. Never redistribute slots, silently reduce the request, or relax balanced tracked counts. This is a rule about tracked counts, not a new restriction requiring similar underlying mesh-bin populations.
+- Default lifetime is fixed across episodes; also support deterministic episode-wise resampling. IDs remain fixed throughout collection. A new episode draw may legitimately repeat some or all previous IDs.
+- Use a dedicated tracking seed, default 0, independent of parameter-noise and replay random state. Derive episode-wise selections from that seed plus stable environment/episode identity; never use MPI rank, execution order or wall-clock time. Document the precise derivation and version the selection algorithm.
+- Select globally from eligible persistent mesh IDs, independently of processor count, partitioning or local ordering. Later gathering resolves each rank’s owned subset; do not substitute rank-local indices or run independent per-rank selections. Current eligible population is all physical owned cells, excluding solver halos.
+- Save selected IDs in ascending global-ID order. Identical validated inputs and selection identity must reproduce the selection.
+
+## Configuration, saved record and validation
+Extend the existing strict configuration system with method, count, lifetime and seed settings. Save a versioned selection record for TASK-014 containing selected global IDs and bin IDs, mesh/mapping identities, algorithm version, method/lifetime, requested and achieved totals and per-bin counts, and seed/derivation inputs including environment/episode identity where applicable. Validate identities and reject duplicate, missing/ineligible IDs and malformed settings or records. A seed alone is not a complete reproducibility record.
+
+## Execution and authorization boundary
+This conversation authorizes clarification and task updates only, not implementation or solver execution. Leave the task To Do. Before eventual implementation, review prerequisite handoffs and actual current code and record an explicit bounded CPU fixture/supplied-mesh smoke budget. No GPU or CFD execution is needed to establish this CPU selection contract, and no solver-integration or physical-validity claim follows from these tests. Longer or expensive execution requires explicit approval. Keep project-specific implementation local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged. Align source-plan/user documentation with these agreed rules during implementation.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Uniform without-replacement and optional uniform-bin selections use eligible persistent IDs and seeds independent of noise/replay RNG.
-- [ ] #2 Rounding/remainder allocation and undersized-bin handling are deterministic and reported; impossible requests fail clearly.
-- [ ] #3 Selected IDs remain fixed during collection; fixed-run and deterministic episode-wise resampling modes are supported.
-- [ ] #4 Fixtures cover uniqueness, repeatability, achieved per-bin counts, eligibility and unchanged scoring population.
+- [ ] #1 Strict configuration defaults to uniform without-replacement selection of 128 eligible persistent global IDs, fixed across episodes, with dedicated tracking seed 0. Count is configurable; invalid/nonpositive counts and requests exceeding eligible population fail clearly. No noise/replay random-state coupling exists.
+- [ ] #2 Optional uniform-bin mode requires N >= declared bin count B, allocates floor(N/B) per bin plus deterministic seed-ordered remainder slots, and samples uniformly without replacement within bins. Counts differ by at most one; any bin below its assigned capacity fails with bin/available/required details, without redistribution or silent count reduction. Centreline is an ordinary bin; bin count is not hard-coded.
+- [ ] #3 Fixed-run and deterministic episode-wise modes keep IDs unchanged during collection. Resampling uses stable environment/episode identity and a dedicated documented seed derivation, independent of MPI layout, execution order and wall-clock time. Global selection is independent of rank count/partitioning/local ordering, and output IDs are ascending.
+- [ ] #4 A validated versioned selection record saves selected IDs/bin IDs, mesh/mapping identities, algorithm version, settings, requested/achieved total and per-bin counts, and sufficient seed/episode provenance for reproduction. Mismatched identities, duplicate/ineligible IDs and malformed records/settings are rejected.
+- [ ] #5 Small deterministic CPU fixtures cover uniqueness, eligibility, repeatability, fixed/episode-wise behavior, independence from noise/replay random draws and rank/local ordering, remainder allocation, undersized-bin failure, N < B rejection, centreline handling and unchanged full scoring population. A bounded supplied-mesh smoke check and runnable configuration/documentation are recorded without claiming GPU gathering or solver integration.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -39,3 +56,9 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Clarification-only update: user approved the selection contract recorded in the description and acceptance criteria. In particular, undersized bins fail rather than redistributing; balance refers to tracked counts, not underlying mesh-bin populations. Uniform-bin N < B is rejected. Routine seed/versioning/output-order/validation details were accepted. No further selection-policy decisions are blocking; implementation must still review current code and record its bounded test budget. No implementation, tests, source edits or solver execution performed in this clarification session; TASK-012 is unaffected.
+<!-- SECTION:NOTES:END -->
