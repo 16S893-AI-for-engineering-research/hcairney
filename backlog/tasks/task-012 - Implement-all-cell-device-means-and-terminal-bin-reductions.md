@@ -4,7 +4,7 @@ title: Implement all-cell device means and terminal bin reductions
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-25 05:43'
+updated_date: '2026-10-27 17:53'
 labels:
   - stage-3
 milestone: m-2
@@ -46,4 +46,6 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-005 handoff alignment only: docs/returns.md and src/channel_sgs/returns.py define the bin-profile objective and summary v1. Changing bin membership can change global-volume return; processor redistribution with fixed membership cannot change the mathematical objective. No device implementation or verification performed by this update.
+
+Clarification decisions: support distributed ranks, using existing solver MPI_Allreduce patterns where suitable; combine owned-cell bin source sums/volumes/counts globally before calculating errors. Audit existing solver accumulation and its allocation/reset/sample/finalization timing before selecting an implementation; do not assume a new collector is necessary or existing legacy statistics satisfy TASK-005. Initial inspection found double rl_accum_u_d and rl_accum_step_count in cti_solver_ig_gpu.cu, and existing accumulation consumers plus MPI_Allreduce of observed/reference weighted sums and volumes in charles_ig.cu around lines 2009-2030. Full audit pending. User requires a bounded actual-solver GPU validation based on existing runs, following TASK-011 fresh-directory/input-preservation practice; publish exact resources/commands before execution, include distributed verification rather than treating a one-rank run as proof of MPI integration. Double accumulation with solver-native velocity input was recommended, not yet explicitly approved. Runtime mapping/reference loading approach remains to be explained/resolved. No implementation or solver execution performed during clarification.
 <!-- SECTION:NOTES:END -->
