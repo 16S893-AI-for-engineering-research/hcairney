@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 23:11'
+updated_date: '2026-10-27 23:12'
 labels:
   - stage-3
 milestone: m-2
@@ -53,13 +53,12 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Re-read prerequisite handoffs and current local/external solver code; record source identities and a bounded execution budget. Keep project implementation local and legacy smarties unchanged.
-2. Serialize the agreed single-rank episode identity, row timing, artifact format, configurable resource limits and statistics contracts; update affected lifecycle documentation to distinguish preparation and completion endpoints.
-3. Add selected-row batch gathering and staged acceptance around successful collection steps, preserving the solver's preparation/RK schedule and full-population return accumulation.
-4. Implement bounded synchronous chunk writing, pending/final publication, strict independent artifact reading/validation and identical/conflicting retry rules. Preserve scoring sources, selection and deployment provenance.
-5. Add deterministic CPU fixtures for all relevant observation pairings, alignment, cadence, limits, statistics, source-based label reconstruction and artifact failure cases; run declared bounded checks.
-6. When an idle GPU is available, run bounded device checks and the unchanged TASK-011/012 four-episode/16-step case in fresh directories. Check new artifacts and exact unchanged-flow equality against preserved baseline evidence, without relaxing frozen scoring bounds.
-7. Record exact commands/results, changed paths and resolved settings. If resources are unavailable, provide executable pending-validation instructions and distinguish implemented/CPU-verified/device-verified/solver-verified/blocked work; do not claim later milestone or physical-validity gates passed.
+1. Pin current source/baseline identities; retain the approved scope and declared budgets.
+2. Test-first implement versioned binary rows, bounded synchronous pending/final writer and independent Python validation with source-summary label reconstruction.
+3. Extend the offline sequence with explicit identities, selection and versioned limits; preflight before advancement. Gather selected paired observations/executed actions from each existing inference batch, stage preceding-endpoint data, accept only on successful completion; accumulate independent all-owned statistics.
+4. Integrate opt-in hooks without changing flow/RK/scoring and update timing/settings documentation.
+5. Run deterministic CPU/device/regression tests and fresh four-episode/16-step solver check only on idle GPU; independently compare artifacts, exact baseline flow/restart and unchanged frozen score bounds.
+6. Record changed paths, exact commands/results and reproducible continuation instructions; stop and ask on unresolved design or flow/scoring contradictions.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -111,4 +110,6 @@ Authorized bounded validation and unavailable-resource handoff
 - Require exact finite numerical equality against the existing TASK-011/012 baseline for matching retained flow/source arrays and final restart fields, including wall/control state. File bytes may differ for paths/metadata; numerical fields must not. If flow equality fails, stop and investigate/ask, never relax the check.
 - User authorizes an idle/free GPU for the documented bounded checks only. Do not share an occupied GPU, stop other jobs, or assume earlier shared-GPU permission persists. Declare concrete CPU/build/GPU/CFD/output budgets before execution; no long-run authorization is implied.
 - If no GPU is free, complete available implementation/CPU work and record progress, exact pending GPU/solver commands, configuration, prerequisites, resource/output limits, expected artifacts and success/failure checks so a fresh session can continue. Mark unavailable checks blocked/pending, never passed. This task update does not assert implementation, test success or physical validity.
+
+Current-source audit: end-of-step LOCAL_ACTOR still prepares the next step; normal intermediate RK calls do not reevaluate the actor. The adapter reuses 4096-cell batches, so gathering must occur before reuse. GPUs 2/3/4 currently have zero memory use and no compute processes (availability must be rechecked before execution). No unresolved requirement found so far. Declared budgets: CPU commands <=300s each, <=10min total, one numerical thread, <=2GiB RSS; native/solver builds <=2 jobs, <=1800s each, <=16GiB host and <=5GiB new files. Device checks only on an idle GPU, <=256MiB explicit fixture buffers, <=300s each, <=10min total. CFD at most the authorized four episodes/16 steps per fresh attempt, <=300s per attempt/1200s total, one rank/idle GPU, <=1GiB total outputs; no long runs. Preserve TASK011/012 evidence, inputs and frozen scoring bounds.
 <!-- SECTION:NOTES:END -->
