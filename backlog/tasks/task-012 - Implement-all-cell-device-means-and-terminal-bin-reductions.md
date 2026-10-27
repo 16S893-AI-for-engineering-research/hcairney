@@ -1,11 +1,11 @@
 ---
 id: TASK-012
 title: Implement all-cell device means and terminal bin reductions
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 20:42'
+updated_date: '2026-10-27 20:50'
 labels:
   - stage-3
 milestone: m-2
@@ -30,17 +30,17 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Collection starts with zeroed accumulators; accepted post-step velocities represent their preceding positive-duration intervals and are timestep-weighted, excluding start velocity and warmup; actual duration/counts are recorded.
-- [ ] #2 Device finalization forms full-population temporal cell means, then volume-weighted observed and prepared-reference bin means over the same scored cells; bin denominator max(abs(U_ref_b), U_floor) and absolute/squared error follow averaging. Retain observed/reference weighted velocity sums, volumes/counts and fixed TASK-005 summary v1 identities; support all three return modes with global_volume/absolute defaults, not individual-cell error sums.
-- [ ] #3 Small independent TASK-005 CPU fixtures reconstruct temporal means and all six mode/error combinations, including unequal volumes/durations, cancellation, bin-level floor, distinct halves/shared centreline and partition dependence; device comparison tolerance is documented.
-- [ ] #4 Scoring covers the declared full owned population independent of tracking, uses the frozen mapping/reference contract without hard-coded bin count, and allocation sizes are validated/bounded.
+- [x] #1 Collection starts with zeroed accumulators; accepted post-step velocities represent their preceding positive-duration intervals and are timestep-weighted, excluding start velocity and warmup; actual duration/counts are recorded.
+- [x] #2 Device finalization forms full-population temporal cell means, then volume-weighted observed and prepared-reference bin means over the same scored cells; bin denominator max(abs(U_ref_b), U_floor) and absolute/squared error follow averaging. Retain observed/reference weighted velocity sums, volumes/counts and fixed TASK-005 summary v1 identities; support all three return modes with global_volume/absolute defaults, not individual-cell error sums.
+- [x] #3 Small independent TASK-005 CPU fixtures reconstruct temporal means and all six mode/error combinations, including unequal volumes/durations, cancellation, bin-level floor, distinct halves/shared centreline and partition dependence; device comparison tolerance is documented.
+- [x] #4 Scoring covers the declared full owned population independent of tracking, uses the frozen mapping/reference contract without hard-coded bin count, and allocation sizes are validated/bounded.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -51,6 +51,8 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 3. Add strict Python startup preparation using existing mapping/reference validators and summary-v1 reconstruction, and minimal opt-in solver/lifecycle hooks; retain reproducible patch and identities.
 4. Verify tiny independent CPU/device fixtures, all six modes and failures, then full bounded regression. Publish exact resources and solver commands before execution.
 5. Prepare a fresh TASK-011-equivalent four-actor/16-step case, preserve baseline/inputs, run only on an idle GPU within budget, independently verify scoring and exact matching flow fields/restart; defer real multi-rank execution. Record implemented/tested/blocked distinctions and continuation handoff.
+
+6. Completed continuation: recheck frozen inputs/bounds, use explicitly authorized shared GPU2 for device tests/regression and one fresh16-step solver attempt, independently verify all scoring modes and exact flow, preserve artifact hashes and publish final bounded evidence; leave actual multi-rank/long-run checks deferred.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -83,4 +85,12 @@ Next: obtain idle/reserved GPU, publish its index, run all27 new device tests an
 Continuation preflight: reread task and device-returns validation/contracts. All18 prepared input hashes, all37 recorded source/build identities and all186 historical TASK011 artifact hashes match. All4 final frozen episode budgets exactly recomputed from baseline; acceptance limits unchanged. v2 remains unlaunched with empty native/returns outputs. GPU2 is NOT idle: GPU-3d54fdf1-0815-750f-57d7-570994eee6f5 has hcairney PID1990072, 7028MiB compute allocation and99% utilization, running level3_mesh/initial_run_width0p2_Re550. Recorded no-sharing constraint blocks device/solver execution pending idle/reserved GPU2 or explicit user clarification; no existing job stopped, no CUDA tests/CFD launched. Evidence: evidence/task012/continuation-preflight.json. Task remains In Progress; no pending acceptance gate claimed passed.
 
 User explicitly authorizes sharing occupied GPU2 for the already approved bounded continuation. This overrides only the idle/no-sharing restriction; do not stop existing jobs or change acceptance limits, solver settings, time/output budgets or deferred multi-rank scope.
+
+Pending verification completed on explicitly authorized shared GPU2; no existing job stopped, no code/build/runtime/scoring input or acceptance limit changed. Before execution all18 prepared hashes,37 source/build identities and186 TASK011 artifact hashes matched; all4 final frozen budgets exactly recomputed. Commands used are preserved in docs/device-returns-validation.md. New device/bridge27 passed16.16s (device-tests.log); existing native134 passed65.58s (device-regression.log). Only solver attempt v2: one rank/exactly16 steps, exit0/29.65s/RSS845144KiB (solver-v2.log). Independent check exit0/75.64s/RSS193000KiB: all4 episodes/all6 modes within unchanged a-priori-bounds-final.json; exact finite equality16 source snapshots,16 native snapshots and37 final restart numerical fields (comparison-v2.json). Postflight verified4 excluded warmups,12 accepted intervals,133120 cells/episode,18 preserved inputs/186 preserved historical artifacts/37 historical source-build identities and373518285 output bytes (<1GiB); candidate manifest and lifecycle trace retained. Postflight identities checked before documentation updates; source-build.json remains pre-execution evidence. Final CPU646 passed/161 opt-in skips10.81s; all161 device tests separately passed above. pip check/git diff --check pass. Updated README.md and docs/{device-returns,device-returns-validation,verification,returns,episodes}.md only during continuation; added evidence/{device-tests,device-regression,solver-v2,comparison-v2,cpu-tests-continuation,postflight} logs/results plus check_postflight.py, trace-v2.json, candidate run-artifacts-sha256.json and GPU resource records under evidence/task012. v2 is completed evidence: never relaunch or overwrite. No validated long collector config/resume exists; any expensive longer run needs explicit configuration/resource approval. Actual multi-rank execution remains explicitly deferred, not proven by one-rank or partition fixtures; no performance/physical/later milestone claim.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented independent all-owned-cell binary64 device temporal accumulation and globally reduced bin-source scoring with frozen mapping/reference, lifecycle hooks, bounded validation and TASK005 summary-v1 identities. Completed27 new CUDA/bridge tests,134 existing native regressions,646 CPU tests and the authorized four-actor/16-step single-rank GPU2 solver check. All6 scoring modes passed unchanged frozen bounds for4 episodes; exact16 source/16 native snapshots and37 restart fields matched TASK011. All18 inputs and186 historical artifacts preserved. Evidence/commands: docs/device-returns-validation.md; evidence/task012/{comparison-v2,postflight}.json. Multi-rank, long-run, performance and physical qualification remain deferred; no acceptance limits changed.
+<!-- SECTION:FINAL_SUMMARY:END -->
