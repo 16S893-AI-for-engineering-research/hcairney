@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 02:32'
+updated_date: '2026-10-28 02:33'
 labels:
   - stage-4
 milestone: m-3
@@ -48,6 +48,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reuse TASK-014 package validation and TASK-005 scoring; add a bounded contents interface shared by directory and in-memory input, preserving existing readers.
+2. Test-first add independently configured admission rules, immutable accepted metadata and row-aligned labels; reject objective/observation/action/fixed-artifact mismatches without relabeling.
+3. Add one sequential Python owner, SQLite metadata-only register and owned offline staging/publication with fsync, validation before registration, orphan reconciliation and integrity checks on reads.
+4. Exercise all layouts/objectives, duplicates/conflicts after reopen, corruption and interrupted copy/publication/registration with tiny CPU fixtures; document API, serialized settings, storage retention and recovery limits.
+5. Run bounded CPU regression and sqlite3 availability smoke; finalize with exact results and successor handoff. Budget <=300s per command, <=10min test execution, one numerical thread, tiny inputs; no GPU/CFD/long runs.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
