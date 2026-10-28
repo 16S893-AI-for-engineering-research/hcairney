@@ -1,10 +1,11 @@
 ---
 id: TASK-017
 title: Implement whole-episode replay and grouped sampling
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 04:04'
+updated_date: '2026-10-28 04:07'
 labels:
   - stage-4
 milestone: m-3
