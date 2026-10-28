@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 04:07'
+updated_date: '2026-10-28 04:08'
 labels:
   - stage-4
 milestone: m-3
@@ -43,6 +43,15 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add Replay bound to the existing AdmissionOwner: configured positive episode capacity, optional conservative replay-allocation safeguard, atomic whole-episode insertion from accepted records/direct contents, and fixed float32 row arrays.
+2. Test-first add independent per-element PCG64 episode-then-row sampling, owned batches with provenance, stable occupancy metadata, settings serialization and RNG state export/restore.
+3. Exercise real admission fixtures with unequal valid row counts; cover failures, duplicates, eviction, alignment, mutation isolation, statistical uniformity and independent RNG.
+4. Document accounting, spatial distribution, policy-version age, caller filtering and stop-for-review failure contract; run bounded CPU regressions and record successor handoff. Budget <=300s/command, <=10min total, one numerical thread; no GPU/CFD/long runs.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
