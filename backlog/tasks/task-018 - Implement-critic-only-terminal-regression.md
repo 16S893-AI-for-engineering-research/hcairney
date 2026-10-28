@@ -1,10 +1,11 @@
 ---
 id: TASK-018
 title: Implement critic-only terminal regression
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 05:05'
+updated_date: '2026-10-28 05:09'
 labels:
   - stage-4
 milestone: m-3
@@ -45,6 +46,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review current replay/contracts and actor handoffs; preserve existing uncommitted changes.
+2. Test-first implement optional CPU float64 configurable critic with isolated initialization, differentiable action forward and serialized settings.
+3. Test-first implement one supplied-batch Adam step with exact float32 widening/detachment, strict validation, diagnostics and stop-for-review finite failure behavior.
+4. Verify analytic gradients/first Adam step, polynomial and actual-network bounded fits, all schemas/activations, RNG and actor/input isolation.
+5. Document API/settings/failure boundaries and successor handoff; run bounded focused/full/base-isolation checks. Budget: one numerical thread, <=300s per command, <=10min total tests, <=2GiB memory, <100MiB outputs; no GPU/solver/CFD/long runs.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
