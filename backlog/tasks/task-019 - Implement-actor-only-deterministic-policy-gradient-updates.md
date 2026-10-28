@@ -48,6 +48,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review existing actor/critic/contracts/replay and prerequisite handoff; preserve optional dependency boundary.
+2. Test-first add ActorLearner/ActorSettings: supplied base actor, independent fresh float64 Adam, independent observations, explicit endpoint-zero clipping, critic isolation and retryable validation/latched computation failure.
+3. Verify analytic loss/every gradient/first step, finite differences across 10 observation pairings and both activations/configurable shapes, ignored fields, isolation/faults and bounded known-optimum movement.
+4. Document API/resolved settings and exact bounded evidence; run focused/full/base-isolation checks and finalize only verified scope.
+Budget: one numerical thread, <=300s/command, <=10min total test time, <=2GiB virtual memory; no GPU/solver/CFD. Fixed seeds 7/18/32; exact arithmetic atol1e-16 rtol1e-14; finite differences h1e-6 atol1e-8 rtol1e-5; fixed quadratic optimum .3 from .1, toy lr.01, 250 updates maximum, final action atol2e-5. Saturation tested separately; no physical-validity claim.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
