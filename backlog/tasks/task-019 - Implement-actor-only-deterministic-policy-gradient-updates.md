@@ -1,11 +1,11 @@
 ---
 id: TASK-019
 title: Implement actor-only deterministic policy-gradient updates
-status: In Progress
+status: Done
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 06:09'
+updated_date: '2026-10-28 06:13'
 labels:
   - stage-4
 milestone: m-3
@@ -33,19 +33,19 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Actor loss is -mean(Q(critic_obs, clip(actor(actor_obs), configured float64 bounds))) with independent actor/critic observations. Receive an existing trainable base actor and replay batch; ignore stored actions/labels entirely, with tests proving they are not read or validated.
-- [ ] #2 Create a fresh independent actor Adam optimizer when constructing the learner, retaining its state between calls. One supplied batch performs exactly one step (starting configurable lr 1e-4, betas [0.9,0.999], eps 1e-8, zero decay, no gradient clipping), using CPU float64 model/optimizer state and exact detached float32 observation widening. Expose diagnostics and serialized resolved settings; no sampling or scheduling.
-- [ ] #3 Critic weights, optimizer state, existing gradients and original parameter flags remain unchanged while action gradients reach the actor; restore temporary flags on success/failure and reject shared actor/critic parameters.
-- [ ] #4 Analytic loss/every actor gradient/first Adam step and finite differences away from clipping/activation corners verify correctness. Test clipping derivative 1 strictly inside and 0 at/outside both bounds, every supported observation pairing, configurable shapes and both activations.
-- [ ] #5 A bounded fixed-analytic-critic known-optimum toy test verifies interior action movement, predicted-return improvement and recorded optimum tolerance across supported observation combinations; separately verify saturated zero-gradient behavior without claiming physical validity.
-- [ ] #6 Validate only required observations/contracts; preserve inputs and unrelated RNG streams. Validation errors stop the call without state changes and permit deliberate corrected retry; computation/nonfinite failures latch stop-for-review with no rollback or further updates. Test invalid inputs, failure injection and critic-flag restoration.
+- [x] #1 Actor loss is -mean(Q(critic_obs, clip(actor(actor_obs), configured float64 bounds))) with independent actor/critic observations. Receive an existing trainable base actor and replay batch; ignore stored actions/labels entirely, with tests proving they are not read or validated.
+- [x] #2 Create a fresh independent actor Adam optimizer when constructing the learner, retaining its state between calls. One supplied batch performs exactly one step (starting configurable lr 1e-4, betas [0.9,0.999], eps 1e-8, zero decay, no gradient clipping), using CPU float64 model/optimizer state and exact detached float32 observation widening. Expose diagnostics and serialized resolved settings; no sampling or scheduling.
+- [x] #3 Critic weights, optimizer state, existing gradients and original parameter flags remain unchanged while action gradients reach the actor; restore temporary flags on success/failure and reject shared actor/critic parameters.
+- [x] #4 Analytic loss/every actor gradient/first Adam step and finite differences away from clipping/activation corners verify correctness. Test clipping derivative 1 strictly inside and 0 at/outside both bounds, every supported observation pairing, configurable shapes and both activations.
+- [x] #5 A bounded fixed-analytic-critic known-optimum toy test verifies interior action movement, predicted-return improvement and recorded optimum tolerance across supported observation combinations; separately verify saturated zero-gradient behavior without claiming physical validity.
+- [x] #6 Validate only required observations/contracts; preserve inputs and unrelated RNG streams. Validation errors stop the call without state changes and permit deliberate corrected retry; computation/nonfinite failures latch stop-for-review with no rollback or further updates. Test invalid inputs, failure injection and critic-flag restoration.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -101,4 +101,16 @@ Settings, handoff and readiness
 - This update records requirements only. Leave To Do and unassigned, with all acceptance criteria/DoD unchecked and no implementation plan or completion claim. No source implementation, tests or GPU/CFD work has been performed for TASK-019. Implementation requires a separate user request.
 
 Implemented optional src/channel_sgs/actor_learning.py and test-first tests/test_actor_learning.py. Baseline 97 passed/9.22s; missing-module red confirmed; first analytic test 1 passed/1.87s; expanded checks 47 passed/4.62s then 113 passed/4.78s. Fixed quadratic optimum .3 from .1 reaches preset atol2e-5 in 250 calls at toy lr.01 across all 10 observation pairings; production starting lr remains1e-4. Tests cover all pairings/both activations, every actor parameter finite difference, explicit clipping endpoints, unused-field access traps, populated critic optimizer/gradient isolation and retryable-versus-latched failures. No GPU/solver/CFD work. Added fresh-pretraining-optimizer isolation and actual admission/replay handoff checks for final regression.
+
+Completed implementation and bounded CPU verification. Changed paths: src/channel_sgs/actor_learning.py, tests/test_actor_learning.py, docs/actor-learning.md, docs/actor-learning-validation.md, README.md; Backlog metadata updated through CLI only. No critic/replay/dependency/native/reference/smarties changes.
+Resolved API: ActorLearner(existing_trainable_actor, fixed_critic, ActorSettings(learning_rate=1e-4)); update(batch) returns pre-step loss/gradient_norm, successful update_count and rows. Fresh independent retained Adam, betas[.9,.999], eps1e-8, zero decay, foreach=False, no gradient clipping/schedule. CPU float64 models and all actor Adam tensors including step. Read only separate actor_observations/critic_observations; detach/own/exactly widen recorded float32; never access actions/labels. Complete compatible contracts validated, shared parameter objects/storage rejected. Float64 configured bounds, clipping derivative1 strictly inside/0 at and outside. Temporarily freeze critic parameters and restore original/mixed flags in finally; preserve critic weights/optimizer/existing gradients. Input validation errors leave populated state unchanged/retryable; computation/nonfinite errors latch stop-for-review with no rollback and no success-count advance.
+Final resource-wrapped focused suite:253 passed/12.76s including115 actor-learning cases. Full suite:1047 passed/182 existing native opt-in skips/30.85s. Isolated dependency-free wheel:exit0,762 passed/214 optional skips/5.97s test time; actor module intentionally skips without PyTorch, not base-env numerical verification. pip check, AST parse and git diff --check pass. Exact commands/results/fixtures/tolerances and successor contract: docs/actor-learning-validation.md; API: docs/actor-learning.md. Ignored evidence/task019 contains final logs/hashes/resolved-settings.json with starting settings and all20 fixture contracts, seeds/biases/tolerances/loop ceilings;188KiB generated. One numerical thread, <=300s/command, <=10min total tests,2GiB virtual-memory ceiling; no expensive runs.
+Acceptance evidence: independent analytic negative mean Q/every actor gradient/first Adam step; all10 observation pairings x2 activations with configurable actual MLPs and every actor parameter central differences; exact endpoint/outside clipping and nonrounded float64 bounds; fixed analytic quadratic known optimum .3 from .1, toy lr.01,250 calls,atol2e-5 for all10 pairings; saturated cases separately zero direct gradient. Populated critic optimizer/gradient isolation, mixed-flag restoration including failure, fresh pretraining optimizer isolation, no-access actions/labels traps, actual admission/replay handoff, tensor/read-only NumPy immutability/detachment and unrelated RNG isolation. Validation and pre/post-step computation faults verified without claiming transactional rollback. No tolerance/update-ceiling relaxation.
+Implemented/small-test verified: all in-scope requirements. Long-run verified:none. No in-scope blocked check. GPU/CharLES/CFD/live/deployment parity/checkpoint/restart/production tuning/scientific validation not run or qualified; existing native executables not configured for full-suite opt-in checks. No long run deferred for this infrastructure task and no fabricated production launch/resume/analysis command; future expensive work requires explicit approval, validated config/resources/commands/artifacts/success checks under its owning task. TASK-020 scheduling/combined qualification remains unstarted and no later milestone gate or physical-validity claim is made.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented actor-only deterministic policy-gradient updates using the supplied trainable base actor, independent retained CPU float64 Adam, separate recorded observations, explicit endpoint-zero clipping and critic isolation. Stored actions/labels are never read. Added strict validation, retryable input errors, latched computation failures, diagnostics and serializable settings. Verified115 actor cases,253 focused tests and1047 full tests (182 existing native skips); dependency-free wheel762 passed/214 optional skips. API and bounded evidence: docs/actor-learning.md and docs/actor-learning-validation.md. No GPU/CFD, long-run or physical-validity claim; scheduling remains TASK-020.
+<!-- SECTION:FINAL_SUMMARY:END -->
