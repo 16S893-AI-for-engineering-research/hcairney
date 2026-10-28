@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 05:09'
+updated_date: '2026-10-28 05:13'
 labels:
   - stage-4
 milestone: m-3
@@ -95,4 +95,6 @@ Read-only reference inspection and readiness
 - Inspected ../channel_rans/python/channel_rans/models.py (hidden/head initialization), learner.py (independent explicit Adam and terminal-only steps), tests/python/test_learner.py (exact MSE/gradients, isolation and representable quadratic fit), calibration.py and representative configs (critic rates commonly 1e-3, calibration also 3e-3). Treat reference projects as inspection-only: no imports, links, edits or copied implementation, and no transfer of RANS coefficient/bound/scaling conventions.
 - No further scientific or architectural decisions currently block implementation. Module names, default independent seed, diagnostic fields, deterministic test tolerances and bounded execution budgets are implementation responsibilities to resolve and record explicitly. Serialize run-affecting choices for successor tasks.
 - This update changes task requirements only. Leave To Do, unassigned, all acceptance/DoD items unchecked; no implementation plan, source changes, test execution, completion or later milestone verification is claimed. Pick up implementation only on a separate user request.
+
+Implemented src/channel_sgs/critic.py and test-first tests/test_critic.py. Baseline replay/actor:44 passed/4.33s; initial missing-module red confirmed; focused expanded suite:138 passed/10.59s. Critic uses independent default seed18, RANS-style initialization, CPU float64 model/all Adam state, exact detached owned float32 widening, one caller batch/one step and diagnostics. Polynomial fixture initially missed fixed coefficient tolerance at lr.03; explicit fixture lr.01 passes unchanged tolerances and 2500-step ceiling. Defaults remain lr.001; real-network fixture lr.01/800steps per activation. Validation failures before computation are retryable; computation/nonfinite failures latch stop-for-review, no rollback. No actor/sampling/scheduling/solver scope added. Documentation and final regression underway.
 <!-- SECTION:NOTES:END -->
