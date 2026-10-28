@@ -1,11 +1,11 @@
 ---
 id: TASK-017
 title: Implement whole-episode replay and grouped sampling
-status: In Progress
+status: Done
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 04:08'
+updated_date: '2026-10-28 04:17'
 labels:
   - stage-4
 milestone: m-3
@@ -29,19 +29,19 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Replay retains complete validated episodes under a configured positive episode-count capacity, evicting whole episodes oldest-first by insertion order. An optional conservative memory safeguard fails for review rather than changing capacity or causing extra eviction; failed insertion leaves replay unchanged and partial episodes are never sampleable.
-- [ ] #2 Each batch element independently samples an episode uniformly then a row uniformly, with replacement, using a dedicated configurable NumPy PCG64 generator (default seed 0), stable episode ordering and exposed RNG state export/restore. Resolved replay settings and the sampling procedure are documented and serialized.
-- [ ] #3 Bounded CPU deterministic/statistical tests use unequal episode row counts and cover sampling, RNG independence/state continuation, eviction, empty/invalid requests, duplicate rejection, failed/partial insertion, memory-safeguard failure and independent batch storage.
-- [ ] #4 Document spatial sampling including stratified tracking without automatic volume weighting. Expose occupancy, row counts, episode identities, base actor versions and behavior snapshot identities; policy age is based on base actor version, not episode ID.
-- [ ] #5 CPU replay arrays preserve separate actor/critic observations, stored executed actions and row-aligned fixed terminal labels from the admission handoff. Sampled batches own their storage. No new episode files, mandatory archive, learner device transfer or model updates are introduced.
-- [ ] #6 Document the calling contract: only newly accepted episodes trigger ordinary insertion; already_accepted retries do not reinsert, and replay rejects currently retained duplicate identities without erasing admission history on eviction. Admission success followed by insertion failure stops processing for review; full orchestration and restart recovery remain later tasks.
+- [x] #1 Replay retains complete validated episodes under a configured positive episode-count capacity, evicting whole episodes oldest-first by insertion order. An optional conservative memory safeguard fails for review rather than changing capacity or causing extra eviction; failed insertion leaves replay unchanged and partial episodes are never sampleable.
+- [x] #2 Each batch element independently samples an episode uniformly then a row uniformly, with replacement, using a dedicated configurable NumPy PCG64 generator (default seed 0), stable episode ordering and exposed RNG state export/restore. Resolved replay settings and the sampling procedure are documented and serialized.
+- [x] #3 Bounded CPU deterministic/statistical tests use unequal episode row counts and cover sampling, RNG independence/state continuation, eviction, empty/invalid requests, duplicate rejection, failed/partial insertion, memory-safeguard failure and independent batch storage.
+- [x] #4 Document spatial sampling including stratified tracking without automatic volume weighting. Expose occupancy, row counts, episode identities, base actor versions and behavior snapshot identities; policy age is based on base actor version, not episode ID.
+- [x] #5 CPU replay arrays preserve separate actor/critic observations, stored executed actions and row-aligned fixed terminal labels from the admission handoff. Sampled batches own their storage. No new episode files, mandatory archive, learner device transfer or model updates are introduced.
+- [x] #6 Document the calling contract: only newly accepted episodes trigger ordinary insertion; already_accepted retries do not reinsert, and replay rejects currently retained duplicate identities without erasing admission history on eviction. Admission success followed by insertion failure stops processing for review; full orchestration and restart recovery remain later tasks.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -89,4 +89,20 @@ Scope and verification boundary
 - Replay warmup, training batch-size defaults, update counts/order and full learner diagnostics belong to TASK-020. Model updates, live transport, full orchestration and checkpoint/restart remain later work.
 - Add bounded CPU tests for unequal row counts, with-replacement sampling, deterministic RNG/state continuation, eviction order, duplicate rejection, failed/partial insertion, byte-safeguard failure and batch mutation isolation. Document execution budgets before running. No GPU/CFD/long run is needed to establish these replay behaviors; CPU tests do not establish scientific validity.
 - This update records agreed requirements only. Keep To Do and all acceptance/DoD checks unchecked; no code, tests, implementation completion or later milestone verification is claimed.
+
+Implementation authorized by current request and completed; historical requirements-only notes above refer to the earlier clarification session. Reviewed prerequisite TASK-016 handoff and current admission/artifact/scoring code before planning; no unresolved requirement needed clarification.
+Changed paths: src/channel_sgs/replay.py, tests/test_replay.py, pyproject.toml, docs/replay.md, docs/replay-validation.md, docs/verification.md, README.md. Raw logs and final source hashes: evidence/task017/. No solver/reference-project/legacy smarties edits.
+Resolved API: Replay(owner, capacity=required_positive_episode_count, seed=0, byte_limit=None), insert(AcceptedEpisode, contents=None), sample(positive_batch_size), settings, occupancy, export_rng_state/restore_rng_state. One sequential owner. Stable insertion-order tuple; prepare/revalidate complete incoming float32 arrays then publish normal oldest-whole-episode eviction. Float32 actor/critic arrays separate; actions/labels (n,1); sampled arrays own storage. Immutable per-element EpisodeInfo includes record, base actor version, behavior identity and deployment hash; policy_age subtracts base versions, not episode IDs.
+Dedicated Generator(PCG64(seed)); exact procedure interleaves uniform episode-index and uniform chosen-row-index draws for each batch element, with replacement. Settings serialize seed/algorithm/procedure/capacity/safeguard/storage/eviction/accounting convention/admission rules identity; JSON RNG state continuation requires identical retained episode contents/order. Optional NumPy-only replay extra >=1.24,<3; no new mandatory base dependency or torch requirement.
+Memory accounting v1: actual float32 payload + 8*canonical metadata UTF-8 bytes +4096 per episode. Insertion accounts all old episodes (including eviction victim), incoming and 4096+128*(ad+cd+9) row scratch; batches account retained plus n*(4*(ad+cd+2)+8+128)+4096. Failure stops for review without extra eviction/capacity change. Not total RSS: caller contents/prior batches/exports, admission independently bounded validator workspace and interpreter/allocator/device/model overhead excluded explicitly.
+Caller contract documented/tested, not full orchestration: only accepted status forwards to ordinary insertion; already_accepted does not reinsert even after eviction. Retained duplicates reject; no unbounded replay history. Admission history survives eviction. Admission success followed by any insertion failure stops overall processing for review; do not use retry as recovery. TASK-022/restart tasks own that integration. Spatial tracking/bin emphasis has no automatic volume weights.
+Budget declared before work <=300s/CPU command, <=10min total test execution, one numerical thread; completed within budget. Baseline admission100 passed/2.32s. Test-first missing replay API reproduced then green. Final focused: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_replay.py tests/test_admission.py tests/test_episode_artifacts.py tests/test_returns.py =>208 passed/3.69s (40 replay cases). Final full: LD_PRELOAD=/home/hcairney/miniforge3/lib/libstdc++.so.6 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -B -m pytest -q -p no:cacheprovider =>879 passed/182 existing native opt-in skips/28.83s. Local Python3.13.13/NumPy2.5.4. Scoped LD_PRELOAD is existing TASK-016 local Conda workaround, not embedded in package.
+Base isolation: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 bash scripts/check_isolation.sh =>exit0,762 passed/212 optional skips/6.12s on Python3.11.5; script intentionally excludes NumPy/PyTorch, so replay module skipped (not isolated replay verification). Initial optional NumPy collection failure preserved in evidence/task017/isolation-before-optional-skip.txt, fixed with explicit extra/importorskip. Allocation-failure test needed restoration of patched np.empty before RNG-state export; no production expectation/tolerance weakened. pip check, AST parse and git diff --check pass.
+Implemented and small-CPU-test verified. No blocked in-scope check; no GPU/CharLES/CFD/live/long-run/RSS/physical/checkpoint verification claimed. No deferred expensive run applies, so no long-run configuration or launch/resume command is claimed. Future expensive work requires explicit approval and its own resolved configuration, budget, commands, artifacts and pass/fail handoff. TASK-018 may consume CPU arrays/provenance and own tensor/device conversion; TASK-020 scheduling/defaults and later milestone gates remain unstarted.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented complete-episode CPU replay with oldest-first eviction, optional fail-for-review allocation safeguard, independent PCG64 episode-then-row sampling, owned float32 batches, provenance/policy-age diagnostics and serialized settings/RNG state. Reuses admission without new archives or history deletion. Verified 40 replay cases; 208 focused and 879 full local tests pass. Base isolated wheel passes 762 tests, with optional replay explicitly skipped without NumPy. Contracts and successor handoff: docs/replay.md and docs/replay-validation.md. No model updates, GPU/CFD/long-run or later milestone claims.
+<!-- SECTION:FINAL_SUMMARY:END -->
