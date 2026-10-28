@@ -1,10 +1,11 @@
 ---
 id: TASK-019
 title: Implement actor-only deterministic policy-gradient updates
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 05:57'
+updated_date: '2026-10-28 06:05'
 labels:
   - stage-4
 milestone: m-3
