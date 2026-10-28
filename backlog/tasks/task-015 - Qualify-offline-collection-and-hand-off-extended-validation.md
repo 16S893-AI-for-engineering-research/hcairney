@@ -1,10 +1,11 @@
 ---
 id: TASK-015
 title: Audit Stage 3 offline collection evidence and document remaining validation
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 01:03'
+updated_date: '2026-10-28 01:13'
 labels:
   - stage-3
 milestone: m-2
@@ -51,6 +52,15 @@ Document deferred longer-run questions, required inputs, resource estimates, ana
 - [ ] #2 Resolve in-scope findings or explicitly record blockers; do not mark a requirement verified solely because an earlier task is Done. Separate implemented, inspected, CPU-rechecked, previously device/solver-verified and pending checks; do not claim physical validity or later milestone gates.
 - [ ] #3 Document deferred validation questions, prerequisites, resource estimates, expected artifacts, analysis/pass-fail checks and explicit approval requirements. A validated long-run configuration or resume command is not required; state unsupported interrupted-episode recovery and require approval before new GPU/CFD work.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Inspect Stage 3 requirements, prerequisite handoffs, implementation and preserved final-v2 evidence; check identities before reliance.
+2. Record concrete CPU/time/memory/output budgets, then rerun independent package/source, scoring and exact unchanged-flow checks into fresh TASK-015 reports only. No builds, GPU or CFD execution.
+3. Review critical lifecycle, selection, scoring, publication and buffering connections and existing failure/rejection coverage; add focused CPU tests only for demonstrated gaps. Stop for clarification on contradictions or contract changes.
+4. Write a consolidated requirement/evidence audit and deferred-validation handoff, record exact commands and identities, verify criteria and finalize.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
