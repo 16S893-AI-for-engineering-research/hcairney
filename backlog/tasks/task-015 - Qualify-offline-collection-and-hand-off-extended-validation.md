@@ -1,11 +1,11 @@
 ---
 id: TASK-015
 title: Audit Stage 3 offline collection evidence and document remaining validation
-status: In Progress
+status: Done
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 01:26'
+updated_date: '2026-10-28 01:27'
 labels:
   - stage-3
 milestone: m-2
@@ -46,19 +46,19 @@ Document deferred longer-run questions, required inputs, resource estimates, ana
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every Stage 3 requirement is mapped to inspected implementation, concrete tests/checker assertions and retained evidence, with limitations and any missing evidence explicit; documentation claims alone are not treated as verification.
-- [ ] #2 Preserved final TASK-014 artifacts pass existing independent package/source, scoring and exact unchanged-flow/restart checks under newly named audit reports. Relevant input, implementation/build and artifact identities are checked; historical outputs are not overwritten and any identity mismatch is explained before relying on evidence.
-- [ ] #3 Critical connections are reviewed: preparation-to-successful-completion row acceptance; policy replacement/warmup/collection; deterministic global cell/bin selection; all-cell temporal accumulation/source summaries/returns; pending-to-final publication; and resource preflight versus actual buffering. Include coordinate-only critics, chunk completeness and continuous multi-episode flow. Findings are resolved or recorded as blockers.
-- [ ] #4 Demonstrated coverage gaps receive focused tests or integration fixes, preferably CPU-only; adequate existing tests are reused. Check whether verification-tool rejection cases and failure after earlier successful collection are covered, without assuming defects or requiring redundant tests.
-- [ ] #5 A consolidated report records exact audit commands/results and changed paths, separates inspected and CPU-rechecked evidence from reused device/solver evidence, and clearly distinguishes bounded infrastructure verification from unexecuted long-run, physical, performance, multi-rank, learner/live and recovery gates.
-- [ ] #6 Deferred longer-run questions, required inputs, resource estimates, expected artifacts and analysis/pass-fail checks are documented without inventing scientifically adequate durations. No new GPU/CFD execution or runnable longer-run configuration is required; any proposed expensive follow-up needs separate explicit approval. Interrupted-episode recovery remains unsupported.
+- [x] #1 Every Stage 3 requirement is mapped to inspected implementation, concrete tests/checker assertions and retained evidence, with limitations and any missing evidence explicit; documentation claims alone are not treated as verification.
+- [x] #2 Preserved final TASK-014 artifacts pass existing independent package/source, scoring and exact unchanged-flow/restart checks under newly named audit reports. Relevant input, implementation/build and artifact identities are checked; historical outputs are not overwritten and any identity mismatch is explained before relying on evidence.
+- [x] #3 Critical connections are reviewed: preparation-to-successful-completion row acceptance; policy replacement/warmup/collection; deterministic global cell/bin selection; all-cell temporal accumulation/source summaries/returns; pending-to-final publication; and resource preflight versus actual buffering. Include coordinate-only critics, chunk completeness and continuous multi-episode flow. Findings are resolved or recorded as blockers.
+- [x] #4 Demonstrated coverage gaps receive focused tests or integration fixes, preferably CPU-only; adequate existing tests are reused. Check whether verification-tool rejection cases and failure after earlier successful collection are covered, without assuming defects or requiring redundant tests.
+- [x] #5 A consolidated report records exact audit commands/results and changed paths, separates inspected and CPU-rechecked evidence from reused device/solver evidence, and clearly distinguishes bounded infrastructure verification from unexecuted long-run, physical, performance, multi-rank, learner/live and recovery gates.
+- [x] #6 Deferred longer-run questions, required inputs, resource estimates, expected artifacts and analysis/pass-fail checks are documented without inventing scientifically adequate durations. No new GPU/CFD execution or runnable longer-run configuration is required; any proposed expensive follow-up needs separate explicit approval. Interrupted-episode recovery remains unsupported.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record inspected and changed paths, exact bounded CPU/checker commands/results, source/input/artifact identities and resolved run-affecting settings so a fresh-context successor can reproduce the audit. Preserve historical evidence and distinguish reused reports from newly executed checks.
-- [ ] #2 Resolve in-scope findings or explicitly record blockers; do not mark a requirement verified solely because an earlier task is Done. Separate implemented, inspected, CPU-rechecked, previously device/solver-verified and pending checks; do not claim physical validity or later milestone gates.
-- [ ] #3 Document deferred validation questions, prerequisites, resource estimates, expected artifacts, analysis/pass-fail checks and explicit approval requirements. A validated long-run configuration or resume command is not required; state unsupported interrupted-episode recovery and require approval before new GPU/CFD work.
+- [x] #1 Record inspected and changed paths, exact bounded CPU/checker commands/results, source/input/artifact identities and resolved run-affecting settings so a fresh-context successor can reproduce the audit. Preserve historical evidence and distinguish reused reports from newly executed checks.
+- [x] #2 Resolve in-scope findings or explicitly record blockers; do not mark a requirement verified solely because an earlier task is Done. Separate implemented, inspected, CPU-rechecked, previously device/solver-verified and pending checks; do not claim physical validity or later milestone gates.
+- [x] #3 Document deferred validation questions, prerequisites, resource estimates, expected artifacts, analysis/pass-fail checks and explicit approval requirements. A validated long-run configuration or resume command is not required; state unsupported interrupted-episode recovery and require approval before new GPU/CFD work.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -83,3 +83,9 @@ Initial audit identities all match: 28 source/build, 19 inputs, 27 implementatio
 
 Final report: docs/offline-collection-audit.md, discovery link docs/verification.md. Fresh evidence/task015/{identities,artifacts,comparison,trace,preservation}.json all pass. Independent artifact/source check15.04s; exact flow/scoring65.49s:1024 rows/20 chunks, exact16 source+16 native snapshots and37 final restart fields, all4 episodes/all6 scoring choices inside unchanged frozen budgets. Trace:16 steps/4 excluded warmup/12 contributions/8 row opportunities. Initial28 source/build+19 inputs+27 implementation+787 artifact entries matched; final preservation retains all production sources/libraries/executable/inputs/artifacts and reports exact deliberate host-test/doc hash differences. First final helper stopped on known edited host drivers; narrow test-only allowlist added and fresh preservation-final.log passes5.81s. No unexpected mismatch, timing/scoring/flow contradiction or contract change. Targeted17 baseline→27 final; full734 passed/187 expected opt-in skips18.40s. New test-driver fault case first failed as intended then passed; no production defect claimed. git diff --check passes. No solver/CUDA build, GPU/device test or CFD run; reused182 device and5 optional host checks remain historical. Resource limits and deferred scientific/longer-run questions/inputs/estimates/checks/approval documented; interrupted-episode recovery unsupported.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed CPU-first Stage3 audit and requirement/evidence map in docs/offline-collection-audit.md. Rechecked pinned final-v2 inputs/build/source/artifacts; fresh independent reports pass1024 rows/20 chunks, all6 scoring choices across4 episodes, exact16 source/16 native snapshots and37 restart fields, and continuous16-step lifecycle. Added focused CPU rejection and post-success failure coverage without production changes;734 CPU tests pass/187 expected skips. All historical artifacts preserved; deliberate host-test/doc identity changes explicitly recorded. No new GPU/device/CFD execution or solver build. Deferred validation inputs/resources/pass-fail checks and separate approval requirements documented; interrupted recovery unsupported.
+<!-- SECTION:FINAL_SUMMARY:END -->
