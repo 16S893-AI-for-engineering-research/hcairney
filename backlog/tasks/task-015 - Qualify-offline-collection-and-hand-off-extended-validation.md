@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 01:13'
+updated_date: '2026-10-28 01:20'
 labels:
   - stage-3
 milestone: m-2
@@ -70,4 +70,6 @@ User-approved scope clarification: TASK-015 is primarily an audit with targeted 
 Retain the stated statistics limitation: the CFD checker verifies full-population denominators and interval/terminal consistency; independent device fixtures establish strict counting rules. It does not independently reconstruct every raw action across all CFD cells. This combined evidence is acceptable absent a concern found during review; do not add a full-population reconstruction merely to expand the audit.
 
 This update changes task requirements only. Leave TASK-015 To Do and unassigned; no audit implementation, tests, acceptance checks, GPU/CFD execution or completion claims are authorized/performed by this task-text update. Record the execution plan when the audit is picked up.
+
+Initial audit identities all match: 28 source/build, 19 inputs, 27 implementation entries, 186 TASK011 +181 TASK012 +420 TASK014 artifacts. Fresh package/source and exact flow/scoring checks pass into evidence/task015 only. Narrow CPU coverage additions exercise malformed native comparison evidence and failure after earlier accepted collection/chunk output; no production collection changes. CPU host fixture compilation only, no solver/CUDA builds or execution. Full current CPU suite:734 passed/187 expected skips. Detailed report and preservation recheck underway.
 <!-- SECTION:NOTES:END -->
