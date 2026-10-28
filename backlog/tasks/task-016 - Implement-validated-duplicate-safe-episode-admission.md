@@ -1,10 +1,11 @@
 ---
 id: TASK-016
 title: Implement validated duplicate-safe episode admission
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 02:22'
+updated_date: '2026-10-28 02:32'
 labels:
   - stage-4
 milestone: m-3
