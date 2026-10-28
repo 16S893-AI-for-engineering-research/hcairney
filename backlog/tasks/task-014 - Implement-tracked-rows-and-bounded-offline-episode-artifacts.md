@@ -1,11 +1,11 @@
 ---
 id: TASK-014
 title: Implement tracked rows and bounded offline episode artifacts
-status: In Progress
+status: Done
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-27 23:12'
+updated_date: '2026-10-28 00:37'
 labels:
   - stage-3
 milestone: m-2
@@ -32,22 +32,22 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Rows record episode/environment, global cell/bin ID, step/time, independent actor/critic observations and mapped action actually executed by the deployed snapshot; coordinate-only critics work.
-- [ ] #2 Metadata includes schema/artifact identities, base/behavior/deployment provenance, noise settings, timing/cadence/selection, bin summaries, clipping/caps and chunk counts/hashes.
-- [ ] #3 Chunked output stays pending until final completion; bounded allocations, complete chunk validation and conflicting retry rejection are exercised.
-- [ ] #4 Small fixtures verify observation/action/sample alignment, all-cell statistics versus tracked rows and corruption/missing-chunk detection.
-- [ ] #5 Episode artifacts retain the TASK-005 summary v1 source quantities and fixed scoring identities, plus selected mode/error; tracked rows never substitute for the full scored population. Derived labels must reconstruct from the validated source summary.
-- [ ] #6 Rows pair preceding-endpoint preparation observations/actions with the next successfully completed collection step; preparation and completion timestamps are explicit, >=1 warmup step is enforced, and failed/final-unused preparations do not become accepted rows. Full-population scoring endpoint accounting is unchanged.
-- [ ] #7 The single-rank writer rejects multiple ranks; versioned binary chunks plus JSON manifest use configurable chunk/CPU/GPU/episode limits, preflight size checks, bounded selected-row staging and synchronous writes. Resolved run settings and explicit environment/episode identities are retained.
-- [ ] #8 All-owned-cell collection statistics separate lower/upper action clipping from viscosity caps, retain denominators and terminal totals, and log at a configurable interval in [1, collection_steps], including a final partial interval independently of row cadence.
-- [ ] #9 Bounded verification reuses the TASK-011/012 four-episode/16-step case and preserved baseline, exercises multiple/partial chunks, and requires exact numerical unchanged-flow/restart equality and unchanged scoring bounds; unavailable idle-GPU checks are explicitly pending with reproducible continuation instructions.
+- [x] #1 Rows record episode/environment, global cell/bin ID, step/time, independent actor/critic observations and mapped action actually executed by the deployed snapshot; coordinate-only critics work.
+- [x] #2 Metadata includes schema/artifact identities, base/behavior/deployment provenance, noise settings, timing/cadence/selection, bin summaries, clipping/caps and chunk counts/hashes.
+- [x] #3 Chunked output stays pending until final completion; bounded allocations, complete chunk validation and conflicting retry rejection are exercised.
+- [x] #4 Small fixtures verify observation/action/sample alignment, all-cell statistics versus tracked rows and corruption/missing-chunk detection.
+- [x] #5 Episode artifacts retain the TASK-005 summary v1 source quantities and fixed scoring identities, plus selected mode/error; tracked rows never substitute for the full scored population. Derived labels must reconstruct from the validated source summary.
+- [x] #6 Rows pair preceding-endpoint preparation observations/actions with the next successfully completed collection step; preparation and completion timestamps are explicit, >=1 warmup step is enforced, and failed/final-unused preparations do not become accepted rows. Full-population scoring endpoint accounting is unchanged.
+- [x] #7 The single-rank writer rejects multiple ranks; versioned binary chunks plus JSON manifest use configurable chunk/CPU/GPU/episode limits, preflight size checks, bounded selected-row staging and synchronous writes. Resolved run settings and explicit environment/episode identities are retained.
+- [x] #8 All-owned-cell collection statistics separate lower/upper action clipping from viscosity caps, retain denominators and terminal totals, and log at a configurable interval in [1, collection_steps], including a final partial interval independently of row cadence.
+- [x] #9 Bounded verification reuses the TASK-011/012 four-episode/16-step case and preserved baseline, exercises multiple/partial chunks, and requires exact numerical unchanged-flow/restart equality and unchanged scoring bounds; unavailable idle-GPU checks are explicitly pending with reproducible continuation instructions.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -112,4 +112,21 @@ Authorized bounded validation and unavailable-resource handoff
 - If no GPU is free, complete available implementation/CPU work and record progress, exact pending GPU/solver commands, configuration, prerequisites, resource/output limits, expected artifacts and success/failure checks so a fresh session can continue. Mark unavailable checks blocked/pending, never passed. This task update does not assert implementation, test success or physical validity.
 
 Current-source audit: end-of-step LOCAL_ACTOR still prepares the next step; normal intermediate RK calls do not reevaluate the actor. The adapter reuses 4096-cell batches, so gathering must occur before reuse. GPUs 2/3/4 currently have zero memory use and no compute processes (availability must be rechecked before execution). No unresolved requirement found so far. Declared budgets: CPU commands <=300s each, <=10min total, one numerical thread, <=2GiB RSS; native/solver builds <=2 jobs, <=1800s each, <=16GiB host and <=5GiB new files. Device checks only on an idle GPU, <=256MiB explicit fixture buffers, <=300s each, <=10min total. CFD at most the authorized four episodes/16 steps per fresh attempt, <=300s per attempt/1200s total, one rank/idle GPU, <=1GiB total outputs; no long runs. Preserve TASK011/012 evidence, inputs and frozen scoring bounds.
+
+Implementation and bounded verification complete; this supersedes the historical requirements-only notes. All implementation remains local under channel_sgs. Selected external cti_solver_ig_gpu.cu and Makefile are byte-unchanged (evidence/task014/external-source-preserved.json); only the selected executable was rebuilt using existing hook/include wiring. Legacy smarties and reference projects unchanged.
+
+Resolved contracts/settings: artifact version1, little-endian 36-byte chunk header and rows of52+4*(actor_dim+critic_dim+1) bytes. Explicit environment/episode pair inherited from manifest; policies retain validated TASK013 selection records and actual TASK008 deployment metadata/provenance. Capture existing inference-batch features/clipped direct C_S^2 before reuse, retain bounded selected GPU staging and one CPU pending set, accept only after successful associated collection completion; >=1 warmup, failed/final-unused preparations excluded. TASK012 scoring endpoint accounting unchanged. One synchronous CPU chunk buffer; temporary/fsync/no-overwrite final files, identical retry accepted/conflicting retry rejected, revalidate all chunks before final manifest. No interrupted resume; new identity/directory for another attempt.
+Defaults: chunk_rows4096, chunk_bytes1MiB, host_buffer4MiB, gpu_staging1MiB, episode256MiB, statistics interval=collection_steps. Fixed metadata allowance1MiB, <=512 chunk descriptors and bounded terminal summary; incompatible resource/metadata limits rejected before row allocation/advancement. Reader has independent default ceilings and requires the independently expected scoring contract. Source summary v1 and objective identity retained; labels reconstruct from full-population sources, never tracked rows. All-owned starting-preparation statistics separately count strict raw lower/upper clipping and uncapped viscosity>cap, including denominators, interval logs/final partial interval and terminal totals.
+
+Final evidence: full CPU724 passed/187 opt-in-source skips19.02s (cpu-final-4.log); five optional external host serializer tests separately passed0.68s (host-writer.log). All182 actual native/device tests passed68.23s (device-final-3.log), including21 new tests across all10 observation pairings, fixed/episode tracking, uniform/uniform-bin selections, failure rejection and strict clipping/cap equality. Native/adapter sandbox build/read passed without /home,/mnt/network/GPU. Final native build8.84s; solver build42.49s. pip check, final syntax/whitespace and git diff --check passed.
+Two fresh approved four-actor/16-step cases ran: v1 exit0/26.33s and final v2 exit0/25.90s, total32 new CFD steps/52.23s (<1200s), combined747911282 run bytes (<1GiB). v2 reran after metadata preflight tightening; no bounds, DT, warmup, policies, scoring or flow calculations changed. Initial GPU2 preflight correctly blocked new unrelated jobs; GPU3 was then confirmed idle for solver/final device work. No sharing or stopped jobs. Current v2: four excluded warmups,12 scored intervals,1024 rows/20 chunks, per-episode chunks53/53/53/53/44, 128 tracked vs133120 scored cells,399360 all-owned statistical denominator per episode. All row actions exactly match the deployed snapshot evaluated from stored f32 features; all source features match preceding endpoints within unchanged TASK009 bounds.
+Exact finite numerical unchanged-flow equality passed16 source snapshots,16 native snapshots and37 final restart fields including wall/control state; all4 episodes/all6 scoring choices pass unchanged TASK012 a-priori-bounds-final.json. Evidence: comparison-v2.json and artifacts-v2-verified.json. Postflight preserved19 current input hashes,28 native/build identities and all186 TASK011+181 TASK012 historical artifact hashes. Final27 changed project source/test/doc identities recorded in implementation-sha256.json. Both new run directories and all earlier evidence remain preserved; never relaunch/overwrite them.
+
+Complete changed paths, exact commands, budgets, resolved schemas/settings, expected artifacts/failure checks and reproducible continuation: docs/episode-artifacts.md and docs/episode-artifacts-validation.md; overview in docs/verification.md TASK014. Implemented/CPU-verified/device-verified/bounded single-rank solver-verified. No remaining blocked in-scope GPU checks. NOT long-run, multi-rank row, physical/performance, learner-admission/replay/socket or interrupted-recovery verified. No validated long config/resume exists; any specific expensive follow-up requires explicit approval. TASK015 and all follow-on tasks remain unstarted; no later milestone gate claimed passed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented single-rank bounded offline episode packages: preceding-endpoint paired rows, independent critic observations, full-population source summaries, deployment/selection provenance, strict all-owned statistics and synchronous pending/final binary+JSON publication with independent validation. Verified724 CPU tests,5 host serializer tests,182 actual device/native tests and fresh four-actor/16-step solver cases. Final case has1024 rows/20 chunks; exact16 source/16 native snapshots and37 restart fields match preserved baseline; all6 scoring choices pass unchanged bounds. Preserved367 historical artifacts and original inputs; no external source changes. Contracts/commands/evidence: docs/episode-artifacts{,-validation}.md. Long-run, physical, multi-rank rows, learner/live/recovery gates remain outside this completed task.
+<!-- SECTION:FINAL_SUMMARY:END -->
