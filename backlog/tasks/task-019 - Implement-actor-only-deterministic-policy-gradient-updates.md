@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 06:05'
+updated_date: '2026-10-28 06:09'
 labels:
   - stage-4
 milestone: m-3
@@ -99,4 +99,6 @@ Settings, handoff and readiness
 - Expose useful diagnostics including loss, actor gradient norm and successful update count. Serialize resolved contract, optimizer/precision/clipping/failure rules and other run-affecting settings for successor tasks. Exact module/interface names, diagnostic field names, fixture seeds/tolerances/update ceilings and settings persistence details are routine implementation choices to resolve and record.
 - No further scientific or architectural decisions currently block implementation. Document implemented/small-test-verified versus long-run-verified/blocked work explicitly. Toy correctness does not qualify the critic's physical guidance, CFD stability, deployment parity or scientific validity.
 - This update records requirements only. Leave To Do and unassigned, with all acceptance criteria/DoD unchecked and no implementation plan or completion claim. No source implementation, tests or GPU/CFD work has been performed for TASK-019. Implementation requires a separate user request.
+
+Implemented optional src/channel_sgs/actor_learning.py and test-first tests/test_actor_learning.py. Baseline 97 passed/9.22s; missing-module red confirmed; first analytic test 1 passed/1.87s; expanded checks 47 passed/4.62s then 113 passed/4.78s. Fixed quadratic optimum .3 from .1 reaches preset atol2e-5 in 250 calls at toy lr.01 across all 10 observation pairings; production starting lr remains1e-4. Tests cover all pairings/both activations, every actor parameter finite difference, explicit clipping endpoints, unused-field access traps, populated critic optimizer/gradient isolation and retryable-versus-latched failures. No GPU/solver/CFD work. Added fresh-pretraining-optimizer isolation and actual admission/replay handoff checks for final regression.
 <!-- SECTION:NOTES:END -->
