@@ -1,11 +1,11 @@
 ---
 id: TASK-018
 title: Implement critic-only terminal regression
-status: In Progress
+status: Done
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-28 05:13'
+updated_date: '2026-10-28 05:17'
 labels:
   - stage-4
 milestone: m-3
@@ -33,18 +33,18 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Fit equal-row MSE Q(critic_obs, stored executed action) versus fixed terminal return using independent critic parameters and Adam optimizer (starting lr 1e-3, betas [0.9,0.999], eps 1e-8, zero weight decay, no gradient clipping or return rescaling); never reconstruct actions or change labels.
-- [ ] #2 Honor the configurable resolved critic network and all five feature schemas, including action-dependent Q(eta,a). Use optional CPU PyTorch, float64 learner/optimizer state, exact widening of stored float32 values, independent seeded initialization and the agreed RANS-style hidden/head initialization.
-- [ ] #3 Verify exact analytic MSE, coefficient gradients and first Adam step; bounded known-function polynomial fitting and action derivatives; real-network manufactured fitting with held-out points, both activations, configurable architecture and all-schema shape/gradient coverage. Actor parameters/state and supplied batches remain unchanged.
-- [ ] #4 Detach fixed training inputs at the update boundary while preserving action differentiation in critic forward for TASK-019. No solver differentiation, target networks, next-state, discount recursion or bootstrap endpoint requirements exist.
-- [ ] #5 Expose one supplied batch to exactly one critic optimizer step with diagnostics and serialized resolved settings. Validate shapes/dtypes/contracts and reject nonfinite failures; no internal sampling, minibatch splitting, repeated fitting, actor updates or scheduling (TASK-020).
+- [x] #1 Fit equal-row MSE Q(critic_obs, stored executed action) versus fixed terminal return using independent critic parameters and Adam optimizer (starting lr 1e-3, betas [0.9,0.999], eps 1e-8, zero weight decay, no gradient clipping or return rescaling); never reconstruct actions or change labels.
+- [x] #2 Honor the configurable resolved critic network and all five feature schemas, including action-dependent Q(eta,a). Use optional CPU PyTorch, float64 learner/optimizer state, exact widening of stored float32 values, independent seeded initialization and the agreed RANS-style hidden/head initialization.
+- [x] #3 Verify exact analytic MSE, coefficient gradients and first Adam step; bounded known-function polynomial fitting and action derivatives; real-network manufactured fitting with held-out points, both activations, configurable architecture and all-schema shape/gradient coverage. Actor parameters/state and supplied batches remain unchanged.
+- [x] #4 Detach fixed training inputs at the update boundary while preserving action differentiation in critic forward for TASK-019. No solver differentiation, target networks, next-state, discount recursion or bootstrap endpoint requirements exist.
+- [x] #5 Expose one supplied batch to exactly one critic optimizer step with diagnostics and serialized resolved settings. Validate shapes/dtypes/contracts and reject nonfinite failures; no internal sampling, minibatch splitting, repeated fitting, actor updates or scheduling (TASK-020).
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -97,4 +97,17 @@ Read-only reference inspection and readiness
 - This update changes task requirements only. Leave To Do, unassigned, all acceptance/DoD items unchecked; no implementation plan, source changes, test execution, completion or later milestone verification is claimed. Pick up implementation only on a separate user request.
 
 Implemented src/channel_sgs/critic.py and test-first tests/test_critic.py. Baseline replay/actor:44 passed/4.33s; initial missing-module red confirmed; focused expanded suite:138 passed/10.59s. Critic uses independent default seed18, RANS-style initialization, CPU float64 model/all Adam state, exact detached owned float32 widening, one caller batch/one step and diagnostics. Polynomial fixture initially missed fixed coefficient tolerance at lr.03; explicit fixture lr.01 passes unchanged tolerances and 2500-step ceiling. Defaults remain lr.001; real-network fixture lr.01/800steps per activation. Validation failures before computation are retryable; computation/nonfinite failures latch stop-for-review, no rollback. No actor/sampling/scheduling/solver scope added. Documentation and final regression underway.
+
+Completed authorized infrastructure work. Changed paths: src/channel_sgs/critic.py, tests/test_critic.py, docs/critic.md, docs/critic-validation.md, README.md; task metadata updated only through CLI. Preserved prerequisite changes; no reference/smarties/solver edits.
+Resolved API: build_critic(contract, seed=18); CriticLearner(critic, CriticSettings(learning_rate=1e-3)); update(batch) returns pre-step loss/gradient_norm, successful update_count and rows. Entire resolved contract validated; five schemas and configurable relu/tanh dense widths/depth; concatenate observations then separate action, linear scalar head. Independent local torch CPU Generator seed18; ReLU Kaiming fan_in / tanh Xavier gain5/3, output Xavier gain1, all biases zero. CPU float64 model and every Adam state tensor including step; betas[.9,.999], eps1e-8, zero decay, foreach=False, no clipping/rescaling. Settings JSON includes complete contract, model class, seed/init/RNG, optimizer/conversion/objective/failure rules and runtime/thread metadata. Local resolved starting/fixture settings persisted in evidence/task018/resolved-settings.json.
+One supplied batch means exactly one step, no sampling/splitting/repeated fitting/scheduling/actor optimization. Recorded CPU float32 arrays/tensors are strictly validated, detached and owned/widened exactly; stored executed actions and fixed labels unchanged. Actor observations validated but not used. Forward preserves action differentiation. Batch schema identity must be ensured by caller using the same admission contract; dimensions alone cannot establish semantics. Input-validation errors retryable without state changes; any computational failure latches failed=True/stop-for-review, no rollback or subsequent updates. A failed post-step may already have changed weights/moments; no checkpoint/restart claim.
+Verification: baseline replay/actor44 passed/4.33s. Initial test-first missing-module failure confirmed. Final resource-wrapped focused command and full suite in evidence/task018/final-tests.txt: tests/test_critic.py tests/test_replay.py tests/test_actor_pretraining.py tests/test_actor_workflow.py =>138 passed/10.29s including53 critic cases; full pytest =>932 passed/182 existing native opt-in skips/30.40s. Final isolated wheel scripts/check_isolation.sh =>exit0,762 passed/213 optional skips/6.17s test time; critic intentionally skipped without PyTorch, not base-environment critic verification. pip check, AST parse and git diff --check pass. Exact commands/results/budgets and fixture settings: docs/critic-validation.md. Python3.13.13/NumPy2.5.4/PyTorch2.14.1+cpu; scoped Conda LD_PRELOAD workaround only in local CPU commands. One numerical thread, <=300s per command/<=10min total tests, 2GiB virtual-memory ceiling, generated evidence108KiB; within declared resource boundary.
+Independent checks: exact linear MSE/every coefficient gradient/first Adam step and populated actor optimizer isolation; fixed polynomial2500 updates at lr.01 with coefficient atol2e-5/action-derivative atol3e-5; actual [12,9] MLP800 updates per relu/tanh at lr.01 with trainRMSE<.01/heldRMSE<.015; all schemas, [7,5,4], init draws, finite differences, finite-failure injection and real admission/replay handoff. Polynomial initial lr.03 missed fixed tolerance; changed fixture lr only, no tolerance/update-ceiling relaxation; production default remains .001.
+Implemented/small-CPU-test verified: all in-scope criteria. Long-run verified:none. No in-scope blocked check. GPU/CharLES/CFD/native executable/live/checkpoint/production tuning/scientific qualification not performed; existing native tests unavailable without configured executables. No expensive run deferred for this infrastructure task, hence no fabricated production config/launch/resume command. Any future expensive execution requires explicit approval and owning-task configuration/resources/commands/artifacts/success checks. TASK-019 actor optimization and TASK-020 scheduling remain unstarted; no later milestone gate or physical-validity claim.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented optional configurable CPU float64 fixed-terminal critic regression, isolated seed18 initialization, exact detached float32 widening, one supplied-batch Adam step with diagnostics/serialized settings and stop-for-review failure handling. Forward retains action differentiation; no actor updates or scheduling added. Verified 53 critic cases, 138 focused tests and 932 full tests (182 existing native skips); dependency-free wheel passes 762 tests with optional modules skipped. API and reproducible bounded evidence: docs/critic.md and docs/critic-validation.md. No long-run, GPU/CFD, restart or physical-validation claim.
+<!-- SECTION:FINAL_SUMMARY:END -->
