@@ -1,9 +1,10 @@
 ---
 id: TASK-015
-title: Qualify offline collection and hand off extended validation
+title: Audit Stage 3 offline collection evidence and document remaining validation
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:15'
+updated_date: '2026-10-28 01:03'
 labels:
   - stage-3
 milestone: m-2
@@ -12,6 +13,10 @@ dependencies:
   - TASK-007
 references:
   - implementation_plan.md
+  - docs/episode-artifacts.md
+  - docs/episode-artifacts-validation.md
+  - scripts/check_task014.py
+  - src/channel_sgs/collection_check.py
 type: task
 ordinal: 15000
 ---
@@ -19,24 +24,40 @@ ordinal: 15000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Proposal M3.5. Source: implementation_plan.md §8 Stage 3; §§3, 5–6, and §8 Stage 3.
+Proposal M3.5. Source: implementation_plan.md §8 Stage 3; §§3, 5–6.
 
-Join the frozen-policy components in one reproducible small-case test, not a production CFD campaign. Own integration harness and focused integration fixes; new capabilities are out of scope.
+Independently audit the completed frozen-policy offline collection path against Stage 3 requirements. Reuse preserved TASK-011–014 runs, tests and evidence; verify that the implementation and enforced checks support their stated conclusions. Own the consolidated requirement-to-evidence report and focused tests or integration fixes for demonstrated gaps, not another collection implementation or a duplicate CFD campaign.
 
-Session boundary: implementation plus small deterministic tests and bounded smoke tests. Document the relevant CPU/GPU/CFD budget before running; long validation is a handoff, not implicit authorization. Review prerequisite task handoffs and actual current code before planning. Keep project-specific implementation local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged.
+Audit-first, CPU-first scope: inspect current code and prerequisite handoffs, verify identities and rerun existing independent package/scoring/unchanged-flow checks on retained TASK-014 final-v2 artifacts, writing new audit reports. Add small CPU tests only where coverage is missing. Document concrete CPU/time/memory/output limits before execution. Preserve historical runs/reports and existing user changes; never relaunch, overwrite or resume completed evidence.
+
+No new GPU/device execution, solver builds or CFD runs are planned or authorized by this scope update. Ask for explicit approval with the identified evidence gap and proposed resource budget before any such execution. Stop and consult the user on timing/scoring/flow contradictions or changes to agreed contracts. Keep project-specific work local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged.
+
+Document deferred longer-run questions, required inputs, resource estimates, analysis/pass-fail checks and approval requirements. A validated longer-run configuration, new expensive run or interrupted-episode resume command is not required to complete this audit. Explicitly state that interrupted-episode recovery is unsupported. Learner admission/replay, live communication, recovery, multi-rank rows, performance and scientific validation remain later work.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A documented bounded single-rank GPU/CharLES smoke case spans multiple episodes without resetting physical flow and records exact snapshot provenance.
-- [ ] #2 Independent reconstruction verifies temporal means/returns, no warmup leakage, row/action alignment and full-population scoring.
-- [ ] #3 Smoke checks include coordinate-only critic rows, deterministic tracking, complete chunks and bounded buffering.
-- [ ] #4 Extended validation handoff supplies validated inputs, launch/resume and analysis commands, resources/runtime budget, artifacts and pass/fail checks; unexecuted gates remain pending.
+- [ ] #1 Every Stage 3 requirement is mapped to inspected implementation, concrete tests/checker assertions and retained evidence, with limitations and any missing evidence explicit; documentation claims alone are not treated as verification.
+- [ ] #2 Preserved final TASK-014 artifacts pass existing independent package/source, scoring and exact unchanged-flow/restart checks under newly named audit reports. Relevant input, implementation/build and artifact identities are checked; historical outputs are not overwritten and any identity mismatch is explained before relying on evidence.
+- [ ] #3 Critical connections are reviewed: preparation-to-successful-completion row acceptance; policy replacement/warmup/collection; deterministic global cell/bin selection; all-cell temporal accumulation/source summaries/returns; pending-to-final publication; and resource preflight versus actual buffering. Include coordinate-only critics, chunk completeness and continuous multi-episode flow. Findings are resolved or recorded as blockers.
+- [ ] #4 Demonstrated coverage gaps receive focused tests or integration fixes, preferably CPU-only; adequate existing tests are reused. Check whether verification-tool rejection cases and failure after earlier successful collection are covered, without assuming defects or requiring redundant tests.
+- [ ] #5 A consolidated report records exact audit commands/results and changed paths, separates inspected and CPU-rechecked evidence from reused device/solver evidence, and clearly distinguishes bounded infrastructure verification from unexecuted long-run, physical, performance, multi-rank, learner/live and recovery gates.
+- [ ] #6 Deferred longer-run questions, required inputs, resource estimates, expected artifacts and analysis/pass-fail checks are documented without inventing scientifically adequate durations. No new GPU/CFD execution or runnable longer-run configuration is required; any proposed expensive follow-up needs separate explicit approval. Interrupted-episode recovery remains unsupported.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [ ] #1 Record inspected and changed paths, exact bounded CPU/checker commands/results, source/input/artifact identities and resolved run-affecting settings so a fresh-context successor can reproduce the audit. Preserve historical evidence and distinguish reused reports from newly executed checks.
+- [ ] #2 Resolve in-scope findings or explicitly record blockers; do not mark a requirement verified solely because an earlier task is Done. Separate implemented, inspected, CPU-rechecked, previously device/solver-verified and pending checks; do not claim physical validity or later milestone gates.
+- [ ] #3 Document deferred validation questions, prerequisites, resource estimates, expected artifacts, analysis/pass-fail checks and explicit approval requirements. A validated long-run configuration or resume command is not required; state unsupported interrupted-episode recovery and require approval before new GPU/CFD work.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User-approved scope clarification: TASK-015 is primarily an audit with targeted tests as necessary, not a repeat of TASK-014 solver integration. TASK-014 reports 724 CPU tests, 5 host serializer tests, 182 device/native tests and final four-episode/16-step solver verification: 1024 rows/20 chunks, exact 16 source/16 native snapshots and 37 restart fields, all six scoring choices inside unchanged TASK-012 bounds. These are starting evidence to inspect, not TASK-015 audit results.
+
+Retain the stated statistics limitation: the CFD checker verifies full-population denominators and interval/terminal consistency; independent device fixtures establish strict counting rules. It does not independently reconstruct every raw action across all CFD cells. This combined evidence is acceptable absent a concern found during review; do not add a full-population reconstruction merely to expand the audit.
+
+This update changes task requirements only. Leave TASK-015 To Do and unassigned; no audit implementation, tests, acceptance checks, GPU/CFD execution or completion claims are authorized/performed by this task-text update. Record the execution plan when the audit is picked up.
+<!-- SECTION:NOTES:END -->
