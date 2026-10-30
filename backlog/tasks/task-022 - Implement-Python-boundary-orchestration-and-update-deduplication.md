@@ -4,7 +4,7 @@ title: Implement Python boundary orchestration and update deduplication
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 03:20'
+updated_date: '2026-10-30 05:41'
 labels:
   - stage-5
 milestone: m-4
@@ -15,6 +15,8 @@ dependencies:
   - TASK-008
 references:
   - implementation_plan.md
+  - docs/live-transport.md
+  - docs/offline-learning.md
 type: task
 ordinal: 22000
 ---
@@ -50,4 +52,51 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 <!-- SECTION:NOTES:BEGIN -->
 User-approved TASK-021 in-memory live-path handoff (requirements only; no implementation): use bounded MemoryContents with admit_contents/non-archiving admission, then successful replay insertion and recorded handoff before authorizing both sides to release encoded episode bytes. No mandatory live episode/snapshot payload files or silent disk fallback. Retain lightweight transaction identities/results after buffer release so lost acknowledgements/reconnect retries do not reinsert replay, rerun updates or publish inconsistent snapshots. Separate replay-handoff confirmation from transport receipt/validation, update completion and solver activation. Publish snapshot bytes in memory and retain them while required for installation/retry. Default episode-content ceiling is configurable 256 MiB; separately bound receive/replay-conversion overlap and pending snapshots; preflight and allocation errors fail explicitly. Process restart recovery remains unsupported: admission history alone cannot restore volatile replay/training state. Define legitimate boundary/training wait behavior separately from transport no-progress deadlines. Optional timing may add training/publication durations without changing artifact identities. Multiple solver environments feeding one learner is a future goal, not current scope. See TASK-021 approved design notes for full transport/settings contracts. Existing offline paths and bookkeeping/checkpoints are distinct from payload retention.
+
+User-approved conversation clarification (requirements only; implementation is not authorized by this update).
+
+Purpose and existing-code handoff
+- TASK-022 joins bounded live delivery to admission/replay, the existing explicit offline training cycle, and immutable next-behavior publication. One sequential Python owner coordinates one solver environment at episode boundaries; no new learning algorithm, asynchronous training, multi-environment scheduling, solver adapter or persistent restart recovery.
+- Review current prerequisite handoffs and code before implementation: docs/{live-transport,episode-admission,replay,offline-learning,actor-pretraining,dpg-snapshots}.md; src/channel_sgs/{live,live_snapshots,admission,replay,offline_learning,actor_pretraining,snapshots,snapshot_export}.py. Reuse memory codecs and existing learning APIs; preserve optional dependency boundaries and offline workflows.
+- Replay.insert rejects duplicate currently retained identities, not every historical insertion after eviction. Admission history does not track training. Neither replaces boundary transaction history.
+
+Transaction identity and policy consistency
+- Scope work to an explicit fresh run, environment and episode, bound to the validated content identity. Never identify completed work by TCP connection number, path or policy hash alone: a replacement connection may be delivering the same episode.
+- Track replay handoff, cycle outcome and the next snapshot under that transaction. Identical delivery, status requests, lost replies and same-process reconnects return existing outcomes; they never repeat replay insertion, updates, noise sampling or snapshot creation. Conflicting content under the same episode identity fails explicitly, including after release or replay eviction.
+- Check incoming episode deployment provenance against the policy previously authorized for that episode: base version, behavior identity, deployment hash and noise rule/seed/scale. These identities remain distinct. This checks reported consistency, not independent proof of solver execution.
+
+Training and base-version rules
+- For each new complete training episode: non-archiving admission, successful replay insertion and recorded handoff, then exactly one configured OfflineLearner.run_cycle attempt, then creation/publication of the next frozen behavior. Below readiness, record not_ready and publish the next behavior without model updates.
+- Reuse configurable training defaults: minimum 8 retained complete episodes, batch 256, 8 critic updates followed by 1 actor update, fresh replay sample per step. Do not reopen settled optimizer or learning contracts.
+- Advance base-actor version once after a successfully completed cycle containing actor updates. Do not advance for not_ready or successful critic-only cycles. Version is not an optimizer-step counter, episode ID or behavior identity.
+- A failed cycle stops the service for review without publishing another policy. Preserve partial-cycle reports: earlier updates and even a failing post-step operation may already have changed state. No automatic training retry, rollback, skip or continuation.
+
+Exploration and immutable publication
+- Initial configurable Gaussian parameter-noise scale: 0.01, serialized in resolved settings and snapshot provenance. This starting setting does not establish CFD safety.
+- Configure an exploration root seed and deterministically derive each behavior seed from it plus a behavior counter starting at 0. Keep this stream separate from replay sampling and model initialization. Exact derivation is an implementation choice to document and test.
+- Consume one counter/seed only when creating a genuinely new behavior, including during replay warmup. Record its seed and scale. Reconnects/repeated requests reuse the existing result and exact encoded snapshot bytes; never resample noise.
+- Build a frozen non-aliasing behavior copy of the current base actor and use existing in-memory snapshot encoding, retaining original actor-origin provenance after learner updates. Retain at most current/next snapshot bytes while needed for delivery, installation and retries. Release superseded bytes only after activation confirmation; preserve lightweight historical identities/results, and never treat an old released snapshot retry as authorization to reinstall it.
+
+Boundary conversation and waits (shared contract with TASK-023)
+- Explicitly distinguish: content validated; replay handoff complete; training complete or not_ready; next snapshot ready; solver snapshot activated. Existing transport ACKs do not imply higher-level success.
+- Content validation alone does not authorize buffer release. After successful admission and replay insertion, record replay handoff before authorizing both sides to release encoded episode bytes. Drop borrowed content/iterator references too. This can release large episode bytes before training finishes. No mandatory episode/snapshot payload files, automatic archive or disk fallback.
+- After handoff, solver uses bounded status requests while waiting. Requests inspect transaction progress and never trigger another update. Keep orchestration/training synchronous; this does not authorize background learning. Exact message/state names and sequential request servicing are implementation details to resolve with TASK-023.
+- Retain active-transfer no-progress deadlines separately from a configurable boundary deadline covering training/publication and an explicit status-request interval. Do not run an ordinary transport receive as an unlimited training wait. Serialize numerical settings; they are not scientific requirements. Same-process reconnects query the same transaction. Training failure, exhausted deadlines/retries or installation failure stops advancement; never silently continue on an old policy.
+- TASK-022 defines and fake-solver-tests its side; TASK-023 owns real solver collection, wait/install/resume and activation reporting. No actual solver integration claim from TASK-022 tests.
+
+Capacity, memory and bounded history
+- Reuse the existing configurable whole-episode replay capacity and byte safeguard; do not introduce a second replay capacity. Capacity must satisfy training readiness, and live operation requires an explicit finite replay byte budget.
+- Separately enforce the existing encoded episode ceiling (default configurable 256 MiB), receive-to-replay conversion overlap allowance and bounded current/pending snapshots. Preflight required arrays/metadata/scratch before allocation, including retained replay/eviction overlap. Allocation and incompatible-budget failures stop explicitly, without disk fallback.
+- Require a finite max_episodes for the initial live run. Size both transaction history and transport retry-record limits to cover the supported trajectory, including initial publication where applicable. Existing default transport history is 64 records and fails closed at exhaustion; it is not unlimited.
+- Retain lightweight completed transaction identities/results for that supported run length, even after payload release or replay eviction. Never silently evict safety history or let replay eviction permit repeated learning. Fail explicitly at configured limits. Small tests use explicit tiny capacities and exercise eviction/retries; final production capacity is not needed to implement this task.
+
+Startup and restart boundary
+- Each new service run has a fresh run ID and unused admission directory, e.g. runs/live-001/admission versus runs/live-002/admission. Do not clear or overwrite previous records. Define startup actor loading, critic/replay construction and first-snapshot publication explicitly.
+- A replacement socket while the same service remains alive stays in the same run and does not require flow reset. Restarting Python does not resume the old run automatically. Persistent admission records alone cannot restore replay, optimizers, solver state or boundary transactions; reject reuse as restored live state. Scientific continuation/recovery belongs to later checkpoint tasks.
+
+Implementation readiness and verification
+- No major design decisions remain. Implementer may resolve/document message names and states, seed derivation, configuration layout/startup checks, memory accounting/release details, and small-test resource settings before coding/testing. Record the implementation plan through Backlog before source work and declare CPU/time/memory/output budgets before tests.
+- An actual live-run configuration must explicitly supply actor artifact, run ID/fresh admission location, exploration root seed, noise scale, replay capacity/byte budget, finite episode limit with matching safety history, boundary deadline and status interval. Production tuning is not required for small implementation tests.
+- Fake-solver multi-episode tests must cover exact ordering and provenance, readiness/critic-only version behavior, repeated/lost responses and reconnects before/after release, replay eviction, history limits, incomplete/conflicting input, partial training failures, immutable snapshot retries, activation/release ownership and memory/wait limits. Use actual admission/replay/learner composition where appropriate, not only mocks. Save resolved settings and exact bounded commands/results; distinguish implemented, small-test verified, long-run verified and blocked checks.
+- This update records agreed requirements only. Keep To Do and unassigned; leave acceptance criteria and Definition of Done unchecked. No implementation plan, source changes, numerical tests, GPU/CFD runs, restart support or milestone completion is claimed. Implementation requires a separate user request.
 <!-- SECTION:NOTES:END -->
