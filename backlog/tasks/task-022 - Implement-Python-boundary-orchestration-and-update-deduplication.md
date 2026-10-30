@@ -1,10 +1,11 @@
 ---
 id: TASK-022
 title: Implement Python boundary orchestration and update deduplication
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 15:00'
+updated_date: '2026-10-30 15:10'
 labels:
   - stage-5
 milestone: m-4
