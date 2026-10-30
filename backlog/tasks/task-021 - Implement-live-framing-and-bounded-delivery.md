@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 03:26'
+updated_date: '2026-10-30 03:36'
 labels:
   - stage-5
 milestone: m-4
@@ -88,4 +88,6 @@ Optional timing and verification
 - Declare concrete CPU/build/output budgets before tests. No GPU/CFD or expensive validation authorized by this requirements update. Actual loop orchestration, solver activation and multi-episode CFD qualification remain TASK-022 through TASK-025. Serialize all resolved run-affecting settings and document exact tests and remaining gates.
 
 Execution budget declared before testing: CPU only, one numerical thread; individual pytest commands <=300s, total test/build <=20min, native g++ <=2 concurrent jobs/120s each, <=2GiB test RSS and <=256MiB new temporary/output data. Tiny fixture payloads only; no 256MiB allocation stress, GPU, CFD, external solver rebuild or long validation. Independent default live reservation will be calculated/documented, not inferred from RSS. No reference/legacy source changes.
+
+Baseline plus first framing slice: CPU pytest tests/test_live.py tests/test_snapshots.py tests/test_rows_writer.py tests/test_admission.py: 181 passed in 10.17s after intended missing-module red. Added public snapshot memory codec, memory RowWriter mode, Python framing/ownership and CPU C++ framing/sender/snapshot receiver; native host-only g++ build passes. Verification still in progress; no acceptance criterion claimed yet.
 <!-- SECTION:NOTES:END -->
