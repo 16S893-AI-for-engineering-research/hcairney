@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 17:41'
+updated_date: '2026-10-30 17:48'
 labels:
   - stage-5
 milestone: m-4
@@ -92,4 +92,6 @@ User approved proposed fresh-run inputs and bounded CPU/build/idle-GPU/CFD budge
 Implemented initial live native owner, kind9, in-memory rows, TOML preparation and launcher. First full CPU suite1272 passed182 existing opt-in skips125.59s; device regressions182 passed78.86s on idle GPU4. First actual fresh16-step run v2 completed through real replay/critic+actor cycles in81.68s, peak host844812KiB, ~314MiB solver diagnostics; compact transaction/provenance reports retained without payload files. Added stronger optional source-row and byte-preservation smoke audits; second authorized solver attempt v3 failed during setup (inspection underway). No third solver attempt authorized under current two-attempt budget.
 
 Second approved attempt v3 stopped before any flow step: optional preservation audit reports invalid/null array extent during initial boundary. Native header is included before solver-local GPU pointer definitions; likely early name lookup resolves outer-scope pointers for retained fields. Must bind forward declarations to actual selected-solver namespace and verify, not weaken audit. First v2 run remains successfully completed real live loop (4 episodes/16steps, warmup then three successful critic+actor cycles). Two-attempt authorization now exhausted; request one additional fresh16-step <=300s run, still <=1GiB combined run output. No unapproved third run. Current task remains In Progress and acceptance unchecked; further focused tests/documentation/finalization pending.
+
+User explicitly approved one additional fresh16-step solver test <=300s on an idle GPU, still within original1GiB combined run-output ceiling. Resume with pointer binding fix and focused tests before this third and final currently authorized attempt.
 <!-- SECTION:NOTES:END -->
