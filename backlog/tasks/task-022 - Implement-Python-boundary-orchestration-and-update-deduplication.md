@@ -4,7 +4,7 @@ title: Implement Python boundary orchestration and update deduplication
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 05:41'
+updated_date: '2026-10-30 15:00'
 labels:
   - stage-5
 milestone: m-4
@@ -33,12 +33,15 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Service admits a complete episode, runs the configured updates once, samples the next behavior actor and publishes its immutable snapshot in explicit boundary order.
-- [ ] #2 Transaction identity prevents repeated delivery/reconnect retries from triggering duplicate updates or inconsistent next snapshots.
-- [ ] #3 Base actor version, behavior identity, deployment hash and noise provenance remain distinct through fake-solver multi-episode tests.
+- [ ] #1 Service admits each new complete training episode, inserts it into replay and records handoff, attempts exactly one configured training cycle, then samples the next behavior actor and publishes its immutable snapshot in explicit boundary order. A not_ready result performs no updates but still produces the next behavior. A failed cycle stops publication and advancement without automatic retry or rollback.
+- [ ] #2 Transaction identity prevents repeated delivery, status requests and same-process reconnect retries from repeating replay insertion, training, seed consumption or snapshot creation, including after payload release and replay eviction. Identical retries return the recorded outcome; conflicting contents under the same episode identity fail explicitly.
+- [ ] #3 Incoming episode provenance must match the policy authorized for that episode. Base actor version, behavior identity, deployment hash and noise rule/seed/scale remain distinct and are checked through fake-solver multi-episode tests; identity consistency is not claimed as independent proof of solver execution.
 - [ ] #4 Service waits/fails explicitly on incomplete/conflicting data; no asynchronous or multi-environment training is introduced.
 - [ ] #5 Live boundary orchestration consumes bounded in-memory contents through non-archiving admission, inserts replay and records handoff before releasing/authorizing release of episode buffers; no mandatory payload files or disk fallback, and retries after release do not repeat insertion or updates.
-- [ ] #6 In-memory snapshot publication/retry ownership, receive-to-replay memory overlap and explicit boundary/training waits are bounded and tested; process restart never treats admission history as restored volatile state.
+- [ ] #6 In-memory snapshot publication/retry ownership, receive-to-replay conversion overlap and explicit boundary/training waits are bounded and tested. Live settings require a finite episode limit, sufficient bounded transaction/transport retry history, the existing configurable replay capacity with an explicit finite byte budget, and a boundary deadline/status-request interval separate from active-transfer deadlines. Limits and allocation failures stop explicitly; process restart never treats admission history as restored volatile state.
+- [ ] #7 Base actor version advances once after a successfully completed cycle containing actor updates; it does not advance for not_ready or successful critic-only cycles. Partial failures stop the service without publishing another policy and retain reports of completed steps without claiming rollback.
+- [ ] #8 Initial configurable Gaussian parameter-noise scale is 0.01. Behavior seeds derive reproducibly from an explicit exploration root seed and behavior counter starting at zero, separate from replay sampling and model initialization. Only creation of a new behavior, including during replay warmup, consumes a seed; retries reuse the exact retained snapshot bytes. Resolved noise/seed rules and provenance are serialized and tested.
+- [ ] #9 A new service run requires an explicit fresh run identity and unused admission location; existing admission history cannot restore volatile learning state or authorize automatic continuation after process restart. Content validation, replay handoff, training complete/not_ready, next snapshot ready and solver activation are distinct outcomes. Snapshot receipt is not activation; at most current/next encoded snapshots are retained, superseded bytes are released only after activation confirmation, and historical retry identities remain bounded. Verify the Python side with a fake solver; real solver wait/install/resume integration remains TASK-023.
 <!-- AC:END -->
 
 ## Definition of Done
