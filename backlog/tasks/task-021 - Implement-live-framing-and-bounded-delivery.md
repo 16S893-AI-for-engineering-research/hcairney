@@ -1,10 +1,11 @@
 ---
 id: TASK-021
 title: Implement live framing and bounded delivery
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 03:20'
+updated_date: '2026-10-30 03:25'
 labels:
   - stage-5
 milestone: m-4
