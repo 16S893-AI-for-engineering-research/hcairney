@@ -1,10 +1,11 @@
 ---
 id: TASK-020
 title: Implement update scheduling and qualify the offline learner
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@assistant'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-29 06:44'
+updated_date: '2026-10-30 01:42'
 labels:
   - stage-4
 milestone: m-3
