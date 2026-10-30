@@ -4,7 +4,7 @@ title: Connect solver boundary wait install and resume
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 16:32'
+updated_date: '2026-10-30 16:37'
 labels:
   - stage-5
 milestone: m-4
@@ -37,6 +37,7 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #4 Single-rank/single-environment constraints and failure behavior are explicit; no per-cell Python callback is introduced.
 - [ ] #5 Live collection produces existing episode-format content in bounded host memory and delivers only at the boundary without mandatory payload files; offline output remains unchanged, total live memory is preflighted and allocation failure stops advancement without disk fallback.
 - [ ] #6 Solver retains episode bytes until successful replay-handoff confirmation, releases them safely after retries, and installs snapshots directly from validated memory with explicit current/pending buffer lifetimes; receipt/validation alone cannot release episode data or report activation.
+- [ ] #7 A bounded actual single-rank solver live-path smoke test runs four continuous episodes with one warmup and three collection steps each (16 flow steps total), using the Python boundary service and in-memory snapshot/episode delivery rather than a fixed snapshot sequence. Explicit smoke-only learner settings exercise both replay warmup and at least one successful actor-containing training cycle whose resulting behavior is installed and used by a subsequent episode. Evidence checks flow continuity, waiting/activation order, immutable episode weights, deployment provenance and current-policy preparation before collection. Record the exact validated inputs, settings, build/launch/check commands, resource/time/output limits and results; this is an integration check, not learning-quality or physical-validity qualification.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -66,4 +67,6 @@ User-approved conversation clarification (requirements only; implementation is n
 - Verify in layers: bounded CPU/native scripted and real C++/Python loopback checks, then separately budgeted solver/device checks for waiting-state preservation, continuous step/time, immutable weights and current-policy preparation before collection. Record unavailable checks as unverified. Larger fault campaigns and qualification remain TASK-024/025; expensive GPU/CFD or long runs require explicit approval.
 
 No major design decisions remain for implementation. Implementer should resolve/document exact TOML layout, CLI names, generated-file layout, subprocess shutdown mechanics, conservative memory formulas and bounded test budgets. Real-run inputs and numerical settings are required before execution, not before implementing configurable interfaces. Keep To Do/unassigned and acceptance/DoD unchecked; no source changes, tests or milestone completion claimed.
+
+User-requested verification clarification: include a short actual solver integration test in TASK-023, using the Stage-3 four-episode, one-warmup-plus-three-collection-step pattern as the baseline (16 flow steps). Replace the predetermined snapshot source with the real Python admission/replay/training/publication path; retain independent checks of solver lifecycle, records and flow continuity. Four episodes with the default minimum_episodes=8 would exercise only not_ready, not optimizer updates. Recommended smoke-only settings are minimum_episodes=2, batch_size=4 and one critic then one actor step per ready cycle, so episodes 3 and 4 can execute behaviors published after actual updates; validate these settings and input compatibility before running. Preserve production defaults and label tiny settings as integration-only. Do not require equality with the old fixed-policy trajectory once policies differ, or infer CFD safety/useful learning from this test. The final configured episode publishes a final behavior but finish does not install it or advance an extra episode. This records requested test scope, not approval for an unbounded build/run; inspect current build/input identities and declare concrete CPU/GPU/build/CFD/time/memory/output budget before execution, obtaining explicit approval for expensive work. The test is not yet executed or passed.
 <!-- SECTION:NOTES:END -->
