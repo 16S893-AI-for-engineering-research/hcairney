@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-30 01:43'
+updated_date: '2026-10-30 01:54'
 labels:
   - stage-4
 milestone: m-3
@@ -102,4 +102,6 @@ Readiness and next-session handoff
 - No further major design decisions block implementation. Routine choices: module/function/result names, configuration integration and persistence location, explicit resolved schedule representation, seeds/tolerances/test ceilings and resource budget. Resolve and record them before executing tests; preserve prerequisite contracts and optional dependency boundaries.
 - Qualification means implemented and small-test verified offline machinery, not useful physical gradients, CFD stability, deployment parity, long-run convergence or scientifically valid improvement. Record unavailable checks and distinguish implemented/small-test verified/long-run verified/blocked.
 - This update records the conversation only. Leave To Do, unassigned, acceptance criteria and Definition of Done unchecked; no implementation plan or completion claim. No source changes or numerical tests performed for TASK-020. Implementation requires a separate user request.
+
+Implemented optional offline_learning coordinator plus Replay.contract; initial missing-module red and readiness/order green confirmed. Expanded bounded tests now cover real admission across 60 objective/schema combinations, default nine fresh sample calls, pre-step guidance/saturation and exact state/RNG isolation, standalone parameter/optimizer isolation, mixed policy ages/diversity, invalid versions, partial validation/computation/post-step/sampling/diagnostic failures and latched cycle stopping. Focused 294 passed/36.13s (86 coordinator cases). Combined polynomial and actual tanh critic/actual actor smoke passed original ceilings/tolerances; fixtures strictly separate manufactured quadratic arrays from physical-return admission tests. No tolerance or update-ceiling relaxation; fixed test helper argument target_mean and fault injection timing. Documentation/final regressions pending.
 <!-- SECTION:NOTES:END -->
