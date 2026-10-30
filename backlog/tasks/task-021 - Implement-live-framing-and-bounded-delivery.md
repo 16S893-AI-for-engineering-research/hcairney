@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 03:25'
+updated_date: '2026-10-30 03:26'
 labels:
   - stage-5
 milestone: m-4
@@ -44,6 +44,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Preserve snapshot/episode v1 semantics; add public memory snapshot codecs and a bounded in-memory RowWriter mode with file/memory equivalence tests.
+2. Implement a local wire-v1 module in Python and CPU-only C++: fixed hashed headers, independent per-type limits, loopback handshake, synchronous deadline-limited I/O, explicit episode/snapshot identities and bounded retry records.
+3. Provide one-pending-episode receiver/sender APIs, validation through existing MemoryContents validators, explicit replay-handoff release and separate snapshot ownership. Reconnect/resend only within live-process retry bounds; no learning/activation claims or crash recovery.
+4. Test-first exercise frames, memory preflight, lost ACK/reconnect, duplicate/conflict handling before/after release, blocking/timeouts and real Python/C++ loopback delivery; run relevant offline regressions.
+5. Document resolved settings/wire/ownership/budgets, exact checks and TASK-022/023 integration handoff; finalize only objectively verified criteria.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -76,4 +86,6 @@ Optional timing and verification
 - Optional timing flag defaults off. Use monotonic durations for sender total episode delivery, chunk send-to-ack, receiver processing/validation, transferred bytes, retries and effective throughput. Log bounded summaries outside scientific artifact identities. Send-to-ack includes receiver work, not pure network latency. Do not require synchronized clocks. Training/install timing belongs to later integration tasks.
 - TASK-021 completion uses small CPU tests plus a real Python/C++ loopback smoke test, not CFD. Cover partial reads/writes, truncation, malformed/oversized frames, unsupported versions, corruption, missing chunks, conflicts, reconnect/lost acknowledgement, slow/blocked peers, deadlines and bounded memory/buffer release. Verify transport never reports admission/training/activation as its own success.
 - Declare concrete CPU/build/output budgets before tests. No GPU/CFD or expensive validation authorized by this requirements update. Actual loop orchestration, solver activation and multi-episode CFD qualification remain TASK-022 through TASK-025. Serialize all resolved run-affecting settings and document exact tests and remaining gates.
+
+Execution budget declared before testing: CPU only, one numerical thread; individual pytest commands <=300s, total test/build <=20min, native g++ <=2 concurrent jobs/120s each, <=2GiB test RSS and <=256MiB new temporary/output data. Tiny fixture payloads only; no 256MiB allocation stress, GPU, CFD, external solver rebuild or long validation. Independent default live reservation will be calculated/documented, not inferred from RSS. No reference/legacy source changes.
 <!-- SECTION:NOTES:END -->
