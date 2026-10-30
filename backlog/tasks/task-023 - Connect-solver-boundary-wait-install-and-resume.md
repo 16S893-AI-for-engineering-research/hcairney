@@ -4,15 +4,17 @@ title: Connect solver boundary wait install and resume
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 16:04'
+updated_date: '2026-10-30 16:32'
 labels:
   - stage-5
 milestone: m-4
 dependencies:
-  - TASK-021
   - TASK-015
+  - TASK-021
+  - TASK-022
 references:
   - implementation_plan.md
+  - docs/live-boundary.md
 type: task
 ordinal: 23000
 ---
@@ -48,4 +50,20 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 <!-- SECTION:NOTES:BEGIN -->
 User-approved TASK-021 in-memory live-path handoff (requirements only; no implementation): add a live collection sink retaining the full existing encoded episode in bounded host memory, then send at the episode boundary; no mid-collection network streaming initially. Preserve existing offline file writer and scientific/timing/provenance contracts. No mandatory episode-payload/deployment-snapshot files or silent disk fallback in live mode. Default encoded episode ceiling remains configurable 256 MiB; this is additional to existing collection buffers, so preflight/document conservative total live host budget before advancement and fail explicitly on allocation errors. Retain encoded episode through reconnect/resend until TASK-022 confirms successful replay insertion and recorded handoff, then release; receipt/validation alone is insufficient. Decode/install snapshots directly from validated bytes; retain current/pending snapshots while needed for activation/retry and release superseded buffers only once safe. Snapshot receipt is not activation. One environment/rank/connection/pending episode initially. Python listens on loopback TCP; solver connects. Transport deadlines/reconnect settings are in TASK-021; specify separate boundary wait behavior so training is not mistaken for stalled transfer. No silent old-policy continuation or process-restart recovery. Optional solver/install timing is separate from transport timing. Multiple solver environments feeding one learner is deferred. See TASK-021 approved design notes for full contracts.
+
+User-approved conversation clarification (requirements only; implementation is not authorized by this update).
+
+- Reuse the audited episode lifecycle, collection routines and evaluator; add a separate native boundary owner for connections, episode/snapshot ownership, installation confirmation and permission to resume. No networking in per-cell inference or collection.
+- Extend the existing human-edited TOML configuration approach into a live-run configuration. Keep the separately managed CharLES input responsible for CFD setup; keep RL settings primarily in TOML, with only the minimal solver enablement/configuration reference. Validate overlapping assumptions, including timestep, without silently rewriting the CharLES input. Generate internal machine-readable settings rather than requiring duplicate manual configuration. Use grouped settings, useful defaults, friendly memory units where practical, actionable errors and a preparation summary.
+- Preparation automatically generates a finite episode-ID schedule and existing deterministic tracking records; users do not manually list episodes. Fixed tracking stores one shared selection; per-episode tracking prepares bounded selections using existing rules. Future policy snapshots are received during execution, not predetermined. Check ownership, metadata and memory limits before advancement.
+- One live-training launch command validates/prepares inputs, starts the Python service, waits for listening readiness and launches CharLES as a separate child process with explicit command/working directory. Preserve separate logs, report failures and clean up child processes on shutdown. No automatic solver restart. The launcher may host the sequential Python service itself; solver and learner remain separate processes communicating over loopback TCP.
+- Preserve explicit environment identity and separate solver launch/working-directory/connection ownership so multiple concurrent solver processes can be supported later. Enforce exactly one environment/rank now; multi-environment connections, scheduling and learning semantics remain out of scope.
+- Implement native wire kind9 and follow the TASK-022 publication/snapshot/activate, deliver/handoff/release/advance and next-snapshot/activate conversation. Final boundary receives/validates the final publication and calls finish without installing it or authorizing an extra episode.
+- Fully validate and allocate a candidate before replacing the local actor. Install only while waiting, without inference or forced field refresh; confirm activation to Python before allowing flow advancement. Lost confirmation retries use the same snapshot/episode without reinstalling or advancing twice. Release superseded evaluators only after their GPU work is safe; encoded snapshot ownership remains explicit. Installation failure stops advancement with no old-policy fallback.
+- Solver sends advance to request one Python training cycle; Python replies when training/publication completes. In normal operation receive/validate/install the next snapshot, obtain activation acknowledgement and resume immediately, with no periodic-poll delay or flow reset. Preserve the normal excluded warmup step.
+- Active-transfer deadlines and finite boundary deadlines are distinct. Advance may wait for synchronous training within the boundary deadline, never indefinitely. Preserve the original deadline across reconnects. Status requests only inspect progress and may be serviced only between synchronous Python operations. A timeout neither rolls back updates nor guarantees cancellation; hard hung-process termination is separate. Actual run values must be explicit; tiny test fixture values are not production tuning.
+- Preserve offline file output; live collection uses the existing memory writer and moves completed contents into the sender without unnecessary whole-episode copies. Retain episode bytes until recorded replay handoff authorizes release. Preflight host RAM and GPU allocation budgets separately, including candidate/current evaluator overlap and retained current/pending snapshot bytes; payload accounting is not a total-process memory guarantee. No disk fallback.
+- Verify in layers: bounded CPU/native scripted and real C++/Python loopback checks, then separately budgeted solver/device checks for waiting-state preservation, continuous step/time, immutable weights and current-policy preparation before collection. Record unavailable checks as unverified. Larger fault campaigns and qualification remain TASK-024/025; expensive GPU/CFD or long runs require explicit approval.
+
+No major design decisions remain for implementation. Implementer should resolve/document exact TOML layout, CLI names, generated-file layout, subprocess shutdown mechanics, conservative memory formulas and bounded test budgets. Real-run inputs and numerical settings are required before execution, not before implementing configurable interfaces. Keep To Do/unassigned and acceptance/DoD unchecked; no source changes, tests or milestone completion claimed.
 <!-- SECTION:NOTES:END -->
