@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 15:10'
+updated_date: '2026-10-30 15:38'
 labels:
   - stage-5
 milestone: m-4
@@ -113,4 +113,6 @@ Implementation readiness and verification
 - An actual live-run configuration must explicitly supply actor artifact, run ID/fresh admission location, exploration root seed, noise scale, replay capacity/byte budget, finite episode limit with matching safety history, boundary deadline and status interval. Production tuning is not required for small implementation tests.
 - Fake-solver multi-episode tests must cover exact ordering and provenance, readiness/critic-only version behavior, repeated/lost responses and reconnects before/after release, replay eviction, history limits, incomplete/conflicting input, partial training failures, immutable snapshot retries, activation/release ownership and memory/wait limits. Use actual admission/replay/learner composition where appropriate, not only mocks. Save resolved settings and exact bounded commands/results; distinguish implemented, small-test verified, long-run verified and blocked checks.
 - This update records agreed requirements only. Keep To Do and unassigned; leave acceptance criteria and Definition of Done unchecked. No implementation plan, source changes, numerical tests, GPU/CFD runs, restart support or milestone completion is claimed. Implementation requires a separate user request.
+
+Implemented sequential BoundaryService and Python BoundarySession control extension (wire kind9, native support remains TASK-023), split replay handoff/release then one explicit synchronous advance; status never trains. Added shared Replay.insertion_budget, fresh admission/run markers, resolved settings, SHA256 root:counter exploration stream, current/next snapshot activation ownership, finite episode/history/replay/overlap/snapshot/deadline safeguards and partial-failure latching. Initial intended missing-module red; prerequisite baseline311 passed58.94s. Current focused360 passed65.51s including49 new boundary cases. Initial full1267 passed/182 existing opt-in skips96.79s; isolated base wheel771 passed/290 optional/native skips7.16s. Final documentation/refinement checks pending. Socket test first exposed invalid cross-thread SQLite test setup; fixed fake solver to be the helper thread and kept service/admission/startup on one sequential owner, without weakening production ownership. No GPU/CFD/native source changes or expensive execution.
 <!-- SECTION:NOTES:END -->
