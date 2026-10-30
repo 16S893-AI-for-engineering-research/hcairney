@@ -4,7 +4,7 @@ title: Connect solver boundary wait install and resume
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 03:20'
+updated_date: '2026-10-30 16:04'
 labels:
   - stage-5
 milestone: m-4
@@ -30,7 +30,7 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Solver delivers episode completion and waits at a boundary while retaining flow; only validated compatible snapshots can resume advancement.
-- [ ] #2 Snapshot activation occurs before any new-episode action and refreshes prepared RHS/retained fields according to the audited lifecycle.
+- [ ] #2 Snapshot activation precedes new-policy inference and preserves the already prepared RHS and retained fields without a forced refresh. At least one complete warmup step is excluded from collection; normal warmup-end preparation must replace all policy-dependent retained calculations before collection begins, according to the audited lifecycle.
 - [ ] #3 Scripted-client bounded tests prove immutable episode weights, correct provenance and no stale-policy prepared fields.
 - [ ] #4 Single-rank/single-environment constraints and failure behavior are explicit; no per-cell Python callback is introduced.
 - [ ] #5 Live collection produces existing episode-format content in bounded host memory and delivers only at the boundary without mandatory payload files; offline output remains unchanged, total live memory is preflighted and allocation failure stops advancement without disk fallback.
