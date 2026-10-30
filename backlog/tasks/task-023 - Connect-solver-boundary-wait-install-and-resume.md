@@ -1,10 +1,11 @@
 ---
 id: TASK-023
 title: Connect solver boundary wait install and resume
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 16:40'
+updated_date: '2026-10-30 16:47'
 labels:
   - stage-5
 milestone: m-4
