@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 17:48'
+updated_date: '2026-10-30 18:02'
 labels:
   - stage-5
 milestone: m-4
@@ -94,4 +94,6 @@ Implemented initial live native owner, kind9, in-memory rows, TOML preparation a
 Second approved attempt v3 stopped before any flow step: optional preservation audit reports invalid/null array extent during initial boundary. Native header is included before solver-local GPU pointer definitions; likely early name lookup resolves outer-scope pointers for retained fields. Must bind forward declarations to actual selected-solver namespace and verify, not weaken audit. First v2 run remains successfully completed real live loop (4 episodes/16steps, warmup then three successful critic+actor cycles). Two-attempt authorization now exhausted; request one additional fresh16-step <=300s run, still <=1GiB combined run output. No unapproved third run. Current task remains In Progress and acceptance unchecked; further focused tests/documentation/finalization pending.
 
 User explicitly approved one additional fresh16-step solver test <=300s on an idle GPU, still within original1GiB combined run-output ceiling. Resume with pointer binding fix and focused tests before this third and final currently authorized attempt.
+
+Third authorized solver attempt v4 stopped before any flow step (58.73s, host844552KiB). Inspection now identifies the remaining null exactly: pack_state_d is allocated only inside #ifdef BUILD_HIP in the selected solver; it is not retained CUDA storage. Corrected CUDA audit to cover the15 actually allocated CUDA arrays, retaining RHS/flow/SGS derivative checks; did not permit null fields or weaken byte comparisons. Added CPU namespace regression with deliberately null outer buffers and null HIP-only pack_state;16 focused preparation/binding tests pass. Expanded real native/Python loopback checks cover lost activation, replay-handoff, advance and finish replies;24 focused cases passed before v4. Source-row checker separately CPU-verified against all1024 retained Stage3 rows with unchanged feature/viscosity bounds. No further solver attempt run; another fresh attempt requires user approval. First v2 actual live16-step success remains historical; stronger actual preservation/source audit still unverified. Combined solver diagnostic output ~324MiB, below1GiB.
 <!-- SECTION:NOTES:END -->
