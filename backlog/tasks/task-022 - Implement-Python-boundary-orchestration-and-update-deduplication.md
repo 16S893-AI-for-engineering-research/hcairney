@@ -52,6 +52,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a sequential Python boundary owner composing existing admission, replay, offline cycles and in-memory snapshots. Define split handoff/advance/status/activation calls so replay release precedes synchronous training and status calls cannot train.
+2. Enforce fresh run/admission startup, serialized explicit settings, deterministic SHA-256 exploration seed derivation, finite trajectory/history, replay/conversion/snapshot budgets and separate boundary waits. Add bounded replay insertion preflight shared with insertion.
+3. Test-first fake-solver progression with actual admission/replay/learners, immutable snapshots, policy provenance, warmup/version changes, replay eviction/retries, conflicts/incomplete inputs, activation ownership and partial failures/deadlines/allocation limits.
+4. Document Python-side conversation/startup and TASK-023 adapter handoff; run focused/full/base-isolation checks and finalize verified scope only.
+Budget before tests: CPU only, one numerical thread, <=300s per command, <=15min total execution, <=2GiB virtual memory, <20MiB evidence/output excluding existing test temporary fixtures. No GPU/CFD/native rebuild or expensive validation. Small synthetic four-cell packages; no production payload allocation.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
