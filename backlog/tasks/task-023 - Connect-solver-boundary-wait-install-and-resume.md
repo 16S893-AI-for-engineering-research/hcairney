@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 17:03'
+updated_date: '2026-10-30 17:40'
 labels:
   - stage-5
 milestone: m-4
@@ -88,4 +88,6 @@ User-requested verification clarification: include a short actual solver integra
 Initial inspection: prerequisites TASK-015/021/022 completed; working tree initially clean. Reviewed current boundary conversation and native adapter/episode/row/solver bridge code. No source edits or tests/build/device/CFD execution yet. Actual solver criterion requires renewed approval of concrete build/device/CFD budget; historical Stage-3 permissions explicitly do not carry forward. Asking user to approve fresh run using retained Stage-3 CFD inputs and smoke-only learner settings before proceeding.
 
 User approved proposed fresh-run inputs and bounded CPU/build/idle-GPU/CFD budget in this conversation: CPU one numerical thread <=300s/command <=20min total <=2GiB; builds <=2 jobs <=1800s/build <=16GiB host <=5GiB new build files; idle GPU only; actual solver <=2 fresh attempts each exactly16 flow steps <=300s, <=1GiB combined run outputs. Reuse retained Stage-3 mesh/restart/reference, smoke learner minimum_episodes2 batch4 critic1 actor1, production defaults unchanged.
+
+Implemented initial live native owner, kind9, in-memory rows, TOML preparation and launcher. First full CPU suite1272 passed182 existing opt-in skips125.59s; device regressions182 passed78.86s on idle GPU4. First actual fresh16-step run v2 completed through real replay/critic+actor cycles in81.68s, peak host844812KiB, ~314MiB solver diagnostics; compact transaction/provenance reports retained without payload files. Added stronger optional source-row and byte-preservation smoke audits; second authorized solver attempt v3 failed during setup (inspection underway). No third solver attempt authorized under current two-attempt budget.
 <!-- SECTION:NOTES:END -->
