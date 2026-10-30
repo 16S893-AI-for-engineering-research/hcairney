@@ -4,7 +4,7 @@ title: Connect solver boundary wait install and resume
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 16:37'
+updated_date: '2026-10-30 16:40'
 labels:
   - stage-5
 milestone: m-4
@@ -24,20 +24,23 @@ ordinal: 23000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Proposal M5.3. Source: implementation_plan.md §§3, 7, and §8 Stage 5.
 
-Connect the proven offline lifecycle to the live client without resetting flow or refreshing weights mid-episode. Own solver-side integration only; exclude Python learner internals.
+Connect the proven offline lifecycle to the live client without resetting flow or refreshing weights mid-episode. Own solver-side integration, user-facing live configuration and a thin launcher around the existing Python boundary service; exclude changes to Python learner algorithms and internals.
 
 Session boundary: implementation plus small deterministic tests and bounded smoke tests. Document the relevant CPU/GPU/CFD budget before running; long validation is a handoff, not implicit authorization. Review prerequisite task handoffs and actual current code before planning. Keep project-specific implementation local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Solver delivers episode completion and waits at a boundary while retaining flow; only validated compatible snapshots can resume advancement.
+- [ ] #1 Solver delivers episode completion and waits without advancing or resetting flow. Native boundary commands follow the TASK-022 conversation; advancement resumes only after compatible in-memory snapshot validation, successful local installation and acknowledged activation for the intended episode. Lost activation replies are retried without reinstalling or advancing twice.
 - [ ] #2 Snapshot activation precedes new-policy inference and preserves the already prepared RHS and retained fields without a forced refresh. At least one complete warmup step is excluded from collection; normal warmup-end preparation must replace all policy-dependent retained calculations before collection begins, according to the audited lifecycle.
-- [ ] #3 Scripted-client bounded tests prove immutable episode weights, correct provenance and no stale-policy prepared fields.
-- [ ] #4 Single-rank/single-environment constraints and failure behavior are explicit; no per-cell Python callback is introduced.
-- [ ] #5 Live collection produces existing episode-format content in bounded host memory and delivers only at the boundary without mandatory payload files; offline output remains unchanged, total live memory is preflighted and allocation failure stops advancement without disk fallback.
-- [ ] #6 Solver retains episode bytes until successful replay-handoff confirmation, releases them safely after retries, and installs snapshots directly from validated memory with explicit current/pending buffer lifetimes; receipt/validation alone cannot release episode data or report activation.
+- [ ] #3 Bounded scripted-client and real C++/Python loopback tests verify boundary ordering, immutable episode weights, policy provenance, replay-handoff release, retry-safe activation and failure stops. Scripted prepared-policy checks cover bookkeeping only; actual RHS/retained-field behavior requires the solver evidence in criterion #7, and old-policy preparation is permitted only in the excluded warmup.
+- [ ] #4 Exactly one solver environment and one MPI rank are supported and enforced; explicit environment identity and separate solver launch, working-directory and connection ownership preserve a future multi-environment extension without implementing it. No per-cell Python callback, asynchronous learning, automatic process restart or silent old-policy continuation is introduced.
+- [ ] #5 Live collection produces existing episode-format content in bounded host memory and delivers only at the boundary without mandatory payload files; offline output remains unchanged. Host RAM and GPU allocation budgets are preflighted separately, including retained episode/snapshot bytes and current/candidate evaluator overlap; allocation failure stops advancement without disk fallback. Document exclusions from total-process memory accounting.
+- [ ] #6 Solver retains episode bytes until successful replay-handoff confirmation, releases them safely after retries, and installs snapshots directly from validated memory with explicit current/pending buffer lifetimes and safe GPU-work completion before evaluator destruction; receipt/validation alone cannot release episode data or report activation. At the finite episode limit, receive/validate the final publication and confirm finish without installing it or advancing an extra episode.
 - [ ] #7 A bounded actual single-rank solver live-path smoke test runs four continuous episodes with one warmup and three collection steps each (16 flow steps total), using the Python boundary service and in-memory snapshot/episode delivery rather than a fixed snapshot sequence. Explicit smoke-only learner settings exercise both replay warmup and at least one successful actor-containing training cycle whose resulting behavior is installed and used by a subsequent episode. Evidence checks flow continuity, waiting/activation order, immutable episode weights, deployment provenance and current-policy preparation before collection. Record the exact validated inputs, settings, build/launch/check commands, resource/time/output limits and results; this is an integration check, not learning-quality or physical-validity qualification.
+- [ ] #8 One human-edited TOML live-run configuration covers RL settings and explicit solver launch inputs; the separately managed CharLES input retains CFD setup with only minimal RL enablement/configuration linkage. Preparation validates overlapping assumptions without silently rewriting the CharLES input, automatically generates finite episode IDs and deterministic fixed/per-episode tracking records within bounded metadata, saves resolved settings, and gives a readable run summary and actionable errors. Users need not duplicate RL settings or manually list episodes; useful defaults and human-friendly memory units are supported.
+- [ ] #9 One live-training launch command validates/prepares the run, starts the Python service, waits for listening readiness and launches CharLES as a separate child process using the configured command and working directory. Separate learner/solver logs, startup and child-process failure reporting, and shutdown cleanup are exercised in bounded tests; no automatic restart is attempted.
+- [ ] #10 Explicit finite boundary deadlines and status intervals are serialized separately from active-transfer deadlines. Advance waits for synchronous training/publication only within the boundary deadline; reconnects preserve the original deadline and status requests never train. Normal completion proceeds directly through snapshot transfer, installation and activation acknowledgement to resume without polling delay. Exhausted waits/retries or training/installation failures stop advancement; timeout does not imply update rollback or cancellation.
 <!-- AC:END -->
 
 ## Definition of Done
