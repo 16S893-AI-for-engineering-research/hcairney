@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 16:47'
+updated_date: '2026-10-30 16:48'
 labels:
   - stage-5
 milestone: m-4
@@ -51,6 +51,17 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review current native lifecycle, collection, transport and Python boundary APIs; preserve offline behavior and project-local ownership.
+2. Add test-first native boundary commands and wait/install/activate ownership, then connect in-memory episode collection with separate host/GPU preflight.
+3. Add human-edited TOML preparation and bounded tracking/episode schedule generation, then a separate-process service/solver launcher and failure cleanup tests.
+4. Run bounded CPU/native scripted and real Python/C++ loopback checks.
+5. After explicit resource/input approval, rebuild and run a fresh four-episode/16-step actual solver integration check using real admission/replay/training/publication; independently check continuity, provenance and collection preparation.
+6. Document exact settings, commands, evidence, memory exclusions and remaining qualification gates; finalize only verified criteria.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -73,4 +84,6 @@ User-approved conversation clarification (requirements only; implementation is n
 No major design decisions remain for implementation. Implementer should resolve/document exact TOML layout, CLI names, generated-file layout, subprocess shutdown mechanics, conservative memory formulas and bounded test budgets. Real-run inputs and numerical settings are required before execution, not before implementing configurable interfaces. Keep To Do/unassigned and acceptance/DoD unchecked; no source changes, tests or milestone completion claimed.
 
 User-requested verification clarification: include a short actual solver integration test in TASK-023, using the Stage-3 four-episode, one-warmup-plus-three-collection-step pattern as the baseline (16 flow steps). Replace the predetermined snapshot source with the real Python admission/replay/training/publication path; retain independent checks of solver lifecycle, records and flow continuity. Four episodes with the default minimum_episodes=8 would exercise only not_ready, not optimizer updates. Recommended smoke-only settings are minimum_episodes=2, batch_size=4 and one critic then one actor step per ready cycle, so episodes 3 and 4 can execute behaviors published after actual updates; validate these settings and input compatibility before running. Preserve production defaults and label tiny settings as integration-only. Do not require equality with the old fixed-policy trajectory once policies differ, or infer CFD safety/useful learning from this test. The final configured episode publishes a final behavior but finish does not install it or advance an extra episode. This records requested test scope, not approval for an unbounded build/run; inspect current build/input identities and declare concrete CPU/GPU/build/CFD/time/memory/output budget before execution, obtaining explicit approval for expensive work. The test is not yet executed or passed.
+
+Initial inspection: prerequisites TASK-015/021/022 completed; working tree initially clean. Reviewed current boundary conversation and native adapter/episode/row/solver bridge code. No source edits or tests/build/device/CFD execution yet. Actual solver criterion requires renewed approval of concrete build/device/CFD budget; historical Stage-3 permissions explicitly do not carry forward. Asking user to approve fresh run using retained Stage-3 CFD inputs and smoke-only learner settings before proceeding.
 <!-- SECTION:NOTES:END -->
