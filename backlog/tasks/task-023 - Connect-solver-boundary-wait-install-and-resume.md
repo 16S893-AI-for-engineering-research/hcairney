@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 18:02'
+updated_date: '2026-10-30 18:05'
 labels:
   - stage-5
 milestone: m-4
@@ -96,4 +96,6 @@ Second approved attempt v3 stopped before any flow step: optional preservation a
 User explicitly approved one additional fresh16-step solver test <=300s on an idle GPU, still within original1GiB combined run-output ceiling. Resume with pointer binding fix and focused tests before this third and final currently authorized attempt.
 
 Third authorized solver attempt v4 stopped before any flow step (58.73s, host844552KiB). Inspection now identifies the remaining null exactly: pack_state_d is allocated only inside #ifdef BUILD_HIP in the selected solver; it is not retained CUDA storage. Corrected CUDA audit to cover the15 actually allocated CUDA arrays, retaining RHS/flow/SGS derivative checks; did not permit null fields or weaken byte comparisons. Added CPU namespace regression with deliberately null outer buffers and null HIP-only pack_state;16 focused preparation/binding tests pass. Expanded real native/Python loopback checks cover lost activation, replay-handoff, advance and finish replies;24 focused cases passed before v4. Source-row checker separately CPU-verified against all1024 retained Stage3 rows with unchanged feature/viscosity bounds. No further solver attempt run; another fresh attempt requires user approval. First v2 actual live16-step success remains historical; stronger actual preservation/source audit still unverified. Combined solver diagnostic output ~324MiB, below1GiB.
+
+User approved one more fresh16-step <=300s idle-GPU test after the identified HIP-only buffer correction; combined run-output ceiling remains1GiB. Fourth authorized actual solver attempt will use a fresh v5 identity/directory and rebuilt project-local audit executable. No longer CFD run or additional attempt is authorized.
 <!-- SECTION:NOTES:END -->
