@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 16:48'
+updated_date: '2026-10-30 17:03'
 labels:
   - stage-5
 milestone: m-4
@@ -86,4 +86,6 @@ No major design decisions remain for implementation. Implementer should resolve/
 User-requested verification clarification: include a short actual solver integration test in TASK-023, using the Stage-3 four-episode, one-warmup-plus-three-collection-step pattern as the baseline (16 flow steps). Replace the predetermined snapshot source with the real Python admission/replay/training/publication path; retain independent checks of solver lifecycle, records and flow continuity. Four episodes with the default minimum_episodes=8 would exercise only not_ready, not optimizer updates. Recommended smoke-only settings are minimum_episodes=2, batch_size=4 and one critic then one actor step per ready cycle, so episodes 3 and 4 can execute behaviors published after actual updates; validate these settings and input compatibility before running. Preserve production defaults and label tiny settings as integration-only. Do not require equality with the old fixed-policy trajectory once policies differ, or infer CFD safety/useful learning from this test. The final configured episode publishes a final behavior but finish does not install it or advance an extra episode. This records requested test scope, not approval for an unbounded build/run; inspect current build/input identities and declare concrete CPU/GPU/build/CFD/time/memory/output budget before execution, obtaining explicit approval for expensive work. The test is not yet executed or passed.
 
 Initial inspection: prerequisites TASK-015/021/022 completed; working tree initially clean. Reviewed current boundary conversation and native adapter/episode/row/solver bridge code. No source edits or tests/build/device/CFD execution yet. Actual solver criterion requires renewed approval of concrete build/device/CFD budget; historical Stage-3 permissions explicitly do not carry forward. Asking user to approve fresh run using retained Stage-3 CFD inputs and smoke-only learner settings before proceeding.
+
+User approved proposed fresh-run inputs and bounded CPU/build/idle-GPU/CFD budget in this conversation: CPU one numerical thread <=300s/command <=20min total <=2GiB; builds <=2 jobs <=1800s/build <=16GiB host <=5GiB new build files; idle GPU only; actual solver <=2 fresh attempts each exactly16 flow steps <=300s, <=1GiB combined run outputs. Reuse retained Stage-3 mesh/restart/reference, smoke learner minimum_episodes2 batch4 critic1 actor1, production defaults unchanged.
 <!-- SECTION:NOTES:END -->
