@@ -1,11 +1,11 @@
 ---
 id: TASK-021
 title: Implement live framing and bounded delivery
-status: In Progress
+status: Done
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 03:36'
+updated_date: '2026-10-30 04:01'
 labels:
   - stage-5
 milestone: m-4
@@ -29,19 +29,19 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Same-host loopback TCP Python/C++ transport wraps existing snapshot/episode v1 bytes with a distinct versioned handshake, explicit identities and integrity checks; existing artifact semantics and legacy smarties remain unchanged.
-- [ ] #2 Live acquisition is in memory with independent pre-allocation frame/type/count ceilings, one pending episode and one outstanding data message; configurable 256 MiB default episode-content ceiling plus separately bounded live overhead/overlap prevents unbounded memory without payload-file fallback.
-- [ ] #3 Receipt, complete-content validation and higher-level replay/training/activation outcomes remain distinct; explicit buffer release and bounded identical-retry/conflict handling work before and after payload release without claiming crash recovery.
-- [ ] #4 CPU fake-peer tests and a real Python/C++ loopback smoke test cover partial I/O, truncation, malformed/oversized frames, versions, corruption, missing chunks, lost acknowledgements/reconnects, conflicts, blocked peers, timeouts and memory limits.
-- [ ] #5 Memory codec entry points preserve file-format content and validation equivalence; offline file workflows remain unchanged and live transport requires no episode-payload or deployment-snapshot files.
-- [ ] #6 Resolved endpoint/limit/deadline/retry settings are serialized; optional default-off monotonic timing emits bounded delivery/validation/byte/retry summaries without modifying artifact identities.
+- [x] #1 Same-host loopback TCP Python/C++ transport wraps existing snapshot/episode v1 bytes with a distinct versioned handshake, explicit identities and integrity checks; existing artifact semantics and legacy smarties remain unchanged.
+- [x] #2 Live acquisition is in memory with independent pre-allocation frame/type/count ceilings, one pending episode and one outstanding data message; configurable 256 MiB default episode-content ceiling plus separately bounded live overhead/overlap prevents unbounded memory without payload-file fallback.
+- [x] #3 Receipt, complete-content validation and higher-level replay/training/activation outcomes remain distinct; explicit buffer release and bounded identical-retry/conflict handling work before and after payload release without claiming crash recovery.
+- [x] #4 CPU fake-peer tests and a real Python/C++ loopback smoke test cover partial I/O, truncation, malformed/oversized frames, versions, corruption, missing chunks, lost acknowledgements/reconnects, conflicts, blocked peers, timeouts and memory limits.
+- [x] #5 Memory codec entry points preserve file-format content and validation equivalence; offline file workflows remain unchanged and live transport requires no episode-payload or deployment-snapshot files.
+- [x] #6 Resolved endpoint/limit/deadline/retry settings are serialized; optional default-off monotonic timing emits bounded delivery/validation/byte/retry summaries without modifying artifact identities.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
-- [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
-- [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
+- [x] #1 Record changed paths, exact bounded test commands/results and resolved contracts/settings so a fresh-context successor can continue; serialize run-affecting decisions.
+- [x] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
+- [x] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -90,4 +90,17 @@ Optional timing and verification
 Execution budget declared before testing: CPU only, one numerical thread; individual pytest commands <=300s, total test/build <=20min, native g++ <=2 concurrent jobs/120s each, <=2GiB test RSS and <=256MiB new temporary/output data. Tiny fixture payloads only; no 256MiB allocation stress, GPU, CFD, external solver rebuild or long validation. Independent default live reservation will be calculated/documented, not inferred from RSS. No reference/legacy source changes.
 
 Baseline plus first framing slice: CPU pytest tests/test_live.py tests/test_snapshots.py tests/test_rows_writer.py tests/test_admission.py: 181 passed in 10.17s after intended missing-module red. Added public snapshot memory codec, memory RowWriter mode, Python framing/ownership and CPU C++ framing/sender/snapshot receiver; native host-only g++ build passes. Verification still in progress; no acceptance criterion claimed yet.
+
+Implementation complete; these results supersede the historical requirements-only notes above. All code is project-local. New wire v1 uses a 68-byte little-endian SHA-256 frame header, explicit environment/episode/artifact or snapshot identities, handshake version/independent-limit checks, bounded per-type acquisition, one pending episode and synchronous one-request/ACK delivery. Python EpisodeReceiver/ServerSession and Python/C++ senders support same-process reconnect/resend; snapshot receivers validate existing v1 bytes without installation. Explicit owner confirmations control payload release; bounded identity/descriptors survive release. No admission, replay update, training, activation or crash-recovery success is generated by transport. Retry-history exhaustion fails closed rather than evicting old identities.
+Memory codecs: public Python encode_snapshot/decode_snapshot; native decode_snapshot; memory-only RowWriter(metadata)/take_contents with exact existing pending/chunk/manifest bytes. Existing offline signatures, artifact identities, scoring and file workflows remain unchanged. Complete episode is retained in bounded host memory, never silently staged to payload files. Live collection preflight must run in addition to artifact preflight before advancement.
+Serialized defaults: examples/live-transport-settings.json; resolved_document in both languages returns settings plus reservation. Endpoint127.0.0.1:5555; episode256MiB, chunk payload1MiB(+36 header), metadata1MiB, control64KiB, snapshot4065596 bytes, max512 chunks, 64 retry records per owner, connect30s/progress60s/3 reconnects in120s; timing off. Separate overhead192MiB, replay overlap256MiB, collection host4MiB; conservative total758785400 bytes <=805306368 (768MiB). Replay capacity and existing selected GPU staging remain separate. Actual descriptor bytes may constrain count before512; preflight detects it. No peak-RSS certification claimed.
+Verification: intended missing-module red first; baseline/framing181 passed10.17s; focused transport83 passed25.16s; final full CPU command OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' timeout300 pytest -q:871 passed/189 optional skips41.50s, log evidence/task021/cpu-tests-final.log (local ignored evidence). Prior full run also871/189 in41.65s. Actual host C++ builds/loopback exchanges ran, not skipped. Coverage includes memory/file exact byte+validation equivalence; malformed/oversized/type/version/checksum/truncation frames; partial reads/forced writes; missing chunks; descriptor/count/memory preflight; wrong handshake; lost START/chunk/final ACK and reconnect; external release before lost final ACK; conflicts before/after release; no duplicate validation; blocked readers/writers/timeouts; exhausted retry count; snapshot integrity/case validation and explicit release. Strict -Wall -Wextra -Werror host g++ build, Python compileall and git diff --check passed. No GPU/CFD or external solver rebuild/source changes.
+Changed paths and exact bounded commands/contracts/remaining gates: docs/live-transport.md and docs/live-transport-validation.md, linked from README.md, docs/verification.md, docs/dpg-snapshots.md and docs/episode-artifacts.md. Implementation paths: src/channel_sgs/{live,live_snapshots,snapshots}.py; native/include/channel_sgs/{live,rows,snapshot}.hpp; native/src/{live,rows,snapshot}.cpp; native/tests/live.cpp; native/CMakeLists.txt; tests/test_live.py; tests/test_live_protocol.py; examples/live-transport-settings.json.
+Implemented/small-CPU verified only. No in-scope GPU check required or blocked; optional device/native/external-source skips are explicitly unverified, not passes. Stage5 live-loop gate, solver activation, multi-episode CFD, physical validity, long-run performance and process restart remain unverified/outside TASK021. No deferred longer TASK021 run or validated scientific launch/resume configuration exists. TASK022/023 must provide their own orchestration/wait/install integration and future qualification configuration/budget; expensive execution requires explicit approval. Do not use tiny transport fixtures as a scientific pilot.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented bounded in-memory Python/C++ loopback wire v1, handshake/integrity/type limits, same-process reconnect identity, explicit owner-controlled release and default-off timing. Added memory snapshot/episode entry points with exact offline byte/validation equivalence. Serialized settings and conservative 758785400-byte reservation; no payload-file fallback. Verified83 focused transport tests,871 full CPU passes/189 opt-in skips, real C++ exchange and strict host build. Contracts/commands/handoff: docs/live-transport{,-validation}.md. No GPU/CFD, solver activation, training orchestration, long-run or restart-recovery claim.
+<!-- SECTION:FINAL_SUMMARY:END -->
