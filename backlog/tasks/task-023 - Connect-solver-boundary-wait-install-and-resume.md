@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 18:05'
+updated_date: '2026-10-30 18:12'
 labels:
   - stage-5
 milestone: m-4
@@ -98,4 +98,6 @@ User explicitly approved one additional fresh16-step solver test <=300s on an id
 Third authorized solver attempt v4 stopped before any flow step (58.73s, host844552KiB). Inspection now identifies the remaining null exactly: pack_state_d is allocated only inside #ifdef BUILD_HIP in the selected solver; it is not retained CUDA storage. Corrected CUDA audit to cover the15 actually allocated CUDA arrays, retaining RHS/flow/SGS derivative checks; did not permit null fields or weaken byte comparisons. Added CPU namespace regression with deliberately null outer buffers and null HIP-only pack_state;16 focused preparation/binding tests pass. Expanded real native/Python loopback checks cover lost activation, replay-handoff, advance and finish replies;24 focused cases passed before v4. Source-row checker separately CPU-verified against all1024 retained Stage3 rows with unchanged feature/viscosity bounds. No further solver attempt run; another fresh attempt requires user approval. First v2 actual live16-step success remains historical; stronger actual preservation/source audit still unverified. Combined solver diagnostic output ~324MiB, below1GiB.
 
 User approved one more fresh16-step <=300s idle-GPU test after the identified HIP-only buffer correction; combined run-output ceiling remains1GiB. Fourth authorized actual solver attempt will use a fresh v5 identity/directory and rebuilt project-local audit executable. No longer CFD run or additional attempt is authorized.
+
+IMPORTANT resource-safety violation: v5 completed all16 flow steps and all8 byte-preservation checks, but pre-run GPU4 inspection found another user process PID3607134 (662MiB, GPU memory671MiB, utilization0). The shell assertion failed, yet the compound shell command lacked fail-fast chaining and continued into the run. This violated the approved idle-only condition. No other process was modified or stopped. All further GPU execution is stopped. Do NOT count v5 as an idle-GPU validation pass. Added fail-closed in-process GPU preflight/point-of-launch recheck with tests ensuring a rejected check cannot start children; document that this is not a scheduler reservation. V5 integration evidence may be analyzed CPU-only, but acceptance7 remains blocked on a correctly guarded clean run unless user explicitly revises requirements. No additional solver run authorized. V5 wall82.17s, peakhost892052KiB; combined solver output~638MiB below1GiB.
 <!-- SECTION:NOTES:END -->
