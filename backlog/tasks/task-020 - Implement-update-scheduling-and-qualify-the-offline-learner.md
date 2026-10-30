@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-10-24 22:15'
-updated_date: '2026-10-30 01:42'
+updated_date: '2026-10-30 01:43'
 labels:
   - stage-4
 milestone: m-3
@@ -51,6 +51,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review prerequisite handoffs and current admission/replay/learner APIs; retain optional dependencies.
+2. Test-first add offline_learning.TrainingSettings/OfflineLearner with explicit resolved sequence, replay contract checking/readiness, fresh sampling, pre-step diagnostics and partial-cycle stop-for-review exceptions. Preserve standalone APIs.
+3. Bounded tests: real admission across 10 pairings x 6 objectives, schedule/readiness/isolation/RNG/diagnostics/faults, exactly representable learned quadratic plus real-network combined smoke and separate saturation.
+4. Persist settings and fixture budgets/tolerances; document timing/failure/successor contracts; run focused/full/base-isolation checks and finalize verified scope only.
+Budget before tests: CPU only, one numerical thread, <=300s/command, <=10min total test execution, <=2GiB virtual memory, <10MiB evidence; no GPU/solver/CFD. Fixture seeds replay0/critic18; quadratic lr.01 critic/.01 actor, <=3000 critic-only warm fit steps then <=250 cycles of 8critic/1actor, optimum.3 from.1, held prediction atol2e-4/derivative atol2e-3/action atol.003/true gain>.038. Actual tanh [12,9] network smoke <=1600 critic warm steps and <=150 combined cycles, held RMSE<.015/derivative RMSE<.1/action distance<.06/true gain>.03. Saturation fresh optimizer zero direct gradient. These are toy-specific settings, not production tuning.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
