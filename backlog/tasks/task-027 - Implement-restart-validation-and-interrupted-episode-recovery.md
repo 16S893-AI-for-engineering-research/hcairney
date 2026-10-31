@@ -4,7 +4,7 @@ title: Implement restart validation and interrupted-episode recovery
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 19:43'
+updated_date: '2026-10-31 19:51'
 labels:
   - stage-6
 milestone: m-5
@@ -60,6 +60,7 @@ This task update records agreed requirements only; it does not start implementat
 - [ ] #5 A bounded actual-solver test compares the 16-step/four-episode baseline against interruption during episode 3 after a committed step-8 checkpoint and confirmed partial tracked-row collection, followed by latest-only restore for the remaining 8 steps. Event-driven interruption, discarded work, original endpoint, final checkpoint and aggregate CFD usage strictly below 40 steps are verified; no separate clean-boundary scenario is required.
 - [ ] #6 Failure handling rejects corrupt/missing/mismatched state, occupied ports and concurrent execution without silent fallback, unrelated process termination or automatic retries; failed segments/logs and the last committed checkpoint are preserved and retries use fresh segments within remaining approved limits.
 - [ ] #7 Supported restart guarantees, exclusions, numerical comparison rules, allowed operational changes, failure messages, resource accounting, exact launch/resume/analysis commands and extended recovery handoff are documented; implemented, CPU-verified, actual-solver-verified and blocked checks remain explicitly distinguished.
+- [ ] #8 Both new solver test runs derive from the validated TASK-023/TASK-025 configuration and retained inputs, with required checkpoint/restart changes documented. Fresh directories/identities preserve historical evidence. A newly generated uninterrupted baseline, interrupted execution and resumed continuation use the same recorded and verified code/build versions, software environment and numerical settings; historical baseline results are not a substitute.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -73,6 +74,8 @@ This task update records agreed requirements only; it does not start implementat
 
 <!-- SECTION:NOTES:BEGIN -->
 User-approved scope clarification: latest-only resume; pin all run-affecting settings with the documented operational allowlist; discard unfinished episodes; exact continuation as initial target; use only the event-triggered mid-episode interruption scenario against the existing 16-step baseline. Aggregate CFD steps must be strictly less than 40, including failed/discarded work. Failed comparisons must be reported and require user review before proceeding. This supersedes the earlier separate clean-boundary comparison proposal. Requirements update only: status remains To Do, no implementation, tests or acceptance checks performed.
+
+Validation setup clarification (user approved): Base both the new uninterrupted baseline and the interrupted/restarted test on the validated TASK-023/TASK-025 live-run configuration and retained inputs. Preserve the mesh, initial flow state, actor, reference data, numerical settings, seeds and smoke-test learner settings. Document any changes required for checkpoint/restart testing. Review the actual TASK-023/TASK-025 handoffs and configurations to identify the validated setup rather than assuming that matching episode/step counts is sufficient. Use fresh run directories and identities; do not reuse or modify historical run outputs. Generate a NEW uninterrupted baseline using the same updated implementation as the interrupted run and resumed continuation; historical baseline results do not replace this comparison. Record and verify the exact code/build versions: source revision plus any uncommitted changes, solver executable and relevant learner-code hashes, software environment and numerical settings. Require those versions/settings to match across the new baseline, interrupted execution and resume, and reject resume if they have changed. This means using the updated implementation with TASK-027 restore support, not reverting to the old TASK-023/TASK-025 implementation.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
