@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 04:53'
+updated_date: '2026-10-31 05:22'
 labels:
   - stage-5
 milestone: m-4
@@ -88,4 +88,6 @@ Verification and exclusions
 - No new GPU/CFD campaign or long validation is required by default. Any such run needs fresh explicit approval, validated inputs and CPU/GPU/CFD/time/memory/output budgets; historical task permissions do not carry forward.
 - Broader production mode is deferred: run-directory restructuring, consolidation of generated configuration/readiness/ownership files, sharing large immutable collection inputs and general CFD diagnostic reduction are not TASK-024 work. Log simplification is in scope. Do not silently alter CFD settings. No learning-algorithm changes, asynchronous/multi-environment learning, automatic restart, durable checkpoint recovery or scientific qualification; later tasks retain those scopes.
 - No major user decisions remain. Resolve/document exact event names/schema/message wording, event transport/buffering, description bounds/error-summary intervals, shutdown grace/group checks and exact bounded test budgets during implementation planning. Preserve To Do/unassigned, all AC/DoD unchecked; no implementation plan, source changes, tests, GPU/CFD execution or milestone completion claimed.
+
+Implemented project-local operational.py and native operational.hpp: launcher-owned continuous nonblocking bounded Unix datagram events, concise transition logging with opt-in old verification traces, fixed serialized limits, exclusive bounded atomic terminal result, original/secondary failure preservation and exit codes. Corrected whole-group TERM grace/KILL escalation even after leader exit, independent cleanup attempts, and initial/finish ordering plus final identity/non-installation evidence checks. New deterministic faults cover record saturation/write failures and learning/publication boundaries. Initial four red regressions reproduced both audit findings; interim stdout pollution fixed by native readable stderr. Focused final CPU 199 passed in71.56s (peak371100KiB); strict g++ -Wall -Wextra -Werror host build passed. Prior full CPU 1343 passed/182 optional skips124.21s (peak371584KiB); final unchanged-behavior logging refinements being rechecked. Retained v6 CPU-only reanalysis passes to new evidence/task024/check-v6.json; original evidence/audit untouched. No GPU/CFD/solver rebuild or long-run qualification. Current contracts and coverage mapping: docs/live-faults.md.
 <!-- SECTION:NOTES:END -->
