@@ -1,10 +1,11 @@
 ---
 id: TASK-026
 title: Implement consistent-boundary checkpoint capture
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 17:23'
+updated_date: '2026-10-31 17:29'
 labels:
   - stage-6
 milestone: m-5
