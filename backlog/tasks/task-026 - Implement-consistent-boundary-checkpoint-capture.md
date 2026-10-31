@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 17:29'
+updated_date: '2026-10-31 17:32'
 labels:
   - stage-6
 milestone: m-5
@@ -62,8 +62,18 @@ TASK-026 verification is a solver audit plus bounded deterministic state-export,
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review TASK-025 handoff and audit selected solver save/startup and prepared-policy sequence before implementation.
+2. Stop for user clarification if the audit exposes implementation blockers or continuation-contract decisions.
+3. After clarification, finish the audit and record the detailed capture/storage/budget/test plan before implementation.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 User-approved scope clarification: pre-activation completed-boundary capture; direct retained replay; persistent run parent and fresh execution segments; interval 100/final-only plus mandatory final capture; latest-only default/retain-all; stop on capture failure. Completed-run extension excluded. Resource limits may be chosen and justified during implementation. Solver audit belongs here; actual solver validation and restore belong to TASK-027. This update records requirements only: no implementation, acceptance checks, status change or GPU/CFD authorization.
+
+Preliminary source audit found a continuation blocker; implementation paused for user clarification as requested. See docs/checkpoint-solver-audit.md. The selected WM_BFM_EXCHANGE case consumes a volume pressure-filter history (p_f_d_avg) not preserved by the ordinary restart, and startup RHS preparation updates already-saved wall-filter histories again. Old-policy reconstruction alone is insufficient. Boundary wait is also before the per-step pressure filter and normal host sync. Proposed direction: project-local companion export of missing/prepared state and an explicit restore-hook contract preserving the uninterrupted sequence, with restore execution/actual solver tests remaining TASK-027. No runtime code changes, builds, tests or GPU/CFD execution; no criteria checked.
 <!-- SECTION:NOTES:END -->
