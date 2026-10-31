@@ -48,6 +48,17 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Audit prerequisite safeguards/tests and retain their fault coverage; correct process-group cleanup and independent trace checker first, with failing regression tests.
+2. Add schema-v1 operational events through a launcher-owned Unix datagram socket: nonblocking child sends <=4096 bytes, bounded kernel buffering (64KiB requested), continuous collector thread with no user-space queue, prompt JSONL flush, explicit collection/write/exhaustion failure and no saved-history deletion. Store fixed limits in resolved.json. Bound descriptions to512 characters with shortening marker; aggregate connection failures first/count/recovery/exhaustion.
+3. Emit concise learner/native lifecycle transitions at mutation boundaries (not polls), preserve detailed solver traces behind existing verification mode, and retain ordinary CFD diagnostics. Capture processing effects/counts without asserting rollback after missing responses.
+4. Refactor managed launch to attempt both group cleanups, atomically write bounded result.json after cleanup, preserve primary/secondary errors and separate cleanup outcomes, and provide required exit codes. Group grace checks living members, not leader lifetime; Linux /proc distinguishes zombies.
+5. Add bounded fake-peer/process, record-write and fault regressions; exercise actual native C++/Python admission/replay/learner composition. CPU-only reanalyse retained v6 evidence into new task024 output. Document exact settings/commands/evidence mapping and later-run handoff without upgrading historical evidence.
+Budget before execution: CPU only; OMP/OPENBLAS/MKL=1, CUDA_VISIBLE_DEVICES empty, existing libstdc++ preload; <=300s per test/check command, <=20min total CPU test/build wall time, <=2 concurrent tiny host compiler jobs at <=120s each, <=2GiB test RSS target, <=256MiB new temporary/output files. No solver/CUDA rebuild, GPU/CFD, production payload allocation or long validation. Runtime constants: event4096 bytes, descriptions512 chars, socket receive65536 bytes, connection summaries every32 failures, collector poll50ms, cleanup poll20ms, existing configured shutdown grace for TERM plus same bounded grace for KILL. No restart/learning changes.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
