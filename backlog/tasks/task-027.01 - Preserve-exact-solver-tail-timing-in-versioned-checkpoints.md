@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-31 20:13'
-updated_date: '2026-10-31 20:47'
+updated_date: '2026-10-31 20:55'
 labels:
   - stage-6
 milestone: m-5
@@ -54,4 +54,6 @@ Keep changes project-local; reference solver projects and legacy smarties remain
 
 <!-- SECTION:NOTES:BEGIN -->
 Scope clarification: TASK-027.01 must implement and test the saved timing handoff needed by pending-tail restoration; it need not implement the complete solver restore path. A CPU/native test of that interface does not establish actual solver continuation. Full solver re-entry and uninterrupted-versus-resumed solver qualification remain TASK-027 work. This clarification does not start implementation or authorize solver runs; status remains To Do.
+
+Implemented prepared schema 2 with exact JSON binary64 time_prev, capture ABI forwarding of the untouched loop value, strict new-publication validation, legacy schema-1 integrity inspection and fail-closed resume checks in latest_checkpoint and restore_service. Added C++11 noncopyable one-shot timing handoff and native metadata reader; full tail/solver startup remains parent work. First focused CPU/native check: 68 passed in 41.00s, peak370884KiB; expected pre-implementation format/handoff red logs retained in evidence/task027.01. No solver executable invocation/GPU/CFD; aggregate parent usage remains0 steps/0s.
 <!-- SECTION:NOTES:END -->
