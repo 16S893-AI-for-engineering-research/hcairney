@@ -4,6 +4,7 @@ title: Preserve exact solver tail timing in versioned checkpoints
 status: To Do
 assignee: []
 created_date: '2026-10-31 20:13'
+updated_date: '2026-10-31 20:45'
 labels:
   - stage-6
 milestone: m-5
@@ -37,3 +38,9 @@ Keep changes project-local; reference solver projects and legacy smarties remain
 - [ ] #4 Bounded CPU/native tests verify exact timing-value round trips and original-versus-restored pending-tail call ordering and weight, including a floating-point case where subtracting DT is not an exact reconstruction, malformed/older formats, and capture without side effects. CPU substitutes are not reported as CFD equivalence.
 - [ ] #5 Checkpoint documentation and the TASK-027 handoff record the format/compatibility decision, required continuation inputs, supported statistics/diagnostic limits, changed paths and exact bounded test results. Actual solver qualification remains explicitly pending under the parent task and its existing aggregate budget.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Scope clarification: TASK-027.01 must implement and test the saved timing handoff needed by pending-tail restoration; it need not implement the complete solver restore path. A CPU/native test of that interface does not establish actual solver continuation. Full solver re-entry and uninterrupted-versus-resumed solver qualification remain TASK-027 work. This clarification does not start implementation or authorize solver runs; status remains To Do.
+<!-- SECTION:NOTES:END -->
