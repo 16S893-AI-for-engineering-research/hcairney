@@ -1,0 +1,39 @@
+---
+id: TASK-027.01
+title: Preserve exact solver tail timing in versioned checkpoints
+status: To Do
+assignee: []
+created_date: '2026-10-31 20:13'
+labels:
+  - stage-6
+milestone: m-5
+dependencies: []
+references:
+  - docs/task027-progress.md
+  - docs/checkpoints.md
+  - docs/checkpoint-solver-audit.md
+parent_task_id: TASK-027
+type: bug
+ordinal: 37000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+TASK-027 restore work found a continuation input missing from TASK-026 checkpoints. In runIgGpu(), the local double time_prev holds the simulation time at the previous host-sync/processStep call. Capture pauses before the current step tail calls processStep(time-time_prev), then updates time_prev. Ordinary restart startup instead initializes time_prev to current TIME and calls processStep(0.0,true). Reusing startup would not reproduce the pending tail, including its statistical weight. TIME advances through multiple Runge–Kutta additions, so subtracting DT is not a general exact reconstruction. Existing schema-1 companion metadata does not record time_prev.
+
+Scope: correct the saved continuation contract with explicitly versioned metadata and validation, preserving the exact original loop value rather than guessing. Older checkpoints lacking the required value must remain distinguishable/readable for integrity inspection but must fail clearly if requested for production resume. Coordinate the saved value and its restore interface with TASK-027 pending-tail re-entry; the full solver restore/launcher and uninterrupted-versus-resumed CFD qualification remain parent-task work. Review nearby loop bookkeeping for other required numerical continuation inputs and document the supported limits; do not broaden support for unaudited statistics or diagnostics.
+
+Source evidence: build/task026-solver/src/BFM_RL_HC_TEST/cti_solver_ig_gpu.cu around 5954, 6279–6280 and 6396–6397; cti_solver_charlesCommon.cpp around 2035–2069. The approved smoke uses SYNC_INTERVAL 1 and no explicit statistics requests. This finding is a source-level capture gap, not an observed numerical mismatch. Existing CPU restore work and publication-retry changes are retained separately under TASK-027.
+
+Keep changes project-local; reference solver projects and legacy smarties remain inspection-only. This task creation does not start implementation or authorize additional solver runs. CPU/build limits and any shared CFD accounting/review constraints remain those of TASK-027; do not consume a separate CFD budget or add an extra solver scenario.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 New completed-boundary checkpoints save the exact time_prev value from before the captured pending tail, associated with the same step/time, solver position and checkpoint integrity manifest; capture does not update statistics or advance the flow.
+- [ ] #2 The extended format is explicitly versioned. Missing, corrupt, nonfinite, inconsistent or unsupported tail-timing metadata is rejected clearly before continuation. Older checkpoints remain available for integrity inspection but cannot silently resume with inferred or default timing.
+- [ ] #3 The restored pending-tail interface reproduces the saved statistical weight from the original TIME and time_prev without a new initial processStep call, duplicate tail processing, or changes to the already-prepared RHS. Full solver re-entry remains coordinated with TASK-027.
+- [ ] #4 Bounded CPU/native tests verify exact timing-value round trips and original-versus-restored pending-tail call ordering and weight, including a floating-point case where subtracting DT is not an exact reconstruction, malformed/older formats, and capture without side effects. CPU substitutes are not reported as CFD equivalence.
+- [ ] #5 Checkpoint documentation and the TASK-027 handoff record the format/compatibility decision, required continuation inputs, supported statistics/diagnostic limits, changed paths and exact bounded test results. Actual solver qualification remains explicitly pending under the parent task and its existing aggregate budget.
+<!-- AC:END -->
