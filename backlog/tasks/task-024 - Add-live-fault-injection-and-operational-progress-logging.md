@@ -4,6 +4,7 @@ title: Add live fault injection and operational progress logging
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
+updated_date: '2026-10-31 04:45'
 labels:
   - stage-5
 milestone: m-4
@@ -12,6 +13,7 @@ dependencies:
   - TASK-023
 references:
   - implementation_plan.md
+  - docs/task023-audit.md
 type: task
 ordinal: 24000
 ---
@@ -28,10 +30,14 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Tests inject learner failure, solver failure, disconnects, malformed data, conflicting retries and bounded-delivery stalls.
-- [ ] #2 Failures cannot silently advance training, admit partial episodes or duplicate update transactions; abort/retry outcomes are documented.
-- [ ] #3 Progress/error logs identify episode, environment, phase, snapshot/base version and delivery/update state without unbounded logging.
-- [ ] #4 Small fake-peer tests plus a bounded available integration smoke test distinguish verified paths from blocked infrastructure checks.
+- [ ] #1 Audit existing prerequisite coverage and add deterministic faults for incomplete/malformed/conflicting delivery, lost replies and reconnects around handoff/training/activation/finish, learner failure before/after updates, publication failure after successful training, stalled delivery/exhausted deadlines, learner/solver exits and launcher interruption. Assert absence of duplicate replay insertion, training, publication, installation and unauthorized solver advancement; document retry versus abort outcomes.
+- [ ] #2 Simplify learner.log and local RL messages in solver.log to concise meaningful transitions and errors instead of full protocol replies or repeated contracts. Log starts/outcomes of potentially slow operations; suppress unchanged status polls and routine per-cell/per-step/per-chunk/per-optimizer-step output. Detailed verification traces remain explicitly enabled and compatible with existing checks; ordinary CFD diagnostics are not silently changed.
+- [ ] #3 Preserve all saved log history: no rotation, automatic deletion or truncation of saved records. Reduce volume at source; summarize repeated connection errors with first occurrence, counts, recovery/exhaustion. Bound individual event/error descriptions and identify shortening. Document that total output still grows with run length and existing CharLES output/diagnostic files are separately considered.
+- [ ] #4 Write compact structured events during execution to events.jsonl, one event per line, with applicable timestamps/elapsed time, per-component sequence, component/severity/event/phase, run/environment/episode/transaction identities, base version/exact snapshot identity, durations/update counts and failure details. Launcher owns the file and collects child events continuously through startup, training and shutdown using bounded buffering and explicit failure handling, without blocking children indefinitely. Flush promptly; omit payloads, model parameters and repeated contracts.
+- [ ] #5 Write one bounded result.json safely at the end of managed execution after attempting cleanup: completed/failed/interrupted, stable reason/message, last known phase/episode/policy and processing state, child exits and separate learner/solver cleanup outcomes. Preserve original and secondary cleanup errors; represent unknown/partial effects honestly. Test success, failure, interruption and required-record write failures; absence of the result never implies success or rollback.
+- [ ] #6 Fix the process-group cleanup defect in docs/task023-audit.md: apply the grace period to the owned group, escalate against surviving members even if its leader exited, and attempt both learner and solver cleanup even if either operation fails. Bounded CPU tests cover living/exited leaders with SIGTERM-resistant descendants, interruption and cleanup errors; unresolved cleanup is explicit. Document supported group membership and SIGKILL/external-supervision limits.
+- [ ] #7 Fix the audit checker gaps: enforce initial activation and finish ordering, match final publication identity to finish acknowledgement and derive its non-installation from evidence rather than a literal report value. Add invalid-order/identity rejection tests and reanalyse retained TASK-023 solver evidence CPU-only without rewriting historical evidence.
+- [ ] #8 Verify with small fake-peer/process tests plus a bounded real native C++/Python CPU smoke using actual service/replay/learner composition where appropriate. Clearly distinguish scripted installation, connected CPU verification, retained actual solver evidence and blocked/unverified device paths. No new GPU/CFD or long run is assumed; expensive execution requires separate explicit approval and a fresh resource budget.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -40,3 +46,34 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User-approved conversation requirements only; this update does not authorize implementation or execution.
+
+Purpose and current-code handoff
+- TASK-024 makes failures across the connected live loop safe and observable; reuse TASK-021/022/023 safeguards and tests rather than rebuild the learning or transport design. Audit current code and prerequisite evidence before implementation planning. Key paths: src/channel_sgs/{live_run,boundary,boundary_protocol,live_run_check}.py; native adapter/lifecycle/boundary code; tests/test_{boundary,live_protocol,native_boundary,live_run,live_shutdown,live_trace}.py; docs/task023-audit.md.
+- Explicitly incorporate both audit findings: surviving solver descendants after group-leader exit, and insufficient activation/finish ordering/final-publication checks. Historical TASK-023 results are not rewritten or upgraded by this requirements update.
+
+Concise readable logs and structured events
+- learner.log contains short learner progress/errors and diagnostic exceptions. solver.log retains ordinary CharLES console output plus short local RL lifecycle/error messages. events.jsonl is the structured record; brief readable messages may duplicate its essentials, not full objects.
+- Meaningful transitions: run/configuration accepted; learner ready and solver started; acknowledged policy activation; episode collection complete/delivery; replay handoff; training started and completed/not_ready/failed; snapshot ready; connection loss/recovery/exhaustion; deadline/failure; finish/interruption; cleanup start/outcome. Starts of potentially slow operations must be visible. Receiving, locally installing and acknowledging activation are distinct; training completion does not imply publication. A typical 6-8 readable messages across learner/solver per episode is a readability target, not a cap that suppresses important transitions.
+- Save events as transitions occur, not only at exit. Launcher owns events.jsonl and collects child messages while servicing startup/training/shutdown. Exact collection mechanism, bounded buffering and failure behavior must be resolved before coding; never introduce indefinite child blocking or an unbounded in-memory event queue. Prompt flush is intended, not physical disk synchronization after every event. Event sequence is per component, not a claim of globally synchronized ordering.
+- Include identities only where applicable. Run/environment/episode identify work; transaction identity links retries of the same processing operation; base version identifies the learned actor; full snapshot hash identifies exact deployed bytes, including exploratory behaviors sharing a base. Keep schema version and stable event names; exact names/layout are implementation details. No payloads, arrays, model parameters or repeated feature/network/deployment contracts.
+- User rejected rotation/deletion. Earlier proposed 8MiB events +16MiB learner +16MiB solver retained limits are withdrawn; do not implement those limits. Preserve complete concise saved history. Bound individual descriptions (explicit shortening), summarize repeated errors and suppress unchanged polling rather than deleting saved records. Exact per-message bounds/summary intervals are implementation choices, serialized where run-affecting. No fixed total file-size guarantee: finite episodes and concise transitions bound normal expectations, but CharLES output and diagnostics remain separately budgeted. Detailed per-step/source/preservation verification is opt-in and must remain usable by checkers.
+
+Terminal outcome contract
+- One small result.json per run, safely written after managed cleanup attempts, not rewritten every episode; events.jsonl provides live progress. Keep existing detailed completion evidence as needed; result is a concise outcome, not a restart record or substitute for transaction safety.
+- Outcomes: completed, failed, interrupted. Recommended stable reason categories: invalid_input, conflicting_retry, transport_exhausted, boundary_timeout, learner_failure, solver_exit, installation_failure, logging_failure, cleanup_failure, internal_error. Detailed event/reason naming is an implementation detail to document and test.
+- Exit codes: 0 completed; 1 operational failure; 2 configuration/preparation rejection; 130 SIGINT; 143 SIGTERM. Required-record/log write failure stops advancement and initiates cleanup; stderr/nonzero exit is the fallback if result writing itself fails. No silent continuation or fabricated success. Pre-directory preparation failure may only report to terminal.
+- Report last known processing state, completed update counts/partial effects and unknown when the owner cannot establish what happened. Timeout, missing reply and process death do not prove rollback/cancellation/no updates. Keep the original error plus bounded secondary cleanup errors, and report learner/solver groups independently; unresolved cleanup is prominent.
+- Result writing is best-effort under abrupt SIGKILL, machine/storage failure; absence means incomplete/unobserved outcome, never success. Python cannot execute finally/cleanup after SIGKILL. Learner and solver launch command are direct children in separate process groups; solver/MPI workers may be descendants. Cleanup must address surviving group members, not just leader.wait(). Descendants deliberately escaping their group require stronger supervision; guaranteed teardown after launcher SIGKILL needs external scheduler/service containment, outside this task.
+
+Verification and exclusions
+- Cover meaningful state boundaries rather than every byte/fault combination. Existing coverage may satisfy requirements when explicitly mapped. Check side effects/counts as well as error messages; successful retry must reuse outcomes, never retry a failed/partial training cycle automatically.
+- Required smoke level: bounded CPU real C++/Python integration, real admission/replay/learner where appropriate, normal completion plus representative faults/cleanup. Tiny host helpers may compile within a declared CPU/build budget. Correct the independent checker and reanalyse retained v6 evidence CPU-only. Simulated install bookkeeping does not verify GPU allocation/retained-field failure behavior or physical validity.
+- No new GPU/CFD campaign or long validation is required by default. Any such run needs fresh explicit approval, validated inputs and CPU/GPU/CFD/time/memory/output budgets; historical task permissions do not carry forward.
+- Broader production mode is deferred: run-directory restructuring, consolidation of generated configuration/readiness/ownership files, sharing large immutable collection inputs and general CFD diagnostic reduction are not TASK-024 work. Log simplification is in scope. Do not silently alter CFD settings. No learning-algorithm changes, asynchronous/multi-environment learning, automatic restart, durable checkpoint recovery or scientific qualification; later tasks retain those scopes.
+- No major user decisions remain. Resolve/document exact event names/schema/message wording, event transport/buffering, description bounds/error-summary intervals, shutdown grace/group checks and exact bounded test budgets during implementation planning. Preserve To Do/unassigned, all AC/DoD unchecked; no implementation plan, source changes, tests, GPU/CFD execution or milestone completion claimed.
+<!-- SECTION:NOTES:END -->
