@@ -4,7 +4,7 @@ title: Implement restart validation and interrupted-episode recovery
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 18:53'
+updated_date: '2026-10-31 19:43'
 labels:
   - stage-6
 milestone: m-5
@@ -12,6 +12,8 @@ dependencies:
   - TASK-026
 references:
   - implementation_plan.md
+  - docs/checkpoints.md
+  - docs/checkpoint-solver-audit.md
 type: task
 ordinal: 27000
 ---
@@ -19,19 +21,45 @@ ordinal: 27000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Proposal M6.2. Source: implementation_plan.md §8 Stage 6, and §8 Stage 6.
+Proposal M6.2. Source: implementation_plan.md §8 Stage 6.
 
-Recovery must preserve flow/learner association and never admit partial data. Own supported boundary restore and explicit interruption policy. Default incomplete-episode behavior is discard unless matching flow/accumulator restoration is deliberately supported.
+Purpose and scope
+Implement actual restore/resume of TASK-026 completed-boundary checkpoints, preserving the association between continuing flow and learning state. Resume only from the committed LATEST checkpoint. Discard all incomplete episode work after that checkpoint; mid-episode flow/accumulator restoration is out of scope. Preserve the original run endpoint; completed-run extension is unsupported.
 
-Session boundary: implementation plus small deterministic tests and bounded smoke tests. Document the relevant CPU/GPU/CFD budget before running; long validation is a handoff, not implicit authorization. Review prerequisite task handoffs and actual current code before planning. Keep project-specific implementation local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged.
+Restore contract
+Review TASK-026 handoff, docs/checkpoints.md, docs/checkpoint-solver-audit.md and current code before planning. Validate complete checkpoint integrity, configuration/artifact/build/environment identities and matching solver restart before launch. Restore networks, both optimizers, retained replay arrays/metadata/insertion order, RNG state, counters, current/pending policies, admission and completed-transaction history. Use a fresh sibling execution segment without modifying previous outputs; preserve persistent run identity and checkpoint lineage. Create fresh connections and finite deadlines.
+
+The saved solver position is post-collection-pre-pressure-filter-tail-v1, not an ordinary next-step startup. Allocate first, then restore matching wall/PI histories and companion prepared arrays after temporary initialization; retain the already-prepared old-policy first RHS, reconstruct PI effective force without another controller update, execute the pending captured-step tail exactly once, then activate the saved pending policy at the original next tracking index. No extra old-policy flow step, repeated collection/update or repeated filter tail is permitted.
+
+Pinned settings and allowed operational changes
+All run-affecting settings remain pinned, including numerical settings, seeds, hardware/software environment, thread counts, inputs, checkpoint policy and diagnostic modes. Allow only fresh socket addresses/ports, automatically assigned new segment paths, console verbosity that enables no additional numerical work, scheduler/job metadata, and fresh finite process-supervision timeouts within approved resource limits. Record permitted changes in segment lineage. Input relocation is unsupported initially.
+
+Failure policy
+Fail clearly without silent checkpoint fallback or configuration substitution. Reject corrupt/missing LATEST or components, mismatched identities and completed-run checkpoints before process launch. Report failing components and expected/actual identities. Reject occupied ports without killing unrelated processes. Enforce exclusive execution per persistent run; do not automatically steal uncertain locks. Preserve failed segment directories and logs; a retry creates another fresh segment from the latest committed checkpoint, never partial newer work. On post-launch failure, stop both managed processes, record failure and preserve the valid checkpoint. No automatic retry loop.
+
+Numerical acceptance
+Require exact restored values/bytes for directly loaded arrays and state (without numerical conversion), including weights, optimizer state, replay, RNG, counters, policy bytes and saved solver/controller arrays. Require identical next CPU random draws, replay samples, updates and policy snapshots in the pinned deterministic environment. Exact solver numerical agreement is the initial continuation target. Compare numerical contents, not whole files whose execution metadata legitimately differs. Report first divergence and maximum absolute/relative field differences, covering conservative/prepared fields, wall/PI histories and pressure-filter history. Never choose a tolerance after seeing differences and declare the same comparison passed. Any failed comparison must be reported to the user and requires user review before proceeding; investigate or propose field-specific tolerances only after that review, and obtain agreement before a new acceptance comparison. Short-run agreement is not long-run or physical validation.
+
+Agreed actual-solver test: mid-episode interruption only
+Use the existing four-episode, four-steps-per-episode validation shape with fixed matching seeds/settings and checkpoint interval 2. Run a 16-step uninterrupted baseline. In a second persistent run, commit the checkpoint after episode 2 at step 8, then interrupt episode 3 after confirmed collection of at least one tracked row but before episode completion. Use an event-driven test hook rather than a timed sleep; do not change numerical calculations or create a newer checkpoint on interruption. Resume LATEST into a fresh segment for the remaining 8 steps, finishing at the original four-episode endpoint. Prove unfinished rows were not admitted, no update was duplicated, and continuation/final checkpoint agree with the reference. No separate clean-boundary interruption scenario or stop-after-checkpoint feature is required.
+
+Resource and review boundaries
+Total CFD work across ALL solver executions for this task, including failed attempts and discarded work, must stay strictly below 40 steps (at most 39). Conservatively count an interrupted started step as one. Intended work is baseline16 + interrupted8 plus partial episode3 + restored8. No exact sub-allocation is required. Track aggregate usage and do not start work that could breach the cap. Failed comparisons require user review before proceeding even if budget remains. Retain the documented non-step smoke limits: compatible idle GPU checks, at least 8 GiB GPU available, 8 GiB host allocation, 10 GiB disk reservation, at most 300 s per invocation/900 s aggregate solver execution, and 1 GiB new diagnostic/log output beyond checkpoint reservations; confirm suitability before execution. Build limits: at most 2 jobs, 1800 s each, 5 GiB new files; bounded CPU checks: 300 s each, 2 GiB target RSS. Long runs, expanded resources or work beyond the agreed scope require explicit approval.
+
+CPU tests must cover deterministic state continuation, partial reception, admission/learning/publication rollback and duplicate prevention, interrupted checkpoint publication, restore-startup failures, corrupt/incompatible/completed checkpoints, exclusive execution and preservation of previous outputs. CPU substitutes do not establish solver integration.
+
+This task update records agreed requirements only; it does not start implementation or launch tests. Keep project-specific changes local under channel_sgs; reference projects remain inspection-only and legacy smarties unchanged.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Restore validates all configuration/artifact identities and the matching solver restart before resuming a supported boundary.
-- [ ] #2 Interrupted/incomplete episode rows are discarded or restored only with matching validated flow/accumulator state; no partial admission or duplicate update occurs.
-- [ ] #3 Bounded interruption/restart tests verify RNG continuation, counters, replay and optimizer state, with explicit numerical reproducibility tolerances.
-- [ ] #4 Supported restart guarantees, limits, failure messages and extended recovery test commands are documented.
+- [ ] #1 Latest-only resume validates complete configuration/artifact/build/environment identities and matching solver restart, rejects unsupported/completed checkpoints, and preserves the original endpoint and pinned run-affecting settings; only the documented operational allowlist may change.
+- [ ] #2 Restore reconstructs learner/optimizer/replay/RNG/counters/policies and completed-transaction history in a fresh sibling segment with stable persistent identity, fresh connections/deadlines and preserved previous outputs; solver allocation/history/companion restore executes the saved pending tail exactly once before next-policy activation.
+- [ ] #3 All incomplete work after the committed checkpoint is discarded: no partial episode admission, stale post-checkpoint history reuse or duplicate learning update occurs. Deterministic CPU tests cover interrupted reception/admission/learning/publication, checkpoint publication and restore-startup failures.
+- [ ] #4 Exact restored-state and deterministic CPU continuation checks pass. Actual solver comparison targets exact numerical agreement and reports relevant field differences; every failed comparison is reported and blocks further work pending user review, with any proposed tolerance agreed before a new acceptance comparison.
+- [ ] #5 A bounded actual-solver test compares the 16-step/four-episode baseline against interruption during episode 3 after a committed step-8 checkpoint and confirmed partial tracked-row collection, followed by latest-only restore for the remaining 8 steps. Event-driven interruption, discarded work, original endpoint, final checkpoint and aggregate CFD usage strictly below 40 steps are verified; no separate clean-boundary scenario is required.
+- [ ] #6 Failure handling rejects corrupt/missing/mismatched state, occupied ports and concurrent execution without silent fallback, unrelated process termination or automatic retries; failed segments/logs and the last committed checkpoint are preserved and retries use fresh segments within remaining approved limits.
+- [ ] #7 Supported restart guarantees, exclusions, numerical comparison rules, allowed operational changes, failure messages, resource accounting, exact launch/resume/analysis commands and extended recovery handoff are documented; implemented, CPU-verified, actual-solver-verified and blocked checks remain explicitly distinguished.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -40,6 +68,12 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User-approved scope clarification: latest-only resume; pin all run-affecting settings with the documented operational allowlist; discard unfinished episodes; exact continuation as initial target; use only the event-triggered mid-episode interruption scenario against the existing 16-step baseline. Aggregate CFD steps must be strictly less than 40, including failed/discarded work. Failed comparisons must be reported and require user review before proceeding. This supersedes the earlier separate clean-boundary comparison proposal. Requirements update only: status remains To Do, no implementation, tests or acceptance checks performed.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
