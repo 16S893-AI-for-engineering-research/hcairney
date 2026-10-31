@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 20:13'
+updated_date: '2026-10-31 21:05'
 labels:
   - stage-6
 milestone: m-5
@@ -93,6 +93,8 @@ Implementation started; paused for clarification before native solver/format cha
 Clarification requested: runIgGpu has uncaptured local time_prev, used by pending tail processStep(time-time_prev) for statistics, and updated only after that call. Startup sets it to TIME and uses processStep(0,true), not the saved pending tail. RK updates TIME via multiple additions, so subtracting DT is not a general exact reconstruction. Existing prepared schema1 lacks this continuation input. Recommended extend/version capture metadata to save the exact loop value, reject old checkpoints lacking it for production resume rather than infer. This changes supported TASK026-format restore compatibility; asking user before proceeding. Selected smoke has SYNC_INTERVAL1/no explicit stats, and this is source-level missing bookkeeping, NOT a measured solver divergence. Details/source lines in docs/task027-progress.md. Remaining: native allocation/history/companion/tail restore; full exclusive fresh-segment startup/CLI; event-driven partial-row interruption; field comparator/resource ledger; bounded matching new baseline/interruption/resume evidence. Task remains In Progress.
 
 User requested tracking the missing solver-tail timing fix as a separate subtask rather than continuing implementation now. Created TASK-027.01 (To Do, unassigned): Preserve exact solver tail timing in versioned checkpoints. It covers exact time_prev capture/restore interface, explicit format versioning, clear rejection of older checkpoints missing required timing while retaining integrity inspection, bounded tests and documentation. TASK-027 remains In Progress; native restore/actual-solver continuation awaits this subtask. No source changes or tests/runs performed in this task-management follow-up; existing solver budget remains unconsumed.
+
+TASK-027.01 completed: new capture uses prepared schema2 saving exact pre-tail loop time_prev; schema1 is integrity-inspectable only and both latest_checkpoint/restore_service reject it for continuation. Capture ABI now forwards time_prev; project-local mirror patched and patch+before/after hashes retained under scripts/solver_patches/task-027.01*. C++11 PendingTailTiming plus native read_tail_time_prev provide validated one-shot normal processStep(saved_TIME-saved_time_prev), not initial processStep(0,true); full solver startup/re-entry remains UNWIRED parent work. Updated docs/task027-progress.md contains integration sequence, nearby loop input/diagnostic limits, changed paths, exact commands and results. Final1474 CPU passed/182 optional skips219.18s peak392184KiB; adapter10.26s and local solver18.04s compile/link only; binary57829975bb7281fb892166686aafb32a94fc20e9768ff841e28f6d66f3d045df. Historical preparation/build pins stale; prepare matching fresh runs only after parent implementation. No solver invocation/GPU/CFD; aggregate0 steps/0s, no separate scenario/budget. Parent criteria remain unchecked; actual solver qualification explicitly pending.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
