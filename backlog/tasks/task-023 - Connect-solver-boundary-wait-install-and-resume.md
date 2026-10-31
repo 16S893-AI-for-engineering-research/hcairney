@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-30 18:43'
+updated_date: '2026-10-31 01:58'
 labels:
   - stage-5
 milestone: m-4
@@ -62,6 +62,8 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 6. Document exact settings, commands, evidence, memory exclusions and remaining qualification gates; finalize only verified criteria.
 
 7. Complete CPU-only review, failure-safe GPU guard tests, independent source/trace/resource report and handoff documentation. Keep task In Progress: criterion7 and DoD3 remain unchecked until a newly approved resource-compliant clean run and applicable deferred-run handoff are resolved.
+
+8. User approved one fresh guarded GPU4 validation attempt: inspect/pin current inputs and executable, fresh v6 IDs/directories, 4 episodes/16 steps <=300s, <=512MiB new run output, one rank/thread; no automatic retry or longer run. Run independent CPU checker and focused regressions; update reproducible handoff and close only on verified acceptance/DoD.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -104,4 +106,6 @@ User approved one more fresh16-step <=300s idle-GPU test after the identified HI
 IMPORTANT resource-safety violation: v5 completed all16 flow steps and all8 byte-preservation checks, but pre-run GPU4 inspection found another user process PID3607134 (662MiB, GPU memory671MiB, utilization0). The shell assertion failed, yet the compound shell command lacked fail-fast chaining and continued into the run. This violated the approved idle-only condition. No other process was modified or stopped. All further GPU execution is stopped. Do NOT count v5 as an idle-GPU validation pass. Added fail-closed in-process GPU preflight/point-of-launch recheck with tests ensuring a rejected check cannot start children; document that this is not a scheduler reservation. V5 integration evidence may be analyzed CPU-only, but acceptance7 remains blocked on a correctly guarded clean run unless user explicitly revises requirements. No additional solver run authorized. V5 wall82.17s, peakhost892052KiB; combined solver output~638MiB below1GiB.
 
 CPU-only reviewed handoff:1313 full passes/182 existing opt-in skips120.77s peak371048KiB (evidence/task023/full-cpu-reviewed.log);45 focused passes33.78s (focused-reviewed.log), covering all4 lost-reply kinds, corrupted snapshot stop before activation, separate memory budgets, shared/per-episode tracking, termination-handler cleanup, initial GPU rejection and occupation during startup with learner cleanup/no solver creation. Installed dependency-free wheel isolation794 passes/311 optional/source skips8.13s (before last added CPU recheck case), no checkout/reference/GPU visible. Independent packaged checker rerun check-v5-reviewed.json/log explicitly exits2: all numerical/integration checks pass, occupied-GPU resource compliance fails. No GPU/CFD execution after that violation. Existing182 device passes remain earlier evidence only. AST parsing, git diff --check,12 v5 pinned-input hashes and external source/Makefile/restored-executable checks pass; implementation/build SHA manifest retained. Local adapter.h post-build change is a documentation comment only. Documentation/contracts/configuration and acceptance evidence map: docs/live-run.md and docs/live-run-validation.md; template examples/live-run.toml; CPU checker scripts/check_task023.py. No learner algorithms, scientific artifact schema, CUDA kernels, reference/legacy source or dependencies changed. AC1-6/8-10 checked for objectively verified behavior, not milestone/resource compliance; AC7 remains unchecked due idle-only violation, task stays In Progress. DoD1/2 checked for explicit reproducible handoff/evidence distinctions; DoD3 remains unchecked: clean rerun needs new approval/allocation/output budget and scientifically longer settings are not invented; interrupted-episode resume unsupported. Remaining prerequisite is a fresh explicitly approved clean16-step run using the new guard on an available/reserved GPU; no extra attempt currently authorized.
+
+User requested completion of clean validation and task closeout. Read-only nvidia-smi currently shows GPU4 UUID GPU-b146a01d-bf3c-9d2d-92ec-574a6e1a35ca, 0MiB/0% and no listed processes. Declared one fresh attempt <=300s and <=512MiB new output (additional to historical output), existing one-rank/thread and memory limits; retain fail-closed guard and point-of-launch recheck. No longer run or automatic retry authorised.
 <!-- SECTION:NOTES:END -->
