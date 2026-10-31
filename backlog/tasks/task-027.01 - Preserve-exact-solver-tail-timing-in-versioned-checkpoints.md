@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-31 20:13'
-updated_date: '2026-10-31 20:46'
+updated_date: '2026-10-31 20:47'
 labels:
   - stage-6
 milestone: m-5
@@ -39,6 +39,16 @@ Keep changes project-local; reference solver projects and legacy smarties remain
 - [ ] #4 Bounded CPU/native tests verify exact timing-value round trips and original-versus-restored pending-tail call ordering and weight, including a floating-point case where subtracting DT is not an exact reconstruction, malformed/older formats, and capture without side effects. CPU substitutes are not reported as CFD equivalence.
 - [ ] #5 Checkpoint documentation and the TASK-027 handoff record the format/compatibility decision, required continuation inputs, supported statistics/diagnostic limits, changed paths and exact bounded test results. Actual solver qualification remains explicitly pending under the parent task and its existing aggregate budget.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review capture, validation, local solver loop and parent restore interfaces; retain project-local and bounded CPU-only scope.
+2. Add failing tests for version-2 exact time_prev capture, legacy inspection/resume rejection, malformed timing and native one-shot pending-tail handoff.
+3. Thread the original loop time_prev through the capture ABI; version prepared metadata and validate timing before publication/resume. Provide a C++11 one-shot saved timing handoff for parent tail re-entry, without implementing full solver startup.
+4. Run focused native/CPU checks and full CPU regressions with CUDA hidden, one numerical thread, <=300 seconds per command and <=2 GiB target RSS; no solver execution.
+5. Document nearby loop audit, compatibility/statistics limits, exact results and changed paths; hand full solver qualification back to TASK-027.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
