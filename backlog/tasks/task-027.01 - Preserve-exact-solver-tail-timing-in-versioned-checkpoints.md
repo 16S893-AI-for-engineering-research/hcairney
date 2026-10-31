@@ -1,11 +1,11 @@
 ---
 id: TASK-027.01
 title: Preserve exact solver tail timing in versioned checkpoints
-status: In Progress
+status: Done
 assignee:
   - '@openai'
 created_date: '2026-10-31 20:13'
-updated_date: '2026-10-31 20:55'
+updated_date: '2026-10-31 21:05'
 labels:
   - stage-6
 milestone: m-5
@@ -33,11 +33,11 @@ Keep changes project-local; reference solver projects and legacy smarties remain
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 New completed-boundary checkpoints save the exact time_prev value from before the captured pending tail, associated with the same step/time, solver position and checkpoint integrity manifest; capture does not update statistics or advance the flow.
-- [ ] #2 The extended format is explicitly versioned. Missing, corrupt, nonfinite, inconsistent or unsupported tail-timing metadata is rejected clearly before continuation. Older checkpoints remain available for integrity inspection but cannot silently resume with inferred or default timing.
-- [ ] #3 The restored pending-tail interface reproduces the saved statistical weight from the original TIME and time_prev without a new initial processStep call, duplicate tail processing, or changes to the already-prepared RHS. Full solver re-entry remains coordinated with TASK-027.
-- [ ] #4 Bounded CPU/native tests verify exact timing-value round trips and original-versus-restored pending-tail call ordering and weight, including a floating-point case where subtracting DT is not an exact reconstruction, malformed/older formats, and capture without side effects. CPU substitutes are not reported as CFD equivalence.
-- [ ] #5 Checkpoint documentation and the TASK-027 handoff record the format/compatibility decision, required continuation inputs, supported statistics/diagnostic limits, changed paths and exact bounded test results. Actual solver qualification remains explicitly pending under the parent task and its existing aggregate budget.
+- [x] #1 New completed-boundary checkpoints save the exact time_prev value from before the captured pending tail, associated with the same step/time, solver position and checkpoint integrity manifest; capture does not update statistics or advance the flow.
+- [x] #2 The extended format is explicitly versioned. Missing, corrupt, nonfinite, inconsistent or unsupported tail-timing metadata is rejected clearly before continuation. Older checkpoints remain available for integrity inspection but cannot silently resume with inferred or default timing.
+- [x] #3 The restored pending-tail interface reproduces the saved statistical weight from the original TIME and time_prev without a new initial processStep call, duplicate tail processing, or changes to the already-prepared RHS. Full solver re-entry remains coordinated with TASK-027.
+- [x] #4 Bounded CPU/native tests verify exact timing-value round trips and original-versus-restored pending-tail call ordering and weight, including a floating-point case where subtracting DT is not an exact reconstruction, malformed/older formats, and capture without side effects. CPU substitutes are not reported as CFD equivalence.
+- [x] #5 Checkpoint documentation and the TASK-027 handoff record the format/compatibility decision, required continuation inputs, supported statistics/diagnostic limits, changed paths and exact bounded test results. Actual solver qualification remains explicitly pending under the parent task and its existing aggregate budget.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -56,4 +56,12 @@ Keep changes project-local; reference solver projects and legacy smarties remain
 Scope clarification: TASK-027.01 must implement and test the saved timing handoff needed by pending-tail restoration; it need not implement the complete solver restore path. A CPU/native test of that interface does not establish actual solver continuation. Full solver re-entry and uninterrupted-versus-resumed solver qualification remain TASK-027 work. This clarification does not start implementation or authorize solver runs; status remains To Do.
 
 Implemented prepared schema 2 with exact JSON binary64 time_prev, capture ABI forwarding of the untouched loop value, strict new-publication validation, legacy schema-1 integrity inspection and fail-closed resume checks in latest_checkpoint and restore_service. Added C++11 noncopyable one-shot timing handoff and native metadata reader; full tail/solver startup remains parent work. First focused CPU/native check: 68 passed in 41.00s, peak370884KiB; expected pre-implementation format/handoff red logs retained in evidence/task027.01. No solver executable invocation/GPU/CFD; aggregate parent usage remains0 steps/0s.
+
+Closeout evidence: final full CPU suite1474 passed/182 optional skips in219.18s, peak392184KiB (evidence/task027.01/full-cpu.log), including all new timing/legacy/publication tests and exact learner continuation regressions. Intermediate focused68 passed40.71s/370744KiB. Adapter compile/link10.26s/427228KiB; project-local solver compile/link18.04s/435124KiB with <=2 jobs, no executable invocation. Build trees14MiB+210MiB; patch reverse dry-run and before/after hashes verified; git diff --check clean. Changed paths, commands, binary SHA256, format2/outer1 compatibility, required inputs and nearby bookkeeping/statistics limits recorded in docs/{checkpoints,checkpoint-solver-audit,task027-progress}.md. AC1-4 verified by real native serialization/handoff, C++11 bridge forwarding/failure-consumption and CPU full-checkpoint integrity/resume rejection tests; this is NOT actual CFD continuation. Full native allocation/restore/tail startup, launcher and matching solver qualification remain pending under TASK-027. No solver/GPU execution; aggregate parent usage0 steps/0s; existing budget/scenario unchanged.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented prepared schema2 saving exact loop time_prev under the existing step/time/position/policy integrity binding; schema1 remains inspectable but cannot resume. Added validated C++11 one-shot pending-processStep timing handoff, capture ABI/local-mirror patch, malformed/legacy/side-effect/order/exact-weight tests and updated checkpoint/audit/parent handoff docs. Verified1474 CPU tests passed,182 optional skips; adapter and project-local solver compile/link pass; no GPU/CFD execution. Full solver re-entry and numerical qualification remain TASK-027 work.
+<!-- SECTION:FINAL_SUMMARY:END -->
