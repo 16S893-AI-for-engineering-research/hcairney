@@ -1,10 +1,11 @@
 ---
 id: TASK-024
 title: Add live fault injection and operational progress logging
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 04:45'
+updated_date: '2026-10-31 04:53'
 labels:
   - stage-5
 milestone: m-4
