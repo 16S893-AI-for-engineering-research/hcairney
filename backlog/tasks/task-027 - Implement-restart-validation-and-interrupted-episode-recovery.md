@@ -71,6 +71,17 @@ This task update records agreed requirements only; it does not start implementat
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review TASK-026 capture/audit and TASK-023/025 retained settings; preserve the approved exact-tail and resource contracts.
+2. Test-first implement validated latest-only learner/replay/RNG/history restoration and exclusive fresh-segment startup, with pinned identities and an operational allowlist.
+3. Implement project-local solver allocation/history/companion restoration and captured-tail re-entry, plus event-driven mid-episode interruption and exact field comparison/accounting.
+4. Run bounded CPU checks (one numerical thread, CUDA hidden, <=300s/command, <=2GiB target RSS); builds <=2 jobs/1800s/5GiB.
+5. Confirm idle compatible GPU >=8GiB free, host8GiB/disk10GiB suitability; pin updated sources/build/settings and generate fresh matching baseline/interruption runs. Maintain persistent aggregate solver ledger: <=39 started steps, <=300s/invocation and <=900s aggregate; diagnostics <=1GiB beyond checkpoint reservations, no automatic retries.
+6. Compare exact continuation/final states; any failed numerical comparison stops work for user review. Document commands, results, limits and unverified gates before finalization.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
