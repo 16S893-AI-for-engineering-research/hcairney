@@ -1,10 +1,11 @@
 ---
 id: TASK-027.01
 title: Preserve exact solver tail timing in versioned checkpoints
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-31 20:13'
-updated_date: '2026-10-31 20:45'
+updated_date: '2026-10-31 20:46'
 labels:
   - stage-6
 milestone: m-5
