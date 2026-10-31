@@ -1,10 +1,11 @@
 ---
 id: TASK-025
 title: Qualify the live loop and hand off extended validation
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 14:49'
+updated_date: '2026-10-31 14:56'
 labels:
   - stage-5
 milestone: m-4
