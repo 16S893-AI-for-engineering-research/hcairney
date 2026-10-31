@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 14:56'
+updated_date: '2026-10-31 14:57'
 labels:
   - stage-5
 milestone: m-4
@@ -44,6 +44,16 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add test-first strict solver.require_idle_gpu boolean, persisted default true, bypass logging and both launcher checks while preserving GPU selection and all memory validation.
+2. Add an ordinary 1000 x (1000 warmup + 4000 collection) template with no field diagnostics; preparation-check it with existing commands, no launch.
+3. Add independent diagnostic comparison and operational-record checks alongside existing task023 integration checker; audit tracking and learner randomness.
+4. Rebuild current local native/solver bridge without editing reference sources; pin inputs/build/settings. After other pieces pass, execute exactly one fresh four-episode/16-step smoke with both idle checks, then independently compare all fields and operational/provenance evidence.
+5. Run bounded CPU regressions, document exact commands/results, implemented versus verified limits and ordinary longer-template handoff; finalize only with objective evidence.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -54,4 +64,6 @@ Agreed scope from user clarification (requirements only; no implementation start
 - Explicit availability-check bypass: solver.require_idle_gpu defaults true; false skips the two idle checks but preserves device selection and all other validation. Persist/log the choice. Qualification smoke must retain checks; production users may explicitly bypass them for externally managed allocation.
 - Base proposed fresh smoke allowance on TASK-023 v6: one attempt, exactly16 steps, <=300s solver wall time, <=512MiB new run output, one MPI rank/numerical thread, available allocated GPU with both fail-closed checks. Reference v6 measured85.93s,894056KiB peak host RSS,358662699 bytes output. Confirm current inputs/build and declare CPU/build/memory allowances before execution; no automatic retry or inherited historical permissions. This requirements update is not GPU/CFD execution approval.
 - Keep task To Do/unassigned with criteria unchecked; no source changes, implementation plan, tests, GPU/CFD run or completed milestone claimed.
+
+User explicitly approved GPU/CFD execution after other implementation pieces. Fresh declared budget: one solver attempt exactly16 steps <=300s <=512MiB new run output, one rank/numerical thread, idle GPU with both checks fail-closed; no retry/longer run. CPU <=300s/command <=20min total <=2GiB target; build <=2 jobs <=1800s/build <=16GiB host <=5GiB new files. Reference sources inspection-only; build outputs local. Initial git tree clean.
 <!-- SECTION:NOTES:END -->
