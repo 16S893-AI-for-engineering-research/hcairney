@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 17:32'
+updated_date: '2026-10-31 17:49'
 labels:
   - stage-6
 milestone: m-5
@@ -65,9 +65,12 @@ TASK-026 verification is a solver audit plus bounded deterministic state-export,
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Review TASK-025 handoff and audit selected solver save/startup and prepared-policy sequence before implementation.
-2. Stop for user clarification if the audit exposes implementation blockers or continuation-contract decisions.
-3. After clarification, finish the audit and record the detailed capture/storage/budget/test plan before implementation.
+1. Finish and document selected single-rank LOCAL_ACTOR/PI/WM_BFM_EXCHANGE audit. Capture at the existing completed-collection pause before pressure-filter/diagnostic/sync tail; export prepared state without recomputation and hand restore-tail requirements to TASK-027.
+2. Add bounded versioned checkpoint storage, integrity checks, atomic latest-pointer publication/retention and direct deterministic learner/replay/RNG export. Test each slice first on CPU.
+3. Extend boundary commands with capture prepare/commit, binding completed transaction/current+pending policies to solver step/time/flow+companion; prevent activation/final acknowledgement until due capture commits; latch failures.
+4. Add project-local solver capture bridge and streaming device export, deferring final acknowledgement until capture. No GPU/CFD execution.
+5. Restructure managed live storage into persistent shared inputs/checkpoints and immutable segment outputs; serialize interval100/final-only, budgets, build identities and lineage.
+6. Run bounded CPU regression/native-host checks and integrity/fault tests; document exact evidence, compatibility limits and TASK-027 restore/comparison handoff. No solver-equivalence claim.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -76,4 +79,6 @@ TASK-026 verification is a solver audit plus bounded deterministic state-export,
 User-approved scope clarification: pre-activation completed-boundary capture; direct retained replay; persistent run parent and fresh execution segments; interval 100/final-only plus mandatory final capture; latest-only default/retain-all; stop on capture failure. Completed-run extension excluded. Resource limits may be chosen and justified during implementation. Solver audit belongs here; actual solver validation and restore belong to TASK-027. This update records requirements only: no implementation, acceptance checks, status change or GPU/CFD authorization.
 
 Preliminary source audit found a continuation blocker; implementation paused for user clarification as requested. See docs/checkpoint-solver-audit.md. The selected WM_BFM_EXCHANGE case consumes a volume pressure-filter history (p_f_d_avg) not preserved by the ordinary restart, and startup RHS preparation updates already-saved wall-filter histories again. Old-policy reconstruction alone is insufficient. Boundary wait is also before the per-step pressure filter and normal host sync. Proposed direction: project-local companion export of missing/prepared state and an explicit restore-hook contract preserving the uninterrupted sequence, with restore execution/actual solver tests remaining TASK-027. No runtime code changes, builds, tests or GPU/CFD execution; no criteria checked.
+
+User approved project-local companion state export and an explicit startup/restore hook contract; this may modify the project-owned solver integration/mirror but not external/reference sources or legacy smarties. Continue audit and implementation; stop again for any additional blockers. Actual restore/GPU/CFD execution stays TASK-027.
 <!-- SECTION:NOTES:END -->
