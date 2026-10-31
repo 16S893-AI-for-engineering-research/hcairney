@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 21:05'
+updated_date: '2026-10-31 21:18'
 labels:
   - stage-6
 milestone: m-5
@@ -49,7 +49,7 @@ Total CFD work across ALL solver executions for this task, including failed atte
 
 CPU tests must cover deterministic state continuation, partial reception, admission/learning/publication rollback and duplicate prevention, interrupted checkpoint publication, restore-startup failures, corrupt/incompatible/completed checkpoints, exclusive execution and preservation of previous outputs. CPU substitutes do not establish solver integration.
 
-This task update records agreed requirements only; it does not start implementation or launch tests. Keep project-specific changes local under channel_sgs; reference projects remain inspection-only and legacy smarties unchanged.
+This task update records agreed requirements only; it does not start implementation or launch tests. Keep project-specific changes local under channel_sgs except for the user-authorized update of the original pinned solver source used for actual training. TASK-027 must integrate TASK-027.01 timing changes and the remaining required checkpoint/restart changes into that original solver source, not leave them only in a temporary mirror or patch file. Identify and record the exact target path/revision, preserve unrelated changes, retain reproducible patches and before/after identities, rebuild the matching adapter and solver, and pin the resulting sources/builds for qualification and training handoff. Other reference projects and legacy smarties remain unchanged. This supersedes the earlier inspection-only restriction solely for the designated original training solver source.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -62,6 +62,7 @@ This task update records agreed requirements only; it does not start implementat
 - [ ] #6 Failure handling rejects corrupt/missing/mismatched state, occupied ports and concurrent execution without silent fallback, unrelated process termination or automatic retries; failed segments/logs and the last committed checkpoint are preserved and retries use fresh segments within remaining approved limits.
 - [ ] #7 Supported restart guarantees, exclusions, numerical comparison rules, allowed operational changes, failure messages, resource accounting, exact launch/resume/analysis commands and extended recovery handoff are documented; implemented, CPU-verified, actual-solver-verified and blocked checks remain explicitly distinguished.
 - [ ] #8 Both new solver test runs derive from the validated TASK-023/TASK-025 configuration and retained inputs, with required checkpoint/restart changes documented. Fresh directories/identities preserve historical evidence. A newly generated uninterrupted baseline, interrupted execution and resumed continuation use the same recorded and verified code/build versions, software environment and numerical settings; historical baseline results are not a substitute.
+- [ ] #9 The original pinned solver source intended for actual training includes TASK-027.01 and all required TASK-027 solver changes, with its exact path/revision, preserved unrelated edits, reproducible changes and source/build identities recorded. The matching adapter and solver are rebuilt, and the qualified implementation is the one supplied for training, not only a patched temporary mirror.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -80,6 +81,8 @@ This task update records agreed requirements only; it does not start implementat
 4. Run bounded CPU checks (one numerical thread, CUDA hidden, <=300s/command, <=2GiB target RSS); builds <=2 jobs/1800s/5GiB.
 5. Confirm idle compatible GPU >=8GiB free, host8GiB/disk10GiB suitability; pin updated sources/build/settings and generate fresh matching baseline/interruption runs. Maintain persistent aggregate solver ledger: <=39 started steps, <=300s/invocation and <=900s aggregate; diagnostics <=1GiB beyond checkpoint reservations, no automatic retries.
 6. Compare exact continuation/final states; any failed numerical comparison stops work for user review. Document commands, results, limits and unverified gates before finalization.
+
+7. Integrate required timing/capture/restore changes into the designated original training solver source, preserving unrelated edits; rebuild adapter and solver and use matching recorded source/build identities for qualification and training handoff. Resolve the target path/revision before modifying it; do not defer this integration until after qualifying a different implementation.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -95,6 +98,8 @@ Clarification requested: runIgGpu has uncaptured local time_prev, used by pendin
 User requested tracking the missing solver-tail timing fix as a separate subtask rather than continuing implementation now. Created TASK-027.01 (To Do, unassigned): Preserve exact solver tail timing in versioned checkpoints. It covers exact time_prev capture/restore interface, explicit format versioning, clear rejection of older checkpoints missing required timing while retaining integrity inspection, bounded tests and documentation. TASK-027 remains In Progress; native restore/actual-solver continuation awaits this subtask. No source changes or tests/runs performed in this task-management follow-up; existing solver budget remains unconsumed.
 
 TASK-027.01 completed: new capture uses prepared schema2 saving exact pre-tail loop time_prev; schema1 is integrity-inspectable only and both latest_checkpoint/restore_service reject it for continuation. Capture ABI now forwards time_prev; project-local mirror patched and patch+before/after hashes retained under scripts/solver_patches/task-027.01*. C++11 PendingTailTiming plus native read_tail_time_prev provide validated one-shot normal processStep(saved_TIME-saved_time_prev), not initial processStep(0,true); full solver startup/re-entry remains UNWIRED parent work. Updated docs/task027-progress.md contains integration sequence, nearby loop input/diagnostic limits, changed paths, exact commands and results. Final1474 CPU passed/182 optional skips219.18s peak392184KiB; adapter10.26s and local solver18.04s compile/link only; binary57829975bb7281fb892166686aafb32a94fc20e9768ff841e28f6d66f3d045df. Historical preparation/build pins stale; prepare matching fresh runs only after parent implementation. No solver invocation/GPU/CFD; aggregate0 steps/0s, no separate scenario/budget. Parent criteria remain unchecked; actual solver qualification explicitly pending.
+
+User explicitly clarified that actual training will use the original solver source and requires updating it within TASK-027. This authorizes the narrow exception to the prior reference-source inspection-only restriction for that designated source. TASK-027.01 remains complete; parent TASK-027 now owns integration of its patch plus remaining restart changes into the original training source. This update records requirements only: no solver source modified, no build/test/solver run launched, no acceptance criterion checked; existing resource/review limits remain unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
