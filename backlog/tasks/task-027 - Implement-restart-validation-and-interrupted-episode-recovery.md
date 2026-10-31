@@ -1,10 +1,11 @@
 ---
 id: TASK-027
 title: Implement restart validation and interrupted-episode recovery
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 19:51'
+updated_date: '2026-10-31 19:53'
 labels:
   - stage-6
 milestone: m-5
