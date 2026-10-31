@@ -4,6 +4,7 @@ title: Qualify the live loop and hand off extended validation
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
+updated_date: '2026-10-31 14:49'
 labels:
   - stage-5
 milestone: m-4
@@ -27,10 +28,12 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A bounded multi-episode single-environment smoke case retains continuous flow and verifies exact base/behavior/deployment provenance.
-- [ ] #2 Weights are immutable through warmup/collection; new-policy prepared fields are refreshed and one update transaction follows each admitted training episode.
-- [ ] #3 Local/global labels match independently checked final statistics; duplicate delivery cannot duplicate updates.
-- [ ] #4 Longer live-validation handoff includes validated configuration, resource/time budget, launch/resume/analysis commands, artifacts and failure criteria; pending evidence is explicit.
+- [ ] #1 Repeat the clean TASK-023 v6 actual single-rank solver smoke on current code: four continuous episodes, one warmup plus three collection steps each (16 total), matching numerical inputs, seeds and smoke learner settings, with fresh identities/directories. Independently verify continuity, exact base/behavior/deployment provenance, immutable episode weights, boundary field preservation and current-policy preparation before collection.
+- [ ] #2 Compare produced diagnostic fields against retained clean TASK-023 v6 evidence: expected fields, shapes, metadata, cadence and finite values; compare numerical values and report exact agreement or measured differences. Exclude expected run identity/path/timestamp/timing changes. Audit any identity-dependent randomness; investigate numerical differences rather than silently accepting tolerances.
+- [ ] #3 Verify independently checked final statistics and local/global labels, one retry-safe processing cycle per admitted episode (including legitimate replay not_ready), and no duplicate updates. Verify TASK-024 concise logs, events.jsonl, result.json, cleanup outcomes and strengthened activation/finish checks against the actual solver evidence; reuse bounded CPU fault tests instead of requiring a new GPU fault campaign.
+- [ ] #4 Add an ordinary longer-run configuration template for 1000 episodes, each with 1000 warmup and 4000 collection steps, with diagnostic field output disabled. Preparation-check it using existing configuration mechanisms only; add no special campaign infrastructure or launch path. Do not execute it. Windows are provisional and their scientific suitability is outside this task.
+- [ ] #5 Add an explicit solver.require_idle_gpu option, default true, separating GPU selection from availability checks. With false, skip both idle checks without disabling GPU selection, memory checks or other validation; serialize the choice and clearly log the skipped check. Keep both checks enabled for the qualification smoke and cover enabled/disabled behavior with bounded tests.
+- [ ] #6 Document exact smoke configuration, input/build identities, bounded commands/results, comparison evidence and implemented versus actually verified checks. Provide ordinary template preparation/launch/analysis guidance and explicit unsupported-resume limits; no long-run, physical-validity or useful-learning claims. Record a fresh execution budget and approval before expensive execution.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -39,3 +42,15 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Agreed scope from user clarification (requirements only; no implementation started):
+- TASK-025 repeats TASK-023 clean v6 four-episode/16-step smoke using current code and checks that numerical diagnostics reproduce the reference and TASK-024 operational additions work in the actual solver run. Reuse existing launcher, learning, transport, checks and CPU fault coverage; narrow integration/comparison fixes only.
+- Numerical reproduction is expected with matching seeds and all numerical inputs/settings/build environment. Fresh IDs/paths/timestamps/timings and new operational records necessarily differ. Inspect identity-dependent random selection; do not assume seeds alone suffice or silently loosen comparisons.
+- Longer configuration is only a normal template: 1000 episodes, 1000 warmup and 4000 collection steps per episode (5 million steps total), diagnostic field output disabled. Preparation validation is not scientific validation. No new infrastructure makes this template special; no campaign execution, window-selection study, generalized campaign framework, checkpoints or recovery work.
+- Explicit availability-check bypass: solver.require_idle_gpu defaults true; false skips the two idle checks but preserves device selection and all other validation. Persist/log the choice. Qualification smoke must retain checks; production users may explicitly bypass them for externally managed allocation.
+- Base proposed fresh smoke allowance on TASK-023 v6: one attempt, exactly16 steps, <=300s solver wall time, <=512MiB new run output, one MPI rank/numerical thread, available allocated GPU with both fail-closed checks. Reference v6 measured85.93s,894056KiB peak host RSS,358662699 bytes output. Confirm current inputs/build and declare CPU/build/memory allowances before execution; no automatic retry or inherited historical permissions. This requirements update is not GPU/CFD execution approval.
+- Keep task To Do/unassigned with criteria unchecked; no source changes, implementation plan, tests, GPU/CFD run or completed milestone claimed.
+<!-- SECTION:NOTES:END -->
