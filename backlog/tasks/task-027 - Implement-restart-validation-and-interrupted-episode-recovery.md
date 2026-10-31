@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-10-31 20:09'
+updated_date: '2026-10-31 20:13'
 labels:
   - stage-6
 milestone: m-5
@@ -91,6 +91,8 @@ Validation setup clarification (user approved): Base both the new uninterrupted 
 
 Implementation started; paused for clarification before native solver/format changes. Implemented validated lower-level CPU restore (networks/both optimizers/replay direct arrays+order/RNG/counters/current+pending bytes/admission+completed transaction/released history/fresh deadlines), latest-only/closed operational allowlist/occupied-port/kernel-lock primitives (NOT wired into launch), and capture publication retry naming that preserves abandoned evidence. Changed src/channel_sgs/checkpoints.py; added src/channel_sgs/{checkpoint_restore,resume}.py; tests/test_{checkpoint_restore,checkpoint_rollback,resume_startup}.py; docs/task027-progress.md. Exact CPU restored-state/next-draw/sample/update/publication checks pass. Partial reception/admission/learning/publication rollback and duplicate prevention pass. Focused38 passed21.39s; full1443 passed182 optional skips196.50s peak392292KiB under one-thread/CUDA-hidden/300s/2GiB limits; exact commands/logs and remaining work in docs/task027-progress.md and evidence/task027. Expected missing-API/publication-collision red checks retained. No failed numerical acceptance comparison. No GPU query/build/solver/CFD; aggregate task solver usage0 steps/0s, budget unconsumed. No criteria checked.
 Clarification requested: runIgGpu has uncaptured local time_prev, used by pending tail processStep(time-time_prev) for statistics, and updated only after that call. Startup sets it to TIME and uses processStep(0,true), not the saved pending tail. RK updates TIME via multiple additions, so subtracting DT is not a general exact reconstruction. Existing prepared schema1 lacks this continuation input. Recommended extend/version capture metadata to save the exact loop value, reject old checkpoints lacking it for production resume rather than infer. This changes supported TASK026-format restore compatibility; asking user before proceeding. Selected smoke has SYNC_INTERVAL1/no explicit stats, and this is source-level missing bookkeeping, NOT a measured solver divergence. Details/source lines in docs/task027-progress.md. Remaining: native allocation/history/companion/tail restore; full exclusive fresh-segment startup/CLI; event-driven partial-row interruption; field comparator/resource ledger; bounded matching new baseline/interruption/resume evidence. Task remains In Progress.
+
+User requested tracking the missing solver-tail timing fix as a separate subtask rather than continuing implementation now. Created TASK-027.01 (To Do, unassigned): Preserve exact solver tail timing in versioned checkpoints. It covers exact time_prev capture/restore interface, explicit format versioning, clear rejection of older checkpoints missing required timing while retaining integrity inspection, bounded tests and documentation. TASK-027 remains In Progress; native restore/actual-solver continuation awaits this subtask. No source changes or tests/runs performed in this task-management follow-up; existing solver budget remains unconsumed.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
