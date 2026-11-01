@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-11-01 08:23'
+updated_date: '2026-11-01 08:32'
 labels:
   - stage-6
 milestone: m-5
@@ -21,6 +21,7 @@ references:
   - docs/task027-v3-results.md
   - docs/task027-v4-results.md
   - docs/task027-pre-retry-audit.md
+  - docs/task027-audit-repairs.md
 type: task
 ordinal: 27000
 ---
@@ -174,6 +175,8 @@ User-requested pre-retry audit complete; see docs/task027-pre-retry-audit.md and
 User approved implementing audit fixes and missing tests; explicitly no new validation attempts. Working tree initially clean; existing TASK-027 implementation preserved. All testing remains CPU-only with CUDA hidden/one numerical thread, <=300s per command and 2GiB target RSS.
 
 CPU-only audit repair progress: A1 finite model/Adam schema/shape/dtype/counter/fixed-group validation implemented after42 intended behavior-red failures (6 cases already rejected); focused60pass. A3 scalar/nested signed-zero comparison fixed without changing exclusions/tolerances (6red then44pass across comparator/interval suites). A2 collector now acknowledges accepted restored/ready events before solver Popen, under the existing finite startup deadline; delayed/malformed/missing/wrong-order/identity and expired-readiness tests cover the gate, actual serve write/input failures and fresh retry segments covered. Connected tests use real prepared artifacts/run plans, real owner factory, actual serve process/TCP and strict events with only dedicated CPU peer/device substitutions. They exposed another real final-history comparison issue: reconstructed checkpoint_receipt used noncanonical field order. Fixed restore to reproduce canonical wire ordering; updated direct capture fixture receipts to model actual wire ordering (connected final comparison red->green; numerical state/exclusions unchanged). Added full qualification-controller CPU dry run through _run/_execute/real supervisor and temporary ledger, including successful final exact state comparison plus startup/comparison/output/orphan-cleanup failures with stop/no-retry assertions;5pass77.54s. Actual endpoint/scenario guards, consecutive interval2 fixture endpoints and prepare_resume index/UUID selection are now exercised. No CFD/native source changes/builds, saved-pin rewrite, new allowance or shared-ledger mutation. Final full regression pending.
+
+Approved CPU-only audit repairs complete; no new validation attempt. Final full suite1748 passed/182 optional native-device skips in three disjoint bounded commands: connected87pass132.37s/355240KiB; core357pass178.31s/371488KiB; remaining1304pass182skip135.08s/392196KiB. Logs and exact runner: evidence/task027/audit-repairs/final-{connected,core,remaining}.log and run_cpu_suite.py. All commands<300s/2GiB target RSS; git diff --check passes. A1 now rejects finite/schema/shape/dtype/parameter/counter/fixed-option-invalid Adam/model state before children, preserving exact bytes and caller RNG. A2 requires strict collector-accepted matching restore+ready sequence, listener marker, live child and unexpired startup deadline before solver Popen; no schema relaxation/new socket protocol. A3 typed nested scalar comparison detects signed-zero bits, with all independent exclusions/tolerances unchanged. A4 real production factory/serve/TCP/public-resume tests and full _run/_execute/real supervisor CPU tests exercise successful final exact comparison, step8/partial-row interruption, original endpoint, replay retention/no duplicated learning, startup/comparison/output/orphan-cleanup failures, stop/no-retry/preserved charges/logs and fresh explicit retry segments. Only dedicated Python protocol peers and external device/resource stubs were used; all fixture ledgers/outputs are temporary. New connected final comparison exposed canonical checkpoint_receipt reconstruction ordering; fixed only that metadata order, without numerical changes or excluded fields. Documentation and changed paths in docs/task027-audit-repairs.md; original audit preserved as history with follow-up link. Current Python project digest215d0d8b41fab39f6a62cb8e7e37784387dcd0ae01749a467d78279b5c2deca7 recorded as CPU provenance only, NOT final qualification pins. All six original source hashes/libraries/executable still match preserved receipts. Actual CFD ledger remains byte-identical SHA2565dbbda12e2ef1db87edb55049907b24baf07f45efe29ed70f19bd0a38af6fba9,76/76steps397.3479381185025s. No CFD/GPU workload, original build/source edit, saved checkpoint/identity rewrite, cap correction or third approval support. Native allocation/history/PI/wall/volume restore/tail and final CFD agreement still unverified; resource approval/recording/output forecast/final matching pins/fresh execution prerequisites remain blocked. Parent task stays In Progress; no parent acceptance/DoD gates checked.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
