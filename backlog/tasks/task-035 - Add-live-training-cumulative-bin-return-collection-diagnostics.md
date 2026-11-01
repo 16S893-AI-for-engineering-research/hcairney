@@ -1,10 +1,11 @@
 ---
 id: TASK-035
 title: Add live-training cumulative bin-return collection diagnostics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-31 18:50'
-updated_date: '2026-11-01 17:43'
+updated_date: '2026-11-01 20:14'
 labels: []
 dependencies:
   - TASK-025
@@ -50,3 +51,20 @@ TASK-035 is independent of TASK-037 in implementation, enablement and completion
 - [ ] #1 Before solver execution, identify and pin the exact TASK-023/025 baseline, matching input/build/settings and fresh run command; declare CPU/build/GPU/CFD time, memory and output budgets and obtain explicit execution approval. Historical task approvals are consumed, not inherited; use the existing fail-closed idle-GPU checks and no unapproved retries or production-length run.
 - [ ] #2 Retain reproducible commands/results, build and input identities, CSV examples and independent numerical/unchanged-field comparison reports. Record changed paths, measured short-run overhead and finite output/memory accounting; distinguish CPU/native/device tests, actual solver verification and any blocked checks. Do not claim solver acceptance from mocks or close the task with the required actual solver regression unverified.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Audit current collection/lifecycle, fresh/resumed segment preparation, and retained exact TASK025/TASK023 baseline.
+2. Add test-first CharLES directive validation and segment-local resolved configuration without rewriting input.
+3. Add reusable non-finalizing cumulative collector readouts and exclusive progressively flushed CSV output, capturing completed-step episode/policy ownership before boundary handling. Preserve terminal science and disabled behavior.
+4. Verify CPU/native/device fixtures, configuration and I/O failures, episode reset/cadence, final agreement, segment-local resume provenance and unchanged restoration.
+5. Pin fresh inputs/build and run the single approved guarded 4-episode/16-step solver attempt with interval2; independently require exact retained source/native/final restart numerical equality and existing learning/provenance checks.
+6. Document shared CSV contract, evidence, resource/overhead accounting and limitations; finalize only objectively verified criteria.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User explicitly approved current-conversation limits: CPU one numerical thread <=300s/command <=20min total <=2GiB; builds <=2 jobs <=1800s/build <=16GiB host <=5GiB new files; idle-GPU small tests <=10min total <=256MiB explicit GPU test buffers; exactly ONE actual solver attempt 4 episodes/16 steps, one rank/thread <=300s <=512MiB new output <=2GiB host <=8GiB GPU. Both fail-closed idle checks mandatory, no retry/long run. Baseline runs/task025_live_v1 (exactly qualified against TASK023 v6); verified retained executable SHA ccae7879311f2c71eb823af2b2de9191eed496ca5b245cc23a05e91040454dfe and actor/mesh/mapping/reference hashes match receipt. Fresh evidence/task035/smoke-v1.toml, runs/task035_live_v1 and runs/task035_solver_v1; new local executable pinned before execution, COLLECTION_DIAGNOSTIC 2. Approval not yet consumed.
+<!-- SECTION:NOTES:END -->
