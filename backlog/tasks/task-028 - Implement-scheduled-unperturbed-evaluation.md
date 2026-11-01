@@ -1,9 +1,12 @@
 ---
 id: TASK-028
-title: Implement scheduled unperturbed evaluation
+title: >-
+  Report live-training scores and publish best behavior and scheduled base
+  actors
 status: To Do
 assignee: []
 created_date: '2026-10-24 22:16'
+updated_date: '2026-11-01 16:40'
 labels:
   - stage-6
 milestone: m-5
@@ -18,19 +21,29 @@ ordinal: 28000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Proposal M6.3. Source: implementation_plan.md §§3, 6; §8 Stage 6, and §8 Stage 6.
+Agreed replacement scope for proposal M6.3: live-training score reporting, best observed behavior-actor retention, and scheduled base-actor publication. This supersedes the original in-training unperturbed evaluation proposal and affected evaluation wording in implementation_plan.md.
 
-Scientific comparisons need evaluation records distinct from exploratory training. Own explicit base-actor evaluation scheduling, no-learning behavior and independent cost/provenance records. Exclude pilot analysis.
+Every complete, validated training episode reports global-volume absolute normalized error independently of its learning return. Retain the exact deployed behavior actor with the lowest observed error, and publish immutable unperturbed learner/base actors on a configured schedule. These are candidates for later evaluation, not evidence of independently measured policy superiority.
 
-Session boundary: implementation plus small deterministic tests and bounded smoke tests. Document the relevant CPU/GPU/CFD budget before running; long validation is a handoff, not implicit authorization. Review prerequisite task handoffs and actual current code before planning. Keep project-specific implementation local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged.
+Task 28 deals only with the live training run. It adds no evaluation episodes, extra CFD steps, evaluator process, or evaluation-flow protocol. Separate CharLES evaluation, its metrics/costs, pilot analysis, and scientific comparison are deferred to later task work. Do not expand the learning-return configurations supported by the live runner.
+
+Minimize files: episode errors belong in one common file per training segment; use compact shared publication/improvement records and reuse identical immutable snapshot contents. Preserve segment history across restart rather than rewriting old output.
+
+Session boundary: implementation plus small deterministic tests and bounded smoke tests. Review TASK-025 handoff, TASK-026/027 checkpoint/restart contracts and current code before planning; coordinate with in-progress restart work. Document relevant CPU/GPU/CFD budgets before execution; no expensive execution is authorized by this requirements update. Keep changes local under channel_sgs; reference projects are inspection-only and legacy smarties remains unchanged.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Scheduled evaluation uses the unperturbed base actor with the same declared action/collection contracts and continuing-flow lifecycle.
-- [ ] #2 Evaluation does not enter training replay or trigger optimizer updates; training and evaluation counters/records are distinct.
-- [ ] #3 Small tests verify no parameter noise, no model update and complete independent provenance/statistics/cost accounting.
-- [ ] #4 Scheduling and post-evaluation continuation behavior are explicit and serialized, including any effects on RNG/counters.
+- [ ] #1 Each complete, validated live-training episode reports finite positive-sign global-volume absolute normalized error (lower is better; zero allowed), independent of the learning return. Reuse the existing collection-time mean-profile, bin-volume, reference and normalization-floor contract; exclude warmup. Do not change learning labels or expand supported learning objectives. Document the corresponding negative return and independently verify the calculation.
+- [ ] #2 Write episode errors progressively to one common file per training segment, not one score file per episode. Records identify run, segment, episode, actual deployed behavior hash, base version, scoring/configuration identities and collection endpoint sufficiently for independent interpretation. Minimize auxiliary files with compact shared records; preserve completed records after interruption without presenting partial records as completed episodes.
+- [ ] #3 Select the best observed training behavior only from complete, validated episodes, replacing it only for strictly lower global-volume absolute error; ties retain the earlier winner. Save the exact immutable actor deployed during the winning episode, including its exploration/deployment provenance, not the post-update base actor. Retain a compact history of improvements. Label this best observed training behavior, not best independently evaluated policy.
+- [ ] #4 An [evaluation] section in the existing live-run TOML declares a positive integer export interval measured in completed training episodes and a boolean enabling/disabling periodic exports. Initial and final base-actor exports are always enabled. Resolve and serialize these settings; the interval is a run-specific setting. Periodic exports occur after the episode learning cycle, including legitimate not_ready outcomes. No evaluation simulation runs during live training.
+- [ ] #5 Export immutable unperturbed current base-actor inference snapshots with no added parameter noise. Include run/segment, completed training episode, base version, optimizer-update counts, deployment hash and observation/action/configuration provenance. Record each scheduled point even when actor weights are unchanged; identical immutable snapshot contents may be shared. If periodic and final points overlap, publish once and mark final. Initial means logical run start, not every resumed process; final means successful configured run completion, not interruption/checkpoint creation. Actor exports are not restart checkpoints.
+- [ ] #6 Reporting, best selection and scheduled publication add no CFD steps and change neither continuing-flow lifecycle, policy/exploration scheduling or random draws, replay admission/sampling, optimizer updates nor training counters. Reuse existing terminal statistics rather than requiring optional diagnostics. When TASK-035 diagnostics are enabled, its final global-volume absolute return equals the negative of this episode error within existing numerical bounds; its per-bin, squared and intermediate cumulative diagnostics remain unaffected. Do not require TASK-035 implementation or enablement for reporting.
+- [ ] #7 Preflight and serialize finite storage/file-count and memory bounds for the configured finite run: retain all scheduled base publications while sharing identical contents, one current winning behavior snapshot, compact records, and older winners still referenced by retained checkpoints. Do not delete checkpoint-required contents; remove unreferenced superseded winners safely. Creation/write/flush/publication failures are explicit rather than silently losing promised records or winners. Publish complete contents before exposing valid references; prevent conflicting overwrites.
+- [ ] #8 Extend checkpoint/restart state with best score/winner provenance and verified immutable snapshot references, export schedule/publication position and committed score-record position. Preserve checkpoint-required files and verify referenced contents/hashes. Resume continues training episode counts, best selection and periodic schedule from the restored checkpoint, writes a new segment score file and creates no extra initial export. Added publication state introduces no new solver-state capture requirements.
+- [ ] #9 Define segment-safe retry and older-checkpoint recovery. Overlapping episode numbers and regenerated scores/exports in different segments are allowed, with distinct segment identities and checkpoint ancestry; do not require identical regenerated results. Keep old segment output historical, but results beyond the restored checkpoint must not influence the resumed branch best record or schedule. Within a segment, retries must not append duplicate completions or repeat committed publication effects; conflicting contents under the same publication identity fail rather than overwrite. Handle interruption between score, winner, export and checkpoint writes without claiming incomplete work committed.
+- [ ] #10 Bounded automated tests cover independent absolute global-volume scoring across supported learning-return settings; exact winning deployed weights, strict improvement/ties and invalid/incomplete exclusion; exports without noise or extra learning/RNG effects; initial/periodic/disabled/unchanged/final-overlap cases; compact segment output; storage bounds and missing/tampered files; publication failure/retry safety; and checkpoint/resume including interruption, old-checkpoint branching, overlapping segment episodes and checkpoint-pinned winner retention. Document exact schema/settings and commands, distinguishing CPU/native checks from actual GPU/CharLES verification and scientific validity. Any expensive run requires fresh explicit budget and approval.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -39,3 +52,13 @@ Session boundary: implementation plus small deterministic tests and bounded smok
 - [ ] #2 Distinguish implemented, small-test verified, long-run verified and blocked checks. Record unavailable GPU/CharLES checks explicitly; mocks do not establish solver integration or physical validity.
 - [ ] #3 For deferred longer runs, provide validated configuration, launch/resume/analysis commands, prerequisites/resources/budget, expected artifacts and success/failure checks. Require explicit approval for expensive execution; do not claim pending milestone gates passed.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Requirements-only update approved by user in this conversation. Original in-training evaluation scope and four acceptance criteria replaced; implementation has not started for TASK-028. Keep To Do/unassigned with criteria unchecked. Evaluator operation and evaluation-flow protocol are intentionally deferred, not open decisions blocking this task. No new evaluator task was created here.
+
+User confirmed regenerated information after restoring an older checkpoint is acceptable: preserve both segments, distinguish their identities, and continue best/export state from the checkpoint rather than later abandoned-segment records. One-current-best retention has the explicit exception for older winners pinned by retained checkpoints. Initial/final are logical-run events, not per-process events. Exact filenames, fields, safe-write mechanics and run-specific interval values remain implementation details within these contracts.
+
+Coordinate the shared scoring definition with TASK-035 without broadening its diagnostics scope or the live runner learning objectives. Review current TASK-027 work before implementation; this update does not change its files, status or ownership. Historical GPU permissions are not inherited. No source changes, tests, builds, solver execution or implementation completion are claimed.
+<!-- SECTION:NOTES:END -->
