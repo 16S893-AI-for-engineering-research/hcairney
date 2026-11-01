@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-01 21:20'
+updated_date: '2026-11-01 21:22'
 labels: []
 dependencies:
   - TASK-027
@@ -19,6 +19,7 @@ references:
 documentation:
   - docs/returns.md
   - docs/device-returns.md
+  - docs/task036-opening-audit.md
 type: feature
 ordinal: 39000
 ---
@@ -68,3 +69,9 @@ Audit-only phase authorized by user.
 3. Write docs/task036-opening-audit.md with source/evidence references, proposed package and restore contract, compatibility table, verification options and unresolved decisions.
 4. Return findings for user review; stop before runtime implementation, builds, tests requiring execution approval, or any GPU/CFD work.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Opening audit documented in docs/task036-opening-audit.md. Inspected current TASK027 solver/payload/restore code, raw-start log, retained v5 exact comparison reports, and TASK035 collector/CSV code. Main decisions pending user review: A producing-actor prepared first RHS versus different actor/zero settling; B retained pre-existing pressure-history initialization/coverage limitation; C proposed package compatibility table; D three handoffs with exact state/tail checks versus stronger same-actor/uninterrupted controls (potential additional runs/steps). Proposes distinct package owner/manifest reusing prepared schema2 and shared state machinery, not fake learner/checkpoint state. Runtime gaps include learner-free capture/windows/CSV and direct fresh-training package startup. Audit only: no runtime implementation, tests/build/preparation/GPU/CFD execution or historical rewrites. No AC/DoD checked. Paused for user clarification before implementation; all execution budgets remain unapproved.
+<!-- SECTION:NOTES:END -->
