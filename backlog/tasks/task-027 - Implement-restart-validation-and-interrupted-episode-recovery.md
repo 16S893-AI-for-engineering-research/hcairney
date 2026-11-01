@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-11-01 07:02'
+updated_date: '2026-11-01 07:09'
 labels:
   - stage-6
 milestone: m-5
@@ -118,6 +118,8 @@ Approved continuation after v1 prelaunch failure: (1) reproduce existing-lineage
 Approved v3 continuation: test-first allow only segments/segment-NNNNNN/solver/sles -> local regular result.STEP.sles and count target once; keep arbitrary/dangling/escaping/chained links rejected. Record user approval to raise only the cumulative step cap39->50, preserve the charged16 v2 steps and all earlier records, and authorize one fresh full scenario with final matching code/build/source pins. Keep300s/invocation,900s aggregate,10GiB disk and1GiB diagnostic/log output unchanged. Before launch, count prior diagnostics plus projected new diagnostics, excluding only hash-pinned input/config copies already covered by separate storage reservations; monitor cumulative output across preserved runs. Run bounded CPU tests, reverify source/build/input/resource identities, prepare fresh v3 directories, execute once and stop on any failed numerical acceptance comparison or unclear contract.
 
 Approved v4: reproduce the interval-2 legitimate-null comparison defect using real CPU owners and both episode2/episode4 captures, plus regressions that distinguish null from a real checkpoint and still compare historical checkpoint metadata. Repair only qualification metadata handling, audit related optional fields, and retain all numerical/exclusion rules. Record explicit one-attempt approval to preserve42 charged steps/history while increasing cumulative limits50->76 steps and1GiB->1.5GiB diagnostics/logs; archive and specifically release only the reviewed v3 tooling-error block. Do not waive measured numerical divergence. Re-pin final code/build/input/environment identities and run a wholly fresh baseline16/interruption10/resume8 scenario once, never reuse v3 artifacts as acceptance baseline. Keep300s/invocation,900s aggregate,10GiB disk,8GiB host, GPU policy and all exact comparisons unchanged. Stop on any new numerical acceptance failure or unclear requirement.
+
+V4 step8 numerical comparison passed exactly, but actual resume startup exposed a strict progress-event field mismatch. Continue only with a test-first CPU repair of the restore-and-report phase using real learner restoration and EventEmitter/EventCollector transport; keep the event schema closed and do not alter numerical code. No CFD retry, ledger adjustment, source-pin waiver or old-checkpoint rewrite is authorized; preserve exact v4 attempted sources and report the blocked solver qualification with current exhausted conservative step budget.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
