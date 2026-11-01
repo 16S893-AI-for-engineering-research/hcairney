@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-11-01 02:28'
+updated_date: '2026-11-01 02:31'
 labels:
   - stage-6
 milestone: m-5
@@ -83,6 +83,8 @@ This task update records agreed requirements only; it does not start implementat
 6. Compare exact continuation/final states; any failed numerical comparison stops work for user review. Document commands, results, limits and unverified gates before finalization.
 
 7. Integrate required timing/capture/restore changes into the designated original training solver source, preserving unrelated edits; rebuild adapter and solver and use matching recorded source/build identities for qualification and training handoff. Resolve the target path/revision before modifying it; do not defer this integration until after qualifying a different implementation.
+
+Continuation: reverify completed subtask integration and retained TASK-023/025 setup; implement remaining restore/startup in tested slices, starting with exact prepared-volume loading and original solver/PI/tail re-entry. Keep all existing format, operational, resource and stop-for-review contracts. Qualify only after full launcher/interrupt/comparator integration and matching final original-source builds.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
