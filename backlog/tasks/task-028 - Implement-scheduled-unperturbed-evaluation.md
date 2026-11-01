@@ -3,10 +3,11 @@ id: TASK-028
 title: >-
   Report live-training scores and publish best behavior and scheduled base
   actors
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-11-01 16:40'
+updated_date: '2026-11-01 16:53'
 labels:
   - stage-6
 milestone: m-5
