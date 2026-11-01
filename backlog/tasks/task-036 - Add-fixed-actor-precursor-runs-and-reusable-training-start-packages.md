@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-01 23:23'
+updated_date: '2026-11-01 23:49'
 labels: []
 dependencies:
   - TASK-025
@@ -88,6 +88,14 @@ Current plan: ordinary-restart precursor, replacing the package design in full. 
 Source location and preservation: required solver integration/build changes go in the existing tracked training tree /mnt/cissnei_data1/hcairney/PyCharLES_SGS_HC_MOD/charles_sources/CharLES_Save_newNudging_BL_TensorSGS/, principally src/BFM_RL_HC_TEST/, and qualification uses that tree's actual charles_ig_gpu.exe. Do not substitute a new local solver mirror. Preserve affected source/executable before bytes and pre-existing changes, retain a narrow change record, and leave unrelated external/reference/legacy trees unchanged. Preserve existing pressure numerical behavior. No repository commits or reversion of existing work without request.
 
 Development ceilings retained from the user's development approval (not new or reset budgets): CPU/preparation/analysis commands run sequentially with CUDA hidden and one numerical thread, <=300s each/3600s aggregate, <=2 GiB process-tree host memory. Builds use <=2 compiler jobs, <=1800s each, <=4 invocations/3600s aggregate, <=16 GiB host and <=5 GiB new build files including external objects/executable. Tiny guarded GPU checks: <=120s each/600s aggregate, <=2 GiB host, <=256 MiB explicit buffers and <=2 GiB process GPU including context. Use fresh native outputs, record consumption and preserve failures; exhausted limits require review. Runtime implementation is deferred to a subsequent implementation session. This task rewrite runs no tests/builds/GPU/CFD. Revised CFD execution and its run/evidence budget require separate explicit approval after the build exists.
+
+Clarifications agreed after implementation-readiness review (these refine the existing plan, not new scope):
+
+- Configuration and reports: the implementer may choose and document the remaining TOML field names and window-summary/result schemas during implementation, following the existing conventions and requirements above. These details do not require another design approval.
+
+- Resource enforcement: reuse the existing monitored-supervision approach rather than introduce a new hard-containment system. TASK-035 evidence/task035/run-smoke-v2.py provides the precedent: finite external timeout, periodic process-tree host-memory, selected-device GPU-memory and combined-output sampling, termination on a ceiling breach, and retained resource receipts. TASK-027 src/channel_sgs/restart_qualification.py provides reusable deadline, output-accounting, owned-process and cleanup patterns. Integrate appropriate supervision with the managed precursor launcher; retain applicable device guards, fail explicitly on monitoring errors or limit breaches, and ensure bounded cleanup of owned processes. Document the sampling interval and accounting scope: sampled memory/output limits are not hard allocation caps and may briefly overshoot between observations. Workflow-buffer reservations remain separate from whole-process monitoring. Prior test values are examples, not inherited precursor campaign limits or launch approval. Actual two-scenario CFD ceilings and cleanup allowance still require fresh explicit approval; existing development budgets remain cumulative and do not reset.
+
+- Ordinary restart validation: use the normal solver final restart writer, unchanged in format and numerical meaning. Require successful solver exit, the actual expected final output, basic structural/readability checks, and expected STEP/TIME before reporting success. The existing restart_state() in src/channel_sgs/live_run.py reads record headers/extents and STEP/TIME; it does not load or validate all flow fields as the solver does. Reuse or narrowly extend basic checks as appropriate, without a new restart format or comprehensive independent full-flow validator. The separately approved fresh-training scenario supplies the actual solver read/startup demonstration. The implementer may choose and document the precise basic checks and fixed-DT time-comparison rule before their use in tests; no further user design decision is needed.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -98,4 +106,6 @@ The user explicitly approved replacing the earlier exact-continuation/package sc
 Saved docs/task036-superseded-task.md as a byte-for-byte copy of the task before any task edit and verified matching SHA256 306b6b90dce014e7a556afc7cbce525c58342ba3aaf5b78edac24fe8bbab647b. Both prior task-36 documents are marked superseded with their historical contents retained. Prior criteria, implementation notes and campaign decisions are retained in that archive, not active requirements. Dependencies now reflect existing raw live startup (TASK-025) and shared diagnostics (TASK-035), not special restart restoration.
 
 Planning/read-only code inspection and documentation/task changes only. No runtime implementation, tests, builds, GPU/CFD work or acceptance checks performed. The task remains In Progress for planning; implementation is for a subsequent session. The old solver campaign is superseded and does not authorize the smaller replacement campaign.
+
+The user approved the readiness-review clarifications: implementation may choose/document remaining configuration/report details; resource supervision should follow the existing monitored approach with its sampling limitations made explicit; ordinary restart output needs only the specified successful-exit/basic endpoint checks plus the approved fresh-training usability demonstration, not a new restart writer or full-flow validator. This request authorizes updating the task only. No source edits, tests, builds, GPU work or CFD launches are authorized or performed by this clarification update.
 <!-- SECTION:NOTES:END -->
