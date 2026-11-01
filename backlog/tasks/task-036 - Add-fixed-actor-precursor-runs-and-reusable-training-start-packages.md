@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-01 23:49'
+updated_date: '2026-11-01 23:55'
 labels: []
 dependencies:
   - TASK-025
@@ -96,6 +96,8 @@ Clarifications agreed after implementation-readiness review (these refine the ex
 - Resource enforcement: reuse the existing monitored-supervision approach rather than introduce a new hard-containment system. TASK-035 evidence/task035/run-smoke-v2.py provides the precedent: finite external timeout, periodic process-tree host-memory, selected-device GPU-memory and combined-output sampling, termination on a ceiling breach, and retained resource receipts. TASK-027 src/channel_sgs/restart_qualification.py provides reusable deadline, output-accounting, owned-process and cleanup patterns. Integrate appropriate supervision with the managed precursor launcher; retain applicable device guards, fail explicitly on monitoring errors or limit breaches, and ensure bounded cleanup of owned processes. Document the sampling interval and accounting scope: sampled memory/output limits are not hard allocation caps and may briefly overshoot between observations. Workflow-buffer reservations remain separate from whole-process monitoring. Prior test values are examples, not inherited precursor campaign limits or launch approval. Actual two-scenario CFD ceilings and cleanup allowance still require fresh explicit approval; existing development budgets remain cumulative and do not reset.
 
 - Ordinary restart validation: use the normal solver final restart writer, unchanged in format and numerical meaning. Require successful solver exit, the actual expected final output, basic structural/readability checks, and expected STEP/TIME before reporting success. The existing restart_state() in src/channel_sgs/live_run.py reads record headers/extents and STEP/TIME; it does not load or validate all flow fields as the solver does. Reuse or narrowly extend basic checks as appropriate, without a new restart format or comprehensive independent full-flow validator. The separately approved fresh-training scenario supplies the actual solver read/startup demonstration. The implementer may choose and document the precise basic checks and fixed-DT time-comparison rule before their use in tests; no further user design decision is needed.
+
+Implementation session: follow steps 1–8 above with test-first CPU/native slices and a fresh cumulative resource ledger under evidence/task036. Preserve the designated external source/executable before edits. Stop after implementation/build checks, before any actual solver execution, and present the two-scenario launch proposal for review. No CFD approval is inferred from this request.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
