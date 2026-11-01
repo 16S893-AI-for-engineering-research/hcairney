@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-11-01 05:22'
+updated_date: '2026-11-01 05:53'
 labels:
   - stage-6
 milestone: m-5
@@ -127,6 +127,8 @@ Continuation approved by user: preserve the existing implementation and use test
 - Latest user decision supersedes the earlier deferral: TASK-027 must PERMIT general training resume on a different compatible GPU, warning and recording identity/selection changes without promising identical numerical continuation. Same physical GPU remains required only for the exact qualification experiment. Compatibility/capability and resource checks remain; document the supported minimum required by the pinned build. Add bounded CPU policy tests, not another CFD scenario. This update records requirements only; runtime UUID rejection is not yet changed.
 
 User approved proceeding with TASK-027 implementation in this conversation, requiring clarification before proceeding whenever requirements become unclear. Initial review only: no tests/builds/solver starts yet; existing modified/untracked implementation preserved.
+
+Implementation continuation: exhaustive learner/replay/history metadata comparison and narrow execution-identity/accounting normalization are implemented with failing-then-passing regressions, including the original base_actor_version false positive and actual tracking sequence coverage. Added full temporary CPU-owner restore before either managed child; semantic admission/transaction/reception/publication/provenance/counter checks; exact dtype rejection; preserved caller RNG/no new seeding. General runtime now accepts compatible replacement GPUs with warning and previous/current selection/identity lineage; only CUDA_VISIBLE_DEVICES may differ in build environment. Actual original executable inspected: all33 CUDA units have sm80 machine code plus PTX; supported minimum compute8.0+,CUDA12.4 driver550.54.14+,8GiB free, recorded driver identity strict. Added source/launcher/interpreter pins and --gpu-index. External finite row-event supervisor connected to shared ledger with fresh-segment-only acknowledgement, no retries, qualification-only same-GPU guards, bounded managed descendant cleanup and durable comparison stop-for-review. Docs/restart.md records contracts/commands/exclusions. Final disjoint CPU prerequisite suite1607 passed/182 optional skips (303 in192.37s peak370964KiB;1304 in154.01s peak392400KiB), one numerical thread/CUDA hidden, logs evidence/task027/final-prerequisite-cpu-part{1,2}.log. Adapter/original make checks pass (native unchanged; no rebuild needed). Regenerated combined source/build receipt with the final learner source and intended CUDA visibility4; ordinary pressure behavior remains preserved. Fresh input-only v1 configs/copies hash-match retained TASK-025 inputs; scenario/original-source/port checks pass. No CFD started yet; shared ledger0steps/0s. Proceeding only with the approved single baseline16/interrupted-after-checkpoint8-and-partial-episode3/resume8 experiment after supervisor fresh resource checks. Any numerical acceptance difference stops for user review.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
