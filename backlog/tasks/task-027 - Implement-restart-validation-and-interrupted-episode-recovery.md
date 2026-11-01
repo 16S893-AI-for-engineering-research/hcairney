@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-11-01 05:14'
+updated_date: '2026-11-01 05:22'
 labels:
   - stage-6
 milestone: m-5
@@ -109,6 +109,8 @@ Remaining work, in order (do not reimplement completed slices):
 4. Connect the finite external row-acknowledgement/interruption supervisor, conservative started-step/time/output accounting, cleanup, comparison reports and stop-for-review handling around existing primitives. No automatic retry or extra scenario.
 5. Only when 1-4 are ready: rebuild as needed, regenerate final matching original-source/build/learner/environment identities, prepare fresh TASK-023/025-derived runs and verify resources. Execute ONLY the specified baseline16 + step8/partial-episode3 interruption + resume8 scenario within the shared ledger. Report/stop after any failed numerical acceptance comparison.
 6. Record exact commands/results and supported restrictions, distinguish implemented/CPU-tested/solver-tested/blocked, reconcile outdated documentation, and ensure new source/tests/patches are included in the handoff. Review acceptance criteria individually; do not mark solver or long-run gates passed from CPU tests or compilation.
+
+Continuation approved by user: preserve the existing implementation and use test-first CPU slices. First make replay/history comparison exhaustive with a field-level exclusion contract; then complete prelaunch semantic/source/build/software checks and compatible-GPU policy, connected process-failure tests, and bounded qualification supervision. Derive supported GPU targets from the actual build. No CFD before prerequisites are verified; ask the user before proceeding on any unclear requirement and stop on any failed numerical acceptance comparison.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -123,6 +125,8 @@ Remaining work, in order (do not reimplement completed slices):
 - Six original training source files and executable matched scripts/solver_patches/task-027-identities.json at audit. Original executable SHA256 3d6a0aa4b8007aa737071dc8f6a8d788f9589795edc72962a2f88cf2a725fe38. Recorded learner-source pin is stale; regenerate final pins after remaining changes, not blindly reuse receipts.
 - Current code has significant uncommitted/untracked TASK-027 implementation files; inspect and preserve them rather than starting over. No source change, build or solver execution was made by this task-specification cleanup. All parent AC/DoD remain unchecked; CFD usage remains 0 started steps / 0 seconds.
 - Latest user decision supersedes the earlier deferral: TASK-027 must PERMIT general training resume on a different compatible GPU, warning and recording identity/selection changes without promising identical numerical continuation. Same physical GPU remains required only for the exact qualification experiment. Compatibility/capability and resource checks remain; document the supported minimum required by the pinned build. Add bounded CPU policy tests, not another CFD scenario. This update records requirements only; runtime UUID rejection is not yet changed.
+
+User approved proceeding with TASK-027 implementation in this conversation, requiring clarification before proceeding whenever requirements become unclear. Initial review only: no tests/builds/solver starts yet; existing modified/untracked implementation preserved.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
