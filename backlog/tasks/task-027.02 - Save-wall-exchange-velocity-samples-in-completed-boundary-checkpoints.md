@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 01:44'
-updated_date: '2026-11-01 01:54'
+updated_date: '2026-11-01 02:08'
 labels:
   - stage-6
 milestone: m-5
@@ -56,3 +56,9 @@ Read docs/task027-wall-exchange-gap.md for source locations and identities, then
 4. Integrate narrow timing/capture/load hooks into the original designated training source, preserving unrelated edits and retaining reproducible patches/identities.
 5. Run bounded CPU/native regression checks and matching adapter/original solver compile-only builds under existing limits; document resource accounting, commands, identities and parent handoff. No GPU/solver execution.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented corrected schema-2 per-zone sample/order serialization, Python integrity/layout checks, streaming exact native loading with prevalidated allocation/order and history callback before sample copies, finite restore deadline and resource reservations. Original target reverified clean at revision 9fe3c97936b95f92890447e5db9c844c396a09c6; integrated timing forward plus wall descriptor hook and transitive header build dependencies, preserving prior source snapshots. Baseline59 tests passed35.19s; focused62 passed53.97s; expanded wall/bridge25 passed18.20s. Adapter compile11.18s and original solver compile/link27.33s plus dependency-complete rebuild30.84s succeeded under -j2/1800s. No executable invocation/GPU/CFD; aggregate0 steps/0s. Full regression and final handoff/identities pending.
+<!-- SECTION:NOTES:END -->
