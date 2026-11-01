@@ -1,10 +1,11 @@
 ---
 id: TASK-036
 title: Add fixed-actor precursor runs and reusable training-start packages
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-01 21:07'
+updated_date: '2026-11-01 21:20'
 labels: []
 dependencies:
   - TASK-027
@@ -57,3 +58,13 @@ Agreed clarifications: COLLECTION_DIAGNOSTIC is optional for precursors as well 
 - [ ] #3 Before expensive builds or any GPU/CFD execution, declare exact fresh scenarios, input/build identities, allocation and CPU/build/GPU/CFD wall-time, step, host/device-memory and output budgets and obtain explicit approval. Historical task permissions are consumed, not inherited; retain fail-closed resource checks, finite supervision and no unapproved retries or production runs.
 - [ ] #4 Retain independent scoring/state-handoff evidence and finite output/memory accounting for the short integration runs. Separate CPU/native/device checks from actual solver verification; do not close with required handoff scenarios unverified or claim long-run reliability, physical validity, useful learning or scientifically sufficient settling/averaging.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Audit-only phase authorized by user.
+1. Inspect TASK-027 capture/restore code, companion histories, compatibility guards and retained actual solver evidence.
+2. Inspect TASK-035 reusable collection/CSV code and current learner coupling; map raw restart and fresh-training integration gaps.
+3. Write docs/task036-opening-audit.md with source/evidence references, proposed package and restore contract, compatibility table, verification options and unresolved decisions.
+4. Return findings for user review; stop before runtime implementation, builds, tests requiring execution approval, or any GPU/CFD work.
+<!-- SECTION:PLAN:END -->
