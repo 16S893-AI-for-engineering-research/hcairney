@@ -1,11 +1,11 @@
 ---
 id: TASK-027.02
 title: Save wall-exchange velocity samples in completed-boundary checkpoints
-status: In Progress
+status: Done
 assignee:
   - '@openai'
 created_date: '2026-11-01 01:44'
-updated_date: '2026-11-01 02:08'
+updated_date: '2026-11-01 02:28'
 labels:
   - stage-6
 milestone: m-5
@@ -16,6 +16,7 @@ references:
   - docs/task027-progress.md
   - docs/checkpoints.md
   - docs/checkpoint-solver-audit.md
+  - docs/task027.02-handoff.md
 parent_task_id: TASK-027
 type: bug
 ordinal: 38000
@@ -37,14 +38,14 @@ Read docs/task027-wall-exchange-gap.md for source locations and identities, then
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Completed-boundary capture saves exact raw wall-exchange receive velocity samples for every supported wall zone, without updating wall histories, controller state, RHS or flow; existing first-stage RHS and timing capture remain unchanged.
-- [ ] #2 Sample data and bounded metadata are bound to the same checkpoint endpoint and integrity manifest, with unambiguous wall-zone, sample extent, dtype and exchange-order association. Missing, truncated, corrupt or mismatched data is rejected clearly; zero-sample zones are handled explicitly.
-- [ ] #3 Existing checkpoint version numbers are retained. All relevant writers, integrity validators and continuation readers consistently require the corrected wall-sample content for new supported checkpoints, without inferred values, silent omission or rewriting historical artifacts.
-- [ ] #4 An exact sample-loading interface restores captured bytes into matching allocated wall buffers after any restart-history hook that clears them, without numerical conversion or repeating exchange, wall-model, controller or RHS calculations. Full solver re-entry remains parent work.
-- [ ] #5 Checkpoint storage, metadata, scratch and restore memory accounting include the added samples with finite enforced limits; previous total limits are not silently raised.
-- [ ] #6 Bounded CPU/native tests verify exact sample bytes, per-zone and ordering associations, correct restore ordering, zero-sample handling, malformed/missing data rejection and capture without field/history updates. Tests exercise real serialization/loading; CPU substitutes are not reported as CFD equivalence.
-- [ ] #7 Required solver capture/load hooks are integrated into the designated original training source with preserved unrelated edits, reproducible patches and before/after source identities. Matching adapter and solver compile under parent build limits; no solver execution is required by this subtask.
-- [ ] #8 Checkpoint/audit/parent handoff documentation records the same-version correction, sample layout and restore contract, source/build identities, changed paths, exact bounded commands/results and outstanding full-restart qualification. No additional CFD budget or passed parent acceptance criterion is claimed.
+- [x] #1 Completed-boundary capture saves exact raw wall-exchange receive velocity samples for every supported wall zone, without updating wall histories, controller state, RHS or flow; existing first-stage RHS and timing capture remain unchanged.
+- [x] #2 Sample data and bounded metadata are bound to the same checkpoint endpoint and integrity manifest, with unambiguous wall-zone, sample extent, dtype and exchange-order association. Missing, truncated, corrupt or mismatched data is rejected clearly; zero-sample zones are handled explicitly.
+- [x] #3 Existing checkpoint version numbers are retained. All relevant writers, integrity validators and continuation readers consistently require the corrected wall-sample content for new supported checkpoints, without inferred values, silent omission or rewriting historical artifacts.
+- [x] #4 An exact sample-loading interface restores captured bytes into matching allocated wall buffers after any restart-history hook that clears them, without numerical conversion or repeating exchange, wall-model, controller or RHS calculations. Full solver re-entry remains parent work.
+- [x] #5 Checkpoint storage, metadata, scratch and restore memory accounting include the added samples with finite enforced limits; previous total limits are not silently raised.
+- [x] #6 Bounded CPU/native tests verify exact sample bytes, per-zone and ordering associations, correct restore ordering, zero-sample handling, malformed/missing data rejection and capture without field/history updates. Tests exercise real serialization/loading; CPU substitutes are not reported as CFD equivalence.
+- [x] #7 Required solver capture/load hooks are integrated into the designated original training source with preserved unrelated edits, reproducible patches and before/after source identities. Matching adapter and solver compile under parent build limits; no solver execution is required by this subtask.
+- [x] #8 Checkpoint/audit/parent handoff documentation records the same-version correction, sample layout and restore contract, source/build identities, changed paths, exact bounded commands/results and outstanding full-restart qualification. No additional CFD budget or passed parent acceptance criterion is claimed.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -61,4 +62,12 @@ Read docs/task027-wall-exchange-gap.md for source locations and identities, then
 
 <!-- SECTION:NOTES:BEGIN -->
 Implemented corrected schema-2 per-zone sample/order serialization, Python integrity/layout checks, streaming exact native loading with prevalidated allocation/order and history callback before sample copies, finite restore deadline and resource reservations. Original target reverified clean at revision 9fe3c97936b95f92890447e5db9c844c396a09c6; integrated timing forward plus wall descriptor hook and transitive header build dependencies, preserving prior source snapshots. Baseline59 tests passed35.19s; focused62 passed53.97s; expanded wall/bridge25 passed18.20s. Adapter compile11.18s and original solver compile/link27.33s plus dependency-complete rebuild30.84s succeeded under -j2/1800s. No executable invocation/GPU/CFD; aggregate0 steps/0s. Full regression and final handoff/identities pending.
+
+Closeout: all eight criteria verified within subtask scope. Final focused91 passed56.55s/371112KiB; full1501 passed182 optional skips252.34s/392428KiB; final C++11 bridge1 passed0.84s/87616KiB after comment-only edit. Final adapter compile11.43s/428484KiB; original source wall/GPU compile27.33s, full transitive-header rebuild30.84s, adapter relink13.87s and final bridge rebuild22.23s all succeeded under2 jobs/1800s. Final original executable4896d67660133ec8673fe98501e8bd29fa88283928112f719c3f54588234a69b. scripts/solver_patches/task-027.02.patch and -identities.json retain combined timing+wall+build-dependency patch, exact before/after/project/build/settings hashes; reverse dry-run and original modified-path-set verification pass. Original GPU after26901b6a201510745e1649dacd49526557b9bd4076c10ecbd2344b816b5c4969 exactly preserves27.1. See docs/task027.02-handoff.md for all changed paths, exact commands/results, bounded layout/accounting and parent restore-call contract. Prepared remains2; manifest/learner remain1; missing wall content rejects capture/integrity/latest/restore with no defaults/migration. Prepared payload68*N+96*G+16*S within unchanged512MiB/2GiB ceilings;64KiB prepared metadata/64 zones; capture host8*N+3MiB, wall restore3MiB, no full sample clone/new GPU buffer. Samples load only after required clearing-history callback and complete prevalidation. Builds/new retained files below1GiB; no original unrelated edits/reference/legacy changes; diff checks pass. No numerical acceptance failure, GPU query, executable invocation or CFD; aggregate0 started steps/0s. Full startup/tail/launcher/CFD qualification and final combined pins remain parent work; no parent criterion checked.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Saved exact per-zone wall receive samples and sample-to-face order in corrected same-version schema2 checkpoints, with required integrity/layout validation, finite accounting and exact history-before-sample restore interface. Integrated hooks plus27.1 timing into the designated original training source, retaining combined reproducible patch and source/build identities. Verified1501 CPU tests/182 optional skips and matching bounded adapter/original solver compile-only builds. Handoff: docs/task027.02-handoff.md. No solver/GPU/CFD execution; full restart qualification remains parent TASK-027.
+<!-- SECTION:FINAL_SUMMARY:END -->
