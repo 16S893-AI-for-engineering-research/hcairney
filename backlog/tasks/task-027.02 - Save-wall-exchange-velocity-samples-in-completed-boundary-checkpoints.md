@@ -1,9 +1,11 @@
 ---
 id: TASK-027.02
 title: Save wall-exchange velocity samples in completed-boundary checkpoints
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-11-01 01:44'
+updated_date: '2026-11-01 01:54'
 labels:
   - stage-6
 milestone: m-5
@@ -44,3 +46,13 @@ Read docs/task027-wall-exchange-gap.md for source locations and identities, then
 - [ ] #7 Required solver capture/load hooks are integrated into the designated original training source with preserved unrelated edits, reproducible patches and before/after source identities. Matching adapter and solver compile under parent build limits; no solver execution is required by this subtask.
 - [ ] #8 Checkpoint/audit/parent handoff documentation records the same-version correction, sample layout and restore contract, source/build identities, changed paths, exact bounded commands/results and outstanding full-restart qualification. No additional CFD budget or passed parent acceptance criterion is claimed.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reverify original source identities and preserve the completed timing change; inspect capture, wall order and resource contracts.
+2. Test-first append exact per-zone float32 receive samples and int32 sample-to-face order to prepared.bin, with bounded wall metadata in schema 2 and unchanged outer versions/total limits.
+3. Require corrected content in writers/validators/readers; add streaming exact load with zone/extent/order validation and history-reload-before-sample-copy contract.
+4. Integrate narrow timing/capture/load hooks into the original designated training source, preserving unrelated edits and retaining reproducible patches/identities.
+5. Run bounded CPU/native regression checks and matching adapter/original solver compile-only builds under existing limits; document resource accounting, commands, identities and parent handoff. No GPU/solver execution.
+<!-- SECTION:PLAN:END -->
