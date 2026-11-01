@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-24 22:16'
-updated_date: '2026-11-01 03:45'
+updated_date: '2026-11-01 03:58'
 labels:
   - stage-6
 milestone: m-5
@@ -89,6 +89,8 @@ Continuation: reverify completed subtask integration and retained TASK-023/025 s
 User decision: preserve existing pressure-history behavior and retain the documented initialization/coverage limitation. Continue remaining restart integration; do not treat this source-level finding as an automatic explanation or waiver for any measured divergence.
 
 Current clarification: resolve global learner RNG initialization versus independent-baseline comparison before qualification, keeping original solver pressure behavior unchanged. Then finish strict prelaunch identity/semantic checks and connected startup tests; complete the finite row-hook/resource/comparison supervisor, rebuild/pin matching original implementation, and execute only the agreed scenario within the shared ledger if prerequisites and all prior comparisons pass.
+
+User approved excluding the three unused default RNG states from independent-run equality only. Add explicit independent_runs comparison mode, keep strict default and exact checkpoint restore/next-draw tests, report the three exclusions, and test that replay RNG, learner and solver differences still fail. No startup seeding, solver change, tolerance change or CFD execution in this slice.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
