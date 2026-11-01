@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-01 22:22'
+updated_date: '2026-11-01 22:38'
 labels: []
 dependencies:
   - TASK-027
@@ -20,6 +20,7 @@ documentation:
   - docs/returns.md
   - docs/device-returns.md
   - docs/task036-opening-audit.md
+  - docs/task036-implementation-plan.md
 type: feature
 ordinal: 39000
 ---
@@ -66,13 +67,17 @@ Agreed post-audit decisions (superseding the earlier zero-settling permission): 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Audit-only phase authorized by user.
-1. Inspect TASK-027 capture/restore code, companion histories, compatibility guards and retained actual solver evidence.
-2. Inspect TASK-035 reusable collection/CSV code and current learner coupling; map raw restart and fresh-training integration gaps.
-3. Write docs/task036-opening-audit.md with source/evidence references, proposed package and restore contract, compatibility table, verification options and unresolved decisions.
-4. Return findings for user review; stop before runtime implementation, builds, tests requiring execution approval, or any GPU/CFD work.
+DRAFT v1 — user authorized planning/documentation only. Implementation and all execution approvals remain pending. Detailed proposal: docs/task036-implementation-plan.md; reviewed requirements: docs/task036-opening-audit.md. Start implementation only in a fresh session after approvals are recorded.
 
-Post-audit review: decisions A-D agreed. Update requirements/report only; next prepare implementation and qualification arrangement with command/file layout and resource budgets for review. No runtime work or execution is authorized by this update.
+Approval A: interface/layout and test-first implementation. New precursor-prepare CONFIG reserves/validates a fresh run without solver/GPU work; precursor-run PREPARED_ROOT executes it once (no resume). Extend existing live-prepare/live-train configuration with optional [start] mode/package, keeping raw live behavior and live-resume unchanged. Package source is authoritative; new package-start human physics inputs omit RESTART and managed copies supply package flow/current mesh and derived endpoint. Optional actor/mapping/reference inherit package inputs; external mesh uses explicit current hash-checked path. Preserve human COLLECTION_DIAGNOSTIC as sole optional cadence control. Layout: fresh precursor root with final window summaries, optional CSV, resolved inputs/events/result and immutable training-start/ with commit marker/manifest, existing schema2 flow/prepared/cell-order payload, float64 actor artifact, deployed snapshot and copied small case/scoring inputs. Publish only after successful solver completion/validation, never on partial tail failure.
+
+Implementation slices: (0) bounded current baseline checks; (1) config/source/positive-count validation; (2) factor shared solver-component integrity/durable operations without loosening training checkpoints; (3) learner-free fixed-actor settling/windows and shared collector/CSV/summaries; (4) shared package restoration/tail-once and supported architecture replacement; (5) direct fresh-training import with fully fresh learner/replay/optimizers/counters/exploration/reports; (6) tested finite qualification owner, ledger and independent comparators; (7) final CPU/native/device regression, local builds and runtime/input identity freeze; (8) explicitly approved actual campaign and evidence. Numerical tests use independent expectations and existing frozen bounds; exact state/continuation gets no tolerance. All solver integration changes remain in build/task036-solver and project sources; external/reference/legacy sources/executable remain unchanged. Native build: build/task036-native.
+
+Approval B proposed development limits: CPU/preparation/analysis one numerical thread, CUDA hidden, <=300s/command, <=3600s aggregate and <=2GiB tree host per command; builds <=2 jobs, <=1800s/command, <=4 invocations/3600s aggregate, <=16GiB host and <=5GiB new build files; tiny guarded GPU checks <=120s/command/600s aggregate, <=2GiB host, <=256MiB explicit buffers and <=2GiB process GPU including context. All bounded and recorded; exhausted budgets require review.
+
+Approval C proposed CFD: four sequential invocations A,D,B,C, 36 total advanced steps. A: original raw flow actor production-actor, settle1/windows[3,2], capture P at2000006, then internal qualification-only reference4, total10/end2000010. D: P/same actor, settle1/window[3],4steps/end2000010; exact pre/post-tail and continued full-field/history comparison against A before B/C. B: P/different retained pretrained task007-final-smoke-actor, settle1/windows[2,3],6steps/end2000012, package Q. C: Q/default base B, four training episodes warmup1+collection3,16steps/end2000028; retained tracking/replay/noise/learner smoke settings and fresh state, port5536. A/B/C diagnostic interval2 in human input, D disabled with final summaries/package still required. Actual actors share supported ReLU5-8-8-1 topology but differ in weights; architecture changes separately CPU/device-tested. Intended physical GPU4 UUID GPU-b146a01d-bf3c-9d2d-92ec-574a6e1a35ca, unreserved, same GPU all cases; <=300s/invocation/1200s aggregate,1rank/thread,<=8GiB host/GPU, both idle guards/capability/free-memory checks. <=10GiB run/evidence aggregate with <=4GiB diagnostics/logs/snapshots inside it; <=15GiB total new build+run/evidence files. Cleanup <=15s/group,<=60s additional campaign allowance, no extra advancement. Exactly four reservations10+4+6+16, no solver retries, no hidden production continuation, no pressure-history fix/waiver or tolerance relaxation. Any failure/drift/resource or comparison mismatch stops for review.
+
+Final launch receipt: new final source/native/executable/interpreter/launcher/software hashes, fresh config/input/actor pins, roots, actual allocation and non-overlapping output/memory forecast, passing baseline/final tests, approved ledger and precise commands must be presented for explicit confirmation before any CFD. Future build hashes cannot be known at planning time. P/Q hashes are recorded and verified when approved producers create them. Do not infer authority from --approved-campaign alone or historical approvals. A-C currently PENDING, no runtime work has started.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -81,4 +86,6 @@ Post-audit review: decisions A-D agreed. Update requirements/report only; next p
 Opening audit documented in docs/task036-opening-audit.md. Inspected current TASK027 solver/payload/restore code, raw-start log, retained v5 exact comparison reports, and TASK035 collector/CSV code. Main decisions pending user review: A producing-actor prepared first RHS versus different actor/zero settling; B retained pre-existing pressure-history initialization/coverage limitation; C proposed package compatibility table; D three handoffs with exact state/tail checks versus stronger same-actor/uninterrupted controls (potential additional runs/steps). Proposes distinct package owner/manifest reusing prepared schema2 and shared state machinery, not fake learner/checkpoint state. Runtime gaps include learner-free capture/windows/CSV and direct fresh-training package startup. Audit only: no runtime implementation, tests/build/preparation/GPU/CFD execution or historical rewrites. No AC/DoD checked. Paused for user clarification before implementation; all execution budgets remain unapproved.
 
 User completed post-audit review: minimum-one settling universally supersedes zero permission; preserved pressure behavior; all 13 compatibility rows agreed with supported architecture flexibility, raw actor validation, scoring-input versus training-objective distinction, strict Python code/version checks with no bypass, compatible GPU and independently relocatable hash-checked mesh/package. Option A same-actor save/load versus uninterrupted continuation is now an additional solver acceptance requirement, not a replacement for the three handoffs. Updated docs/task036-opening-audit.md and AC2/4/5/10/11/12; added AC13-15 for continuity, reviewed compatibility and pressure limitation. No criteria checked; no runtime code/test/build/preparation/GPU/CFD work. Exact implementation/test arrangement and execution resources still need planning/approval.
+
+Draft implementation/qualification plan v1 documented at user request for fresh-session agreement BEFORE implementation. Covers public commands/config/layout, shared-state test-first slices, strict reviewed compatibility, exact four-launch A/D/B/C 36-step design, retained A/B actor identities, finite CPU/build/tinyGPU/CFD/memory/output ceilings and final identity/launch receipt. Approvals A (implementation/interfaces), B (development resources), C (solver design/budget) all PENDING; final launch receipt cannot exist before implementation/build. Only docs/task036-implementation-plan.md, audit cross-reference and Backlog plan/links/notes changed. Planning inspections only: read current code/config/JSON, small artifact hashes and df disk snapshot; no tests, model fitting, build, preparation, CUDA query/computation, solver or runtime implementation. No AC/DoD checked; fresh session must verify durable actual approvals and cannot infer them from this draft.
 <!-- SECTION:NOTES:END -->
