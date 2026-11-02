@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 04:48'
+updated_date: '2026-11-02 04:51'
 labels: []
 dependencies:
   - TASK-025
@@ -113,4 +113,6 @@ Executed the exact user-approved frozen campaign once after the50 passing GPU fi
 Read-only CPU audit evidence/task037/campaign-v1/failure-audit.json passed in1.70s and verifies all frozen pins unchanged, empty off solver/learner logs, no source/native snapshots, no final CSV, on unstarted, and stopped owned cleanup. No post-failure GPU query, source/input/build/checker/timeout change or retry performed. Cumulative CPU charge469.87/3600s includes60s device preflight and60s campaign preflight reservations; build limits unchanged. Updated docs/task037-review.md and public verification status with50 real GPU passes, monitoring failure and explicit pending actual-solver evidence. All failed/unused outputs preserved. Await review of a possible longer bounded per-query timeout and one fresh off/on campaign under unchanged overall limits; do not modify or execute before explicit permission. No acceptance/DoD items checked and task not finalized.
 
 Approval received: use5s monitoring-query timeout and run a fresh solver pair. Existing approval to complete TASK-037 on successful verification remains, subject to finalization guide/evidence audit. Cumulative development budget remains charged, not reset. Opening working tree has existing doc changes plus untracked task037 campaign/checker/tests; preserve all.
+
+Five-second query regression reproduced the prior2s limit, then passed with deadline clamping after changing only scripts/task037_campaign.py. Normal precursor/live runtime sources and candidate executable unchanged; no rebuild/GPU-fixture repetition. Added optional fresh-case manifest and campaign-specific CPU ledger labels to avoid reusing v1 paths. Preserved prior wrapper/tests/development helper and58 v1 historical file hashes under evidence/task037/v1-before-repair. Fresh CPU v2 preparation verifies identical numerical settings, input bytes, source STEP/TIME and build to v1, changing only run/environment/path identities. New cases-v2.json and launch-receipt-v2.json frozen; receipt SHA2561973067dc50f1b1eb9b73190b9194753200853661ce9e6900627c6c17da10a1d. User approved this one fresh pair; execute once under unchanged budgets and stop on failure.
 <!-- SECTION:NOTES:END -->
