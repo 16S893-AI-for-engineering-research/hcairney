@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-01 23:55'
+updated_date: '2026-11-02 00:01'
 labels: []
 dependencies:
   - TASK-025
@@ -112,4 +112,6 @@ Planning/read-only code inspection and documentation/task changes only. No runti
 The user approved the readiness-review clarifications: implementation may choose/document remaining configuration/report details; resource supervision should follow the existing monitored approach with its sampling limitations made explicit; ordinary restart output needs only the specified successful-exit/basic endpoint checks plus the approved fresh-training usability demonstration, not a new restart writer or full-flow validator. This request authorizes updating the task only. No source edits, tests, builds, GPU work or CFD launches are authorized or performed by this clarification update.
 
 Implementation-session opening inspection: project working tree initially clean; designated external solver tree reports no tracked changes. No implementation, tests, builds, GPU queries or solver runs performed. Clarification requested before execution: the retained four-build-invocation ceiling does not state whether direct compiler calls made by native pytest fixtures count individually or whether a bounded top-level native test/build command counts as one invocation. Existing tests/test_collection_diagnostic_native.py directly invokes g++; other native regression fixtures also compile independently. Need agreed accounting before test-first native work; do not silently reset or expand the cumulative development budget. Actual solver execution remains gated by separate review.
+
+User clarified development-budget accounting: compilation of test programs does not count against the four-build-invocation limit; that invocation limit applies to solver builds. Test compilation still remains within the applicable cumulative development wall-time, memory, storage and compiler-concurrency ceilings; this clarification does not reset or enlarge those budgets. Implementation may proceed under this interpretation. Actual solver runs still require the separately reviewed finite campaign approval.
 <!-- SECTION:NOTES:END -->
