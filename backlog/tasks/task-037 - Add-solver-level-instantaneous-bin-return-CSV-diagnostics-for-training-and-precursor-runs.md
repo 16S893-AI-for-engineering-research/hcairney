@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 04:34'
+updated_date: '2026-11-02 04:36'
 labels: []
 dependencies:
   - TASK-025
@@ -101,4 +101,6 @@ Prepared fresh runs/task037_training_off_v1 and task037_training_on_v1 plus thei
 Stopped at requested solver-test boundary. Current frozen launch receipt evidence/task037/launch-receipt-v1.json SHA256 eeb4a0498ccb91e91b58f156a9bbe4d5ddd41946464da41242d756c30f5714a4, readiness audit evidence/task037/ready-for-tests.json, review docs/task037-review.md. Cumulative CPU-check charge including readiness audit 348.18/3600s; peak sampled CPU host 783032320 bytes. No GPU query, device fixture execution or actual solver start performed. Tiny device fixtures and matched off/on 4+4 CFD steps need separate explicit execution approval. Campaign-v1 directory remains absent; both training segments remain unstarted. Required actual regression/CSV scoring/overhead and acceptance/finalization remain pending; no acceptance/DoD boxes checked.
 
 User explicitly approved both the existing tiny GPU tests and the final pinned solver comparison, with completion if all verification passes and a stop for review on any issue. Execute GPU tests first under the published <=120s/command, <=300s aggregate, <=2GiB host/GPU, <=256MiB explicit buffers/output limits on idle physical GPU4 only. If successful, execute exactly one frozen 4+4-step off/on campaign using receipt SHA256 eeb4a0498ccb91e91b58f156a9bbe4d5ddd41946464da41242d756c30f5714a4 and the published 180s/case including10s cleanup, 360s paired/600s total, 8GiB host/GPU, 512MiB/run/1GiB combined limits. No retries, alternate device, source/build change, numerical-input change or tolerance relaxation authorized. Preserve all current working-tree changes.
+
+Approved tiny GPU attempt device-v1 passed: 50 tests in31.22s pytest/31.74s supervised, 356941824 sampled host bytes,445644800 sampled selected-device GPU bytes,358960 output bytes, stopped owned cleanup and no monitoring failure. Pinned physical GPU4 UUID passed idle/capability guard. No CFD was launched by these fixtures. Exact commands/limits/pins in evidence/task037/device-v1/request.json and resources.json; no tolerance/input/source/build change. Device preflight conservatively charged60s to existing CPU ledger. Proceeding under explicit user approval to the single frozen 4+4-step solver campaign; stop on any failure without retry.
 <!-- SECTION:NOTES:END -->
