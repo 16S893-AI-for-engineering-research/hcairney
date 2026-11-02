@@ -24,3 +24,12 @@ The Re550 precursor needs ordinary wall-force history and velocity-profile probe
 - [ ] #3 Existing actor, settling/window, collection and instantaneous settings remain unchanged; extra files remain subject to the current output limit.
 - [ ] #4 CPU regression tests and precursor documentation cover the supported outputs and their limitations; no solver or GPU launch is performed.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Inspect solver parsing/output conventions and run baseline precursor CPU tests.
+2. Add failing preparation tests for named force/probe outputs, continuations and path conflicts.
+3. Implement confined name rewriting without changing measurement settings or source input.
+4. Add regression coverage and document outputs/resource limits; run CPU tests and review changes. No solver/GPU execution.
+<!-- SECTION:PLAN:END -->
