@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-02 02:32'
+updated_date: '2026-11-02 02:42'
 labels: []
 dependencies:
   - TASK-025
@@ -100,6 +100,8 @@ Clarifications agreed after implementation-readiness review (these refine the ex
 Implementation session: follow steps 1–8 above with test-first CPU/native slices and a fresh cumulative resource ledger under evidence/task036. Preserve the designated external source/executable before edits. Stop after implementation/build checks, before any actual solver execution, and present the two-scenario launch proposal for review. No CFD approval is inferred from this request.
 
 Current approved next slice: finish and test a small A/B campaign supervision wrapper using existing monitoring/owned-cleanup helpers; pin exact commands, inputs, checker/build identities and approved limits into a final launch receipt; update docs/task036-review.md and pause for review before either solver launch. No CFD execution in this slice.
+
+Final launch-review gate: only v3 is current. Review docs/task036-review.md (Current v3 launch details) and evidence/task036/launch-receipt-v3.json, SHA256 39a98c93e811e41a041da8eb73a56b114ba4474c5313d8101faf2dafb7ff0af3, before either solver start. Fixed sequence: CPU preflight, A precursor 6 steps, independent source-history freeze/check, CPU live-prepare B, ordinary managed fresh-training B 8 steps, CPU evidence check. Wrapper scripts/task036_campaign.py uses existing supervision/owned-cleanup helpers with 170 s active + 10 s cleanup per scenario, approved combined ceilings and no retry. Five CPU stages each reserve/charge 60 s against the existing cumulative development budget. Proposed outer command is GNU timeout 590 s plus 10 s kill allowance, as recorded in the review document. Resource limits are approved, but actual launch remains pending explicit review/permission.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -130,4 +132,14 @@ Designated external source/executable preserved in build/task036-before. Only tr
 Paused for user review before actual solver checks. docs/task036-review.md proposes exactly A: 6-step precursor (settling 1, windows [3,2], cadence 2) from original TASK-023/025 flow, then B: 8-step existing fresh training from its ordinary final flow with another explicitly selected supported actor. Proposed GPU 4, 180 s/invocation including 10 s cleanup, 360 s supervised aggregate/600 s complete campaign, 8 GiB host/device, 512 MiB A/1 GiB B output and 2 GiB combined campaign output. These are requests, not approvals. Final bounded B/combined supervision wrapper/launch receipt still needs pinning and review before either launch. Independent checker/rules and actual input/build identities are frozen in evidence/task036/review-receipt.json before any launch. No acceptance/DoD boxes or terminal status set; CFD evidence and finalization remain pending.
 
 User approved the proposed two-scenario resource limits (A 6 steps, B 8; GPU 4 if idle; 180 s each including 10 s cleanup, 360 s supervised aggregate, 600 s complete campaign; 8 GiB host/GPU per scenario; A 512 MiB, B 1 GiB, combined 2 GiB; 0.5 s sampling; no retries). Authorization is to proceed only up to review of final launch details: no solver launch is authorized yet. Development budgets remain cumulative.
+
+Completed the user-authorized wrapper/launch-review slice; no actual solver/device invocation or GPU query. Added scripts/task036_campaign.py and tests/test_task036_campaign.py, plus optional combined-output sampling in process_monitor.supervise and a focused regression. Existing default precursor and numerical behavior remain unchanged. The wrapper monitors complete A/B roots, both staging directories, loose v3 configuration/preparation/receipt files and new campaign evidence; retains sampled receipts; reserves cleanup within each total deadline; charges CPU stages conservatively before execution; stops before B on A/check failure; never retries. B uses existing live-prepare then the ordinary _launch_report owner under run_lock (TASK-035 precedent), not a new training mode. Its final checker validates completed output, not the resume-only checkpoint selector.
+
+Preserved unused v1/v2 preparations. Fresh CPU-only v3 preparation was required because the Python source identity changed: runs/task036_precursor_v3, configuration evidence/task036/precursor-v3.toml; B template evidence/task036/fresh-training-v3.toml points directly to A ordinary final flow and fresh runs/task036_fresh_training_v3. Actors, original source flow, DT, steps, GPU and approved limits unchanged. Actual external source/executable left untouched; prior solver executable hash remains 8257d2c3ac74870b6c283cdef549c62630299bb8a5773d9551f063c38890e5cf.
+
+Final regression evidence/task036/campaign-review-final.log: 170 passed in 24.66 s (25.50 s monitored, ~617 MB peak host), CUDA hidden and one numerical thread, including CPU/native precursor, diagnostics, live/restart and wrapper tests. Wrapper control-sequence tests use real tiny CPU commands and substituted GPU-query boundaries: supervision evidence only, not solver/scientific evidence. Test-first failures and the malformed restart test-fixture failure are retained; final checks pass. campaign-prepare-v3.log, campaign-receipt-v3.log and campaign-launch-preflight-v3.log confirm CPU preparation, frozen identities and current unused prepared-input checks.
+
+At campaign-budget-snapshot.log CPU charge is about 1354/3600 s including the earlier conservative 320 s interrupted-run charge; its prior per-command accounting limitation remains. Build time unchanged at 97.16/3600 s, solver builds 2/4; no new device budget consumed, no reset. Proposed campaign CPU stages would conservatively charge at most another 300 s to that ledger. Exact commands/resources remain in development.jsonl.
+
+Paused at final launch review. docs/task036-review.md contains the current exact bounded command, v3 paths, approved ceilings, sampling limitations and receipt SHA256 39a98c93e811e41a041da8eb73a56b114ba4474c5313d8101faf2dafb7ff0af3. The campaign-v3 directory is absent, A has no started.json, and B is not prepared. No criteria/DoD boxes or terminal status changed. No actual CFD approval inferred.
 <!-- SECTION:NOTES:END -->
