@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-02 00:01'
+updated_date: '2026-11-02 00:28'
 labels: []
 dependencies:
   - TASK-025
@@ -114,4 +114,6 @@ The user approved the readiness-review clarifications: implementation may choose
 Implementation-session opening inspection: project working tree initially clean; designated external solver tree reports no tracked changes. No implementation, tests, builds, GPU queries or solver runs performed. Clarification requested before execution: the retained four-build-invocation ceiling does not state whether direct compiler calls made by native pytest fixtures count individually or whether a bounded top-level native test/build command counts as one invocation. Existing tests/test_collection_diagnostic_native.py directly invokes g++; other native regression fixtures also compile independently. Need agreed accounting before test-first native work; do not silently reset or expand the cumulative development budget. Actual solver execution remains gated by separate review.
 
 User clarified development-budget accounting: compilation of test programs does not count against the four-build-invocation limit; that invocation limit applies to solver builds. Test compilation still remains within the applicable cumulative development wall-time, memory, storage and compiler-concurrency ceilings; this clarification does not reset or enlarge those budgets. Implementation may proceed under this interpretation. Actual solver runs still require the separately reviewed finite campaign approval.
+
+Implemented test-first slices for a separate native fixed-actor settling/window lifecycle, shared precursor/training CSV context, CPU-only precursor preparation, public prepare/run commands, run-once ownership, sampled host/GPU/output supervision and ordinary final-restart endpoint checks. Focused Python/CPU-native tests pass; initial baseline needed the project existing LD_PRELOAD=/home/hcairney/miniforge3/lib/libstdc++.so.6 workaround (original failure retained). Fresh native build and designated external solver build #1 succeeded with CUDA hidden; no actual solver/device execution yet. Preserved external source/Makefile/executable and object before bytes in build/task036-before, with identities in evidence/task036/external-before.json. External source changes only add precursor bookkeeping calls and an exact-final-endpoint ordinary sync; pressure initialization/filter code is unchanged. Detailed command/time/RSS receipts retained in evidence/task036/development.jsonl. Continuing focused native integration tests and review; no acceptance checks or terminal status.
 <!-- SECTION:NOTES:END -->
