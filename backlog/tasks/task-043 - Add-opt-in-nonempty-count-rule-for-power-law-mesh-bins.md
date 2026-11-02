@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-02 19:38'
-updated_date: '2026-11-02 19:42'
+updated_date: '2026-11-02 19:45'
 labels: []
 dependencies:
   - TASK-031
@@ -49,3 +49,9 @@ Scope is implementation, automated CPU testing and accompanying functionality do
 4. Extend the bounded supplied-mesh smoke check for N=5, p=1.25 and strict/legacy identity regressions, using temporary outputs only.
 5. Document compatibility, diagnostics, weighting limits and test commands; run CPU regressions and record evidence.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented nonempty boundary v3 with unchanged strict v2 and layer v1 definitions. Initial focused baseline: 151 passed; new acceptance tests first failed on missing count_rule argument, then passed after implementation. Supplied-mesh temporary smoke passed: 133120 cells, 11 bins, expected counts, increasing widths and false ordering diagnostic; pinned 29-bin strict and 47-bin legacy identities unchanged. Broader CPU run: 513 passed, 14 existing live-run tests blocked by host sqlite/libstdc++ CXXABI_1.3.15 loading mismatch; investigating test-environment-only invocation, not changing unrelated code.
+<!-- SECTION:NOTES:END -->
