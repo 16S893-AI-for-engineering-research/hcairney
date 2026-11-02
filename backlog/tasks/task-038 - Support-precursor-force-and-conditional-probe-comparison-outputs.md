@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-02 06:01'
-updated_date: '2026-11-02 06:01'
+updated_date: '2026-11-02 06:05'
 labels: []
 dependencies: []
 ordinal: 41000
@@ -33,3 +33,9 @@ The Re550 precursor needs ordinary wall-force history and velocity-profile probe
 3. Implement confined name rewriting without changing measurement settings or source input.
 4. Add regression coverage and document outputs/resource limits; run CPU tests and review changes. No solver/GPU execution.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented managed comparison outputs under solver/diagnostics, joining continuations and rewriting only NAME. Added invalid/duplicate/moment-family conflict checks and documentation. Baseline precursor suite: 43 passed. New force/probe test first failed on unsupported WRITE_FORCE; moment-collision tests first failed before guard. Expanded CPU run initially: 167 passed, 39 failed because Python sqlite3 loaded system libstdc++ lacking CXXABI_1.3.15 (outside changed code); checking with existing Miniforge libraries via command-local LD_LIBRARY_PATH, without changing installed libraries.
+<!-- SECTION:NOTES:END -->
