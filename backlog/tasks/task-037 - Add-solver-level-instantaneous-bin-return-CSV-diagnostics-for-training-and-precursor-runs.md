@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 03:41'
+updated_date: '2026-11-02 03:51'
 labels: []
 dependencies:
   - TASK-025
@@ -84,4 +84,6 @@ Sampling excludes the initial state: regular samples occur at N, 2N, 3N, ... acc
 User-approved clarification after TASK-036 scope review: exclude the initial state; sample at invocation-relative N, 2N, ... plus the successful final endpoint once, continuously across internal boundaries. Align precursor ordinary-restart/new-run semantics, CSV phase/window/source/empty conventions and permitted designated solver-tree integration with revised TASK-036. Remove superseded initial-sample requirements. Verification scope is unchanged: only the matched one-episode training off/on solver regression is required; precursor behavior remains fixture-tested here. Task revision only: no implementation, tests, builds, GPU/CFD execution or acceptance checks performed; status remains To Do.
 
 User authorized implementation, with clarification required if ambiguity arises. Opening working tree includes pre-existing TASK-036 changes in docs/precursor.md, docs/task036-review.md, scripts/task036_campaign.py, tests/test_task036_campaign.py and untracked docs/task036-evidence.md; preserve all. No earlier execution approvals inherited.
+
+Implemented test-first CPU slices for independent directive resolution (including duplicate/overflow rejection), shared CSV owner with distinct trailing fields, continuous invocation clock/completed-phase ownership, segment-local resume provenance, precursor ordinary-restart settings/resources, and a CPU/device shared current-field reduction primitive. Native adapter/solver include now connect readouts before cumulative sampling/terminal handoff; existing scorer is reused without requiring an active accumulator. No solver fields or scientific counters are changed. Added opt-in device collector checks for instantaneous arithmetic and exact unchanged cumulative readouts; not executed. CPU native adapter syntax check passes with the existing anonymous-namespace subobject-linkage warnings retained (initial strict -Werror invocation failed on those existing warnings). No CUDA build/GPU/CFD execution. Preserved designated external source before bytes and executable hashes under evidence/task037/external-before; the only external edit so far rejects unsupported non-local-CUDA use of the directive. Initial development monitor rejected pytest convenience symlinks; retained the failed receipt and fixed fixture-output accounting without following symlinks. Initial precursor fixture import and resume expected-window-length test mistakes were corrected; no arithmetic tolerance changed. Public contract is docs/instantaneous-diagnostic.md; status remains In Progress pending build/device/required actual-solver exact regression.
 <!-- SECTION:NOTES:END -->
