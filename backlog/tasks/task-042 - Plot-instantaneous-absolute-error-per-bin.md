@@ -1,9 +1,11 @@
 ---
 id: TASK-042
 title: Plot instantaneous absolute error per bin
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-02 19:00'
+updated_date: '2026-11-02 19:00'
 labels: []
 dependencies: []
 ordinal: 45000
