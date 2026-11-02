@@ -1,9 +1,11 @@
 ---
 id: TASK-041
 title: Plot cumulative global absolute error by window or episode
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-11-02 16:44'
+updated_date: '2026-11-02 16:44'
 labels: []
 dependencies: []
 ordinal: 44000
@@ -21,3 +23,9 @@ Compare cumulative diagnostic histories whose windows or episodes begin at diffe
 - [ ] #2 Every series starts at zero flow-through times and plots expose both flow-through times and solver steps.
 - [ ] #3 Usage documents the time origin and checks cover grouping, offsets, and malformed input.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read cumulative CSV endpoints grouped by run, segment, environment, and window or episode; validate repeated global values. 2. Plot error against per-series flow-through time from the first recorded sample and against actual solver steps in separate panels. 3. Document usage and verify grouping, changing time steps, invalid input, and image output.
+<!-- SECTION:PLAN:END -->
