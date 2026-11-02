@@ -3,10 +3,11 @@ id: TASK-037
 title: >-
   Add solver-level instantaneous bin-return CSV diagnostics for training and
   precursor runs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 03:12'
+updated_date: '2026-11-02 03:41'
 labels: []
 dependencies:
   - TASK-025
@@ -66,8 +67,21 @@ Sampling excludes the initial state: regular samples occur at N, 2N, 3N, ... acc
 - [ ] #4 Retain user-facing enablement/examples and explicit integration boundaries with TASK-035/036, including any blocked checks or remaining restrictions. Confirm no cumulative-diagnostic dependency, learner requirement or scientific-setting override was introduced, and make no long-run reliability, convergence or physical-validity claim.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Inspect current collector, training/restart and precursor ownership, tests and designated solver integration; preserve existing work.
+2. Test-first implement independent instantaneous cadence/context and shared CSV output, including exclusive creation, finite values and flush failures. Use installation-event age, with explicit steps_since_policy_install/time_since_policy_install fields; do not change replay policy-version age.
+3. Add current-field bin sources and reuse existing scoring without touching cumulative state; connect post-step completed context before lifecycle transitions in training and precursor.
+4. Add human-input directive resolution, segment-local/fresh-run provenance and bounded resource reservations for preparation and resume; no TOML override.
+5. Run bounded CPU/native fixtures for arithmetic, cadence/transitions/restarts, failure and independent/joint enablement, and relevant regressions. Sequential CUDA-hidden, one numerical thread; <=300s/command, <=3600s aggregate CPU checks, <=2GiB process tree and <=1GiB new fixture output; no solver/GPU execution or expensive build without approval.
+6. Document schema, lifecycle semantics, ordinary-restart reuse and limitations. Pin a suitable one-episode training off/on case, exact field inventory/commands/build/settings and finite execution budgets; pause for explicit approval before expensive builds or GPU/CFD. Keep task open until required actual solver regression is verified.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 User-approved clarification after TASK-036 scope review: exclude the initial state; sample at invocation-relative N, 2N, ... plus the successful final endpoint once, continuously across internal boundaries. Align precursor ordinary-restart/new-run semantics, CSV phase/window/source/empty conventions and permitted designated solver-tree integration with revised TASK-036. Remove superseded initial-sample requirements. Verification scope is unchanged: only the matched one-episode training off/on solver regression is required; precursor behavior remains fixture-tested here. Task revision only: no implementation, tests, builds, GPU/CFD execution or acceptance checks performed; status remains To Do.
+
+User authorized implementation, with clarification required if ambiguity arises. Opening working tree includes pre-existing TASK-036 changes in docs/precursor.md, docs/task036-review.md, scripts/task036_campaign.py, tests/test_task036_campaign.py and untracked docs/task036-evidence.md; preserve all. No earlier execution approvals inherited.
 <!-- SECTION:NOTES:END -->
