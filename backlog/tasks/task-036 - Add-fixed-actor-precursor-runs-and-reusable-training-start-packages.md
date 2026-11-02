@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-02 02:49'
+updated_date: '2026-11-02 02:50'
 labels: []
 dependencies:
   - TASK-025
@@ -106,6 +106,8 @@ Final launch-review gate: only v3 is current. Review docs/task036-review.md (Cur
 User has now explicitly approved launching the documented v3 campaign and proceeding to task completion if verification succeeds. Execute exactly the frozen v3 wrapper/receipt under the documented external timeout, without changing pins or limits. Stop on any failure; no retry, replacement scenario, device substitution or tolerance change. On success, inspect retained results/resources, read the finalization guide, verify criteria against code/tests and actual two-scenario evidence, update documentation and finalize task 36. Preserve all staged/pre-existing work; no commits.
 
 v3 campaign attempted once and stopped on B learner-startup failure. No retry or further runtime/build change is authorized under that campaign. Preserve A success and failed B outputs; request review of a minimal launch-environment repair and a revised bounded B-only check from the existing A final restart in a fresh run directory. Do not repeat A, alter the build-identity guard or reuse failed run roots. Finalization remains blocked by the missing actual fresh-training solver startup/read demonstration.
+
+User now authorizes fixing the wrapper and one fresh repeat of BOTH A and B, superseding the proposed B-only follow-up. Add a CPU regression for unchanged B preparation/learner environment while preserving solver-only GPU exposure; fix only campaign setup, leaving runtime/build-identity guards and solver numerical code unchanged. Preserve the v3 wrapper/evidence before editing. Create fresh v4 inputs/run identities and a frozen receipt, retaining original source flow, actors, physical GPU 4 idle-only, A 6 steps/B 8 steps and the same approved finite resource limits. Execute one v4 campaign with no automatic retry; stop on failure. Development budgets remain cumulative. If successful, audit evidence against criteria, document and finalize the task.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -160,4 +162,6 @@ Read-only CPU diagnosis retained in evidence/task036/campaign-v3/failure-audit.j
 All six supervised stages report stopped owned cleanup. Maximum sampled host 1132781568 bytes, selected-device GPU 1733296128 bytes; A output 70817442 bytes, B 29707686 bytes, combined 100782339 bytes, below the approved ceilings. Four executed CPU stages charge 240 s conservatively; unexecuted verify-b stage is not charged. Following 3.33 s CPU failure audit, cumulative development CPU is about 1597/3600 s; build wall remains 97.16/3600 s and solver builds 2/4. Earlier interrupted-development accounting limitation is preserved, not waived.
 
 Updated docs/task036-review.md and docs/precursor.md with the actual partial success/failure and no-retry gate, preserving historical review details and all staged/pre-existing work. Task remains In Progress; no acceptance/DoD checks or terminal status changed. Further launch repair and a revised bounded B-only retry require review.
+
+User approval: "fix the wrapper but I approve a fresh repeat of A and B." Interpreted as one additional full two-scenario campaign under the previously specified ceilings, not an unlimited retry policy or a development-budget reset. v3 outputs remain historical and untouched. No need for another approval of unchanged numerical cases/limits; exact fresh paths and receipt will be recorded before launch.
 <!-- SECTION:NOTES:END -->
