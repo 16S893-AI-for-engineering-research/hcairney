@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-02 02:42'
+updated_date: '2026-11-02 02:46'
 labels: []
 dependencies:
   - TASK-025
@@ -102,6 +102,8 @@ Implementation session: follow steps 1–8 above with test-first CPU/native slic
 Current approved next slice: finish and test a small A/B campaign supervision wrapper using existing monitoring/owned-cleanup helpers; pin exact commands, inputs, checker/build identities and approved limits into a final launch receipt; update docs/task036-review.md and pause for review before either solver launch. No CFD execution in this slice.
 
 Final launch-review gate: only v3 is current. Review docs/task036-review.md (Current v3 launch details) and evidence/task036/launch-receipt-v3.json, SHA256 39a98c93e811e41a041da8eb73a56b114ba4474c5313d8101faf2dafb7ff0af3, before either solver start. Fixed sequence: CPU preflight, A precursor 6 steps, independent source-history freeze/check, CPU live-prepare B, ordinary managed fresh-training B 8 steps, CPU evidence check. Wrapper scripts/task036_campaign.py uses existing supervision/owned-cleanup helpers with 170 s active + 10 s cleanup per scenario, approved combined ceilings and no retry. Five CPU stages each reserve/charge 60 s against the existing cumulative development budget. Proposed outer command is GNU timeout 590 s plus 10 s kill allowance, as recorded in the review document. Resource limits are approved, but actual launch remains pending explicit review/permission.
+
+User has now explicitly approved launching the documented v3 campaign and proceeding to task completion if verification succeeds. Execute exactly the frozen v3 wrapper/receipt under the documented external timeout, without changing pins or limits. Stop on any failure; no retry, replacement scenario, device substitution or tolerance change. On success, inspect retained results/resources, read the finalization guide, verify criteria against code/tests and actual two-scenario evidence, update documentation and finalize task 36. Preserve all staged/pre-existing work; no commits.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -142,4 +144,6 @@ Final regression evidence/task036/campaign-review-final.log: 170 passed in 24.66
 At campaign-budget-snapshot.log CPU charge is about 1354/3600 s including the earlier conservative 320 s interrupted-run charge; its prior per-command accounting limitation remains. Build time unchanged at 97.16/3600 s, solver builds 2/4; no new device budget consumed, no reset. Proposed campaign CPU stages would conservatively charge at most another 300 s to that ledger. Exact commands/resources remain in development.jsonl.
 
 Paused at final launch review. docs/task036-review.md contains the current exact bounded command, v3 paths, approved ceilings, sampling limitations and receipt SHA256 39a98c93e811e41a041da8eb73a56b114ba4474c5313d8101faf2dafb7ff0af3. The campaign-v3 directory is absent, A has no started.json, and B is not prepared. No criteria/DoD boxes or terminal status changed. No actual CFD approval inferred.
+
+Launch authorization received: "I approve launching the v3 campaign as documented. Unless anything else comes up that requires clarification, please proceed with task 36 until completion." Approved receipt SHA256 rechecked as 39a98c93e811e41a041da8eb73a56b114ba4474c5313d8101faf2dafb7ff0af3. Fresh campaign/A/B targets confirmed. Opening working tree contains the five staged wrapper/review changes from the prior session; preserve them. This approval does not authorize retries or expand the recorded budgets.
 <!-- SECTION:NOTES:END -->
