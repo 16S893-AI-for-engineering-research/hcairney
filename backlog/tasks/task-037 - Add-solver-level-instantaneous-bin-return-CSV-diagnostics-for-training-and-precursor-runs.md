@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 05:11'
+updated_date: '2026-11-02 05:14'
 labels: []
 dependencies:
   - TASK-025
@@ -89,6 +89,8 @@ Fresh v2 pair attempted once under explicit approval with5s monitoring timeout. 
 User approves checker repair/testing and a fresh complete off/on pair, explicitly not on-only continuation. Preserve v1/v2 and before-checker bytes; add source-directory/component identity regression tests, exercise repaired checker against retained off output on CPU (not actual off/on evidence), prepare new v3 roots/identities, freeze receipt and execute exactly4+4 steps once with existing5s query cap, same binary/numerical settings/bounds and unchanged total limits. No native/runtime rebuild, no production precursor change, no repeat of passed GPU tests. Stop on execution/verification failure; finalize only after required successful actual comparison and audit.
 
 New full v3 pair ran exactly once: off/on each completed4 steps and stopped cleanly, freeze succeeded before on. Compare passed required solver/restart/prepared payload checks, then stopped on replay admission-rule hashes bound to distinct run plans. STOP before changing checker assumptions or executing further stages/solver work. Read-only audit proves hash difference derives exactly from required fresh environment/output/episode identities and finds only two such metadata mismatches, all2813 selected learner/replay numeric values exact. Seek review for validating each hash against its own verified plan plus exact semantic rules, then CPU-only comparison/CSV completion using retained v3 outputs. No further CFD is needed unless explicitly requested.
+
+User approves metadata-aware identity checker correction and CPU-only closeout on retained v3 pair. Preserve original v3 checker/tests and all historical output hashes; test own-plan/hash corruption and scientific/selection mismatches, not blanket hash exemptions. Validate both run-bound admission documents/plans, prove difference only fresh environment/output/episode IDs, compare normalized identity metadata and all other scientific state exactly. Re-run retained-data exact and frozen CSV checks under existing CPU limits. No GPU queries, extra solver launch, rebuild or fixture repeat. Audit evidence and read finalization guide before marking criteria/Done; stop if any additional issue arises.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
