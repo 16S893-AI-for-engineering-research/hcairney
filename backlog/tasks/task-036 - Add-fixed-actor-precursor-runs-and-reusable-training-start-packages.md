@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-02 02:50'
+updated_date: '2026-11-02 02:53'
 labels: []
 dependencies:
   - TASK-025
@@ -164,4 +164,8 @@ All six supervised stages report stopped owned cleanup. Maximum sampled host 113
 Updated docs/task036-review.md and docs/precursor.md with the actual partial success/failure and no-retry gate, preserving historical review details and all staged/pre-existing work. Task remains In Progress; no acceptance/DoD checks or terminal status changed. Further launch repair and a revised bounded B-only retry require review.
 
 User approval: "fix the wrapper but I approve a fresh repeat of A and B." Interpreted as one additional full two-scenario campaign under the previously specified ceilings, not an unlimited retry policy or a development-budget reset. v3 outputs remain historical and untouched. No need for another approval of unchanged numerical cases/limits; exact fresh paths and receipt will be recorded before launch.
+
+Wrapper repair completed test-first: new regression reproduced the B learner CUDA-visible environment mismatch (campaign-v4-environment-red.log); repair keeps the B launcher/learner environment CUDA-hidden just like CPU preparation, while the existing live managed owner still exposes GPU 4 only to the solver child. GPU-memory monitoring remains enabled for B. No build-identity guard, runtime/numerical source, scoring rule or external executable changed. Before wrapper bytes preserved as evidence/task036/task036-campaign-v3.py, SHA256 912611d3f46170f4acb79f2c8d9fd0a069f6e497bf6a2b8098b4018231defabc.
+
+Focused repaired-source CPU/native checks passed (campaign-v4-focused.log); no extra device check or solver build. Fresh v4 CPU A preparation and receipt generation passed. Current frozen receipt evidence/task036/launch-receipt-v4.json SHA256 7471f9b09858bce3b930efb2209375fb59d48cec2dc430020e65a22347596aa7. Fresh A runs/task036_precursor_v4, fresh B runs/task036_fresh_training_v4, campaign evidence/task036/campaign-v4. Same original source flow/actors/executable, DT 5e-5, settling 1/windows [3,2]/cadence 2 then two training episodes warmup 1 + collection 3. GPU 4 UUID unchanged and idle-only. Under the user fresh-repeat approval, launching exactly one A/B v4 pair (6+8 steps) with the same 180 s each including 10 s cleanup, 360 s supervised aggregate/600 s full campaign, 8 GiB host/GPU, A 512 MiB/B 1 GiB/combined 2 GiB, 0.5 s sampled supervision. CPU stages still charge the unchanged cumulative development budget. Outer command remains timeout 590 s plus 10 s kill allowance. No further retry or budget reset.
 <!-- SECTION:NOTES:END -->
