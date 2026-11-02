@@ -1,9 +1,11 @@
 ---
 id: TASK-043
 title: Add opt-in nonempty count rule for power-law mesh bins
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-02 19:38'
+updated_date: '2026-11-02 19:42'
 labels: []
 dependencies:
   - TASK-031
