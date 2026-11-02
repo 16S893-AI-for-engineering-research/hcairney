@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 03:51'
+updated_date: '2026-11-02 04:01'
 labels: []
 dependencies:
   - TASK-025
@@ -21,6 +21,8 @@ documentation:
   - docs/returns.md
   - docs/device-returns.md
   - docs/live-run.md
+  - docs/instantaneous-diagnostic.md
+  - docs/task037-review.md
 type: feature
 ordinal: 40000
 ---
@@ -76,6 +78,8 @@ Sampling excludes the initial state: regular samples occur at N, 2N, 3N, ... acc
 4. Add human-input directive resolution, segment-local/fresh-run provenance and bounded resource reservations for preparation and resume; no TOML override.
 5. Run bounded CPU/native fixtures for arithmetic, cadence/transitions/restarts, failure and independent/joint enablement, and relevant regressions. Sequential CUDA-hidden, one numerical thread; <=300s/command, <=3600s aggregate CPU checks, <=2GiB process tree and <=1GiB new fixture output; no solver/GPU execution or expensive build without approval.
 6. Document schema, lifecycle semantics, ordinary-restart reuse and limitations. Pin a suitable one-episode training off/on case, exact field inventory/commands/build/settings and finite execution budgets; pause for explicit approval before expensive builds or GPU/CFD. Keep task open until required actual solver regression is verified.
+
+Current execution gate: implementation and CPU/native fixtures are ready for bounded build review. See docs/task037-review.md and current evidence/task037/review-pins-v2.json (SHA256 07b1d4a87f960c1952d616933e40740631151fae513eb0c722a0f9c3975522d4). Proposed next stage is native configure/build plus one designated solver build, CUDA hidden, <=2 compiler jobs, <=1800s/command and <=3600s aggregate, <=16GiB sampled host and <=5GiB new build/backup output, <=10s cleanup, no retry; approval has not been granted. No GPU query/check or CFD start is included. After build, freeze candidate identities and final supervised launch/checker details for separate execution approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -86,4 +90,6 @@ User-approved clarification after TASK-036 scope review: exclude the initial sta
 User authorized implementation, with clarification required if ambiguity arises. Opening working tree includes pre-existing TASK-036 changes in docs/precursor.md, docs/task036-review.md, scripts/task036_campaign.py, tests/test_task036_campaign.py and untracked docs/task036-evidence.md; preserve all. No earlier execution approvals inherited.
 
 Implemented test-first CPU slices for independent directive resolution (including duplicate/overflow rejection), shared CSV owner with distinct trailing fields, continuous invocation clock/completed-phase ownership, segment-local resume provenance, precursor ordinary-restart settings/resources, and a CPU/device shared current-field reduction primitive. Native adapter/solver include now connect readouts before cumulative sampling/terminal handoff; existing scorer is reused without requiring an active accumulator. No solver fields or scientific counters are changed. Added opt-in device collector checks for instantaneous arithmetic and exact unchanged cumulative readouts; not executed. CPU native adapter syntax check passes with the existing anonymous-namespace subobject-linkage warnings retained (initial strict -Werror invocation failed on those existing warnings). No CUDA build/GPU/CFD execution. Preserved designated external source before bytes and executable hashes under evidence/task037/external-before; the only external edit so far rejects unsupported non-local-CUDA use of the directive. Initial development monitor rejected pytest convenience symlinks; retained the failed receipt and fixed fixture-output accounting without following symlinks. Initial precursor fixture import and resume expected-window-length test mistakes were corrected; no arithmetic tolerance changed. Public contract is docs/instantaneous-diagnostic.md; status remains In Progress pending build/device/required actual-solver exact regression.
+
+Final CPU/native batch: 328 passed, 50 skipped in 87.30s pytest/88.64s supervised (evidence/task037/final-regression/solver.log); skipped tests require opt-in device executables. Added tiny device-bridge combinations for precursor instantaneous/cumulative output and opt-in collector checks for current-field scoring before accumulation and exact unchanged cumulative readouts; not run. Final host C++ syntax checks pass with retained existing subobject-linkage warnings. Review narrowed disabled training setup to impose no row/learner prerequisite; current v2 source pins retain that correction while preserving v1. Stable example CSVs and exact known-source arithmetic/context reports are evidence/task037/fixture-examples and fixture-report.json; these are CPU CSV-owner/source-primitive evidence, not CUDA/solver evidence. CPU-check charge 266.48/3600s, peak sampled host 783032320 bytes, maximum sampled evidence/fixture output 77451920 bytes; all 23 receipts retain stopped owned cleanup, including red tests/failures. Narrow external patch retained as scripts/solver_patches/task-037.patch; old external executable unchanged. Proposed actual regression is one fresh matched off/on training pair from the earlier TASK-035/original TASK-023/025 case, one episode warmup1+collection3 (four steps per run), instantaneous N=1 on only, exact pinned field/history/score/label/policy comparisons. No expensive build, GPU query/device execution or CFD run performed or approved. Task remains In Progress with all acceptance/DoD items unchecked; required actual-solver regression, independent actual CSV verification and measured overhead remain pending. Existing TASK-036 changes were preserved; the separate c4ee64b commit observed during work was not made by this assistant.
 <!-- SECTION:NOTES:END -->
