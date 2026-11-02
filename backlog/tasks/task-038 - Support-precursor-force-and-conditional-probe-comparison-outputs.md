@@ -1,9 +1,11 @@
 ---
 id: TASK-038
 title: Support precursor force and conditional-probe comparison outputs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-02 06:01'
+updated_date: '2026-11-02 06:01'
 labels: []
 dependencies: []
 ordinal: 41000
