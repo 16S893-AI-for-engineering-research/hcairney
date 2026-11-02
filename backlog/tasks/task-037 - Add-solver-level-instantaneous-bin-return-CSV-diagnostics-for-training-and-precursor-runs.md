@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 04:51'
+updated_date: '2026-11-02 04:54'
 labels: []
 dependencies:
   - TASK-025
@@ -83,6 +83,8 @@ Sampling excludes the initial state: regular samples occur at N, 2N, 3N, ... acc
 Current review gate after approved execution: GPU fixtures passed50/50. The single frozen campaign attempt failed on its first nvidia-smi GPU-memory sample (2s timeout) during off launcher startup. Fail-closed cleanup stopped owned processes; actual CharLES starts0/CFD steps0, on remains unstarted. STOP: no timeout/wrapper repair, new receipt, query/campaign retry or further GPU/CFD work until user review/approval. Preserve failed evidence and unused on output. Required actual comparison/solver CSV scoring/overhead remain unverified, so task stays In Progress.
 
 User now approves the5s test-campaign GPU-memory query deadline and one fresh matched solver pair. Preserve v1 wrapper bytes, failed/unused outputs and original pins; test the deadline change on CPU, prepare fresh v2 roots/identities from the exact same input/build/settings, freeze new receipt, and execute once under unchanged4+4 steps, GPU4 idle-only,180s/case including10s cleanup,360s paired/600s total,8GiB host/GPU,512MiB/run/1GiB combined ceilings. No change to the normal precursor launcher, scoring/checker rules, scientific state or executable. Passed GPU fixtures are not repeated. Stop for review on failure; no automatic additional attempt.
+
+Fresh v2 pair attempted once under explicit approval with5s monitoring timeout. Off completed four CFD steps and a verified final checkpoint; independent CPU freeze then failed because checker hashes a CSFD snapshot directory as a file. STOP before on/compare/CSV. No post-failure checker edit or launch authorized. Seek review for CPU-tested component-file hashing correction and an on-only continuation using successful retained off baseline, unchanged executable/inputs/comparison bounds and existing ceilings. Do not repeat off or GPU fixtures without explicit approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -115,4 +117,8 @@ Read-only CPU audit evidence/task037/campaign-v1/failure-audit.json passed in1.7
 Approval received: use5s monitoring-query timeout and run a fresh solver pair. Existing approval to complete TASK-037 on successful verification remains, subject to finalization guide/evidence audit. Cumulative development budget remains charged, not reset. Opening working tree has existing doc changes plus untracked task037 campaign/checker/tests; preserve all.
 
 Five-second query regression reproduced the prior2s limit, then passed with deadline clamping after changing only scripts/task037_campaign.py. Normal precursor/live runtime sources and candidate executable unchanged; no rebuild/GPU-fixture repetition. Added optional fresh-case manifest and campaign-specific CPU ledger labels to avoid reusing v1 paths. Preserved prior wrapper/tests/development helper and58 v1 historical file hashes under evidence/task037/v1-before-repair. Fresh CPU v2 preparation verifies identical numerical settings, input bytes, source STEP/TIME and build to v1, changing only run/environment/path identities. New cases-v2.json and launch-receipt-v2.json frozen; receipt SHA2561973067dc50f1b1eb9b73190b9194753200853661ce9e6900627c6c17da10a1d. User approved this one fresh pair; execute once under unchanged budgets and stop on failure.
+
+Executed frozen v2 receipt1973067dc50f1b1eb9b73190b9194753200853661ce9e6900627c6c17da10a1d once. Five-second query monitoring worked. Off managed run completed with learner/solver exits0 and stopped cleanup: actual CharLES starts1, accepted steps2000001..2000004 (four); ordinary final restart STEP2000004 TIME148.98160861056354; checkpoint-000001 verifies complete. Off supervision50.70s/stage50.77s, sampled host1324756992 bytes/GPU1733296128 bytes, combined output198519405 bytes, all below approved ceilings. Campaign stopped at freeze, before any on start: scripts/task037_checks.py calls file_hash(path) on a CSFD snapshot directory, causing IsADirectoryError after valid snapshot reading. This is the task evidence-checker bug, not a numerical solver/comparison failure; no frozen expectations file or comparison/CSV report exists.
+
+Read-only CPU failure audit evidence/task037/campaign-v2/failure-audit.json passed in6.29s, verifying all four source endpoints, normal final restart, complete off checkpoint, source component hashes, current frozen pins unchanged, on unstarted and all three attempted stages stopped cleanup. Preserved every v1 historical file byte-for-byte; actual count43 (correcting earlier note58). Focused timeout/control/checker/monitor regression53 passed in10.88s pytest/11.91s supervised before v2 execution. Cumulative CPU charge651.00/3600s; build unchanged and prior50 GPU passes not repeated. No post-failure GPU query, checker/timeout/source/build/input/tolerance edit, retry or further solver execution. Updated docs/task037-review.md and public status. Task remains In Progress with all acceptance/DoD checks pending; seek approval for checker repair and the untouched on-only run, no need to repeat successful off.
 <!-- SECTION:NOTES:END -->
