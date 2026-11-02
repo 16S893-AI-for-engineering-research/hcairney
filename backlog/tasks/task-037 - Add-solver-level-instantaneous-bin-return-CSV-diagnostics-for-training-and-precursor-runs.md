@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 04:38'
+updated_date: '2026-11-02 04:48'
 labels: []
 dependencies:
   - TASK-025
@@ -81,6 +81,8 @@ Sampling excludes the initial state: regular samples occur at N, 2N, 3N, ... acc
 7. STOP before GPU/device checks or solver starts. Obtain separate explicit approval for bounded tiny device fixtures and the pinned eight-step matched solver campaign; current build-stage authorization does not include either. Proposed limits/exact commands, exclusions, checker scope and sampling limitations are in docs/task037-review.md. Keep task In Progress until required actual solver regression, CSV arithmetic verification, measured overhead and final evidence audit pass.
 
 Current review gate after approved execution: GPU fixtures passed50/50. The single frozen campaign attempt failed on its first nvidia-smi GPU-memory sample (2s timeout) during off launcher startup. Fail-closed cleanup stopped owned processes; actual CharLES starts0/CFD steps0, on remains unstarted. STOP: no timeout/wrapper repair, new receipt, query/campaign retry or further GPU/CFD work until user review/approval. Preserve failed evidence and unused on output. Required actual comparison/solver CSV scoring/overhead remain unverified, so task stays In Progress.
+
+User now approves the5s test-campaign GPU-memory query deadline and one fresh matched solver pair. Preserve v1 wrapper bytes, failed/unused outputs and original pins; test the deadline change on CPU, prepare fresh v2 roots/identities from the exact same input/build/settings, freeze new receipt, and execute once under unchanged4+4 steps, GPU4 idle-only,180s/case including10s cleanup,360s paired/600s total,8GiB host/GPU,512MiB/run/1GiB combined ceilings. No change to the normal precursor launcher, scoring/checker rules, scientific state or executable. Passed GPU fixtures are not repeated. Stop for review on failure; no automatic additional attempt.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -109,4 +111,6 @@ Approved tiny GPU attempt device-v1 passed: 50 tests in31.22s pytest/31.74s supe
 Executed the exact user-approved frozen campaign once after the50 passing GPU fixtures. Outcome failed: nvidia-smi --id=GPU-b146a01d-bf3c-9d2d-92ec-574a6e1a35ca --query-gpu=memory.used --format=csv,noheader,nounits exceeded its2.0s monitor deadline. Only CPU preflight completed; failure occurred during off managed launcher/learner startup, before CharLES launch. Both outer owned cleanup and managed learner cleanup stopped with no unresolved/secondary error; off managed result says interrupted, solver not_started/exit null. Actual CFD starts0, accepted CFD steps0. On remains unstarted; no frozen/current-source, exact comparison or real solver CSV report produced. Off stage attempt charged8.76s; failed receipt GPU maximum0 is not a valid completed memory measurement. Underlying query delay not diagnosed; no numerical solver failure inferred.
 
 Read-only CPU audit evidence/task037/campaign-v1/failure-audit.json passed in1.70s and verifies all frozen pins unchanged, empty off solver/learner logs, no source/native snapshots, no final CSV, on unstarted, and stopped owned cleanup. No post-failure GPU query, source/input/build/checker/timeout change or retry performed. Cumulative CPU charge469.87/3600s includes60s device preflight and60s campaign preflight reservations; build limits unchanged. Updated docs/task037-review.md and public verification status with50 real GPU passes, monitoring failure and explicit pending actual-solver evidence. All failed/unused outputs preserved. Await review of a possible longer bounded per-query timeout and one fresh off/on campaign under unchanged overall limits; do not modify or execute before explicit permission. No acceptance/DoD items checked and task not finalized.
+
+Approval received: use5s monitoring-query timeout and run a fresh solver pair. Existing approval to complete TASK-037 on successful verification remains, subject to finalization guide/evidence audit. Cumulative development budget remains charged, not reset. Opening working tree has existing doc changes plus untracked task037 campaign/checker/tests; preserve all.
 <!-- SECTION:NOTES:END -->
