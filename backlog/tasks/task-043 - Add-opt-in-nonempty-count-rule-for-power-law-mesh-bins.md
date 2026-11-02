@@ -39,3 +39,13 @@ Scope is implementation, automated CPU testing and accompanying functionality do
 - [ ] #8 CPU-only integration coverage demonstrates that an accepted relaxed mapping passes downstream scoring/collection preparation and precursor preparation with compatible mesh/reference/actor fixture inputs. The chosen rule survives saved-artifact validation; no scorer, actor or solver behaviour change is required.
 - [ ] #9 Document the setting, unchanged strict default, saved-rule/version compatibility, diagnostic meaning and temporary test commands. State that relaxed count ordering changes neither weighting formulas nor physical-validity claims, and keep production precursor configuration/artifact creation out of this task.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add focused failing CPU tests for opt-in nonempty construction and saved-rule enforcement.
+2. Extend configuration and boundary versioning (v3 only for nonempty), preserving strict v2 and layer v1 definitions and identities; report the saved rule.
+3. Cover malformed artifacts, reuse, retained safety checks, CLI workflows and downstream collection/precursor preparation with temporary fixtures.
+4. Extend the bounded supplied-mesh smoke check for N=5, p=1.25 and strict/legacy identity regressions, using temporary outputs only.
+5. Document compatibility, diagnostics, weighting limits and test commands; run CPU regressions and record evidence.
+<!-- SECTION:PLAN:END -->
