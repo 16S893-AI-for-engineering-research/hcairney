@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 04:54'
+updated_date: '2026-11-02 04:59'
 labels: []
 dependencies:
   - TASK-025
@@ -85,6 +85,8 @@ Current review gate after approved execution: GPU fixtures passed50/50. The sing
 User now approves the5s test-campaign GPU-memory query deadline and one fresh matched solver pair. Preserve v1 wrapper bytes, failed/unused outputs and original pins; test the deadline change on CPU, prepare fresh v2 roots/identities from the exact same input/build/settings, freeze new receipt, and execute once under unchanged4+4 steps, GPU4 idle-only,180s/case including10s cleanup,360s paired/600s total,8GiB host/GPU,512MiB/run/1GiB combined ceilings. No change to the normal precursor launcher, scoring/checker rules, scientific state or executable. Passed GPU fixtures are not repeated. Stop for review on failure; no automatic additional attempt.
 
 Fresh v2 pair attempted once under explicit approval with5s monitoring timeout. Off completed four CFD steps and a verified final checkpoint; independent CPU freeze then failed because checker hashes a CSFD snapshot directory as a file. STOP before on/compare/CSV. No post-failure checker edit or launch authorized. Seek review for CPU-tested component-file hashing correction and an on-only continuation using successful retained off baseline, unchanged executable/inputs/comparison bounds and existing ceilings. Do not repeat off or GPU fixtures without explicit approval.
+
+User approves checker repair/testing and a fresh complete off/on pair, explicitly not on-only continuation. Preserve v1/v2 and before-checker bytes; add source-directory/component identity regression tests, exercise repaired checker against retained off output on CPU (not actual off/on evidence), prepare new v3 roots/identities, freeze receipt and execute exactly4+4 steps once with existing5s query cap, same binary/numerical settings/bounds and unchanged total limits. No native/runtime rebuild, no production precursor change, no repeat of passed GPU tests. Stop on execution/verification failure; finalize only after required successful actual comparison and audit.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
