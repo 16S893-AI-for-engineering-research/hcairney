@@ -23,3 +23,11 @@ Users need to compare spatial-bin errors over time without changing the existing
 - [ ] #2 Without --bins the existing global plot is unchanged; bin plots retain its layout and axes with bin-specific title and ylabel.
 - [ ] #3 Tests cover bin values, colors, invalid CSV input, and existing global behavior.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add tests for per-bin histories and unchanged global output.
+2. Add --bins with ordered coolwarm traces while retaining existing plot formatting.
+3. Test invalid bin data, rendered coordinates/colors, and CLI output; run plotting regression tests.
+<!-- SECTION:PLAN:END -->
