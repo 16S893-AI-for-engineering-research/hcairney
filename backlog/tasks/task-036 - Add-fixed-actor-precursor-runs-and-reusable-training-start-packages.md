@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-01 17:13'
-updated_date: '2026-11-02 01:44'
+updated_date: '2026-11-02 02:32'
 labels: []
 dependencies:
   - TASK-025
@@ -98,6 +98,8 @@ Clarifications agreed after implementation-readiness review (these refine the ex
 - Ordinary restart validation: use the normal solver final restart writer, unchanged in format and numerical meaning. Require successful solver exit, the actual expected final output, basic structural/readability checks, and expected STEP/TIME before reporting success. The existing restart_state() in src/channel_sgs/live_run.py reads record headers/extents and STEP/TIME; it does not load or validate all flow fields as the solver does. Reuse or narrowly extend basic checks as appropriate, without a new restart format or comprehensive independent full-flow validator. The separately approved fresh-training scenario supplies the actual solver read/startup demonstration. The implementer may choose and document the precise basic checks and fixed-DT time-comparison rule before their use in tests; no further user design decision is needed.
 
 Implementation session: follow steps 1–8 above with test-first CPU/native slices and a fresh cumulative resource ledger under evidence/task036. Preserve the designated external source/executable before edits. Stop after implementation/build checks, before any actual solver execution, and present the two-scenario launch proposal for review. No CFD approval is inferred from this request.
+
+Current approved next slice: finish and test a small A/B campaign supervision wrapper using existing monitoring/owned-cleanup helpers; pin exact commands, inputs, checker/build identities and approved limits into a final launch receipt; update docs/task036-review.md and pause for review before either solver launch. No CFD execution in this slice.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -126,4 +128,6 @@ Resource exception retained: an outer 300 s combined-command timeout terminated 
 Designated external source/executable preserved in build/task036-before. Only tracked external change is src/BFM_RL_HC_TEST/cti_solver_ig_gpu.cu. Narrow patch and final source/archive/executable identities: scripts/solver_patches/task-036.patch and task-036-identities.json; actual external executable SHA256 8257d2c3ac74870b6c283cdef549c62630299bb8a5773d9551f063c38890e5cf. Both solver builds used -j2; second relinked final native archives. Protected pressure-startup/filter sections compare unchanged; known TASK-027 limitation remains, without waiver or physical/exact-continuation claims.
 
 Paused for user review before actual solver checks. docs/task036-review.md proposes exactly A: 6-step precursor (settling 1, windows [3,2], cadence 2) from original TASK-023/025 flow, then B: 8-step existing fresh training from its ordinary final flow with another explicitly selected supported actor. Proposed GPU 4, 180 s/invocation including 10 s cleanup, 360 s supervised aggregate/600 s complete campaign, 8 GiB host/device, 512 MiB A/1 GiB B output and 2 GiB combined campaign output. These are requests, not approvals. Final bounded B/combined supervision wrapper/launch receipt still needs pinning and review before either launch. Independent checker/rules and actual input/build identities are frozen in evidence/task036/review-receipt.json before any launch. No acceptance/DoD boxes or terminal status set; CFD evidence and finalization remain pending.
+
+User approved the proposed two-scenario resource limits (A 6 steps, B 8; GPU 4 if idle; 180 s each including 10 s cleanup, 360 s supervised aggregate, 600 s complete campaign; 8 GiB host/GPU per scenario; A 512 MiB, B 1 GiB, combined 2 GiB; 0.5 s sampling; no retries). Authorization is to proceed only up to review of final launch details: no solver launch is authorized yet. Development budgets remain cumulative.
 <!-- SECTION:NOTES:END -->
