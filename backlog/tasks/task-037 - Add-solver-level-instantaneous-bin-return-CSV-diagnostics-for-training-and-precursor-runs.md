@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 04:25'
+updated_date: '2026-11-02 04:34'
 labels: []
 dependencies:
   - TASK-025
@@ -99,4 +99,6 @@ Build-stage user approval consumed successfully without retry: native configure 
 Prepared fresh runs/task037_training_off_v1 and task037_training_on_v1 plus their human-input staging roots on CPU only (60607881 combined prepared bytes); no learner/solver start. Added scripts/task037_checks.py and scripts/task037_campaign.py plus CPU tests. Checker freezes independent full-owned-cell current-field expectations from off output before on, uses unchanged TASK012 bounds for arithmetic and exact acceptance for all required off/on numerical fields/history/labels/policy schedule. Additional checkpoint scope includes model/optimizer and seeded replay arrays/RNG; identity text/accounting differences and unused process-global RNG snapshots are explicitly scoped, not silently stripped. Campaign reuses normal locked prepared launch owner and existing supervision/budget helpers; learner CUDA stays hidden, only managed solver sees pinned GPU4. Final focused CPU evidence/checker/control batch 73 passed in 13.51s pytest/14.56s supervised. CPU receipt preparation initially compared copied input paths literally; fixed to compare exact input bytes by hash with a corruption regression, without changing inputs/runtime/guards/tolerances. Retained read-only tagged-layout inspection failure and all red/green failures; no build retry or runtime attempt.
 
 Stopped at requested solver-test boundary. Current frozen launch receipt evidence/task037/launch-receipt-v1.json SHA256 eeb4a0498ccb91e91b58f156a9bbe4d5ddd41946464da41242d756c30f5714a4, readiness audit evidence/task037/ready-for-tests.json, review docs/task037-review.md. Cumulative CPU-check charge including readiness audit 348.18/3600s; peak sampled CPU host 783032320 bytes. No GPU query, device fixture execution or actual solver start performed. Tiny device fixtures and matched off/on 4+4 CFD steps need separate explicit execution approval. Campaign-v1 directory remains absent; both training segments remain unstarted. Required actual regression/CSV scoring/overhead and acceptance/finalization remain pending; no acceptance/DoD boxes checked.
+
+User explicitly approved both the existing tiny GPU tests and the final pinned solver comparison, with completion if all verification passes and a stop for review on any issue. Execute GPU tests first under the published <=120s/command, <=300s aggregate, <=2GiB host/GPU, <=256MiB explicit buffers/output limits on idle physical GPU4 only. If successful, execute exactly one frozen 4+4-step off/on campaign using receipt SHA256 eeb4a0498ccb91e91b58f156a9bbe4d5ddd41946464da41242d756c30f5714a4 and the published 180s/case including10s cleanup, 360s paired/600s total, 8GiB host/GPU, 512MiB/run/1GiB combined limits. No retries, alternate device, source/build change, numerical-input change or tolerance relaxation authorized. Preserve all current working-tree changes.
 <!-- SECTION:NOTES:END -->
