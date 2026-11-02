@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-01 17:36'
-updated_date: '2026-11-02 04:59'
+updated_date: '2026-11-02 05:04'
 labels: []
 dependencies:
   - TASK-025
@@ -123,4 +123,8 @@ Five-second query regression reproduced the prior2s limit, then passed with dead
 Executed frozen v2 receipt1973067dc50f1b1eb9b73190b9194753200853661ce9e6900627c6c17da10a1d once. Five-second query monitoring worked. Off managed run completed with learner/solver exits0 and stopped cleanup: actual CharLES starts1, accepted steps2000001..2000004 (four); ordinary final restart STEP2000004 TIME148.98160861056354; checkpoint-000001 verifies complete. Off supervision50.70s/stage50.77s, sampled host1324756992 bytes/GPU1733296128 bytes, combined output198519405 bytes, all below approved ceilings. Campaign stopped at freeze, before any on start: scripts/task037_checks.py calls file_hash(path) on a CSFD snapshot directory, causing IsADirectoryError after valid snapshot reading. This is the task evidence-checker bug, not a numerical solver/comparison failure; no frozen expectations file or comparison/CSV report exists.
 
 Read-only CPU failure audit evidence/task037/campaign-v2/failure-audit.json passed in6.29s, verifying all four source endpoints, normal final restart, complete off checkpoint, source component hashes, current frozen pins unchanged, on unstarted and all three attempted stages stopped cleanup. Preserved every v1 historical file byte-for-byte; actual count43 (correcting earlier note58). Focused timeout/control/checker/monitor regression53 passed in10.88s pytest/11.91s supervised before v2 execution. Cumulative CPU charge651.00/3600s; build unchanged and prior50 GPU passes not repeated. No post-failure GPU query, checker/timeout/source/build/input/tolerance edit, retry or further solver execution. Updated docs/task037-review.md and public status. Task remains In Progress with all acceptance/DoD checks pending; seek approval for checker repair and the untouched on-only run, no need to repeat successful off.
+
+Checker repair/test authorized and completed before any new solver work. Snapshot provenance now hashes every component plus shared static mesh, with mutation/missing/link regressions. Retained-data CPU probe additionally exposed128-bit seeded replay RNG integers becoming NumPy object arrays; exact builtin-integer comparison fixes that without float conversion or tolerance. Focused regression55 passed; repaired freeze and full retained off self-comparison passed for4 endpoints/29 bins/19397393 values, explicitly structural checker testing, NOT off/on evidence. Preserved207 historical v1/v2 file hashes and before-checker bytes. No scientific/runtime source, binary, input or bound change; no build or repeat GPU fixtures.
+
+Prepared completely fresh runs/task037_training_off_v3 and task037_training_on_v3 with fresh staging directories as explicitly requested, not on-only continuation. Same4+4 steps, five-second query timeout, GPU4 idle-only and unchanged original overall budgets. New cases-v3.json and launch-receipt-v3.json frozen, SHA25661b01eae03aeba77c19876417cbeaa1e731c3bab19059fa4af4049a8dc71a65d; all153 pins/CPU preflight pass. Executing exactly this newly approved pair once; stop on failure without automatic retry.
 <!-- SECTION:NOTES:END -->
