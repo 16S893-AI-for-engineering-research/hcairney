@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-02 07:05'
-updated_date: '2026-11-02 07:05'
+updated_date: '2026-11-02 07:06'
 labels: []
 dependencies: []
 ordinal: 42000
@@ -27,5 +27,5 @@ Inspect instantaneous diagnostic error over a run using elapsed flow-through tim
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Read named CSV fields and retain one global error per solver endpoint. 2. Plot elapsed flow-through times with a matching solver-step axis, using interpolation for varying step sizes. 3. Document usage and verify arithmetic and plot generation with sample and supplied data.
+1. Read named CSV fields and retain one global error per solver endpoint. 2. Plot elapsed flow-through times with solver-step labels aligned to actual sampled endpoints, including varying step sizes. 3. Document usage and verify arithmetic and plot generation with sample and supplied data.
 <!-- SECTION:PLAN:END -->
