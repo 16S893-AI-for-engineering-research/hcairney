@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 08:58'
+updated_date: '2026-11-03 16:46'
 labels: []
 dependencies:
   - TASK-044
@@ -149,4 +149,6 @@ Preserve uncommitted working tree: modified README.md; src/channel_sgs/{gpu_guar
 Successful native build build/native-txe1-sm70-cuda129-v2; isolated solver build build/charles-txe1-sm70-cuda129/src/BFM_RL_HC_TEST/charles_ig_gpu.exe; JSON build-tree package build/txe1-json3113. Original external sources untouched, matching common/core/common GPU libraries rebuilt.563source hashes,33sm70 ELF/PTX unit pairs and dependency/local-symbol checks passed. Retain first failed configure build/native-txe1-sm70-cuda129; it is not the usable library.
 Evidence root /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/: gate2/inputs.log holds exact real-case file identities; gate3/ holds build-v2.log, source-copy.json, built-library-hashes.json, final-built-identity.json, native-6140997.log/native-device.json/native-parity.json, full-cpu.log/local-quota.log, node-local-test-files.tar.gz+index+SHA256, prepared-review.json, mpi-probe.log, accounting-v2.txt and shell-checks.log.205native tests passed30.77s;71baseline failures passed unchanged;44latest focused checks passed (overlap). Full CPU result1839pass/205expected skips/352quota setup errors is NOT a pass. Archive counts show9282array files among19846regular files plus4675directories; checkpoint arrays are typically50files/checkpoint and test copies multiply them. /tmp quota25000files/512MiB caused failure, not code assertions. Owned temporary data archived/cleaned; node user quota then zero. No /dev/shm run or CPU retry submitted.
 No running/reserved jobs (squeue checked at handoff), no CFD run, no real proposed run preparation. runs/t45-smoke-001 remains fresh; build/task045-review-run was CPU-only disposable preparation and must not be launched. Next action is a confirmed bounded CPU-only full rerun with the approved cleanup option, then Gate3 approval for the exact coupled case. Latest user accepted cleanup while closing session; confirm any new allocation budget before submitting. All scientific, checkpoint identity, no-auto-retry and gated-run boundaries remain. End-to-end resumed training, direct old-machine execution/performance and physical/useful-learning qualification remain unverified/out of scope. Do not check ACs or finish task prematurely.
+
+User approved the CPU-only retry: debug-gpu/default_group, 1 node/1 task/8 CPUs/32 GiB/30 min, NO GPU; 25 min work deadline plus cleanup, existing 16 GiB aggregate scratch/build and 512 MiB evidence limits. Run complete ordinary pytest once with tmp_path_retention_policy=failed on short executable local /tmp; stop on unresolved failures/limits, then review and stop at Gate3 before CFD. Working tree initially clean; prior implementation is committed as 68fdc6e, superseding the uncommitted-work handoff detail.
 <!-- SECTION:NOTES:END -->
