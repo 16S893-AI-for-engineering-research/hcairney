@@ -1,0 +1,62 @@
+---
+id: TASK-045
+title: >-
+  Reach training readiness on the Slurm cluster while preserving workstation
+  compatibility
+status: To Do
+assignee: []
+created_date: '2026-11-03 06:18'
+labels: []
+dependencies:
+  - TASK-044
+references:
+  - README.md
+  - docs/native-gpu.md
+  - docs/local-actor.md
+  - docs/live-run.md
+  - docs/restart.md
+type: task
+ordinal: 48000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+## Purpose and change constraints
+The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
+
+**Make the smallest necessary changes. Preserve functionality on the original machine.** Prefer explicit per-machine build/run configuration over replacing existing workstation defaults. Retain original A100/sm_80 and CUDA 12.4 support alongside the deliberately selected cluster target. Do not redesign learning, change CFD/model arithmetic, alter training/scientific parameters, weaken validation or warning checks, or remove the ordinary non-scheduler launch path. Preserve supported OpenSSL 1.1.1/C++14 compatibility. Any performance-sensitive change needs a stated reason and proportionate checks; do not claim old-machine compatibility or unchanged speed without distinguishing tests from expectation.
+
+## Completed in this conversation
+- A fresh .venv uses /usr/bin/python3.12; the shell default Python 3.10 is too old. Packages were installed on the login node because compute nodes have no internet. CPU-only PyTorch is sufficient for the learner.
+- User downloaded JSON 3.11.3 and fmt 6.2.1 under $HOME/.local/opt/channel-sgs-host and restored the synthetic DSM mesh fixture. The fixture is tracked and /mesh/ is root-scoped in .gitignore.
+- TASK-044 fixed caller PyTorch settings leaking from pretraining, launch paths losing their virtual environment through symlink resolution, deprecated incremental OpenSSL SHA calls, a lifecycle-test copy warning, ready-file publication, and the long socket-path test.
+- In CPU allocation 6139994, 263 affected Python/workflow tests and 302 host C++ tests passed (565 total). Strict project warnings remain enabled; existing third-party headers are supplied through CPLUS_INCLUDE_PATH. README documents the CPU environment. Logs: /home/gridsan/hcairney/tmp/channel-sgs-task044-9hnnub6x/.
+- These were standalone host C++ test builds, NOT a full native CUDA library or CharLES integration build. No full CPU-suite rerun, native GPU checks, GPU/CFD execution, old-machine execution, or performance benchmarking has been completed. No GPU resources remain reserved from this conversation.
+
+## Known remaining blockers and scope
+- Slurm advertises Volta GPUs in xeon-g6-volta and debug-gpu; exact device, driver, free memory and allocation visibility still require inspection in an authorized GPU allocation.
+- External solver source: /home/gridsan/hcairney/ALD/PyCharLES_SGS_HC_MOD/charles_sources/CharLES_Save_newNudging_BL_TensorSGS/src/BFM_RL_HC_TEST. It already contains local actor/episode/collection/checkpoint hooks; do not blindly reapply historical patches. Its root Makefile.in selects existing CUDA 12.9/OpenMPI 4.1.8 paths and sm_70, and the existing executable contains sm_70 code. This does not qualify that executable for the current local library; use a consistent, inspected build and avoid stale objects.
+- No build/native library has been built in this checkout. CUDA/MPI/compiler choices and the JSON/fmt CMake package locations need explicit configuration. The shell nvcc previously resolved to CUDA 12.4 while the solver Makefile selected 12.9. Native strict arithmetic flags must remain intact; CHANNEL_SGS_LOCAL=1 and CS_PHASE2=0 keep this project independent of smarties.
+- src/channel_sgs/resume_gpu.py hard-codes /usr/local/cuda-12.4/bin/cuobjdump and accepts only audited sm_80 code, capability >=8.0, and pinned driver/memory assumptions. The cluster inspector exists at /usr/local/pkg/cuda/cuda-12.9/bin/cuobjdump. This policy is also called through run_storage.build_identity during ordinary preparation, not only resume. Extend it narrowly for the reviewed cluster build without disabling original-machine checks, PTX coverage checks, or resource validation.
+- Active configs retain old /mnt/cissnei_data1 and /home/hcairney paths, /usr/lib64/openmpi/bin/orterun, and fixed GPU indices 3/4. Historical campaign helpers additionally pin an old GPU UUID and libstdc++ preload; they are not portable launch recipes and need not be rewritten if unused.
+- Actual training inputs are separate from test fixtures and mostly Git-ignored: mesh, starting flow restart, actor (e.g. production-actor.json), bin mapping, DNS/prepared reference and CFD settings. Their existence and identities are not yet established here. Choose one concrete case and fresh managed output directory; do not migrate every historical campaign or assume old runs/checkpoints are resumable after a build/source change.
+- Learner and single-rank solver must share one compute node. Slurm must reserve the GPU, CPUs, memory and wall time; internal memory budgets and idle checks are not allocations. Respect Slurm GPU visibility and numbering/UUIDs rather than overwriting them with workstation indices or selecting unallocated devices. Keep CPU-only training and the existing same-host communication.
+
+## Boundaries and handoff
+This task establishes operational training readiness through bounded checks, not useful-learning, physical-model, long-run or cross-GPU numerical validation. Full production training and million-step precursor runs are excluded. Agree on the chosen case, allocations, time/storage/step budgets and any package installation or external solver edits before acting; prior approval of CPU fixes is not blanket approval for GPU/CFD campaigns. Do not bypass checkpoint/build identity checks to continue old-machine runs. If direct old-machine verification is unavailable, record that limitation and the exact checks its operator should run.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The complete CPU suite is rerun in a CPU allocation using the documented environment; failures are resolved within the minimal compatibility scope or explicitly block readiness, and expected optional skips are explained.
+- [ ] #2 An allocated cluster GPU and a consistent supported CUDA/MPI/host-compiler/dependency environment are recorded, including architecture, driver, memory, visibility, and reproducible CMake/package locations; no mixed or assumed toolkit setup remains.
+- [ ] #3 The full native CUDA library and local adapter are built for the reviewed cluster target, and the selected CharLES solver is rebuilt/linked against them with matching common libraries and no stale incompatible objects or smarties dependency.
+- [ ] #4 Build inspection and device/resource checks accept the verified cluster build and reject incompatible or incomplete builds; existing original-machine sm_80/CUDA 12.4 support and fail-closed checks have regression coverage.
+- [ ] #5 One reviewed training case has validated actor, mesh, restart, mapping, reference and CFD input paths/identities, a consistent finite schedule, and fresh managed run identifiers/output paths; the synthetic test fixture is not mistaken for production data.
+- [ ] #6 A documented single-node, one-GPU, one-rank scheduler launch runs learner and solver together on the compute node, respects the assigned GPU and site MPI launcher, requests explicit CPU/RAM/time resources, and retains interruption cleanup and logs without breaking non-scheduler launches.
+- [ ] #7 Bounded native GPU feature/inference tests pass on the allocated device with unchanged established comparison rules, and incompatible cases stop clearly rather than silently falling back.
+- [ ] #8 An explicitly approved short coupled run demonstrates learner startup, collection, replay warmup, real updates, policy replacement and clean completion; resource usage and timing are recorded to inform later job sizing, without a long training or physics claim.
+- [ ] #9 A bounded checkpoint/interruption/resume check demonstrates fresh-segment continuation to the original endpoint on this machine when resumable training is required; any unsupported resume scenario is clearly identified as a readiness limit.
+- [ ] #10 The final diff is limited to justified portability/configuration changes, preserves original-machine functionality, supported dependencies and numerical behavior, and documents both verified compatibility and any unavailable old-machine/performance checks; operator instructions, evidence paths and remaining production-readiness limits are recorded.
+<!-- AC:END -->
