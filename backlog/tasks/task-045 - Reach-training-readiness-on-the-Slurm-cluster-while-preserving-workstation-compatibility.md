@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:41'
+updated_date: '2026-11-03 17:46'
 labels: []
 dependencies:
   - TASK-044
@@ -93,6 +93,8 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 No installs,original external edits,numerical/warning/tolerance relaxation,scientific changes,extra allocations/automatic retries or identity bypass without explicit review.
 
 User approved one read-only diagnostic allocation and return findings,not source fix/CFD repeat. Bound diagnostic to failed node d-7-5-1,debug-gpu/default_group,1node/1task/2CPUs/8GiB/oneVolta/5min,180s work deadline,no requeue/retry,64MiB evidence/16MiB diagnostic scratch. Capture raw allocation/visibility variables BEFORE guard,only assignedUUID nvidia-smi index/PCI/minor and sysfs/device mapping,readable Slurm GRES metadata,batch+one srun step,caught existing ownership-check result. No CUDA runtime initialization/kernels/CFD,visibility changes,device access bypass,install or source/config edit. Release and report; Gate4 remains stop pending separately approved fix/repeat.
+
+Diagnostic placement update while SAME job6143755 was still pending with no allocation/execution: original d-7-5-1 fully occupied/no estimated start,so removed optional requested-node restriction within the already-approved debug-gpu partition. All2CPU/8GiB/oneVolta/5min/180s/resource limits unchanged;no new job/retry/enlargement. Report whether actual node differs and do not equate its measurements to missing data from old job.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -179,4 +181,6 @@ Gate4 STOP: approved ONE coupled job6143702 failed in2s on d-7-5-1 before live-t
 Starting user-approved read-only GPU allocation diagnostic,using conservative2CPU/8GiB/1Volta/5min budget on the failed node and180s work limit. Evidence64MiB/scratch16MiB,no retry,no scientific/launch-policy changes. Raw identifiers will be captured before calling existing guard so exception cannot hide the mapping. No job submitted yet.
 
 Submitted ONE approved read-only GPU diagnostic job6143755 on failed-node d-7-5-1:debug-gpu/default_group,1node/1task/2CPUs/8GiB/oneVolta/5min,180s work,no-requeue. External evidence scripts only,syntax checked,no repository source/config changes. Captures safe raw job/step/visibility variables before guard,only assignedUUID GPU metadata,readable driver/GRES/device-node metadata,batch+one schedulerstep,caught existing guard result. No CUDA initialization/kernels,CFD,fix,retry or cleanup of old scratch. Evidence gate4/gpu-mapping/.
+
+Original diagnostic target d-7-5-1 is fully allocated (40CPUs/2GPUs),no predicted start. Announced placement change and removed ReqNodeList on still-pending job6143755 only;no prior execution/allocation,no new job/retry. Same partition/type/resources/limits. Saved controller before/after placement records in gpu-mapping/. Findings from any different node will be explicitly qualified.
 <!-- SECTION:NOTES:END -->
