@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:03'
+updated_date: '2026-11-03 17:08'
 labels: []
 dependencies:
   - TASK-044
@@ -86,6 +86,8 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 6. Final checks/handoff afterward only; read task-finalization before checking criteria or finishing. Document unavailable direct workstation/performance/scientific/learning/long-run checks.
 
 Stop rules unchanged: no installs, edits to original external sources, new/enlarged allocations, numerical/warning/tolerance relaxation, scientific changes or identity bypass without explicit review. All allocations released; task remains In Progress, no acceptance criteria checked.
+
+Approved diagnostic continuation: run the single failing node unchanged ONCE in debug-gpu/default_group,1node/1task/4CPUs/8GiB/15min,NO GPU,10min work deadline plus cleanup, existing16GiB scratch/build and512MiB evidence limits. Observe descendant process states and small finish/result/log markers externally; do not patch project/test code or change timeout. Retain evidence even on pass, then release allocation and return findings; no full-suite repeat or CFD.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -148,4 +150,6 @@ User approved the CPU-only retry: debug-gpu/default_group, 1 node/1 task/8 CPUs/
 Submitted the single approved CPU-only retry as job 6143343 (debug-gpu/default_group,8 CPUs,32 GiB,30 min,NO GPU,no requeue). Ordinary complete pytest uses approved built-in per-test cleanup, short executable local /tmp, documented environment and unchanged assertions. Evidence: gate3/cpu-retry/ under the existing evidence root. No CFD or native rebuild/repeat authorized or started.
 
 Approved retry6143343 completed on d-7-1-1 with NO GPU:2190passed,205expected skips,1failure in672.90s; job11m42s/exit1, batchMaxRSS962412KiB. Built-in cleanup avoided quota failure: sampled scratch31,574,424bytes/max979entries; owned scratch archived with verified gzip+SHA256 then cleaned, quota0files/0bytes. Remaining failure test_restart_controller.py::test_three_phase_controller_uses_real_cpu_restart_and_stops_on_failures[None]: baseline learner recorded final checkpoint and finish acknowledgement, solver exited0, learner.wait exceeded fixture shutdown_timeout2s; cleanup terminated learner -15. Cause unestablished, NOT a green suite. No automatic retry, code/timeout/assertion fix, rebuild/GPU repeat or CFD. STOP for user review before further compute; Gate3 remains blocked. Detailed evidence/handoff gate3/cpu-retry/review-stop.md; docs/txe1.md updated. Read-only pin review found no source/binary/input mismatch and runs/t45-smoke-001 remains fresh. All jobs released; prior implementation committed68fdc6e.
+
+User approved the proposed one-node unchanged failing-test rerun with diagnostics and requested findings. No code/timeout changes authorized. Starting diagnostic preparation; no test or job submitted yet.
 <!-- SECTION:NOTES:END -->
