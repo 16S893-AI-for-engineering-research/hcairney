@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 07:53'
+updated_date: '2026-11-03 07:54'
 labels: []
 dependencies:
   - TASK-044
@@ -130,4 +130,6 @@ Gate2 proposal (NOT APPROVED): first correct test scratch/recheck failures; then
 New budget approval requested: CPU debug-cpu/default_group1node/1task/8CPUs/32G/2h (max4compiler jobs,110min work deadline; failed-group checks then builds/focused checks/one complete post-change CPU suite); GPU debug-gpu/default_group1node/1task/4CPUs/16G/oneVolta/20min (15min native-test work deadline,existing comparison rules,2GiB total device-use cap including context). Aggregate new16GiB build/copy/test scratch +512MiB retained logs/reports, including short local /tmp scratch; no automatic retry/extension. Zero CFD steps. Exact CMake/make commands and native test selection are in gate2.md. After approved implementation/build/native checks, stop at Gate3 for exact short coupled-run approval. End-to-end interrupted/resumed training and direct workstation/performance verification remain unverified.
 
 User explicitly approved the FULL Gate2 proposal. Begin the conditional stage3 implementation/build work: first ordinary pytest failure-group recheck using short node-local scratch, with all assertions unchanged. If unresolved failures persist, stop before production implementation. CPU budget1node/1task/8CPUs/32G/2h with110min work deadline; native GPU budget1node/1task/4CPUs/16G/oneVolta/20min with15min work deadline and2GiB total device-use cap. Aggregate16GiB scratch/build/copy and512MiB logs. No installs, edits to original external source or CFD; source-only solver copy permitted. Stop at Gate3 before any coupled run. Evidence root: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/.
+
+Approved CPU allocation6140910 granted on d-5-1-1 (8CPUs/32G/2h). Site salloc help omits --no-shell, so salloc owns a bounded6600s sleeping command; tests/builds use direct srun steps, and the allocation will be released early. Failure recheck is ordinary pytest with71retained node IDs and short node-local TMPDIR=/tmp/sgs45-6140910; file-size-limit sanity check precedes it. No production source edits before this baseline clears.
 <!-- SECTION:NOTES:END -->
