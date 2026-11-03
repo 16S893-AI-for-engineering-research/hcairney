@@ -3,11 +3,11 @@ id: TASK-045
 title: >-
   Reach training readiness on the Slurm cluster while preserving workstation
   compatibility
-status: In Progress
+status: Done
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 18:48'
+updated_date: '2026-11-03 19:23'
 labels: []
 dependencies:
   - TASK-044
@@ -29,6 +29,9 @@ references:
     /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/scheduler-uuid/review.md
   - >-
     /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/output-parent-retry/review.md
+  - docs/task045-closeout.md
+  - >-
+    /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/closeout-verification.json
 type: task
 ordinal: 48000
 ---
@@ -36,14 +39,14 @@ ordinal: 48000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-## Current continuation state — Gate4: bounded integration demonstrated, STOP for review
-User-approved mkdirparentONLY+one same-limit attempt6144320 completed the actual coupled run on d-7-5-2. Launcher/learner/solver all exited0,no cleanup escalation.16consecutive CFDsteps2000001..2000016,TIME148.9822086105634;4admitted/replay episodes384rows each;threecritic+threeactor updates with finite losses/gradientnorms and optimizer counters3;80unperturbed base parameters changed(maxabs0.0002676805015653372). Learner/solver/replay/nativecollection policy associations match4uniqueepisodes,baseversions0/0/1/2;terminalpolicy notactivated for another episode. Checkpoint2/finalcommitted,latestcheckpoint4 retained,73components/manifest/flow-prepared/policy/external-build associations verified and CPUstate decoded/read,NOT resumed.
+## Completed — bounded training readiness; user-approved closeout
+Task45 is complete within its agreed operational scope. Evidence-to-acceptance mapping and final limitations: docs/task045-closeout.md; reproducible cluster/workstation operator instructions: docs/txe1.md. User approved closure after Gate4 review. No new compute allocation/simulation was used for finalization;current run/checkpoint/input/source/binary/tool identities and evidence were reverified read-only.
 
-Transparent post-reader issue: Slurm outerjobFAILED1 because original external verifier required4activationevents total,but records have4learner+5solver acknowledgements(initial solver policy confirmed at installation and episode setup). Raw report/status preserved. Separate readonly audit of existing metadata/16native step records verified component-specific unique episode/hash agreement,replaymatching,collectedpolicyconsumption,finiteendpoint/no fifthpolicy;fourmalformedevidence cases rejected. All7audited operational checks pass. No CFD/job rerun,sourcechange,tolerancerelaxation or extraallocation for audit. See run-verification.json(original),activation-audit.json,audited-result.json.
+Verification:completeCPU2201passed/205expected device-executable skips(job6143927),focused54passed,nativeGPU205passed(job6140997),clean native/adapter/isolated solver/common builds and matching inspected targets/dependencies. Job6144320 completed16CFDsteps/four384-row episodes,threeactor+threecriticupdates,changedbaseparameters,matching activated/collected policies,checkpoint2/finalcommits and final73component integrity/state-read checks. Launcher/learner/solverexit0. Actual outputs runs/t45-smoke-001 and artifacts/slurm-6144320;full evidence /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/.
 
-Allresources released,ownedtmp archiveverified/cleaned,quota0files/0bytes. Jobwall1m47s,launcher~1m42s,cgrouppeak1574993920bytes(~1.47GiB),sampledGPU1316MiB,sampledtotalstorage~110MB. Smoke-only metrics,not sustainedthroughput/production sizing. runs/t45-smoke-001 nowCONSUMED;preserve it/checkpoint,neverfresh-relaunch or extend endpoint. Oldinitialfailuretmp onanothernode remains separately unverified. Prior CPU2201pass/205expected skips and standaloneGPU205pass remain valid;no new source/native change for parentcorrection. Onlydocs/taskprogress changed this turn,noagentcommit.
+Transparent status qualification:outerSlurmFAILED1 retained because externalverifier miscounted acknowledgementevents acrosslearner+solver. Original report/status unchanged;separate readonly logical-activation/replay/native-consumption audit and four malformed-evidence cases establish all7operational checks. No solverretry,numericaltolerance change or extraallocation for that audit. User accepted this qualification for closeout.
 
-STOPGate4 for userreview before finalacceptance/handoff;no furtherjob/productiontraining/resume approved. Latest authoritative /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/output-parent-retry/review.md,actualruns/t45-smoke-001/,artifacts/slurm-6144320/. Sourceidentity07b169bc...unchanged. Task In Progress,no prematurecriteria checkoff. Actual interrupted/resumed CFD training,workstation execution/performance/scientific/useful-learning/long-run claims remain unverified/outofscope. Originalnumericmapping cause remainsunestablished;currentSlurmtrustdesign explicitlyapproved.
+Allallocationsreleased;successful-run ownedtmp archived/verified/cleaned. Consumed runs/t45-smoke-001 must be preserved,notfresh-relaunched or extended beyondterminalendpoint. Actual interrupted/resumed CFD training remains excluded/unverified;directworkstation execution,performance/crossGPUequivalence,physics/usefullearning/longrunreliability notclaimed. Originalnumericmapping incident and oldfirstfailuretmp onanothernode remain explicitlyunverified;currentSlurmtrustpolicy was userapproved,not an independent ownershipproof. No furtherjob/training/resume authorized. Sourceidentity07b169bc11b1147c433394fd36882d8514f9a1f7cf0c987bfe45c69bfde1fb02 matches completedcheckpoint. Historical progress below is retained,not an active continuation plan.
 
 ## Purpose and change constraints
 The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
@@ -74,30 +77,31 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The complete CPU suite is rerun in a CPU allocation using the documented environment; failures are resolved within the minimal compatibility scope or explicitly block readiness, and expected optional skips are explained.
-- [ ] #2 An allocated cluster GPU and a consistent supported CUDA/MPI/host-compiler/dependency environment are recorded, including architecture, driver, memory, visibility, and reproducible CMake/package locations; no mixed or assumed toolkit setup remains.
-- [ ] #3 The full native CUDA library and local adapter are built for the reviewed cluster target, and the selected CharLES solver is rebuilt/linked against them with matching common libraries and no stale incompatible objects or smarties dependency.
-- [ ] #4 Build inspection and device/resource checks accept the verified cluster build and reject incompatible or incomplete builds; existing original-machine sm_80/CUDA 12.4 support and fail-closed checks have regression coverage.
-- [ ] #5 One reviewed training case has validated actor, mesh, restart, mapping, reference and CFD input paths/identities, a consistent finite schedule, and fresh managed run identifiers/output paths; the synthetic test fixture is not mistaken for production data.
-- [ ] #6 A documented single-node, one-GPU, one-rank scheduler launch runs learner and solver together on the compute node, respects the assigned GPU and site MPI launcher, requests explicit CPU/RAM/time resources, and retains interruption cleanup and logs without breaking non-scheduler launches.
-- [ ] #7 Bounded native GPU feature/inference tests pass on the allocated device with unchanged established comparison rules, and incompatible cases stop clearly rather than silently falling back.
-- [ ] #8 An explicitly approved short coupled run demonstrates learner startup, collection, replay warmup, real updates, policy replacement and clean completion; resource usage and timing are recorded to inform later job sizing, without a long training or physics claim.
-- [ ] #9 Any checkpoint saving/loading fixes needed for cluster compatibility are implemented with focused regression checks, without bypassing checkpoint/build identity validation. End-to-end resumable-training verification is outside this task; its unverified status and any known limitations are documented.
-- [ ] #10 The final diff is limited to justified portability/configuration changes, preserves original-machine support, supported dependencies and numerical behavior, and passes available regression checks. Direct original-machine execution is not required when unavailable: document that limitation, exact operator verification steps, and the distinction between tested compatibility and expectation. Operator instructions, evidence paths, unavailable performance checks and remaining production-readiness limits are recorded.
+- [x] #1 The complete CPU suite is rerun in a CPU allocation using the documented environment; failures are resolved within the minimal compatibility scope or explicitly block readiness, and expected optional skips are explained.
+- [x] #2 An allocated cluster GPU and a consistent supported CUDA/MPI/host-compiler/dependency environment are recorded, including architecture, driver, memory, visibility, and reproducible CMake/package locations; no mixed or assumed toolkit setup remains.
+- [x] #3 The full native CUDA library and local adapter are built for the reviewed cluster target, and the selected CharLES solver is rebuilt/linked against them with matching common libraries and no stale incompatible objects or smarties dependency.
+- [x] #4 Build inspection and device/resource checks accept the verified cluster build and reject incompatible or incomplete builds; existing original-machine sm_80/CUDA 12.4 support and fail-closed checks have regression coverage.
+- [x] #5 One reviewed training case has validated actor, mesh, restart, mapping, reference and CFD input paths/identities, a consistent finite schedule, and fresh managed run identifiers/output paths; the synthetic test fixture is not mistaken for production data.
+- [x] #6 A documented single-node, one-GPU, one-rank scheduler launch runs learner and solver together on the compute node, respects the assigned GPU and site MPI launcher, requests explicit CPU/RAM/time resources, and retains interruption cleanup and logs without breaking non-scheduler launches.
+- [x] #7 Bounded native GPU feature/inference tests pass on the allocated device with unchanged established comparison rules, and incompatible cases stop clearly rather than silently falling back.
+- [x] #8 An explicitly approved short coupled run demonstrates learner startup, collection, replay warmup, real updates, policy replacement and clean completion; resource usage and timing are recorded to inform later job sizing, without a long training or physics claim.
+- [x] #9 Any checkpoint saving/loading fixes needed for cluster compatibility are implemented with focused regression checks, without bypassing checkpoint/build identity validation. End-to-end resumable-training verification is outside this task; its unverified status and any known limitations are documented.
+- [x] #10 The final diff is limited to justified portability/configuration changes, preserves original-machine support, supported dependencies and numerical behavior, and passes available regression checks. Direct original-machine execution is not required when unavailable: document that limitation, exact operator verification steps, and the distinction between tested compatibility and expectation. Operator instructions, evidence paths, unavailable performance checks and remaining production-readiness limits are recorded.
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-## Current continuation plan — STOPGate4,successful bounded integration audited
+## Completed implementation and closeout
 
-1. COMPLETE: user-approved parent-only creation and ONE same-limit coupled job6144320. Actual launcher/learner/solverexit0,16steps/4episodes,384rows each,3critic+3actorupdates,baseparameterchanges,subsequentpolicyactivation,checkpoint2/finalcommits+73component integrity,finiteendpoint2000016. All7operational checks pass after transparent metadata-reader audit.
-2. Preserve raw SlurmFAILED1/originalverifierfalse activationcount:reader erroneously counted acknowledgements acrossbothcomponents as4events. Readonlyaudit confirms4uniqueepisode/hash pairs,replay/nativeconsumption,terminalnotactivated;4malformedevidence cases rejected. No solver/source/tolerance change or CFDrerun for audit. Latest evidence gate4/output-parent-retry/review.md.
-3. STOPGate4 and return findings for userreview. Allallocationsreleased,newownedtmpcleaned,realcaseCONSUMED/preserve. No newtraining/resume/repeat permitted. Priororiginal-node scratch remains separatelyunverified.
-4. After userreview,finish final minimaldiff/documentation/operatorhandoff/available-regression assessment. Read task-finalization BEFORE checking criteria or finalizing. Distinguish successful application integration from failed outerwrapper bookkeeping status and unverified physical/learning/performance/longrun claims. Sourceidentity07b169bc...;CPU2201pass/205skip/nativeGPU205pass remain valid;no additional CFDrun needed for alreadydemonstrated bounded criteria.
-5. Actual end-to-end interrupted/resumed CFDtraining is excluded/unverified. Terminalcheckpoint does not authorize extendingthisrun;workstation directexecution/performance/crossGPUequivalence unavailable. Future campaigns need reviewed newIDs/resources and their own validation.
+1. Inspected production inputs,allocation/toolchain/build identity and agreed bounded stages. Resolved CPU portability/scratch constraints without arithmetic/warning/number-comparison tolerance changes;user explicitly approved test-helper shutdown2to5s and builtin pytest cleanup.
+2. Built clean explicit opt-in CUDA12.9/sm70 native/adapter and isolated matching solver/common tree;preserved originalexternal sources and defaultCUDA12.4/sm80/workstation path,strict arithmetic,C++14/OpenSSL1.1.1 source boundaries. Recorded hashes/ELF/PTX/dependencies;205nativeGPU tests passed.
+3. Implemented explicit profile/tool identity and user-approved simpler Slurm selection:single schedulerUUID unchanged,no manualgpu_index/no numericID-index assumption;compatibility/memory/idle/checkpoint checks retained. Added raw assignment/resource evidence and early-exit ownedcleanup.54focused checks and completeCPU2201pass/205expected skips.
+4. Prepared reviewed actual Re550level1/STEP2000000 case,created only outputparent after explicit approval,then one bounded16step job6144320. Demonstrated actual collection/replay warmup,3critic+3actorupdates,baseparameterchange,subsequentpolicyconsumption,checkpoint2/finalintegrity and finitecleanapplication completion.
+5. Preserved wrapperFAILED1/original externalreader error;separate readonlyaudit validated4logical episode/policy associations ratherthan raw acknowledgements,with4malformedevidence cases rejected. No CFDrerun/source/tolerancechange for audit. Recorded sampled resources,cleanup,earlier failures and all exclusions.
+6. User approved finalcloseout. Reviewed all10criteria against objective evidence,read-only-reverified hashes/checkpoint/components/evidence/shell/diff,no allocations held. Final mapping docs/task045-closeout.md;operator instructions docs/txe1.md;taskDone.
 
-Task InProgress,no criteria prematurely checked. No automatic job/source changes,numerical/warning relaxations,scientificsetting changes or identitybypass.
+No productiontraining/newallocation/repeat/resume authorized by closure. Preserve consumedrun/checkpoint. Actual interrupted/resumedCFD qualification and direct workstation/performance/physical/usefullearning/longrun claims remain unverified as documented.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -208,4 +212,16 @@ Created runs/parentONLY(mode770,owned hcairney),write/remove check passed,free-s
 Submitted ONE approved parent-corrected coupled job6144320:debug-gpu/default_group1node/1task/4CPU16GiB1Volta10min,no-requeue,unchanged16steps/4episodes/300s+15s/8GiB512MiB. Logs artifacts/slurm-6144320/ and gate4/output-parent-retry/;readonly verification sameallocation. No further attempt authorized;STOPGate4 after result.
 
 Gate4 bounded integration DEMONSTRATED by parent-correctedjob6144320:launcher/learner/solver0exits,16steps endpoint2000016/TIME148.9822086105634,4admitted replayepisodes384rows,3critic+3actorupdates/Adamcounters3/finite diagnostics,80unperturbedparamschanged maxabs0.0002676805015653372,policybaseversions0/0/1/2andrealcollectedconsumption matched,terminalnotactivated,checkpoint2+4commits/final73components verified. OuterSlurmFAILED1 retained because original externalreader incorrectlyrequired4activationevents acrosslearner+solver;actual4learner+5solveracks(initialpolicyconfirmedtwice)represent4uniqueepisodes. Readonlystdlibaudit verifies maps/replay/16steptrace/12collectedconsumption and rejects4malformedcases;all7auditedchecks true. NoCFDrerun/source/tolerancechange for audit. Wall1m47s,launcher~1m42s,cgrouppeak1574993920bytes,sampledGPU1316MiB,totalstorage~110MB. Actualcase nowCONSUMED/preserve. Alljobsreleased,tmparchiveSHAverified/cleaned,quota0;oldfirstfailuretmpseparatelyunverified. Latestgate4/output-parent-retry/review.md and raw/auditedJSON/logs retained,docsupdated. STOPuserreview;taskInProgress/noACcheckoff/noagentcommit;no furtherjob/resume approved.
+
+User approved task closeout after Gate4 review. Read task-finalization and mapped every criterion in docs/task045-closeout.md;no additional DoD items. Fresh read-only closeout-verification.py passed:5binary/library hashes,7realinputs,563original+copiedsource hashes each,9native-comparison source hashes,currentnativeGPUtest executable hash,inspector/executable/solver identities,currentprojectdigest matching checkpoint,73checkpointcomponent hashes,retainedrun hash manifest,CPU2201/205skip and focused54/nativeGPU205 evidence,audited7operational checks,early-cleanup regression,shellsyntax/diff whitespace. No native arithmetic diff,new tests,compute allocation or simulation. squeue empty.
+Acceptance mapping:AC1 CPU6143927 complete pass+explained205skips;AC2 explicit reviewedCUDA/MPI/compiler/dependencies and actualallocatedV100/device records;AC3 clean native/adapter/isolatedsolver/common builds+sourcecopy/dependency/hash evidence;AC4 bothprofile/negative/device/ordinary-launch CPU regressions+actualbuildinspection;AC5 hash-validatedactualproduction case+finite16stepfresh admission;AC6 actualsame-nodeoneGPUoneMPIranklaunch,resources/logs/cleanup and ordinarypath regressions;AC7 nativeGPU6140997 205unchangedcomparisons;AC8 actual6144320 collection/updates/policyconsumption/cleanapplication completion+resource records withtransparent readeraudit;AC9 realcheckpointcommits/integrity/state-decoding+CPU save/load/restore rejection checks,noformat/identity bypass,actualinterruptedresume excluded;AC10 reviewedlimiteddiff,node/operator recipes,supporteddependency/sourceboundaries and explicitunavailableworkstation/performance/scientific/longrun distinctions.
+OuterwrapperFAILED1 is preserved,not falsely recorded green;application0exits+separate stronger logicalactivation audit prove bounded integration. Oldfirst-node scratch/numericmapping and original2sdelay remain documented unknowns,not hidden diagnoses. Currentcloseout only edits docs+Backlog;no agentcommit or unapprovedfollowup task. No more jobs/runs/resume authorized.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Established bounded operational training readiness on TXE1 while retaining the opt-in cluster/default workstation split. Clean native/adapter/isolated solver builds and205native GPU tests passed;complete CPU suite2201passed/205explained device skips and54focused checks passed. User-approved16step job6144320 demonstrated four384-row episodes,replay warmup,threecritic+threeactorupdates,changedbaseparameters,subsequent activated-policy consumption,checkpoint2/finalcommits,73-component finalcheckpoint validation/state read and clean learner/solver/launcher exits.
+The outerSlurm wrapper retains FAILED1 from an external acknowledgement-counting error;originalevidence preserved and separate readonlyaudit plus4negative readercases establishes all7operational checks without another simulation or numericalchange. Finalread-only identity/evidence/shell/diff verification passed;all allocations released and successful-run owned scratch cleaned. Evidence mapping docs/task045-closeout.md,operator instructions docs/txe1.md,detail gate4/output-parent-retry/review.md under retained evidence root.
+Closure is not authorization for productiontraining/newjobs/resume. Actual end-to-end interrupted/resumed CFD training,direct workstation execution/performance,crossGPUequivalence,physics/usefullearning and sustained reliability remain unverified/outofscope;limitations and operatorchecks documented. Preserve consumed runs/t45-smoke-001 and terminalcheckpoint.
+<!-- SECTION:FINAL_SUMMARY:END -->
