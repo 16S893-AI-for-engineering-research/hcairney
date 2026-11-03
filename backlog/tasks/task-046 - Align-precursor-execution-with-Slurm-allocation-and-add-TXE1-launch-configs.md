@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-03 19:50'
-updated_date: '2026-11-03 19:52'
+updated_date: '2026-11-03 19:54'
 labels: []
 dependencies: []
 ordinal: 49000
@@ -40,4 +40,6 @@ Precursor execution still accepts workstation GPU indices inside Slurm and exist
 
 <!-- SECTION:NOTES:BEGIN -->
 CPU allocation 6144931 (debug-gpu, no GPU, 4 CPUs/16 GiB/15 minutes). Baseline allocation/monitor tests passed. New CPU fixtures reproduced seven expected precursor policy failures; changed precursor preflight to call shared allocated_gpu_selection before any device query. Red/green logs retained under artifacts/task046/.
+
+Focused CPU regression passed (allocation policy, precursor preparation/monitoring, wrapper stubs, exact config preservation, process supervisor and resume GPU policy). New wrapper has no production partition/time default; checks sufficient remaining allocation time before one-shot invocation and records UUID-scoped GPU/storage/cgroup observations. Full ordinary CPU suite started in the same allocation. No real preparation or solver launch performed.
 <!-- SECTION:NOTES:END -->
