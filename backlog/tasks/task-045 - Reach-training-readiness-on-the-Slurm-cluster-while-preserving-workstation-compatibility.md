@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:48'
+updated_date: '2026-11-03 18:15'
 labels: []
 dependencies:
   - TASK-044
@@ -93,6 +93,8 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 6. Read task-finalization before eventual criteria checkoff/finalization;task In Progress now.
 
 No automatic new allocation/retry,fallbacksource,install,original external edit,numerical/warning relaxation,scientific change or identity bypass without review. Old scratch on failednode remains unverified;no new diagnostic scratch.
+
+User approved simpler Slurm policy plus conditional retry. Implement test-first: reject non-null solver.gpu_index under Slurm,use one scheduler UUID unchanged,remove numeric job/stepID versus NVIDIAindex equality;retain one-node/task/GPU envelope,UUID format/device identity,driver/build/PTX/8GiBfree/idle/checkpoint checks and workstation selection. Record raw assignment before validation and early-exit owned-scratch cleanup. CPU budget8CPU32GiB30min/noGPU,25min work,one fullsuite after focused red/green. If green,ONE unchanged16step coupled4CPU16GiB1V10010min,300s+15s,8GiB/512MiB. Refresh Python-source build identity without native rebuild;no oldrun migration. STOP Gate4 after attempt,no retries.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -183,4 +185,6 @@ Submitted ONE approved read-only GPU diagnostic job6143755 on failed-node d-7-5-
 Original diagnostic target d-7-5-1 is fully allocated (40CPUs/2GPUs),no predicted start. Announced placement change and removed ReqNodeList on still-pending job6143755 only;no prior execution/allocation,no new job/retry. Same partition/type/resources/limits. Saved controller before/after placement records in gpu-mapping/. Findings from any different node will be explicitly qualified.
 
 Read-only diagnostic6143755 completed/released in1s on d-7-1-1(exit0),not failure node. Samependingjob node restriction removed only before allocation after original d-7-5-1 full/no start estimate;all2CPU8GiB1Volta5min/180s limits unchanged,no extra job/retry. Batch+step jobGPU0,NVIDIAindex0,driverMinor0,/dev/nvidia0(195:0),UUIDGPU-e7d358e7-783a-3a6f-9e59-ddd2825dcbd8,PCI86:00.0;stepGPU0,visibilityunchanged. Existingguard accepted both. Readable gres.conf applicable File=/dev/nvidia[0-1],but no unequal-numbercase observed,old failed-node cause NOT established. Raw IDs saved beforeguard;no CUDA kernels/CFD/sourcefix. BatchMaxRSS34960KiB,step32892KiB,totalCPU0.358s,evidence~84KB,no scratch created. Oldtmp absent only on differentnode,not proof oldnode cleanup. Findings gate4/gpu-mapping/findings.md;docs/txe1.md updated. STOP return findings;recommend specifically failed-node mapping/siteoperator evidence before codefix;further allocation/fix/repeat needs approval. Alljobs released,realrunstillabsent.
+
+User explicitly approved simpler scheduler-UUID trust design,CPU8/32/30min fullsuite once and conditional coupled4/16/1V100/10min once with unchanged16steps/budgets. The original failed-node identifier values remain unknown;this is a reviewed design change,not proof of original root cause. Starting tests/source review;no jobs yet.
 <!-- SECTION:NOTES:END -->
