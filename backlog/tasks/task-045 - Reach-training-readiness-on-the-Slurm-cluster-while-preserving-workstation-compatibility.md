@@ -7,7 +7,7 @@ status: To Do
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 07:04'
+updated_date: '2026-11-03 07:09'
 labels: []
 dependencies:
   - TASK-044
@@ -114,4 +114,7 @@ User approved Gate1 CPU and GPU-inspection allocations exactly as proposed, acce
 Approval permits the bounded environment/test inspection leading to Gate2, not package installations, external edits, production builds or CFD. Exact short-smoke schedule, finite resource/storage limits and launch still require Gate3 review; no coupled run has been authorized. No allocations submitted in this acknowledgement.
 
 Beginning approved Gate2 environment/test inspection; no production implementation is authorized yet. sbatch uses the same resources as approved salloc proposals and releases allocations automatically at script completion.
+
+Approved stage2 jobs submitted with unchanged resource limits: CPU6140715 (debug-cpu,4CPUs,8G,60min) is running full pytest once plus read-only input/tool validation; GPU6140717 (debug-gpu,2CPUs,8G,oneVolta,10min) completed in3s on d-7-5-1 and released. GPU assigned UUID GPU-af0a01fe-fd4e-0ebe-1d1e-22a5448c6189, physical index0, PCI86:00.0, TeslaV100-PCIE-32GB, capability7.0, driver580.178.04, total32768MiB/free32495MiB, reported used0MiB/utilization0%, no listed compute processes. Slurm supplied CUDA_VISIBLE_DEVICES as that UUID; preserved unchanged. No kernels or CFD.
+Inspection evidence under gate2/: inherited solver ldd lacks libcudart.so.12; explicit CUDA12.9/MPI4.1.8/UCX/PMIx environment resolves dependencies. Site UCX CUDA plugin links driver libcuda.so.1/libnvidia-ml, not a separate12.6 cudart. Inherited ucx_info -v failed with undefined symbol ucs_cpu_vendor_name (mixed library resolution); explicit-environment version check is queued within the already-approved CPU job. Existing solver contains33sm70 ELF units and33matchingPTX units, but remains stale/unqualified for this checkout. No installations, source changes or external edits.
 <!-- SECTION:NOTES:END -->
