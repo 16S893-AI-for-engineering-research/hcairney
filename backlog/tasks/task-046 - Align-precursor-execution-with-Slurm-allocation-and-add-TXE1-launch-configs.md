@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-03 19:50'
-updated_date: '2026-11-03 19:50'
+updated_date: '2026-11-03 19:52'
 labels: []
 dependencies: []
 ordinal: 49000
@@ -35,3 +35,9 @@ Precursor execution still accepts workstation GPU indices inside Slurm and exist
 4. Run focused regressions and CPU-only suite within one approved 15-minute allocation (debug-gpu, no GPU, one node/task, four CPUs, 16 GiB).
 5. Run only device/allocation/build preflight in a separate one-Volta allocation of at most five minutes, without preparing or consuming a run. Record evidence and documentation; no CFD.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+CPU allocation 6144931 (debug-gpu, no GPU, 4 CPUs/16 GiB/15 minutes). Baseline allocation/monitor tests passed. New CPU fixtures reproduced seven expected precursor policy failures; changed precursor preflight to call shared allocated_gpu_selection before any device query. Red/green logs retained under artifacts/task046/.
+<!-- SECTION:NOTES:END -->
