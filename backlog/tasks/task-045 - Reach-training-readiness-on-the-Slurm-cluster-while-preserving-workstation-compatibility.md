@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 18:22'
+updated_date: '2026-11-03 18:28'
 labels: []
 dependencies:
   - TASK-044
@@ -191,4 +191,6 @@ User explicitly approved simpler scheduler-UUID trust design,CPU8/32/30min fulls
 Submitted approved CPU job6143927 (8CPU32GiB30min,NO GPU,no-requeue). New Slurm-policy tests run against old production code first;agent will inspect red failures,implement approved slice,and release focused-green plus one ordinary fullsuite. Overall work remaining bounded25min;no coupled job unless fullsuite green. Evidence gate4/scheduler-uuid/cpu/.
 
 Approved Slurm policy red/green evidence: new tests against old code7failed/22passed as expected;implementation removes numeric-ID/index comparison,rejects any non-null manual selection,trusts unchanged schedulerUUID in oneGPU envelope,retains UUID identity and all device/build checks. Focused portability checks54passed in5.95s. Fullsuite running once in6143927. Shell regression in sameCPUallocation reproduced old config-failure scratch leak and verified new EXITtrap preserves failurepayload/archive and rawmetadata,removes only owned scratch,keeps exit42;noGPU/CFD commands reached. Python-source identity refreshed intentionally,newdigest07b169bc...,native/tool/solver/input/copy hashes unchanged,realrunfresh. No coupled submission before complete CPU pass.
+
+Conditional CPU gate CLEARED: job6143927 full ordinary suite2201passed/205expected device skips/zero failures in512.73s,exit0/released. Focused54passed;test-first7expected failures retained;cleanup old/new shell regression passed;updated Python identity and unchanged native/tool/input pins captured. Preparing ONE newly approved coupled attempt with original16stepcase/4CPU16GiB1V10010min/300s+15s/8GiB512MiB,source-policy change only,no native rebuild. Read-only checkpoint/parameter/evidence verification after launch within same allocation(120s bound),no extraCFD or resume. StopGate4 afterward.
 <!-- SECTION:NOTES:END -->
