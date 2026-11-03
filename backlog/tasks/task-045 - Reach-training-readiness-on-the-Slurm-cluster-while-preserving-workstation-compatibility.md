@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 16:46'
+updated_date: '2026-11-03 16:49'
 labels: []
 dependencies:
   - TASK-044
@@ -151,4 +151,6 @@ Evidence root /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/: gate
 No running/reserved jobs (squeue checked at handoff), no CFD run, no real proposed run preparation. runs/t45-smoke-001 remains fresh; build/task045-review-run was CPU-only disposable preparation and must not be launched. Next action is a confirmed bounded CPU-only full rerun with the approved cleanup option, then Gate3 approval for the exact coupled case. Latest user accepted cleanup while closing session; confirm any new allocation budget before submitting. All scientific, checkpoint identity, no-auto-retry and gated-run boundaries remain. End-to-end resumed training, direct old-machine execution/performance and physical/useful-learning qualification remain unverified/out of scope. Do not check ACs or finish task prematurely.
 
 User approved the CPU-only retry: debug-gpu/default_group, 1 node/1 task/8 CPUs/32 GiB/30 min, NO GPU; 25 min work deadline plus cleanup, existing 16 GiB aggregate scratch/build and 512 MiB evidence limits. Run complete ordinary pytest once with tmp_path_retention_policy=failed on short executable local /tmp; stop on unresolved failures/limits, then review and stop at Gate3 before CFD. Working tree initially clean; prior implementation is committed as 68fdc6e, superseding the uncommitted-work handoff detail.
+
+Submitted the single approved CPU-only retry as job 6143343 (debug-gpu/default_group,8 CPUs,32 GiB,30 min,NO GPU,no requeue). Ordinary complete pytest uses approved built-in per-test cleanup, short executable local /tmp, documented environment and unchanged assertions. Evidence: gate3/cpu-retry/ under the existing evidence root. No CFD or native rebuild/repeat authorized or started.
 <!-- SECTION:NOTES:END -->
