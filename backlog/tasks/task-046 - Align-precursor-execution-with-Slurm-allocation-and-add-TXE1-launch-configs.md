@@ -1,9 +1,11 @@
 ---
 id: TASK-046
 title: Align precursor execution with Slurm allocation and add TXE1 launch configs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-03 19:50'
+updated_date: '2026-11-03 19:50'
 labels: []
 dependencies: []
 ordinal: 49000
