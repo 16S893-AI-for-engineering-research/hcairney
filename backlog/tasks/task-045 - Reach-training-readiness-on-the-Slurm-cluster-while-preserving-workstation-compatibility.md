@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 08:02'
+updated_date: '2026-11-03 08:07'
 labels: []
 dependencies:
   - TASK-044
@@ -140,4 +140,7 @@ All71previously failed tests passed unchanged in211.73s on short local scratch; 
 STOPPED for allocation-placement approval before Gate3. Approved CPU job6140910 was cancelled early after about8min because /usr/local/pkg/cuda is absent on debug-cpu node d-5-1-1; native CMake therefore cannot find the reviewed CUDA12.9 nvcc. The earlier successful CUDA inspection was on GPU node d-7-5-1, not proof of CPU-node installation. Do not substitute the Anaconda nvcc or install packages. No fallback/replacement or GPU job submitted; no native CUDA/adapter/solver/common build completed, no isolated solver copy reached, no external source edits or GPU/CFD execution. Existing JSON source configured to a build-tree package only, with no install.
 Baseline recovery succeeded: all71previous failures pass unchanged in211.73s with short local TMPDIR, including both write-error tests and an explicit local RLIMIT_FSIZE sanity check. Initial CUDA-profile test-first slice retained: new test failed for missing profile argument, then2focused checks passed (new explicit cluster policy plus existing sm80 parser case). Partial work in src/channel_sgs/resume_gpu.py and tests/test_cuda_profiles.py is NOT ready: identity pinning, full PTX validation additions, Slurm ownership and remaining regression/build verification are incomplete. Full post-change CPU suite not run.
 Evidence and exact proposed change: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/build-blocker.md; recheck.log, profile-red.log, profile-green.log, build.log, cpu-tool-blocker.log, cpu-accounting.txt retained. Proposed next allocation REQUIRES approval: CPU-only build/regression in debug-gpu on a GPU-equipped node with toolkit installed,1node/1task/8CPUs/32G/90min,NO GPU reservation (if permitted by site policy); same16GiB scratch/512MiB evidence budgets. Keep the already-approved separate20min one-Volta native-test job conditional on a successful build. If CPU-only debug-gpu is rejected, stop, do not silently reserve a GPU/fallback. Original failed native configuration remains preserved; use a fresh build directory on the next approved attempt.
+
+User approved the proposed allocation-placement change: CPU-only build/regression on debug-gpu,1node/1task/8CPUs/32G/90min,NO GPU reservation, same16GiB scratch/512MiB evidence limits; separate approved20min native GPU test job still conditional on a successful build. Approval is no longer pending.
+Read-only module inspection on login node: cuda/12.9 and mpi/openmpi-4.1.8 exist; module show confirms they prepend the same /usr/local/pkg CUDA/MPI bin/lib/include paths already used in the explicit recipe. They do not install/expose a different toolkit location and do not add the UCX library directory needed by the inspected runtime. Loading modules would not repair /usr/local/pkg/cuda being absent on the previous CPU node. No modules loaded, installs or allocation submissions during this question response. Continue with the explicit pinned build/runtime environment rather than assuming module loading establishes consistency.
 <!-- SECTION:NOTES:END -->
