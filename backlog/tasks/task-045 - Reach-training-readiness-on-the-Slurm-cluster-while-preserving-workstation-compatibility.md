@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:16'
+updated_date: '2026-11-03 17:17'
 labels: []
 dependencies:
   - TASK-044
@@ -160,4 +160,6 @@ Submitted approved single-test diagnostic CPU-only job6143503: debug-gpu/default
 Diagnostic6143503 passed exact unchanged failing node once in39.32s; same d-7-1-1,4CPUs/8GiB/NO GPU, wall42s, batchMaxRSS768696KiB,exit0/released. Baseline/resumed CPU learner+solver exit0; finish-to-launcher-complete0.641247s/0.634240s under unchanged2s shutdown timeout. Intentional interruption and comparison assertions passed. Earlier full-suite delay NOT reproduced or explained. Diagnostic limitation: external observer preserved events/results/markers but descendant discovery captured only outer /usr/bin/time; no learner stack/thread data, so no shutdown-internals diagnosis. No source/timeout/assertion changes or automatic retry. Archive integrity+SHA256 verified,owned scratch cleaned,quota0files/0bytes. Latest findings gate3/cpu-diagnostic/findings.md; docs/txe1.md updated. Full suite remains last2190pass/205skip/1fail; do not merge isolated pass into green suite. STOP and return findings; any full-suite repeat needs approval; Gate3/CFD NOT authorized.
 
 User explicitly approved the test-helper-only2s to5s shutdown timeout change and the bounded full-suite retry; if green proceed through review to Gate3, not through CFD execution. Original delay remains unexplained and will remain documented.
+
+Made approved test-helper shutdown_timeout2.0to5.0 plus comment only; real launcher/config and all assertions/scientific settings unchanged. Submitted complete CPU job6143570 (debug-gpu/default_group,8CPUs/32GiB/30min,NO GPU,no requeue), ordinary full pytest once with builtin cleanup and1400s test deadline within25min work. Evidence gate3/cpu-five-second/. No further retry/CFD authorized.
 <!-- SECTION:NOTES:END -->
