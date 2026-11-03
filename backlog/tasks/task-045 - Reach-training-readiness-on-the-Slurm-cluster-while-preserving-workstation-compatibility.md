@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 06:48'
+updated_date: '2026-11-03 06:51'
 labels: []
 dependencies:
   - TASK-044
@@ -98,3 +98,12 @@ Explicitly state that end-to-end resumable training remains unverified and recor
 ### Stop rules throughout
 New package installations, external solver edits, increased allocation/run/storage budgets, or proposed scientific-setting changes require renewed user approval. Scientific-setting changes remain outside the approved compatibility scope unless explicitly agreed. Unexpected failures must not be worked around by weakening validation, comparison rules or checkpoint/build identity checks.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Gate 1 reached: read-only inspection of build, launch/checkpoint paths, available production inputs, tool paths and scheduler limits. Evidence/approval proposal: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate1.md. No jobs submitted, packages installed, source/configuration/external solver edits, native builds or GPU/CFD execution. Keep To Do per the existing gated plan until implementation begins.
+Candidate (not selected): Re550 level1, artifacts/production-actor.json, mesh/level1/restart.mles, initial_condition/level1_dsm/result.02000000.sles (header STEP2000000/TIME148.9814086105636); actor metadata pi5/5-8-8-1/ReLU, eta critic. Full identities/geometry/actor validity and flow suitability remain pending. Current live draft instead expects an unavailable STEP3000000 precursor and million-step schedule, so it must not be launched. Mapping, prepared reference and PI-controller reference are missing at configured paths; ask user for intended files/bin choice rather than substituting the available 11-bin configuration. Raw Re550 DNS profile exists.
+Gate 1 proposed allocations, awaiting approval: debug-cpu/default_group, 1 node/1 task/4 CPUs/8G/60min/no GPU for complete CPU suite with README environment and optional external-header host writer tests; debug-gpu/default_group, 1 node/1 task/2 CPUs/8G/one gpu:volta/10min for device/visibility/toolchain inspection only. Aggregate ceiling 4GiB scratch plus64MiB retained logs/reports; zero CFD steps, no builds/native kernels, no fallback/retry/extension without approval. Exact request commands, checks and evidence ownership are in gate1.md.
+Likely smallest change areas: explicit cluster build/dependency configuration; narrow CUDA inspection/device policy preserving original sm_80/CUDA12.4 checks and PTX coverage; Slurm-assigned device visibility handling preserving ordinary launches; focused checkpoint/save/load regression review. Cluster candidate CUDA12.9.41, GCC13.3, CMake3.28.3, site OpenMPI4.1.8 are present on login node only. MPI links UCX from a CUDA12.6-tagged path and JSON has source CMake templates but no generated package config: investigate rather than claiming consistent dependencies or installing. No workstation/performance/readiness claim; end-to-end interruption/resume remains outside scope and unverified here.
+<!-- SECTION:NOTES:END -->
