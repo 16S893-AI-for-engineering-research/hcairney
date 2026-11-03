@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 16:49'
+updated_date: '2026-11-03 17:03'
 labels: []
 dependencies:
   - TASK-044
@@ -27,10 +27,10 @@ ordinal: 48000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-## Current session handoff (read first)
-Native/adapter/isolated solver builds and 205 standalone GPU tests have passed. Full post-change CPU testing is NOT green: the node-local /tmp 25000-file quota caused 352 setup errors (1839 passed, 205 expected skips). The user has now approved pytest's built-in `-o tmp_path_retention_policy=failed` on short local /tmp as the next approach. This supersedes the proposed RAM-backed scratch workaround. That full rerun has not happened; Gate3/CFD execution is still NOT approved. All allocations are released, and implementation changes remain uncommitted in the working tree.
+## Current continuation state (read first)
+Approved CPU-only cleanup retry job 6143343 completed/released: 2190 passed, 205 expected device-executable skips, ONE FAILURE in 672.90s. The built-in pytest cleanup avoided the file quota issue (sampled scratch maximum31.6MB/979entries), but the complete suite is NOT green. Failing CPU restart-controller baseline recorded final checkpoint commit/finish acknowledgement, then exceeded its two-second learner shutdown deadline. The cause is unestablished; no timeout/assertion change or retry was made. Stop for user review before further compute. Gate3/CFD execution remains NOT approved.
 
-Authoritative continuation details: Implementation Plan and the latest session-handoff note below; `/home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/session-handoff.md`. Earlier descriptive baseline/blocker sections and chronological notes are historical, not the current implementation state.
+Authoritative continuation: Implementation Plan and /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/cpu-retry/review-stop.md. All allocations released, failure files archived/verified, owned scratch cleaned to zero quota usage. Existing successful native/adapter/isolated solver builds and205standalone GPU tests remain unchanged; read-only hashes reconfirm source/binary/input identities and fresh runs/t45-smoke-001. Prior implementation is committed as68fdc6e; current tracked change is docs/txe1.md plus CLI-managed task metadata. Older baseline/blocker notes are historical.
 
 ## Purpose and change constraints
 The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
@@ -76,23 +76,16 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-## Current continuation plan — session ending before Gate3
+## Current continuation plan — stopped on CPU retry failure before Gate3
 
-This supersedes older scratch proposals. Full Gate2 implementation/build scope and the CPU-only debug-gpu placement were approved and exercised; resources are now released. Preserve all uncommitted changes. Detailed handoff/evidence: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/session-handoff.md and docs/txe1.md.
+1. STOP for user review. The one approved CPU retry is complete; do not submit a retry, change deadlines/assertions or execute CFD. Evidence and exact failure: gate3/cpu-retry/review-stop.md under the existing task evidence root.
+2. Agree a newly bounded CPU-only diagnostic request before any compute. Recommended next work: run the one failing restart-controller node unchanged once, capture learner/launcher finish/exit timing, investigate teardown if reproduced. Do not assume timing noise or a source defect. Any fix needs proportionate unchanged-assertion regression checks and a complete green CPU run under separately approved limits.
+3. After CPU regression clears, review final diff/source/tool/binary/input pins, documentation and checkpoint coverage. Read-only review already reconfirmed existing pins and real run freshness; no native rebuild/GPU repeat is needed absent relevant source/build changes. Preserve original CUDA12.4/sm80 support, C++14/OpenSSL1.1.1 API floor, arithmetic flags and identity checks.
+4. Gate3: present exact coupled case for explicit approval BEFORE CFD. Existing proposal remains four episodes x(one warmup+three collection)=16steps, STEP2000000 to2000016, fresh runs/t45-smoke-001. Proposed4CPUs/16GiB/oneV100/10min,300s launcher+15s cleanup,8GiB total storage/512MiB logs is NOT approved. Recheck identities/resources/freshness before asking; never launch build/task045-review-run.
+5. Only after Gate3 approval, execute one bounded coupled check: startup, collection, replay warmup, real updates, subsequent policy activation, clean completion and checkpoint-save evidence; record resource usage. Gate4: stop for user review, no retry/extension without renewed approval. End-to-end interruption/resume qualification is excluded.
+6. Final checks/handoff afterward only; read task-finalization before checking criteria or finishing. Document unavailable direct workstation/performance/scientific/learning/long-run checks.
 
-1. Finish the complete CPU regression using the USER-APPROVED cleanup approach, not RAM-backed scratch or a custom runner. In a confirmed CPU-only allocation, use short executable node-local /tmp and the documented compiler/header/thread/venv environment. Unset GPU test executables and CHANNEL_SGS_CUDA_PROFILE for the CPU run. Run ordinary `.venv/bin/python -B -m pytest -q -ra -p no:cacheprovider -o tmp_path_retention_policy=failed` once. Pytest9.2.0 supports this; successful tmp_path directories are removed per test, shared factory directories can remain. Monitor file/byte quotas, retain failures/logs/exit/resource evidence. Do not weaken tests or claim the cleanup has already yielded a full pass.
-   - Confirm the next allocation budget before submission on resumption. Last proposed test-only budget: debug-gpu/default_group,1node/1task/8CPUs/32GiB/30min,NO GPU,25min work deadline plus cleanup, existing aggregate16GiB scratch/build and512MiB evidence limits. The latest user approved the cleanup method while requesting session wrap-up, not a larger/different allocation or CFD. No new jobs this session.
-   - Do not default to /dev/shm, alter mount/execute restrictions, change checkpoint format or split/relax tests as a workaround. Stop for review on unresolved failures or new resource needs.
-
-2. If the complete CPU suite passes, review the final diff, source/tool/binary pins, documentation and checkpoint save/load coverage. Successful build and205native GPU-test evidence already exist; no rebuild or GPU repeat is required solely for pytest cleanup. Relevant native/source changes invalidate evidence and require matching checks/budget approval. Preserve original CUDA12.4/sm80 support, C++14/OpenSSL1.1.1 API floor, strict arithmetic and source/build/checkpoint validation. Record available regression coverage versus unavailable direct workstation/performance checks.
-
-3. Gate3 — present exact proposed coupled case for EXPLICIT USER APPROVAL BEFORE CFD. Proposed configs/task045_txe1_smoke/live.toml and charles_ig.in use user-selected Re550 level1 inputs/STEP2000000 flow;4episodes x(warmup1+collection3)=16steps, endpoint2000016, fresh runs/t45-smoke-001. Real directory remains unconsumed; never launch disposable build/task045-review-run. Proposed scheduler script is unexecuted. Proposed coupled request4CPUs/16GiB/oneV100/10min,300s launcher timeout+15s cleanup,8GiB total storage/512MiB logs remains NOT approved. Recheck exact identities/resources/freshness and document any change before asking. Standalone tests/preparation do not authorize CFD.
-
-4. After Gate3 approval only, execute the one approved bounded coupled check: startup, collection, replay warmup, actual updates, subsequent policy activation, clean completion and checkpoint-save evidence. Record CPU/GPU/RAM/time/storage/logs. Do not extend/retry, run a precursor or perform end-to-end interruption/resume qualification. Gate4 — stop for user review; proposed fixes/repeats need renewed bounded approval.
-
-5. Final checks/handoff only after the above: retain evidence, minimal diff and reproducible CPU/native/build/scheduler instructions; document unverified workstation, performance, scientific/learning/long-run and interrupted/resumed-training limits. Read task-finalization instructions before checking criteria or completing TASK-045.
-
-Stop rules: no new package install, original external solver edit, enlarged allocation/time/storage budget, numerical tolerance/warning relaxation, learning/CFD arithmetic/scientific-setting change or checkpoint identity bypass without explicit review. All current CPU/GPU allocations are released. Task remains In Progress; no criteria checked.
+Stop rules unchanged: no installs, edits to original external sources, new/enlarged allocations, numerical/warning/tolerance relaxation, scientific changes or identity bypass without explicit review. All allocations released; task remains In Progress, no acceptance criteria checked.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -153,4 +146,6 @@ No running/reserved jobs (squeue checked at handoff), no CFD run, no real propos
 User approved the CPU-only retry: debug-gpu/default_group, 1 node/1 task/8 CPUs/32 GiB/30 min, NO GPU; 25 min work deadline plus cleanup, existing 16 GiB aggregate scratch/build and 512 MiB evidence limits. Run complete ordinary pytest once with tmp_path_retention_policy=failed on short executable local /tmp; stop on unresolved failures/limits, then review and stop at Gate3 before CFD. Working tree initially clean; prior implementation is committed as 68fdc6e, superseding the uncommitted-work handoff detail.
 
 Submitted the single approved CPU-only retry as job 6143343 (debug-gpu/default_group,8 CPUs,32 GiB,30 min,NO GPU,no requeue). Ordinary complete pytest uses approved built-in per-test cleanup, short executable local /tmp, documented environment and unchanged assertions. Evidence: gate3/cpu-retry/ under the existing evidence root. No CFD or native rebuild/repeat authorized or started.
+
+Approved retry6143343 completed on d-7-1-1 with NO GPU:2190passed,205expected skips,1failure in672.90s; job11m42s/exit1, batchMaxRSS962412KiB. Built-in cleanup avoided quota failure: sampled scratch31,574,424bytes/max979entries; owned scratch archived with verified gzip+SHA256 then cleaned, quota0files/0bytes. Remaining failure test_restart_controller.py::test_three_phase_controller_uses_real_cpu_restart_and_stops_on_failures[None]: baseline learner recorded final checkpoint and finish acknowledgement, solver exited0, learner.wait exceeded fixture shutdown_timeout2s; cleanup terminated learner -15. Cause unestablished, NOT a green suite. No automatic retry, code/timeout/assertion fix, rebuild/GPU repeat or CFD. STOP for user review before further compute; Gate3 remains blocked. Detailed evidence/handoff gate3/cpu-retry/review-stop.md; docs/txe1.md updated. Read-only pin review found no source/binary/input mismatch and runs/t45-smoke-001 remains fresh. All jobs released; prior implementation committed68fdc6e.
 <!-- SECTION:NOTES:END -->
