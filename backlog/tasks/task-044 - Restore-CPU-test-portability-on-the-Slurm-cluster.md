@@ -1,7 +1,7 @@
 ---
 id: TASK-044
 title: Restore CPU test portability on the Slurm cluster
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-11-03 05:24'
@@ -20,11 +20,11 @@ The new checkout uses Python 3.12, GCC 13 and OpenSSL 3. Targeted CPU runs expos
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Affected C++ tests compile with strict warnings and retain existing hashes and transport behavior.
-- [ ] #2 Pretraining restores caller PyTorch settings after success and failure.
-- [ ] #3 Live and precursor launches retain virtual-environment interpreter paths while executable identity checks remain intact.
-- [ ] #4 Socket and ready-file tests do not depend on long pytest paths or partially published files.
-- [ ] #5 Affected CPU tests are rerun in a scheduler allocation and results and remaining limits are recorded.
+- [x] #1 Affected C++ tests compile with strict warnings and retain existing hashes and transport behavior.
+- [x] #2 Pretraining restores caller PyTorch settings after success and failure.
+- [x] #3 Live and precursor launches retain virtual-environment interpreter paths while executable identity checks remain intact.
+- [x] #4 Socket and ready-file tests do not depend on long pytest paths or partially published files.
+- [x] #5 Affected CPU tests are rerun in a scheduler allocation and results and remaining limits are recorded.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -44,3 +44,9 @@ Added regressions first: six caller-state cases and six interpreter-path cases r
 Implemented exception-safe PyTorch restoration; preserved launch symlinks with resolved-binary hashing unchanged; replaced incremental SHA256 calls with checked EVP calls, retaining 4096-byte chunk reads and frame layout; fixed the lifecycle reference, test ready-file publication, and independent short socket path.
 No packages installed. CPU allocation 6139994 used system GCC 13 and existing JSON/fmt headers through CPLUS_INCLUDE_PATH (not CPATH), with strict project warnings intact. New focused checks: 39 passed. Affected Python groups: 263 passed in 153.62s. Affected host C++ groups: 302 passed in 238.56s. Logs: /home/gridsan/hcairney/tmp/channel-sgs-task044-9hnnub6x/. README records environment setup. Full suite, GPU/CFD runs, old-machine execution and performance benchmarks were not run.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented the approved CPU portability fixes without installing packages or changing numerical/GPU settings. New regressions reproduced settings leaks and symlink dereferencing before the fixes. In Slurm CPU allocation 6139994, 263 affected Python/workflow tests and 302 host C++ tests passed (565 total); strict project warnings and existing checksum/wire comparisons remain enabled. README documents reproducible compiler/header setup. Full-suite, GPU/CFD and old-machine performance verification remain outside this bounded run.
+<!-- SECTION:FINAL_SUMMARY:END -->
