@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:39'
+updated_date: '2026-11-03 17:41'
 labels: []
 dependencies:
   - TASK-044
@@ -177,4 +177,6 @@ Submitted the ONE approved coupled job6143702: debug-gpu/default_group,1node/1ta
 Gate4 STOP: approved ONE coupled job6143702 failed in2s on d-7-5-1 before live-train/srun/solver on allocated_gpu_selection(None): SLURM_JOB_GPUS disagrees with the assigned UUID. VisibleGPU-2391d56e-6cb2-575a-6c26-d0e377950173 preserved. Raw jobtoken/NVIDIAindex not persisted before exception,so exact cause remains UNESTABLISHED;do not claim wrong allocation or bypass guard.0CFDsteps/episodes/updates/activations/checkpoints,realrun still absent. Slurmexit1,Requeue0/Restarts0,batchMaxRSS28092KiB,totalCPU0.189s,alljobs released. No retry/fix. Owned /tmp/sgs-live-6143702 created,expectedempty but not inspected/archived/cleaned after earlyexit;documented limitation. Evidence artifacts/slurm-6143702 and copied/hash-recorded gate4/,authoritative gate4/review.md. Approved telemetry-only scheduler changes/no-requeue retained;shell/UUID/whitespace checks passed but successful telemetry path unexercised. Previous CPU2191pass/205skip and standaloneGPU205pass still valid,not coupled success. docs/txe1.md updated;return findings for review,new diagnostic allocation/fix/repeat needs explicit approval.
 
 Starting user-approved read-only GPU allocation diagnostic,using conservative2CPU/8GiB/1Volta/5min budget on the failed node and180s work limit. Evidence64MiB/scratch16MiB,no retry,no scientific/launch-policy changes. Raw identifiers will be captured before calling existing guard so exception cannot hide the mapping. No job submitted yet.
+
+Submitted ONE approved read-only GPU diagnostic job6143755 on failed-node d-7-5-1:debug-gpu/default_group,1node/1task/2CPUs/8GiB/oneVolta/5min,180s work,no-requeue. External evidence scripts only,syntax checked,no repository source/config changes. Captures safe raw job/step/visibility variables before guard,only assignedUUID GPU metadata,readable driver/GRES/device-node metadata,batch+one schedulerstep,caught existing guard result. No CUDA initialization/kernels,CFD,fix,retry or cleanup of old scratch. Evidence gate4/gpu-mapping/.
 <!-- SECTION:NOTES:END -->
