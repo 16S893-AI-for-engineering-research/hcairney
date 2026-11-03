@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-03 06:18'
+updated_date: '2026-11-03 06:43'
 labels: []
 dependencies:
   - TASK-044
@@ -45,6 +46,8 @@ The repository was moved from the original workstation/A100 environment to the T
 
 ## Boundaries and handoff
 This task establishes operational training readiness through bounded checks, not useful-learning, physical-model, long-run or cross-GPU numerical validation. Full production training and million-step precursor runs are excluded. Agree on the chosen case, allocations, time/storage/step budgets and any package installation or external solver edits before acting; prior approval of CPU fixes is not blanket approval for GPU/CFD campaigns. Do not bypass checkpoint/build identity checks to continue old-machine runs. If direct old-machine verification is unavailable, record that limitation and the exact checks its operator should run.
+
+Checkpoint saving and loading remain in scope: address any fixes needed for the cluster while preserving checkpoint/build identity validation. End-to-end verification of resumable training, including interruption and continuation to the original endpoint, is excluded from this task and must be recorded as unverified. Preserve workstation support with available regression checks; direct workstation execution is not required when unavailable, but that limitation and operator verification steps must be documented.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -57,6 +60,6 @@ This task establishes operational training readiness through bounded checks, not
 - [ ] #6 A documented single-node, one-GPU, one-rank scheduler launch runs learner and solver together on the compute node, respects the assigned GPU and site MPI launcher, requests explicit CPU/RAM/time resources, and retains interruption cleanup and logs without breaking non-scheduler launches.
 - [ ] #7 Bounded native GPU feature/inference tests pass on the allocated device with unchanged established comparison rules, and incompatible cases stop clearly rather than silently falling back.
 - [ ] #8 An explicitly approved short coupled run demonstrates learner startup, collection, replay warmup, real updates, policy replacement and clean completion; resource usage and timing are recorded to inform later job sizing, without a long training or physics claim.
-- [ ] #9 A bounded checkpoint/interruption/resume check demonstrates fresh-segment continuation to the original endpoint on this machine when resumable training is required; any unsupported resume scenario is clearly identified as a readiness limit.
-- [ ] #10 The final diff is limited to justified portability/configuration changes, preserves original-machine functionality, supported dependencies and numerical behavior, and documents both verified compatibility and any unavailable old-machine/performance checks; operator instructions, evidence paths and remaining production-readiness limits are recorded.
+- [ ] #9 Any checkpoint saving/loading fixes needed for cluster compatibility are implemented with focused regression checks, without bypassing checkpoint/build identity validation. End-to-end resumable-training verification is outside this task; its unverified status and any known limitations are documented.
+- [ ] #10 The final diff is limited to justified portability/configuration changes, preserves original-machine support, supported dependencies and numerical behavior, and passes available regression checks. Direct original-machine execution is not required when unavailable: document that limitation, exact operator verification steps, and the distinction between tested compatibility and expectation. Operator instructions, evidence paths, unavailable performance checks and remaining production-readiness limits are recorded.
 <!-- AC:END -->
