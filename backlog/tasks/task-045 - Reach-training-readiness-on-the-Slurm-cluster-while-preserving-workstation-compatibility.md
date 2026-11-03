@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 06:43'
+updated_date: '2026-11-03 06:48'
 labels: []
 dependencies:
   - TASK-044
@@ -63,3 +63,38 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 - [ ] #9 Any checkpoint saving/loading fixes needed for cluster compatibility are implemented with focused regression checks, without bypassing checkpoint/build identity validation. End-to-end resumable-training verification is outside this task; its unverified status and any known limitations are documented.
 - [ ] #10 The final diff is limited to justified portability/configuration changes, preserves original-machine support, supported dependencies and numerical behavior, and passes available regression checks. Direct original-machine execution is not required when unavailable: document that limitation, exact operator verification steps, and the distinction between tested compatibility and expectation. Operator instructions, evidence paths, unavailable performance checks and remaining production-readiness limits are recorded.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+## Approval-gated implementation plan
+
+Approval of this plan is not approval to submit allocations, install packages, edit the external solver, or run CFD. Stop at each gate and wait for explicit user approval. Record exact resource requests, time/step/storage limits, commands/configuration and evidence paths before the corresponding work. Keep the task To Do until implementation begins.
+
+### 1. Inspect and propose -> Gate 1
+Read the current build, launch and checkpoint paths; inspect available training inputs; identify the smallest likely changes. Do not submit GPU jobs, install packages or edit the external solver.
+Present a candidate training case and missing inputs, proposed CPU and short GPU-inspection allocations, initial change scope and evidence locations.
+Gate 1: obtain approval for the inspection/test allocations and candidate case before submitting jobs. Fill resource sizes and limits from inspection rather than assuming them.
+
+### 2. Establish the environment -> Gate 2
+Within approved allocations, rerun the complete CPU suite and inspect the GPU architecture, driver, visibility and available memory. Establish consistent CUDA/MPI/host-compiler/dependency choices and reproducible package locations. Inspect the solver build and existing integration hooks without modifying them. Investigate failures and identify necessary compatibility fixes.
+Present the exact build configuration, proposed repository fixes, any package installations or external solver edits, and bounded build/native-test resource and time budgets.
+Gate 2: obtain approval for the concrete implementation/build plan, including installations, external edits and allocations not already authorized.
+
+### 3. Implement and verify portability -> Gate 3
+Add focused regression tests and make minimal compatibility changes. Preserve workstation defaults, strict arithmetic, supported dependencies and fail-closed build/device checks. Address checkpoint saving/loading fixes if needed without bypassing identity validation. Add cluster configuration and scheduler launch support while preserving non-scheduler launches.
+Cleanly build the native library, local adapter and selected solver with consistent dependencies and no stale incompatible objects. Run approved bounded native GPU tests and affected CPU checks.
+Present build/test evidence and the exact proposed coupled-run configuration: validated input paths/identities, finite schedule sufficient to exercise real updates and policy replacement, fresh managed output identifiers, explicit CPU/RAM/GPU/time requests, and hard step/time/storage limits.
+Gate 3: obtain explicit approval for that short coupled run. Passing standalone tests does not authorize CFD execution.
+
+### 4. Execute the approved coupled check -> Gate 4
+Run only the approved case within its limits. Verify learner startup, collection, replay warmup, real updates, policy replacement and clean completion. Record logs, timing, resource usage and checkpoint-save results. Do not perform end-to-end interruption/resume qualification.
+Gate 4: present results for user review. If fixes or another coupled run are needed, propose the changes and obtain approval for a new bounded run before proceeding; do not automatically repeat or extend the campaign.
+
+### 5. Final checks and handoff
+Rerun affected checks and review the final diff against the minimal compatibility scope. Record reproducible build/launch instructions, evidence paths, checkpoint save/load test coverage, verified behavior versus expected workstation compatibility, unavailable workstation/performance checks and exact operator verification steps.
+Explicitly state that end-to-end resumable training remains unverified and record remaining production-readiness limits. Read the task-finalization guide before checking acceptance criteria or completing the task.
+
+### Stop rules throughout
+New package installations, external solver edits, increased allocation/run/storage budgets, or proposed scientific-setting changes require renewed user approval. Scientific-setting changes remain outside the approved compatibility scope unless explicitly agreed. Unexpected failures must not be worked around by weakening validation, comparison rules or checkpoint/build identity checks.
+<!-- SECTION:PLAN:END -->
