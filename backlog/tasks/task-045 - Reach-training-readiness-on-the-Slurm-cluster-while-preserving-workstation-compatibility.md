@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:09'
+updated_date: '2026-11-03 17:11'
 labels: []
 dependencies:
   - TASK-044
@@ -28,9 +28,11 @@ ordinal: 48000
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 ## Current continuation state (read first)
-Approved CPU-only cleanup retry job 6143343 completed/released: 2190 passed, 205 expected device-executable skips, ONE FAILURE in 672.90s. The built-in pytest cleanup avoided the file quota issue (sampled scratch maximum31.6MB/979entries), but the complete suite is NOT green. Failing CPU restart-controller baseline recorded final checkpoint commit/finish acknowledgement, then exceeded its two-second learner shutdown deadline. The cause is unestablished; no timeout/assertion change or retry was made. Stop for user review before further compute. Gate3/CFD execution remains NOT approved.
+Approved single-test diagnostic job6143503 completed/released on d-7-1-1 (same node as failed full suite): exact failing node unchanged PASSED in39.32s. CPU baseline and resumed results show clean learner/solver exit0; finish-acknowledgement to launcher-completion0.641s/0.634s, unchanged2s shutdown deadline. The earlier delay did not reproduce and its cause remains UNESTABLISHED. External snapshots retained timing/results; process observer captured only outer wrapper, NOT learner descendants/stacks. No project/test code, timeout or assertion change. Stop and return findings; further compute/CFD is NOT approved.
 
-Authoritative continuation: Implementation Plan and /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/cpu-retry/review-stop.md. All allocations released, failure files archived/verified, owned scratch cleaned to zero quota usage. Existing successful native/adapter/isolated solver builds and205standalone GPU tests remain unchanged; read-only hashes reconfirm source/binary/input identities and fresh runs/t45-smoke-001. Prior implementation is committed as68fdc6e; current tracked change is docs/txe1.md plus CLI-managed task metadata. Older baseline/blocker notes are historical.
+The last complete CPU attempt6143343 remains2190passed/205expected device skips/1shutdown-timeout failure. One isolated pass does NOT make a complete green suite. Built-in pytest per-test cleanup avoided quota failures. Existing native/adapter/isolated solver build and205GPU-test evidence remain unchanged; no GPU repeat/rebuild/CFD. All resources released; diagnostic archive verified and owned scratch cleaned to zero quota usage.
+
+Authoritative continuation: Implementation Plan and /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/cpu-diagnostic/findings.md (supersedes cpu-retry/review-stop.md as latest state). Prior implementation committed68fdc6e; current session changes docs/txe1.md and CLI-managed task metadata only. Gate3 remains blocked pending complete CPU regression/review. Older baseline/blocker notes are historical.
 
 ## Purpose and change constraints
 The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
@@ -76,18 +78,16 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-## Current continuation plan — stopped on CPU retry failure before Gate3
+## Current continuation plan — diagnostic complete, return findings before further compute
 
-1. STOP for user review. The one approved CPU retry is complete; do not submit a retry, change deadlines/assertions or execute CFD. Evidence and exact failure: gate3/cpu-retry/review-stop.md under the existing task evidence root.
-2. Agree a newly bounded CPU-only diagnostic request before any compute. Recommended next work: run the one failing restart-controller node unchanged once, capture learner/launcher finish/exit timing, investigate teardown if reproduced. Do not assume timing noise or a source defect. Any fix needs proportionate unchanged-assertion regression checks and a complete green CPU run under separately approved limits.
-3. After CPU regression clears, review final diff/source/tool/binary/input pins, documentation and checkpoint coverage. Read-only review already reconfirmed existing pins and real run freshness; no native rebuild/GPU repeat is needed absent relevant source/build changes. Preserve original CUDA12.4/sm80 support, C++14/OpenSSL1.1.1 API floor, arithmetic flags and identity checks.
-4. Gate3: present exact coupled case for explicit approval BEFORE CFD. Existing proposal remains four episodes x(one warmup+three collection)=16steps, STEP2000000 to2000016, fresh runs/t45-smoke-001. Proposed4CPUs/16GiB/oneV100/10min,300s launcher+15s cleanup,8GiB total storage/512MiB logs is NOT approved. Recheck identities/resources/freshness before asking; never launch build/task045-review-run.
-5. Only after Gate3 approval, execute one bounded coupled check: startup, collection, replay warmup, real updates, subsequent policy activation, clean completion and checkpoint-save evidence; record resource usage. Gate4: stop for user review, no retry/extension without renewed approval. End-to-end interruption/resume qualification is excluded.
-6. Final checks/handoff afterward only; read task-finalization before checking criteria or finishing. Document unavailable direct workstation/performance/scientific/learning/long-run checks.
+1. STOP for user review. Approved exact failing-node diagnostic job6143503 passed unchanged once; no extra test/job/source/timeout change or CFD. Latest evidence and limitations: gate3/cpu-diagnostic/findings.md under the existing task evidence root. The previous full-suite shutdown delay remains unexplained.
+2. Agree any newly bounded CPU-only request before submission. Recommend complete ordinary CPU regression with unchanged assertions/deadlines and approved tmp_path_retention_policy=failed, preserving the known failure history. One isolated pass is not a complete green suite. If the failure recurs, improve external descendant discovery/capture under a reviewed diagnostic plan; do not silently relax timeout. Any source fix needs proportionate regressions and a complete green suite under separately approved limits.
+3. After CPU regression clears, review final diff/source/tool/binary/input pins, documentation and checkpoint coverage. Prior read-only review reconfirmed existing pins and real run freshness; no native rebuild/GPU repeat is needed absent relevant source/build changes. Preserve original CUDA12.4/sm80 support, C++14/OpenSSL1.1.1 API floor, arithmetic flags and identity checks.
+4. Gate3: present exact coupled case for explicit approval BEFORE CFD. Existing proposal remains4episodes x(1warmup+3collection)=16steps, STEP2000000to2000016, fresh runs/t45-smoke-001. Proposed4CPUs/16GiB/oneV100/10min,300s launcher+15s cleanup,8GiB total storage/512MiB logs remains NOT approved. Recheck identities/resources/freshness; never launch build/task045-review-run.
+5. Only after Gate3 approval, execute one bounded coupled check: startup, collection, replay warmup, real updates, subsequent policy activation, clean completion and checkpoint-save evidence; record usage. Gate4: stop for review, no retry/extension without renewed approval. Actual end-to-end interrupted/resumed CFD training qualification remains excluded/unverified; passing CPU fixture is not that qualification.
+6. Final checks/handoff afterward only; read task-finalization before checking criteria or finishing. Document unavailable workstation/performance/scientific/learning/long-run checks.
 
-Stop rules unchanged: no installs, edits to original external sources, new/enlarged allocations, numerical/warning/tolerance relaxation, scientific changes or identity bypass without explicit review. All allocations released; task remains In Progress, no acceptance criteria checked.
-
-Approved diagnostic continuation: run the single failing node unchanged ONCE in debug-gpu/default_group,1node/1task/4CPUs/8GiB/15min,NO GPU,10min work deadline plus cleanup, existing16GiB scratch/build and512MiB evidence limits. Observe descendant process states and small finish/result/log markers externally; do not patch project/test code or change timeout. Retain evidence even on pass, then release allocation and return findings; no full-suite repeat or CFD.
+Stop rules unchanged: no installs, edits to original external sources, new/enlarged allocations, numerical/warning/tolerance relaxation, scientific changes or identity bypass without explicit review. All allocations released; task In Progress; no acceptance criteria checked.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -154,4 +154,6 @@ Approved retry6143343 completed on d-7-1-1 with NO GPU:2190passed,205expected sk
 User approved the proposed one-node unchanged failing-test rerun with diagnostics and requested findings. No code/timeout changes authorized. Starting diagnostic preparation; no test or job submitted yet.
 
 Submitted approved single-test diagnostic CPU-only job6143503: debug-gpu/default_group,1node/1task/4CPUs/8GiB/15min,NO GPU,no requeue. Exact failing node unchanged;540s test deadline leaves cleanup within approved10min work/15min job limits. External read-only /proc observer samples descendant states/wait locations and snapshots small operational files at100ms; no project imports/patches/debugger/signals injected into learner. Evidence gate3/cpu-diagnostic/. No full-suite retry or CFD.
+
+Diagnostic6143503 passed exact unchanged failing node once in39.32s; same d-7-1-1,4CPUs/8GiB/NO GPU, wall42s, batchMaxRSS768696KiB,exit0/released. Baseline/resumed CPU learner+solver exit0; finish-to-launcher-complete0.641247s/0.634240s under unchanged2s shutdown timeout. Intentional interruption and comparison assertions passed. Earlier full-suite delay NOT reproduced or explained. Diagnostic limitation: external observer preserved events/results/markers but descendant discovery captured only outer /usr/bin/time; no learner stack/thread data, so no shutdown-internals diagnosis. No source/timeout/assertion changes or automatic retry. Archive integrity+SHA256 verified,owned scratch cleaned,quota0files/0bytes. Latest findings gate3/cpu-diagnostic/findings.md; docs/txe1.md updated. Full suite remains last2190pass/205skip/1fail; do not merge isolated pass into green suite. STOP and return findings; any full-suite repeat needs approval; Gate3/CFD NOT authorized.
 <!-- SECTION:NOTES:END -->
