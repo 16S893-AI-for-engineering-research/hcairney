@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 18:33'
+updated_date: '2026-11-03 18:39'
 labels: []
 dependencies:
   - TASK-044
@@ -96,6 +96,8 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 5. Final review/handoff only after coupled evidence;read task-finalization before criteria checkoff or completion. Actual interrupted/resumed CFD training excluded/unverified;workstation/performance/scientific/useful-learning/long-run evidence unavailable.
 
 No install,externaloriginaledit,numerical/warning/tolerance relaxation,scientificchange,identitybypass,extraallocation/automaticretry without review. Original mapping incident remains unproven;newpolicy explicittrustSlurm,not ownershipproof. Old scratch on firstfailednode stillunverified.
+
+User approved parent-directory-only correction and ONE same-limit coupled retry. Create runs/ONLY,leave runs/t45-smoke-001 absent,verify write access/free space and unchanged submitted hashes;no source/config/scientific change or CPU/native rerun. Submit4CPU16GiB1Volta10min/no-requeue,300s+15s launcher,16steps/4episodes,8GiB total512MiBlogs;readonly postverification within same allocation. Separate evidence gate4/output-parent-retry/. STOPGate4 afterward,no automaticextraattempt.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -198,4 +200,6 @@ Conditional CPU gate CLEARED: job6143927 full ordinary suite2201passed/205expect
 Submitted ONE approved revised-policy coupled job6143983 (4CPU16GiBoneVolta10min,no-requeue);wrapper invokes existing scheduler launch ONCE with unchanged config,then readonly verification within same allocation. No numerical/CFD schedule changes. Logs artifacts/slurm-6143983/,gate4/scheduler-uuid/coupled-6143983.log;real run runs/t45-smoke-001 may now be consumed. No further attempt/extension authorized;stopGate4 after result.
 
 Gate4 returned after approved revision+conditionalrepeat. FullCPU6143927:2201passed/205expected skips/zero failures in512.73s,focused54pass,test-first7expected failures;cleanup old/new regression verified payloadarchive/removal/exit42 withoutGPU. NewPythonprojectdigest07b169bc...;native/tool/solver/input/563sourcecopy hashesunchanged. Onecoupled6143983 on d-7-5-2 accepted schedulerUUIDGPU-2c6a0c04-8630-be10-f0e0-b467c595f452 then failed prep because runs/parentmissing(shutil.disk_usage(root.parent) beforemkdir). Oversight should have been caught before submission.0CFD/episodes/updates/activations/checkpoints;root+parentabsent;no retry ormkdir afterfailure. Jobexit2/wall48s/stepMaxRSS587964KiB,cgrouppeak624640000bytes,22scopedGPU samples0MiB/0%;preparationoverhead NOT CFD sizing. Postverifierexit1 dueabsentresolved.json,nosecondcheckpointdefect. Cleanup archiveSHAverified,ownedtmpremoved,quota0;alljobsreleased. Newlatest gate4/scheduler-uuid/review.md;docsupdated. Request renewed review for mkdirparentONLY+one unchanged bounded repeat,no native/fullCPUrepeat needed solely fordirectory. Noagentcommit,changesuncommitted.
+
+User explicitly approved creating output parent and retrying once with same limits. Starting mkdir/write/freshness/hash checks;no new source change or job yet.
 <!-- SECTION:NOTES:END -->
