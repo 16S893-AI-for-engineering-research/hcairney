@@ -4,9 +4,10 @@ title: >-
   Reach training readiness on the Slurm cluster while preserving workstation
   compatibility
 status: To Do
-assignee: []
+assignee:
+  - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 07:03'
+updated_date: '2026-11-03 07:04'
 labels: []
 dependencies:
   - TASK-044
@@ -97,6 +98,8 @@ Explicitly state that end-to-end resumable training remains unverified and recor
 
 ### Stop rules throughout
 New package installations, external solver edits, increased allocation/run/storage budgets, or proposed scientific-setting changes require renewed user approval. Scientific-setting changes remain outside the approved compatibility scope unless explicitly agreed. Unexpected failures must not be worked around by weakening validation, comparison rules or checkpoint/build identity checks.
+
+Gate1 approved: use Re550 level1 / STEP2000000 flow and supplied 11-bin mapping, scoring and PI references. Execute only the approved stage2 inspection/test work, then stop at Gate2. Submit equivalent sbatch requests (rather than interactive salloc) with unchanged account/partition/CPU/RAM/GPU/time limits; record scripts, submission IDs, input validation and resource evidence under /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate2/. Complete CPU suite once; no automatic retry. GPU inspection only, with preserved assigned visibility and no native GPU kernels/CFD. Enforce aggregate4GiB scratch and64MiB retained evidence bounds. No package installs, production builds or external edits. Keep To Do until implementation as already specified.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -109,4 +112,6 @@ Likely smallest change areas: explicit cluster build/dependency configuration; n
 
 User approved Gate1 CPU and GPU-inspection allocations exactly as proposed, accepted Re550 level1 with the available STEP2000000 starting flow, and agreed this task should use a very short smoke. User supplied intended inputs: artifacts/level1-power-law-bins-11.json, artifacts/reference.json, reference/Re550/profiles/Re550_pi_controller_ref.txt. This explicitly selects the supplied 11-bin mapping, not the previously missing filename. Preliminary read-only inspection confirms all three files exist; mapping and scoring reference declare identical mesh_identity sha256:31da0b67a6cb23e687a739619326be109ccf91f8b231cdff5ff2d0d368fd7e34 and population_count133120. Mapping declares11 bins. This is internal metadata agreement, NOT validation against the actual mesh or input integrity. PI reference begins with a wall-normal-coordinate/streamwise-velocity two-column table. Full input/units/identity validation remains pending in the approved CPU environment.
 Approval permits the bounded environment/test inspection leading to Gate2, not package installations, external edits, production builds or CFD. Exact short-smoke schedule, finite resource/storage limits and launch still require Gate3 review; no coupled run has been authorized. No allocations submitted in this acknowledgement.
+
+Beginning approved Gate2 environment/test inspection; no production implementation is authorized yet. sbatch uses the same resources as approved salloc proposals and releases allocations automatically at script completion.
 <!-- SECTION:NOTES:END -->
