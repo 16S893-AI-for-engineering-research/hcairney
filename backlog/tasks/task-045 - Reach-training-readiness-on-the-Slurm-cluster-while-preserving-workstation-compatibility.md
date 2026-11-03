@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 18:15'
+updated_date: '2026-11-03 18:18'
 labels: []
 dependencies:
   - TASK-044
@@ -187,4 +187,6 @@ Original diagnostic target d-7-5-1 is fully allocated (40CPUs/2GPUs),no predicte
 Read-only diagnostic6143755 completed/released in1s on d-7-1-1(exit0),not failure node. Samependingjob node restriction removed only before allocation after original d-7-5-1 full/no start estimate;all2CPU8GiB1Volta5min/180s limits unchanged,no extra job/retry. Batch+step jobGPU0,NVIDIAindex0,driverMinor0,/dev/nvidia0(195:0),UUIDGPU-e7d358e7-783a-3a6f-9e59-ddd2825dcbd8,PCI86:00.0;stepGPU0,visibilityunchanged. Existingguard accepted both. Readable gres.conf applicable File=/dev/nvidia[0-1],but no unequal-numbercase observed,old failed-node cause NOT established. Raw IDs saved beforeguard;no CUDA kernels/CFD/sourcefix. BatchMaxRSS34960KiB,step32892KiB,totalCPU0.358s,evidence~84KB,no scratch created. Oldtmp absent only on differentnode,not proof oldnode cleanup. Findings gate4/gpu-mapping/findings.md;docs/txe1.md updated. STOP return findings;recommend specifically failed-node mapping/siteoperator evidence before codefix;further allocation/fix/repeat needs approval. Alljobs released,realrunstillabsent.
 
 User explicitly approved simpler scheduler-UUID trust design,CPU8/32/30min fullsuite once and conditional coupled4/16/1V100/10min once with unchanged16steps/budgets. The original failed-node identifier values remain unknown;this is a reviewed design change,not proof of original root cause. Starting tests/source review;no jobs yet.
+
+Submitted approved CPU job6143927 (8CPU32GiB30min,NO GPU,no-requeue). New Slurm-policy tests run against old production code first;agent will inspect red failures,implement approved slice,and release focused-green plus one ordinary fullsuite. Overall work remaining bounded25min;no coupled job unless fullsuite green. Evidence gate4/scheduler-uuid/cpu/.
 <!-- SECTION:NOTES:END -->
