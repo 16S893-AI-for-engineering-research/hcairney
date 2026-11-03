@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 08:20'
+updated_date: '2026-11-03 08:43'
 labels: []
 dependencies:
   - TASK-044
@@ -17,6 +17,7 @@ references:
   - docs/local-actor.md
   - docs/live-run.md
   - docs/restart.md
+  - docs/txe1.md
 type: task
 ordinal: 48000
 ---
@@ -108,6 +109,8 @@ Gate2 APPROVED by user. Execute failed-group recheck first with direct pytest an
 Stage3 paused: debug-cpu nodes lack reviewed CUDA12.9 toolkit. Proposed partition/placement change needs user approval before a replacement job: CPU-only8CPUs/32G/90min on debug-gpu, no GPU reservation, same storage limits, then the separately approved native GPU test job only after successful build. All71earlier failures cleared unchanged on short local scratch. Retain partial CUDA-profile TDD work as unqualified; no scientific/validation changes or external edits. See gate3/build-blocker.md.
 
 Approved placement change now executing: allocation6140960, debug-gpu CPU-only on d-7-5-2,8CPUs/32G/90min,85min work deadline. No GPU requested or used. Use fresh native build directory native-txe1-sm70-cuda129-v2; retain prior failed configure. Existing JSON build-tree export is reused (no compilation/install dependency). Original solver stays untouched; isolated source-only copy and matching common/core rebuild as approved. Same16GiB scratch/build and512MiB log limits, separate20min GPU tests only after build success.
+
+Current stage3 pause supersedes prior tool-placement blocker: builds and205native GPU tests passed, but the one complete post-change CPU run hit the25000-file per-user /tmp quota (1839pass/205skip/352setup errors). No automatic retry. Await user approval for a single30min CPU-only8CPU/32G debug-gpu run using /dev/shm with2GiB temporary-data cap and unchanged aggregate16GiB scratch/512MiB evidence limits. No CFD until that regression gate clears and the exact proposed16-step case receives Gate3 approval. See gate3/status.md and docs/txe1.md.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -147,4 +150,11 @@ User approved the proposed allocation-placement change: CPU-only build/regressio
 Read-only module inspection on login node: cuda/12.9 and mpi/openmpi-4.1.8 exist; module show confirms they prepend the same /usr/local/pkg CUDA/MPI bin/lib/include paths already used in the explicit recipe. They do not install/expose a different toolkit location and do not add the UCX library directory needed by the inspected runtime. Loading modules would not repair /usr/local/pkg/cuda being absent on the previous CPU node. No modules loaded, installs or allocation submissions during this question response. Continue with the explicit pinned build/runtime environment rather than assuming module loading establishes consistency.
 
 CPU-only build allocation6140960 on d-7-5-2 has no GPU TRES and has the reviewed CUDA12.9.41 toolkit. Clean native/adapter and isolated solver/common builds completed successfully; 563copied source files hash-match both original and built tree. Original source untouched. Strict build flags retained, ELF/PTX/linked libraries/local symbols inspected successfully (build-inspection.log, built-identity.json, built-library-hashes.json). No solver execution. Proceeding with separately approved20min one-Volta standalone tests; no tolerance changes or automatic retry. Native GPU scratch capped1GiB, total reported device memory2GiB, evidence512MiB; CPU/build storage remains monitored with aggregate16GiB limit.
+
+Stage3 implementation/build/native verification progressed; stopped before Gate3 because the complete CPU run hit a different local scratch limit. CPU-only allocation6140960 (debug-gpu,8CPUs/32G/90min,noGPU) completed successful clean native/adapter and isolated solver/common builds, source-copy hash verification (563files),33sm70 ELF+33matchingPTX inspection, linked dependencies/local symbols and final source/profile/inspector identity capture. Original external tree and all native arithmetic sources remain unchanged; no installs/downloads. Allocation cancelled early after about28min; GPU allocation6140997 completed/released after32s. No CFD executed.
+Standalone GPU check PASSED:205tests in30.77s on assigned V10032GB/CC7.0/driver580.178.04, UUID GPU-2c6a0c04-8630-be10-f0e0-b467c595f452. Ownership/idle/capability/free-memory preflight passed and original comparison rules retained. Sampled total device memory max314MiB. Prior71failure recheck passed unchanged; latest focused portability/connected-policy checks44passed (overlapping counts). Host-only one-rank site MPI initialization/reduction probe passed with GPU transport disabled; not actual coupled MPI/GPU qualification.
+Implemented explicit named cluster CUDA profile with old CUDA12.4/sm80 default preserved, closed ELF/PTX listing validation, inspector/profile identity pinning, and Slurm single-assigned-UUID ownership validation/scoped queries, including connected child visibility coverage. Added opt-in environment/scheduler files, docs/txe1.md and a proposed4episode/16step cluster smoke configuration. Shell checks passed. A separate disposable CPU-only actual-case preparation passed input/contract/schedule/build/memory checks; runs/t45-smoke-001 remains fresh and unconsumed. Proposed CFD files are not authorization to execute.
+Full post-change CPU run:1839passed,205expected native-executable skips,352setup errors in461.97s. No assertion failures reported, but NOT a green suite. Root cause shown by errno122 and quota -vs: node /tmp is ext2 with per-user512MiB AND25000file limits; at failure235MiB and24997files, while filesystem had4.5GiB free. Byte/storage budget was not exhausted. No automatic CPU retry or quota/test weakening occurred. Current complete-CPU/readiness gate remains blocked.
+Preserved all ordinary owned CPU/GPU temporary files in gate3/node-local-test-files.tar.gz (~19MiB), with tar index and SHA256; archive decompression/listing verified before cleaning only /tmp/sgs45-6140960 and /tmp/sgs45-gpu-6140997. Tar omits a live Unix socket as expected, not file payloads. User quota then showed0files/0bytes. All evidence retained under /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/; status.md describes exact state/remaining limits; local-quota.log, full-cpu.log, native-parity.json, source-copy.json, built-library-hashes.json, final-built-identity.json and accounting-v2.txt record evidence.
+NEW APPROVAL REQUEST, not submitted: one CPU-only debug-gpu/default_group allocation,1node/1task/8CPUs/32G/30min,NO GPU, to run ordinary full pytest once with short RAM-backed /dev/shm scratch capped2GiB (charged within32GiB RAM and existing16GiB aggregate scratch budget), same512MiB logs,25min work deadline plus cleanup. Inspected /dev/shm has189GiB available and ~49million inodes. No rebuild, GPU-test repeat, installs, original external edits or CFD needed for that retry. Preserve failure evidence/clean only owned scratch and stop on new failure/limit. Gate3/coupled-run approval has NOT been reached. End-to-end interrupted/resumed training, direct workstation execution, physical/useful-learning and performance claims remain unverified.
 <!-- SECTION:NOTES:END -->
