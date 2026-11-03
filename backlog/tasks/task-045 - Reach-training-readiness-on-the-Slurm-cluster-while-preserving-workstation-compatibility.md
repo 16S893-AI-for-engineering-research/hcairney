@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 18:18'
+updated_date: '2026-11-03 18:22'
 labels: []
 dependencies:
   - TASK-044
@@ -189,4 +189,6 @@ Read-only diagnostic6143755 completed/released in1s on d-7-1-1(exit0),not failur
 User explicitly approved simpler scheduler-UUID trust design,CPU8/32/30min fullsuite once and conditional coupled4/16/1V100/10min once with unchanged16steps/budgets. The original failed-node identifier values remain unknown;this is a reviewed design change,not proof of original root cause. Starting tests/source review;no jobs yet.
 
 Submitted approved CPU job6143927 (8CPU32GiB30min,NO GPU,no-requeue). New Slurm-policy tests run against old production code first;agent will inspect red failures,implement approved slice,and release focused-green plus one ordinary fullsuite. Overall work remaining bounded25min;no coupled job unless fullsuite green. Evidence gate4/scheduler-uuid/cpu/.
+
+Approved Slurm policy red/green evidence: new tests against old code7failed/22passed as expected;implementation removes numeric-ID/index comparison,rejects any non-null manual selection,trusts unchanged schedulerUUID in oneGPU envelope,retains UUID identity and all device/build checks. Focused portability checks54passed in5.95s. Fullsuite running once in6143927. Shell regression in sameCPUallocation reproduced old config-failure scratch leak and verified new EXITtrap preserves failurepayload/archive and rawmetadata,removes only owned scratch,keeps exit42;noGPU/CFD commands reached. Python-source identity refreshed intentionally,newdigest07b169bc...,native/tool/solver/input/copy hashes unchanged,realrunfresh. No coupled submission before complete CPU pass.
 <!-- SECTION:NOTES:END -->
