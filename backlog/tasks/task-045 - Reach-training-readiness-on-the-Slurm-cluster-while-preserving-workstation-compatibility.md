@@ -170,4 +170,6 @@ Gate3 REACHED and STOPPED for explicit approval. Approved full CPU job6143570 on
 Gate3 APPROVED by user following explanation of collection384rows/episode,updates after episodes2/3/4,activation-to-subsequent-episode association and committed checkpoint verification. Begin approved telemetry/review and one coupled attempt; no job submitted yet. Preserve current uncommitted docs/test changes.
 
 Approved observation-only scheduler changes complete: scoped assigned-UUID GPU sampling, timestamp/storage/log-budget records, optional verified job-cgroup memory/CPU records, process time and allocation/quota records, owned scratch archive+cleanup; no-requeue enforces one attempt. Launch args/case/resources/scientific settings unchanged. Bash syntax,UUID-preservation and whitespace checks passed;readonly prelaunch source/binary/input/freshness pins match. Exact submitted script/diff/hashes retained in gate4/. Preparing single approved submission now.
+
+Submitted the ONE approved coupled job6143702: debug-gpu/default_group,1node/1task/4CPUs/16GiB/oneVolta/10min,no requeue;4episodes/16CFDsteps,300s launcher+15s cleanup,8GiB total/512MiB logs. No retry/extension authorized. Logs artifacts/slurm-6143702/ and run runs/t45-smoke-001;submission log gate4/slurm-6143702.out. Stop Gate4 after this attempt.
 <!-- SECTION:NOTES:END -->
