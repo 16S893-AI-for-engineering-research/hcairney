@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:32'
+updated_date: '2026-11-03 17:34'
 labels: []
 dependencies:
   - TASK-044
@@ -168,4 +168,6 @@ Made approved test-helper shutdown_timeout2.0to5.0 plus comment only; real launc
 Gate3 REACHED and STOPPED for explicit approval. Approved full CPU job6143570 on d-7-1-1:2191passed/205expected device skips/zero failures in516.33s,jobexit0,8m39s,batchMaxRSS843768KiB,totalCPU6m57.336s,NO GPU. Sampled scratch30760470bytes/max758entries;owned scratch cleaned,quota0files/0bytes. Approved test-helper-only shutdown_timeout2to5s plus comment;no other test/scientific/production settings changed. Earlier2s delay still unexplained;retain evidence. Final pins,source/binary/input/inspector,config freshness,shell syntax/diff checks passed;existing205GPU-test/build evidence unaffected. Exact coupled proposal/evidence gate3/gate3-review.md and cpu-five-second/. Proposed16steps/4episodes,4CPU16GiB1V10010min,300s+15s,8GiB/512MiB remains NOT approved/submitted;request includes observation-only resource logging before launch within same limits. No CFD/rebuild/GPU repeat/retry. docs/txe1.md updated,tracked test/docs changes uncommitted;no agent commit. Gate4 follows one separately approved coupled attempt.
 
 Gate3 APPROVED by user following explanation of collection384rows/episode,updates after episodes2/3/4,activation-to-subsequent-episode association and committed checkpoint verification. Begin approved telemetry/review and one coupled attempt; no job submitted yet. Preserve current uncommitted docs/test changes.
+
+Approved observation-only scheduler changes complete: scoped assigned-UUID GPU sampling, timestamp/storage/log-budget records, optional verified job-cgroup memory/CPU records, process time and allocation/quota records, owned scratch archive+cleanup; no-requeue enforces one attempt. Launch args/case/resources/scientific settings unchanged. Bash syntax,UUID-preservation and whitespace checks passed;readonly prelaunch source/binary/input/freshness pins match. Exact submitted script/diff/hashes retained in gate4/. Preparing single approved submission now.
 <!-- SECTION:NOTES:END -->
