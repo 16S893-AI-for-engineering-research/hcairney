@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 18:28'
+updated_date: '2026-11-03 18:33'
 labels: []
 dependencies:
   - TASK-044
@@ -25,6 +25,8 @@ references:
   - /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/review.md
   - >-
     /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/gpu-mapping/findings.md
+  - >-
+    /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/scheduler-uuid/review.md
 type: task
 ordinal: 48000
 ---
@@ -32,12 +34,14 @@ ordinal: 48000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-## Current continuation state — Gate4 diagnostic returned; original cause unresolved
-Approved read-only diagnostic job6143755 completed/released(exit0,1s) on d-7-1-1,NOT original failure node d-7-5-1. Same job initially queued on original node(fully occupied/no estimated start);before allocation/execution optional node constraint removed within same approved partition/resources,no extra job/retry. Budget2CPUs/8GiB/oneVolta/5min,180s work,64MiB evidence/16MiB scratch. No diagnostic scratch created,no source/config fix,CUDA kernels or CFD.
+## Current continuation state — Gate4 STOP: revised policy passes, output parent missing
+User approved simpler scheduler-UUID design and renewed CPU+conditional coupled budgets. Implemented: no manual solver.gpu_index under Slurm,trust one unchanged schedulerUUID,remove numeric resource-ID/NVIDIAindex equality;retain one-node/task/GPU metadata,UUID consistency,compatibility/PTX/driver/8GiBfree/idle/checkpoint identity checks and ordinary workstation selection. This is a reviewed design revision,NOT a diagnosis of the old failed-node mapping. Raw assignment logging and early EXIT scratch cleanup implemented with focused regression.
 
-Batch and step both recorded Slurm jobGPU0,assignedUUID GPU-e7d358e7-783a-3a6f-9e59-ddd2825dcbd8,NVIDIAindex0,driverMinor0,/dev/nvidia0(195:0),samePCI86:00.0;stepGPU0. Existing ownership guard accepted both. Site gres.conf maps applicable GPUs via File=/dev/nvidia[0-1]. This confirms file-based mapping but does NOT reproduce unequal identifiers or establish the failed-node cause. Raw old job6143702 token/index values remain unavailable. Do not bypass guard or claim another node proves old allocation incorrect/resolved. Recommended decisive follow-up is same-node mapping capture when available or site-operator mapping evidence;no further job/fix/repeat approved or pending.
+CPU6143927 PASSED2201/205expected skips/zero failures in512.73s;focused54pass,test-first7expected failures againstoldcode,old/new early-cleanup shellregression passed. Fresh Python-source identity07b169bc11b1147c433394fd36882d8514f9a1f7cf0c987bfe45c69bfde1fb02 captured;native/tool/input/solver/original/copy hashes unchanged,no rebuild/GPUrepeat. CPUallocation released,scratchcleaned.
 
-Latest authoritative findings: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/gpu-mapping/findings.md. Prior job6143702 failed beforeCFD:0steps/episodes/updates/activations/checkpoints;realrun remains absent/fresh. All allocations released. Old /tmp/sgs-live-6143702 still not inspected/cleaned on its own node;absence on diagnostic node is not evidence of cleanup. Existing CPU2191pass/205expected skips and standaloneGPU205pass remain prior evidence,not coupled readiness. Current tracked docs/txe1.md update plus preserved scheduler telemetry work;no agent commit. Task In Progress,Gate4 stop,no criteria checked prematurely.
+The ONE approved coupled6143983 on d-7-5-2 PASSED assignmentpreflight then failed preparation: /home/gridsan/hcairney/ALD/channel_sgs/runs does NOT exist. prepare() checks disk_usage(root.parent) before root.mkdir();missing parent should have been caught pre-submit. No learner/solver/CFDsteps/updates/activations/checkpoints;managedrun andparentremainabsent. Launch/outerexit2,postverificationexit1 because resolved.json absent;no second checkpoint defect. Allallocationsreleased;no retry/fix/directorycreation afterfailure. New invocation scratch archiveverified andcleaned,quota0files/0bytes. Oldfailed-node scratch stillunverified.
+
+STOPGate4,returnfindings. Latest authoritative /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/scheduler-uuid/review.md and artifacts/slurm-6143983/. Minimal next correction:mkdir -p runs(parentONLY),leave runs/t45-smoke-001 absent,check permissions/freespace,and separately approve one unchanged bounded coupled repeat. No native rebuild/fullCPUrerun needed solely for directorycreation. Current uncommitted docs,script,gpu_guard,live_run,test_slurm_gpu changes;no agentcommit. Task In Progress,no criteria checked prematurely.
 
 ## Purpose and change constraints
 The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
@@ -83,18 +87,15 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-## Current continuation plan — read-only diagnostic complete, STOP and return findings
+## Current continuation plan — STOP Gate4 after missing-parent preparation failure
 
-1. COMPLETE: user-approved diagnostic6143755 executed once on d-7-1-1 after optional same-node restriction removed while stillpending;unchanged2CPU8GiB1Volta5min budget. Existing guard accepted batch+step when job/stepGPU,index,minor were all0. Site GRES device-file mapping captured. Latest evidence gate4/gpu-mapping/findings.md. Original d-7-5-1 failure NOT reproduced or explained;do not claim root cause.
-2. STOP for user review before any further allocation/source fix/CFD repeat. To resolve failed-node behavior,get mapping specifically on d-7-5-1 when available or site-operator evidence. Capture raw Slurm tokens,unchangedassignedUUID,index/minor/PCI and GRES/devicefile relationships before guard. Another node with all identifiers equal is not decisive. No further job pending.
-3. If decisive evidence justifies a narrow compatibility fix,agree scope and ownership proof,add focused regressions for unequal namespaces and truly conflicting/unallocated device selections,preserve fail-closed/workstation behavior. Review pre-guard logging and early-exit owned-scratch cleanup;rerun proportionate CPU checks and recapture invalidated source/build identity evidence. No guard bypass.
-4. Coupled repeat needs fresh explicit case/resource/time/storage approval. Original16step/4episode,4CPU16GiB1V10010min,300s+15s,8GiB/512MiB approval was consumed by6143702. Never launch build/task045-review-run.
-5. Only after approved coupled success,review actual collection/update/activation/checkpoint/clean-completion/resource evidence and final minimal diff/docs. Actual interrupted/resumed CFD training excluded/unverified;direct workstation/performance/scientific/useful-learning/long-run claims unavailable.
-6. Read task-finalization before eventual criteria checkoff/finalization;task In Progress now.
+1. COMPLETE: approved simpler Slurm UUID trust design,manualgpu_index rejected,numeric namespacecomparison removed,otherdevice/build/checkpoint/workstation checks retained. Raw assignment and early-exit ownedcleanup implemented. Test-first red7expected failures,focused54pass,fullCPU6143927:2201pass/205expected skips/zero failures. Freshsourceidentity recorded,native/input/solver/tool unchanged.
+2. COMPLETE ONE conditionalcoupledattempt6143983:assignmentpreflight passed;preparation failed because parent runs/absent before disk_usage(root.parent). No learner/solver/CFD/updates/activation/checkpoints. Allresourcesreleased;newowned scratch archived/verified/cleaned. Return gate4/scheduler-uuid/review.md findings. No automaticretry,sourcefix or directorycreation afterfailure.
+3. Next userreview:approve parentdirectory-only setup mkdir -p runs,leave runs/t45-smoke-001 absent,check free space/permissions and one renewed bounded coupled attempt. Existing16stepcase,4CPU16GiB1V10010min,300s+15s,8GiB/512MiB limits remain proposal,not reusable permission. No CPUfullrerun/native rebuild necessary for directory-only correction. Never launch build/task045-review-run.
+4. After any separately approved attempt,STOPGate4 again. Verify actual fourepisodes/384rows each,threecritic+actor updates/finite diagnostics/parameter changes,activation-to-subsequent-data association,checkpoint2/final+LATEST/component integrity and clean endpoint2000016. Existing readonlyverifier in sameGPUallocation starts no CFD/resume. Record realusage;preparation-only samples not CFD sizing.
+5. Final review/handoff only after coupled evidence;read task-finalization before criteria checkoff or completion. Actual interrupted/resumed CFD training excluded/unverified;workstation/performance/scientific/useful-learning/long-run evidence unavailable.
 
-No automatic new allocation/retry,fallbacksource,install,original external edit,numerical/warning relaxation,scientific change or identity bypass without review. Old scratch on failednode remains unverified;no new diagnostic scratch.
-
-User approved simpler Slurm policy plus conditional retry. Implement test-first: reject non-null solver.gpu_index under Slurm,use one scheduler UUID unchanged,remove numeric job/stepID versus NVIDIAindex equality;retain one-node/task/GPU envelope,UUID format/device identity,driver/build/PTX/8GiBfree/idle/checkpoint checks and workstation selection. Record raw assignment before validation and early-exit owned-scratch cleanup. CPU budget8CPU32GiB30min/noGPU,25min work,one fullsuite after focused red/green. If green,ONE unchanged16step coupled4CPU16GiB1V10010min,300s+15s,8GiB/512MiB. Refresh Python-source build identity without native rebuild;no oldrun migration. STOP Gate4 after attempt,no retries.
+No install,externaloriginaledit,numerical/warning/tolerance relaxation,scientificchange,identitybypass,extraallocation/automaticretry without review. Original mapping incident remains unproven;newpolicy explicittrustSlurm,not ownershipproof. Old scratch on firstfailednode stillunverified.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -195,4 +196,6 @@ Approved Slurm policy red/green evidence: new tests against old code7failed/22pa
 Conditional CPU gate CLEARED: job6143927 full ordinary suite2201passed/205expected device skips/zero failures in512.73s,exit0/released. Focused54passed;test-first7expected failures retained;cleanup old/new shell regression passed;updated Python identity and unchanged native/tool/input pins captured. Preparing ONE newly approved coupled attempt with original16stepcase/4CPU16GiB1V10010min/300s+15s/8GiB512MiB,source-policy change only,no native rebuild. Read-only checkpoint/parameter/evidence verification after launch within same allocation(120s bound),no extraCFD or resume. StopGate4 afterward.
 
 Submitted ONE approved revised-policy coupled job6143983 (4CPU16GiBoneVolta10min,no-requeue);wrapper invokes existing scheduler launch ONCE with unchanged config,then readonly verification within same allocation. No numerical/CFD schedule changes. Logs artifacts/slurm-6143983/,gate4/scheduler-uuid/coupled-6143983.log;real run runs/t45-smoke-001 may now be consumed. No further attempt/extension authorized;stopGate4 after result.
+
+Gate4 returned after approved revision+conditionalrepeat. FullCPU6143927:2201passed/205expected skips/zero failures in512.73s,focused54pass,test-first7expected failures;cleanup old/new regression verified payloadarchive/removal/exit42 withoutGPU. NewPythonprojectdigest07b169bc...;native/tool/solver/input/563sourcecopy hashesunchanged. Onecoupled6143983 on d-7-5-2 accepted schedulerUUIDGPU-2c6a0c04-8630-be10-f0e0-b467c595f452 then failed prep because runs/parentmissing(shutil.disk_usage(root.parent) beforemkdir). Oversight should have been caught before submission.0CFD/episodes/updates/activations/checkpoints;root+parentabsent;no retry ormkdir afterfailure. Jobexit2/wall48s/stepMaxRSS587964KiB,cgrouppeak624640000bytes,22scopedGPU samples0MiB/0%;preparationoverhead NOT CFD sizing. Postverifierexit1 dueabsentresolved.json,nosecondcheckpointdefect. Cleanup archiveSHAverified,ownedtmpremoved,quota0;alljobsreleased. Newlatest gate4/scheduler-uuid/review.md;docsupdated. Request renewed review for mkdirparentONLY+one unchanged bounded repeat,no native/fullCPUrepeat needed solely fordirectory. Noagentcommit,changesuncommitted.
 <!-- SECTION:NOTES:END -->
