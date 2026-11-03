@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:46'
+updated_date: '2026-11-03 17:48'
 labels: []
 dependencies:
   - TASK-044
@@ -23,6 +23,8 @@ references:
   - >-
     /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/gate3-review.md
   - /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/review.md
+  - >-
+    /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/gpu-mapping/findings.md
 type: task
 ordinal: 48000
 ---
@@ -30,12 +32,12 @@ ordinal: 48000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-## Current continuation state — STOP at Gate4: GPU ownership preflight failure
-User approved Gate3 exact case/budget and evidence checks. The ONE approved job6143702 (debug-gpu/default_group,1node/1task/4CPUs/16GiB/oneVolta/10min,no-requeue) failed in2s on d-7-5-1 BEFORE learner/solver/live-train preparation: allocated_gpu_selection(None) raised Cannot establish allocated GPU: SLURM_JOB_GPUS disagrees with the assigned UUID. Preserved visibleUUID GPU-2391d56e-6cb2-575a-6c26-d0e377950173; raw token/NVIDIA-index values were not saved before exception. Exact cause (site numbering vs allocation inconsistency) UNESTABLISHED. Do not bypass guard or overwrite visibility.
+## Current continuation state — Gate4 diagnostic returned; original cause unresolved
+Approved read-only diagnostic job6143755 completed/released(exit0,1s) on d-7-1-1,NOT original failure node d-7-5-1. Same job initially queued on original node(fully occupied/no estimated start);before allocation/execution optional node constraint removed within same approved partition/resources,no extra job/retry. Budget2CPUs/8GiB/oneVolta/5min,180s work,64MiB evidence/16MiB scratch. No diagnostic scratch created,no source/config fix,CUDA kernels or CFD.
 
-Actual0CFDsteps/0episodes/0updates/0activations/0checkpoints. runs/t45-smoke-001 still absent/fresh. All allocations released; no retry/fix/fallback. Owned /tmp/sgs-live-6143702 was created before preflight and is expected empty but NOT subsequently inspected/archived/cleaned (early exit preceded cleanup); do not claim cleaned scratch. Stop for user review before any new allocation/source fix/repeat.
+Batch and step both recorded Slurm jobGPU0,assignedUUID GPU-e7d358e7-783a-3a6f-9e59-ddd2825dcbd8,NVIDIAindex0,driverMinor0,/dev/nvidia0(195:0),samePCI86:00.0;stepGPU0. Existing ownership guard accepted both. Site gres.conf maps applicable GPUs via File=/dev/nvidia[0-1]. This confirms file-based mapping but does NOT reproduce unequal identifiers or establish the failed-node cause. Raw old job6143702 token/index values remain unavailable. Do not bypass guard or claim another node proves old allocation incorrect/resolved. Recommended decisive follow-up is same-node mapping capture when available or site-operator mapping evidence;no further job/fix/repeat approved or pending.
 
-Authoritative latest findings and next diagnostic recommendation: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/review.md. Logs artifacts/slurm-6143702/ and copied/hash-recorded gate4/ bundle. Prelaunch source/binary/input/freshness pins matched. Approved observation-only scheduler changes and no-requeue are retained; actual successful telemetry path unexercised. No production policy/arithmetic/checkpoint change. Previous fullCPU2191pass/205expected skips and205standaloneGPU passes remain valid but do NOT demonstrate coupled readiness. Earlier test2s delay remains unexplained; user-approved helper5s matched production default. Current tracked changes scripts/slurm-live-txe1.sh and docs/txe1.md; prior test/docs changes committed separately by user. No agent commit. Task In Progress; no premature criteria checkoff.
+Latest authoritative findings: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/gpu-mapping/findings.md. Prior job6143702 failed beforeCFD:0steps/episodes/updates/activations/checkpoints;realrun remains absent/fresh. All allocations released. Old /tmp/sgs-live-6143702 still not inspected/cleaned on its own node;absence on diagnostic node is not evidence of cleanup. Existing CPU2191pass/205expected skips and standaloneGPU205pass remain prior evidence,not coupled readiness. Current tracked docs/txe1.md update plus preserved scheduler telemetry work;no agent commit. Task In Progress,Gate4 stop,no criteria checked prematurely.
 
 ## Purpose and change constraints
 The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
@@ -81,20 +83,16 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-## Current continuation plan — STOP at Gate4 after approved preflight failure
+## Current continuation plan — read-only diagnostic complete, STOP and return findings
 
-1. Return Gate4 findings: job6143702 failed in2s before live-train/CFD on existing GPU-ownership token/index comparison. No retry or source fix. Full observed/expected evidence,limits and exact unknowns in gate4/review.md. All allocations released;real run fresh;owned empty-expected tmp directory not cleaned/verified after early exit.
-2. Before ANY new compute,agree a bounded read-only GPU diagnostic request. Capture raw Slurm job/stepGPU tokens,unchanged visibleUUID,assignedUUID NVIDIA index/PCI identity and available schedulerGRES/device-file mapping in batch+step;no CFD/kernels. Establish explicit site-supported ownership mapping instead of assuming numeric namespaces agree. Current evidence does not contain actual conflicting token/index values.
-3. If diagnostics justify a narrow compatibility fix,obtain scope approval,add focused regression coverage for unequal identifier namespaces and truly conflicting/unallocated selections,preserve fail-closed ownership and workstation behavior. Review raw pre-guard logging and early-exit scratch handling. Rerun proportionate CPU checks;source changes invalidate relevant identity evidence and need matching qualification. No guard bypass.
-4. Any coupled repeat requires fresh explicit case/resource/time/storage approval. Original proposal16steps,4episodes,4CPU16GiB1V10010min,300s+15s,8GiB/512MiB is NOT a reusable authorization. Never launch build/task045-review-run.
-5. Only after separately approved coupled success: review real collection/update/activation/checkpoint/clean-completion evidence,resources and final minimal diff/documentation. Actual interrupted/resumed CFD training excluded/unverified;direct workstation/performance/scientific/useful-learning/long-run evidence unavailable.
-6. Read task-finalization before eventual criteria checkoff/finalization;task remains In Progress now.
+1. COMPLETE: user-approved diagnostic6143755 executed once on d-7-1-1 after optional same-node restriction removed while stillpending;unchanged2CPU8GiB1Volta5min budget. Existing guard accepted batch+step when job/stepGPU,index,minor were all0. Site GRES device-file mapping captured. Latest evidence gate4/gpu-mapping/findings.md. Original d-7-5-1 failure NOT reproduced or explained;do not claim root cause.
+2. STOP for user review before any further allocation/source fix/CFD repeat. To resolve failed-node behavior,get mapping specifically on d-7-5-1 when available or site-operator evidence. Capture raw Slurm tokens,unchangedassignedUUID,index/minor/PCI and GRES/devicefile relationships before guard. Another node with all identifiers equal is not decisive. No further job pending.
+3. If decisive evidence justifies a narrow compatibility fix,agree scope and ownership proof,add focused regressions for unequal namespaces and truly conflicting/unallocated device selections,preserve fail-closed/workstation behavior. Review pre-guard logging and early-exit owned-scratch cleanup;rerun proportionate CPU checks and recapture invalidated source/build identity evidence. No guard bypass.
+4. Coupled repeat needs fresh explicit case/resource/time/storage approval. Original16step/4episode,4CPU16GiB1V10010min,300s+15s,8GiB/512MiB approval was consumed by6143702. Never launch build/task045-review-run.
+5. Only after approved coupled success,review actual collection/update/activation/checkpoint/clean-completion/resource evidence and final minimal diff/docs. Actual interrupted/resumed CFD training excluded/unverified;direct workstation/performance/scientific/useful-learning/long-run claims unavailable.
+6. Read task-finalization before eventual criteria checkoff/finalization;task In Progress now.
 
-No installs,original external edits,numerical/warning/tolerance relaxation,scientific changes,extra allocations/automatic retries or identity bypass without explicit review.
-
-User approved one read-only diagnostic allocation and return findings,not source fix/CFD repeat. Bound diagnostic to failed node d-7-5-1,debug-gpu/default_group,1node/1task/2CPUs/8GiB/oneVolta/5min,180s work deadline,no requeue/retry,64MiB evidence/16MiB diagnostic scratch. Capture raw allocation/visibility variables BEFORE guard,only assignedUUID nvidia-smi index/PCI/minor and sysfs/device mapping,readable Slurm GRES metadata,batch+one srun step,caught existing ownership-check result. No CUDA runtime initialization/kernels/CFD,visibility changes,device access bypass,install or source/config edit. Release and report; Gate4 remains stop pending separately approved fix/repeat.
-
-Diagnostic placement update while SAME job6143755 was still pending with no allocation/execution: original d-7-5-1 fully occupied/no estimated start,so removed optional requested-node restriction within the already-approved debug-gpu partition. All2CPU/8GiB/oneVolta/5min/180s/resource limits unchanged;no new job/retry/enlargement. Report whether actual node differs and do not equate its measurements to missing data from old job.
+No automatic new allocation/retry,fallbacksource,install,original external edit,numerical/warning relaxation,scientific change or identity bypass without review. Old scratch on failednode remains unverified;no new diagnostic scratch.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -183,4 +181,6 @@ Starting user-approved read-only GPU allocation diagnostic,using conservative2CP
 Submitted ONE approved read-only GPU diagnostic job6143755 on failed-node d-7-5-1:debug-gpu/default_group,1node/1task/2CPUs/8GiB/oneVolta/5min,180s work,no-requeue. External evidence scripts only,syntax checked,no repository source/config changes. Captures safe raw job/step/visibility variables before guard,only assignedUUID GPU metadata,readable driver/GRES/device-node metadata,batch+one schedulerstep,caught existing guard result. No CUDA initialization/kernels,CFD,fix,retry or cleanup of old scratch. Evidence gate4/gpu-mapping/.
 
 Original diagnostic target d-7-5-1 is fully allocated (40CPUs/2GPUs),no predicted start. Announced placement change and removed ReqNodeList on still-pending job6143755 only;no prior execution/allocation,no new job/retry. Same partition/type/resources/limits. Saved controller before/after placement records in gpu-mapping/. Findings from any different node will be explicitly qualified.
+
+Read-only diagnostic6143755 completed/released in1s on d-7-1-1(exit0),not failure node. Samependingjob node restriction removed only before allocation after original d-7-5-1 full/no start estimate;all2CPU8GiB1Volta5min/180s limits unchanged,no extra job/retry. Batch+step jobGPU0,NVIDIAindex0,driverMinor0,/dev/nvidia0(195:0),UUIDGPU-e7d358e7-783a-3a6f-9e59-ddd2825dcbd8,PCI86:00.0;stepGPU0,visibilityunchanged. Existingguard accepted both. Readable gres.conf applicable File=/dev/nvidia[0-1],but no unequal-numbercase observed,old failed-node cause NOT established. Raw IDs saved beforeguard;no CUDA kernels/CFD/sourcefix. BatchMaxRSS34960KiB,step32892KiB,totalCPU0.358s,evidence~84KB,no scratch created. Oldtmp absent only on differentnode,not proof oldnode cleanup. Findings gate4/gpu-mapping/findings.md;docs/txe1.md updated. STOP return findings;recommend specifically failed-node mapping/siteoperator evidence before codefix;further allocation/fix/repeat needs approval. Alljobs released,realrunstillabsent.
 <!-- SECTION:NOTES:END -->
