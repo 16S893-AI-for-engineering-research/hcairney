@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 08:07'
+updated_date: '2026-11-03 08:10'
 labels: []
 dependencies:
   - TASK-044
@@ -106,6 +106,8 @@ Gate2 proposal of record: see /home/gridsan/hcairney/tmp/channel-sgs-task045-gat
 Gate2 APPROVED by user. Execute failed-group recheck first with direct pytest and a short node-local TMPDIR (no custom Python test runner). Proceed only if those failures clear. Use salloc --no-shell with the approved CPU resources and direct srun steps so test/build commands are independently reproducible. Retain the110min deadline and release early; no budget extension/replacement. Implement in small regression-first slices: explicit named CUDA profile/build identity, then Slurm UUID ownership, then opt-in build/launch documentation. Clean native/adapter and isolated solver/common builds follow. Run bounded native GPU checks only after successful build; final complete CPU suite and evidence precede Gate3 handoff.
 
 Stage3 paused: debug-cpu nodes lack reviewed CUDA12.9 toolkit. Proposed partition/placement change needs user approval before a replacement job: CPU-only8CPUs/32G/90min on debug-gpu, no GPU reservation, same storage limits, then the separately approved native GPU test job only after successful build. All71earlier failures cleared unchanged on short local scratch. Retain partial CUDA-profile TDD work as unqualified; no scientific/validation changes or external edits. See gate3/build-blocker.md.
+
+Approved placement change now executing: allocation6140960, debug-gpu CPU-only on d-7-5-2,8CPUs/32G/90min,85min work deadline. No GPU requested or used. Use fresh native build directory native-txe1-sm70-cuda129-v2; retain prior failed configure. Existing JSON build-tree export is reused (no compilation/install dependency). Original solver stays untouched; isolated source-only copy and matching common/core rebuild as approved. Same16GiB scratch/build and512MiB log limits, separate20min GPU tests only after build success.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
