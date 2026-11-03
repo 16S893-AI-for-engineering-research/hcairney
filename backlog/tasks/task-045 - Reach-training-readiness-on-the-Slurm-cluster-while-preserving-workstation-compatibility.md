@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:11'
+updated_date: '2026-11-03 17:16'
 labels: []
 dependencies:
   - TASK-044
@@ -88,6 +88,8 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 6. Final checks/handoff afterward only; read task-finalization before checking criteria or finishing. Document unavailable workstation/performance/scientific/learning/long-run checks.
 
 Stop rules unchanged: no installs, edits to original external sources, new/enlarged allocations, numerical/warning/tolerance relaxation, scientific changes or identity bypass without explicit review. All allocations released; task In Progress; no acceptance criteria checked.
+
+User-approved continuation: change ONLY tests/restart_cpu_support.py generated shutdown_timeout from2.0to5.0 (matches real launcher default/proposed coupled config), with a readability comment; preserve startup/scientific/validation/other assertions. Then run complete CPU suite ONCE in debug-gpu/default_group,1node/1task/8CPUs/32GiB/30min,NO GPU,25min work+cleanup,existing16GiB scratch/build and512MiB evidence limits,ordinary pytest with tmp_path_retention_policy=failed. Stop on unresolved failure/limit. If green, review final diff/build/input/config pins and checkpoint coverage, then STOP at Gate3 with exact coupled proposal for approval, no CFD.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -156,4 +158,6 @@ User approved the proposed one-node unchanged failing-test rerun with diagnostic
 Submitted approved single-test diagnostic CPU-only job6143503: debug-gpu/default_group,1node/1task/4CPUs/8GiB/15min,NO GPU,no requeue. Exact failing node unchanged;540s test deadline leaves cleanup within approved10min work/15min job limits. External read-only /proc observer samples descendant states/wait locations and snapshots small operational files at100ms; no project imports/patches/debugger/signals injected into learner. Evidence gate3/cpu-diagnostic/. No full-suite retry or CFD.
 
 Diagnostic6143503 passed exact unchanged failing node once in39.32s; same d-7-1-1,4CPUs/8GiB/NO GPU, wall42s, batchMaxRSS768696KiB,exit0/released. Baseline/resumed CPU learner+solver exit0; finish-to-launcher-complete0.641247s/0.634240s under unchanged2s shutdown timeout. Intentional interruption and comparison assertions passed. Earlier full-suite delay NOT reproduced or explained. Diagnostic limitation: external observer preserved events/results/markers but descendant discovery captured only outer /usr/bin/time; no learner stack/thread data, so no shutdown-internals diagnosis. No source/timeout/assertion changes or automatic retry. Archive integrity+SHA256 verified,owned scratch cleaned,quota0files/0bytes. Latest findings gate3/cpu-diagnostic/findings.md; docs/txe1.md updated. Full suite remains last2190pass/205skip/1fail; do not merge isolated pass into green suite. STOP and return findings; any full-suite repeat needs approval; Gate3/CFD NOT authorized.
+
+User explicitly approved the test-helper-only2s to5s shutdown timeout change and the bounded full-suite retry; if green proceed through review to Gate3, not through CFD execution. Original delay remains unexplained and will remain documented.
 <!-- SECTION:NOTES:END -->
