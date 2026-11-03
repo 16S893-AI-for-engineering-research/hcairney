@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-03 05:24'
-updated_date: '2026-11-03 05:25'
+updated_date: '2026-11-03 05:35'
 labels: []
 dependencies: []
 type: bug
@@ -36,3 +36,11 @@ The new checkout uses Python 3.12, GCC 13 and OpenSSL 3. Targeted CPU runs expos
 4. Treat existing third-party headers as system includes without installing or relaxing project warnings.
 5. Rerun affected CPU groups, retain logs, and report limits; leave CUDA/CFD and scientific settings unchanged.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Added regressions first: six caller-state cases and six interpreter-path cases reproduced the settings/path defects. Corrected an initial test entry-point import and reran the live-path regression to confirm the intended failure.
+Implemented exception-safe PyTorch restoration; preserved launch symlinks with resolved-binary hashing unchanged; replaced incremental SHA256 calls with checked EVP calls, retaining 4096-byte chunk reads and frame layout; fixed the lifecycle reference, test ready-file publication, and independent short socket path.
+No packages installed. CPU allocation 6139994 used system GCC 13 and existing JSON/fmt headers through CPLUS_INCLUDE_PATH (not CPATH), with strict project warnings intact. New focused checks: 39 passed. Affected Python groups: 263 passed in 153.62s. Affected host C++ groups: 302 passed in 238.56s. Logs: /home/gridsan/hcairney/tmp/channel-sgs-task044-9hnnub6x/. README records environment setup. Full suite, GPU/CFD runs, old-machine execution and performance benchmarks were not run.
+<!-- SECTION:NOTES:END -->
