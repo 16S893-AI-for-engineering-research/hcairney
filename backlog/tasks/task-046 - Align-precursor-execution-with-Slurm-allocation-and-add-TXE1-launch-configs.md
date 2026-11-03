@@ -25,3 +25,13 @@ Precursor execution still accepts workstation GPU indices inside Slurm and exist
 - [ ] #4 CPU-only regressions and approved allocated GPU preflight pass with retained evidence; no solver launch or prepared-root consumption occurs during task validation.
 - [ ] #5 Documentation explains preparation/submission, explicit production resource selection, one-shot semantics, and verification limits.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a failing CPU fixture reproducing precursor acceptance of a manual GPU inside Slurm, then use the shared allocation helper and cover workstation/invalid allocation/resource guards.
+2. Add a precursor-only wrapper with explicit submission resource choices, early allocation/config checks, scoped observations, bounded execution and owned scratch/process cleanup; exercise it with CPU stubs.
+3. Copy only the requested precursor directory to a TXE1 variant, changing only identity and machine paths/GPU selection; test exact preservation of other settings.
+4. Run focused regressions and CPU-only suite within one approved 15-minute allocation (debug-gpu, no GPU, one node/task, four CPUs, 16 GiB).
+5. Run only device/allocation/build preflight in a separate one-Volta allocation of at most five minutes, without preparing or consuming a run. Record evidence and documentation; no CFD.
+<!-- SECTION:PLAN:END -->
