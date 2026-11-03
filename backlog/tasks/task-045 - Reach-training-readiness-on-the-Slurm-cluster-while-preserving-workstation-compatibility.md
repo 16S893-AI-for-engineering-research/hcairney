@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 08:10'
+updated_date: '2026-11-03 08:20'
 labels: []
 dependencies:
   - TASK-044
@@ -145,4 +145,6 @@ Evidence and exact proposed change: /home/gridsan/hcairney/tmp/channel-sgs-task0
 
 User approved the proposed allocation-placement change: CPU-only build/regression on debug-gpu,1node/1task/8CPUs/32G/90min,NO GPU reservation, same16GiB scratch/512MiB evidence limits; separate approved20min native GPU test job still conditional on a successful build. Approval is no longer pending.
 Read-only module inspection on login node: cuda/12.9 and mpi/openmpi-4.1.8 exist; module show confirms they prepend the same /usr/local/pkg CUDA/MPI bin/lib/include paths already used in the explicit recipe. They do not install/expose a different toolkit location and do not add the UCX library directory needed by the inspected runtime. Loading modules would not repair /usr/local/pkg/cuda being absent on the previous CPU node. No modules loaded, installs or allocation submissions during this question response. Continue with the explicit pinned build/runtime environment rather than assuming module loading establishes consistency.
+
+CPU-only build allocation6140960 on d-7-5-2 has no GPU TRES and has the reviewed CUDA12.9.41 toolkit. Clean native/adapter and isolated solver/common builds completed successfully; 563copied source files hash-match both original and built tree. Original source untouched. Strict build flags retained, ELF/PTX/linked libraries/local symbols inspected successfully (build-inspection.log, built-identity.json, built-library-hashes.json). No solver execution. Proceeding with separately approved20min one-Volta standalone tests; no tolerance changes or automatic retry. Native GPU scratch capped1GiB, total reported device memory2GiB, evidence512MiB; CPU/build storage remains monitored with aggregate16GiB limit.
 <!-- SECTION:NOTES:END -->
