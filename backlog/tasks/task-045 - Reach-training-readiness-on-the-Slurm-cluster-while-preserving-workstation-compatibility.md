@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 18:40'
+updated_date: '2026-11-03 18:48'
 labels: []
 dependencies:
   - TASK-044
@@ -27,6 +27,8 @@ references:
     /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/gpu-mapping/findings.md
   - >-
     /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/scheduler-uuid/review.md
+  - >-
+    /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/output-parent-retry/review.md
 type: task
 ordinal: 48000
 ---
@@ -34,14 +36,14 @@ ordinal: 48000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-## Current continuation state — Gate4 STOP: revised policy passes, output parent missing
-User approved simpler scheduler-UUID design and renewed CPU+conditional coupled budgets. Implemented: no manual solver.gpu_index under Slurm,trust one unchanged schedulerUUID,remove numeric resource-ID/NVIDIAindex equality;retain one-node/task/GPU metadata,UUID consistency,compatibility/PTX/driver/8GiBfree/idle/checkpoint identity checks and ordinary workstation selection. This is a reviewed design revision,NOT a diagnosis of the old failed-node mapping. Raw assignment logging and early EXIT scratch cleanup implemented with focused regression.
+## Current continuation state — Gate4: bounded integration demonstrated, STOP for review
+User-approved mkdirparentONLY+one same-limit attempt6144320 completed the actual coupled run on d-7-5-2. Launcher/learner/solver all exited0,no cleanup escalation.16consecutive CFDsteps2000001..2000016,TIME148.9822086105634;4admitted/replay episodes384rows each;threecritic+threeactor updates with finite losses/gradientnorms and optimizer counters3;80unperturbed base parameters changed(maxabs0.0002676805015653372). Learner/solver/replay/nativecollection policy associations match4uniqueepisodes,baseversions0/0/1/2;terminalpolicy notactivated for another episode. Checkpoint2/finalcommitted,latestcheckpoint4 retained,73components/manifest/flow-prepared/policy/external-build associations verified and CPUstate decoded/read,NOT resumed.
 
-CPU6143927 PASSED2201/205expected skips/zero failures in512.73s;focused54pass,test-first7expected failures againstoldcode,old/new early-cleanup shellregression passed. Fresh Python-source identity07b169bc11b1147c433394fd36882d8514f9a1f7cf0c987bfe45c69bfde1fb02 captured;native/tool/input/solver/original/copy hashes unchanged,no rebuild/GPUrepeat. CPUallocation released,scratchcleaned.
+Transparent post-reader issue: Slurm outerjobFAILED1 because original external verifier required4activationevents total,but records have4learner+5solver acknowledgements(initial solver policy confirmed at installation and episode setup). Raw report/status preserved. Separate readonly audit of existing metadata/16native step records verified component-specific unique episode/hash agreement,replaymatching,collectedpolicyconsumption,finiteendpoint/no fifthpolicy;fourmalformedevidence cases rejected. All7audited operational checks pass. No CFD/job rerun,sourcechange,tolerancerelaxation or extraallocation for audit. See run-verification.json(original),activation-audit.json,audited-result.json.
 
-The ONE approved coupled6143983 on d-7-5-2 PASSED assignmentpreflight then failed preparation: /home/gridsan/hcairney/ALD/channel_sgs/runs does NOT exist. prepare() checks disk_usage(root.parent) before root.mkdir();missing parent should have been caught pre-submit. No learner/solver/CFDsteps/updates/activations/checkpoints;managedrun andparentremainabsent. Launch/outerexit2,postverificationexit1 because resolved.json absent;no second checkpoint defect. Allallocationsreleased;no retry/fix/directorycreation afterfailure. New invocation scratch archiveverified andcleaned,quota0files/0bytes. Oldfailed-node scratch stillunverified.
+Allresources released,ownedtmp archiveverified/cleaned,quota0files/0bytes. Jobwall1m47s,launcher~1m42s,cgrouppeak1574993920bytes(~1.47GiB),sampledGPU1316MiB,sampledtotalstorage~110MB. Smoke-only metrics,not sustainedthroughput/production sizing. runs/t45-smoke-001 nowCONSUMED;preserve it/checkpoint,neverfresh-relaunch or extend endpoint. Oldinitialfailuretmp onanothernode remains separately unverified. Prior CPU2201pass/205expected skips and standaloneGPU205pass remain valid;no new source/native change for parentcorrection. Onlydocs/taskprogress changed this turn,noagentcommit.
 
-STOPGate4,returnfindings. Latest authoritative /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/scheduler-uuid/review.md and artifacts/slurm-6143983/. Minimal next correction:mkdir -p runs(parentONLY),leave runs/t45-smoke-001 absent,check permissions/freespace,and separately approve one unchanged bounded coupled repeat. No native rebuild/fullCPUrerun needed solely for directorycreation. Current uncommitted docs,script,gpu_guard,live_run,test_slurm_gpu changes;no agentcommit. Task In Progress,no criteria checked prematurely.
+STOPGate4 for userreview before finalacceptance/handoff;no furtherjob/productiontraining/resume approved. Latest authoritative /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/output-parent-retry/review.md,actualruns/t45-smoke-001/,artifacts/slurm-6144320/. Sourceidentity07b169bc...unchanged. Task In Progress,no prematurecriteria checkoff. Actual interrupted/resumed CFD training,workstation execution/performance/scientific/useful-learning/long-run claims remain unverified/outofscope. Originalnumericmapping cause remainsunestablished;currentSlurmtrustdesign explicitlyapproved.
 
 ## Purpose and change constraints
 The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
@@ -87,17 +89,15 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-## Current continuation plan — STOP Gate4 after missing-parent preparation failure
+## Current continuation plan — STOPGate4,successful bounded integration audited
 
-1. COMPLETE: approved simpler Slurm UUID trust design,manualgpu_index rejected,numeric namespacecomparison removed,otherdevice/build/checkpoint/workstation checks retained. Raw assignment and early-exit ownedcleanup implemented. Test-first red7expected failures,focused54pass,fullCPU6143927:2201pass/205expected skips/zero failures. Freshsourceidentity recorded,native/input/solver/tool unchanged.
-2. COMPLETE ONE conditionalcoupledattempt6143983:assignmentpreflight passed;preparation failed because parent runs/absent before disk_usage(root.parent). No learner/solver/CFD/updates/activation/checkpoints. Allresourcesreleased;newowned scratch archived/verified/cleaned. Return gate4/scheduler-uuid/review.md findings. No automaticretry,sourcefix or directorycreation afterfailure.
-3. Next userreview:approve parentdirectory-only setup mkdir -p runs,leave runs/t45-smoke-001 absent,check free space/permissions and one renewed bounded coupled attempt. Existing16stepcase,4CPU16GiB1V10010min,300s+15s,8GiB/512MiB limits remain proposal,not reusable permission. No CPUfullrerun/native rebuild necessary for directory-only correction. Never launch build/task045-review-run.
-4. After any separately approved attempt,STOPGate4 again. Verify actual fourepisodes/384rows each,threecritic+actor updates/finite diagnostics/parameter changes,activation-to-subsequent-data association,checkpoint2/final+LATEST/component integrity and clean endpoint2000016. Existing readonlyverifier in sameGPUallocation starts no CFD/resume. Record realusage;preparation-only samples not CFD sizing.
-5. Final review/handoff only after coupled evidence;read task-finalization before criteria checkoff or completion. Actual interrupted/resumed CFD training excluded/unverified;workstation/performance/scientific/useful-learning/long-run evidence unavailable.
+1. COMPLETE: user-approved parent-only creation and ONE same-limit coupled job6144320. Actual launcher/learner/solverexit0,16steps/4episodes,384rows each,3critic+3actorupdates,baseparameterchanges,subsequentpolicyactivation,checkpoint2/finalcommits+73component integrity,finiteendpoint2000016. All7operational checks pass after transparent metadata-reader audit.
+2. Preserve raw SlurmFAILED1/originalverifierfalse activationcount:reader erroneously counted acknowledgements acrossbothcomponents as4events. Readonlyaudit confirms4uniqueepisode/hash pairs,replay/nativeconsumption,terminalnotactivated;4malformedevidence cases rejected. No solver/source/tolerance change or CFDrerun for audit. Latest evidence gate4/output-parent-retry/review.md.
+3. STOPGate4 and return findings for userreview. Allallocationsreleased,newownedtmpcleaned,realcaseCONSUMED/preserve. No newtraining/resume/repeat permitted. Priororiginal-node scratch remains separatelyunverified.
+4. After userreview,finish final minimaldiff/documentation/operatorhandoff/available-regression assessment. Read task-finalization BEFORE checking criteria or finalizing. Distinguish successful application integration from failed outerwrapper bookkeeping status and unverified physical/learning/performance/longrun claims. Sourceidentity07b169bc...;CPU2201pass/205skip/nativeGPU205pass remain valid;no additional CFDrun needed for alreadydemonstrated bounded criteria.
+5. Actual end-to-end interrupted/resumed CFDtraining is excluded/unverified. Terminalcheckpoint does not authorize extendingthisrun;workstation directexecution/performance/crossGPUequivalence unavailable. Future campaigns need reviewed newIDs/resources and their own validation.
 
-No install,externaloriginaledit,numerical/warning/tolerance relaxation,scientificchange,identitybypass,extraallocation/automaticretry without review. Original mapping incident remains unproven;newpolicy explicittrustSlurm,not ownershipproof. Old scratch on firstfailednode stillunverified.
-
-User approved parent-directory-only correction and ONE same-limit coupled retry. Create runs/ONLY,leave runs/t45-smoke-001 absent,verify write access/free space and unchanged submitted hashes;no source/config/scientific change or CPU/native rerun. Submit4CPU16GiB1Volta10min/no-requeue,300s+15s launcher,16steps/4episodes,8GiB total512MiBlogs;readonly postverification within same allocation. Separate evidence gate4/output-parent-retry/. STOPGate4 afterward,no automaticextraattempt.
+Task InProgress,no criteria prematurely checked. No automatic job/source changes,numerical/warning relaxations,scientificsetting changes or identitybypass.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -206,4 +206,6 @@ User explicitly approved creating output parent and retrying once with same limi
 Created runs/parentONLY(mode770,owned hcairney),write/remove check passed,free-space check recorded;managed run remains absent. All submitted source/script/config hashes and12library/input file hashes unchanged. Reusing exact wrapper/verifier with ONLY external evidence destination changed to gate4/output-parent-retry/. No source/config/build changes or extra CPU/GPUfeature tests. Submitting approved ONE same-limit attempt.
 
 Submitted ONE approved parent-corrected coupled job6144320:debug-gpu/default_group1node/1task/4CPU16GiB1Volta10min,no-requeue,unchanged16steps/4episodes/300s+15s/8GiB512MiB. Logs artifacts/slurm-6144320/ and gate4/output-parent-retry/;readonly verification sameallocation. No further attempt authorized;STOPGate4 after result.
+
+Gate4 bounded integration DEMONSTRATED by parent-correctedjob6144320:launcher/learner/solver0exits,16steps endpoint2000016/TIME148.9822086105634,4admitted replayepisodes384rows,3critic+3actorupdates/Adamcounters3/finite diagnostics,80unperturbedparamschanged maxabs0.0002676805015653372,policybaseversions0/0/1/2andrealcollectedconsumption matched,terminalnotactivated,checkpoint2+4commits/final73components verified. OuterSlurmFAILED1 retained because original externalreader incorrectlyrequired4activationevents acrosslearner+solver;actual4learner+5solveracks(initialpolicyconfirmedtwice)represent4uniqueepisodes. Readonlystdlibaudit verifies maps/replay/16steptrace/12collectedconsumption and rejects4malformedcases;all7auditedchecks true. NoCFDrerun/source/tolerancechange for audit. Wall1m47s,launcher~1m42s,cgrouppeak1574993920bytes,sampledGPU1316MiB,totalstorage~110MB. Actualcase nowCONSUMED/preserve. Alljobsreleased,tmparchiveSHAverified/cleaned,quota0;oldfirstfailuretmpseparatelyunverified. Latestgate4/output-parent-retry/review.md and raw/auditedJSON/logs retained,docsupdated. STOPuserreview;taskInProgress/noACcheckoff/noagentcommit;no furtherjob/resume approved.
 <!-- SECTION:NOTES:END -->
