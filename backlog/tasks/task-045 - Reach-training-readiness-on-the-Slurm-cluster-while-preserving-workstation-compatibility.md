@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 08:45'
+updated_date: '2026-11-03 08:58'
 labels: []
 dependencies:
   - TASK-044
@@ -18,6 +18,8 @@ references:
   - docs/live-run.md
   - docs/restart.md
   - docs/txe1.md
+  - >-
+    /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/session-handoff.md
 type: task
 ordinal: 48000
 ---
@@ -25,19 +27,24 @@ ordinal: 48000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+## Current session handoff (read first)
+Native/adapter/isolated solver builds and 205 standalone GPU tests have passed. Full post-change CPU testing is NOT green: the node-local /tmp 25000-file quota caused 352 setup errors (1839 passed, 205 expected skips). The user has now approved pytest's built-in `-o tmp_path_retention_policy=failed` on short local /tmp as the next approach. This supersedes the proposed RAM-backed scratch workaround. That full rerun has not happened; Gate3/CFD execution is still NOT approved. All allocations are released, and implementation changes remain uncommitted in the working tree.
+
+Authoritative continuation details: Implementation Plan and the latest session-handoff note below; `/home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/session-handoff.md`. Earlier descriptive baseline/blocker sections and chronological notes are historical, not the current implementation state.
+
 ## Purpose and change constraints
 The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
 
 **Make the smallest necessary changes. Preserve functionality on the original machine.** Prefer explicit per-machine build/run configuration over replacing existing workstation defaults. Retain original A100/sm_80 and CUDA 12.4 support alongside the deliberately selected cluster target. Do not redesign learning, change CFD/model arithmetic, alter training/scientific parameters, weaken validation or warning checks, or remove the ordinary non-scheduler launch path. Preserve supported OpenSSL 1.1.1/C++14 compatibility. Any performance-sensitive change needs a stated reason and proportionate checks; do not claim old-machine compatibility or unchanged speed without distinguishing tests from expectation.
 
-## Completed in this conversation
+## Starting baseline before TASK-045 work (historical)
 - A fresh .venv uses /usr/bin/python3.12; the shell default Python 3.10 is too old. Packages were installed on the login node because compute nodes have no internet. CPU-only PyTorch is sufficient for the learner.
 - User downloaded JSON 3.11.3 and fmt 6.2.1 under $HOME/.local/opt/channel-sgs-host and restored the synthetic DSM mesh fixture. The fixture is tracked and /mesh/ is root-scoped in .gitignore.
 - TASK-044 fixed caller PyTorch settings leaking from pretraining, launch paths losing their virtual environment through symlink resolution, deprecated incremental OpenSSL SHA calls, a lifecycle-test copy warning, ready-file publication, and the long socket-path test.
 - In CPU allocation 6139994, 263 affected Python/workflow tests and 302 host C++ tests passed (565 total). Strict project warnings remain enabled; existing third-party headers are supplied through CPLUS_INCLUDE_PATH. README documents the CPU environment. Logs: /home/gridsan/hcairney/tmp/channel-sgs-task044-9hnnub6x/.
 - These were standalone host C++ test builds, NOT a full native CUDA library or CharLES integration build. No full CPU-suite rerun, native GPU checks, GPU/CFD execution, old-machine execution, or performance benchmarking has been completed. No GPU resources remain reserved from this conversation.
 
-## Known remaining blockers and scope
+## Blockers recorded at task creation (historical; see current handoff)
 - Slurm advertises Volta GPUs in xeon-g6-volta and debug-gpu; exact device, driver, free memory and allocation visibility still require inspection in an authorized GPU allocation.
 - External solver source: /home/gridsan/hcairney/ALD/PyCharLES_SGS_HC_MOD/charles_sources/CharLES_Save_newNudging_BL_TensorSGS/src/BFM_RL_HC_TEST. It already contains local actor/episode/collection/checkpoint hooks; do not blindly reapply historical patches. Its root Makefile.in selects existing CUDA 12.9/OpenMPI 4.1.8 paths and sm_70, and the existing executable contains sm_70 code. This does not qualify that executable for the current local library; use a consistent, inspected build and avoid stale objects.
 - No build/native library has been built in this checkout. CUDA/MPI/compiler choices and the JSON/fmt CMake package locations need explicit configuration. The shell nvcc previously resolved to CUDA 12.4 while the solver Makefile selected 12.9. Native strict arithmetic flags must remain intact; CHANNEL_SGS_LOCAL=1 and CS_PHASE2=0 keep this project independent of smarties.
@@ -69,48 +76,23 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-## Approval-gated implementation plan
+## Current continuation plan — session ending before Gate3
 
-Approval of this plan is not approval to submit allocations, install packages, edit the external solver, or run CFD. Stop at each gate and wait for explicit user approval. Record exact resource requests, time/step/storage limits, commands/configuration and evidence paths before the corresponding work. Keep the task To Do until implementation begins.
+This supersedes older scratch proposals. Full Gate2 implementation/build scope and the CPU-only debug-gpu placement were approved and exercised; resources are now released. Preserve all uncommitted changes. Detailed handoff/evidence: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/session-handoff.md and docs/txe1.md.
 
-### 1. Inspect and propose -> Gate 1
-Read the current build, launch and checkpoint paths; inspect available training inputs; identify the smallest likely changes. Do not submit GPU jobs, install packages or edit the external solver.
-Present a candidate training case and missing inputs, proposed CPU and short GPU-inspection allocations, initial change scope and evidence locations.
-Gate 1: obtain approval for the inspection/test allocations and candidate case before submitting jobs. Fill resource sizes and limits from inspection rather than assuming them.
+1. Finish the complete CPU regression using the USER-APPROVED cleanup approach, not RAM-backed scratch or a custom runner. In a confirmed CPU-only allocation, use short executable node-local /tmp and the documented compiler/header/thread/venv environment. Unset GPU test executables and CHANNEL_SGS_CUDA_PROFILE for the CPU run. Run ordinary `.venv/bin/python -B -m pytest -q -ra -p no:cacheprovider -o tmp_path_retention_policy=failed` once. Pytest9.2.0 supports this; successful tmp_path directories are removed per test, shared factory directories can remain. Monitor file/byte quotas, retain failures/logs/exit/resource evidence. Do not weaken tests or claim the cleanup has already yielded a full pass.
+   - Confirm the next allocation budget before submission on resumption. Last proposed test-only budget: debug-gpu/default_group,1node/1task/8CPUs/32GiB/30min,NO GPU,25min work deadline plus cleanup, existing aggregate16GiB scratch/build and512MiB evidence limits. The latest user approved the cleanup method while requesting session wrap-up, not a larger/different allocation or CFD. No new jobs this session.
+   - Do not default to /dev/shm, alter mount/execute restrictions, change checkpoint format or split/relax tests as a workaround. Stop for review on unresolved failures or new resource needs.
 
-### 2. Establish the environment -> Gate 2
-Within approved allocations, rerun the complete CPU suite and inspect the GPU architecture, driver, visibility and available memory. Establish consistent CUDA/MPI/host-compiler/dependency choices and reproducible package locations. Inspect the solver build and existing integration hooks without modifying them. Investigate failures and identify necessary compatibility fixes.
-Present the exact build configuration, proposed repository fixes, any package installations or external solver edits, and bounded build/native-test resource and time budgets.
-Gate 2: obtain approval for the concrete implementation/build plan, including installations, external edits and allocations not already authorized.
+2. If the complete CPU suite passes, review the final diff, source/tool/binary pins, documentation and checkpoint save/load coverage. Successful build and205native GPU-test evidence already exist; no rebuild or GPU repeat is required solely for pytest cleanup. Relevant native/source changes invalidate evidence and require matching checks/budget approval. Preserve original CUDA12.4/sm80 support, C++14/OpenSSL1.1.1 API floor, strict arithmetic and source/build/checkpoint validation. Record available regression coverage versus unavailable direct workstation/performance checks.
 
-### 3. Implement and verify portability -> Gate 3
-Add focused regression tests and make minimal compatibility changes. Preserve workstation defaults, strict arithmetic, supported dependencies and fail-closed build/device checks. Address checkpoint saving/loading fixes if needed without bypassing identity validation. Add cluster configuration and scheduler launch support while preserving non-scheduler launches.
-Cleanly build the native library, local adapter and selected solver with consistent dependencies and no stale incompatible objects. Run approved bounded native GPU tests and affected CPU checks.
-Present build/test evidence and the exact proposed coupled-run configuration: validated input paths/identities, finite schedule sufficient to exercise real updates and policy replacement, fresh managed output identifiers, explicit CPU/RAM/GPU/time requests, and hard step/time/storage limits.
-Gate 3: obtain explicit approval for that short coupled run. Passing standalone tests does not authorize CFD execution.
+3. Gate3 — present exact proposed coupled case for EXPLICIT USER APPROVAL BEFORE CFD. Proposed configs/task045_txe1_smoke/live.toml and charles_ig.in use user-selected Re550 level1 inputs/STEP2000000 flow;4episodes x(warmup1+collection3)=16steps, endpoint2000016, fresh runs/t45-smoke-001. Real directory remains unconsumed; never launch disposable build/task045-review-run. Proposed scheduler script is unexecuted. Proposed coupled request4CPUs/16GiB/oneV100/10min,300s launcher timeout+15s cleanup,8GiB total storage/512MiB logs remains NOT approved. Recheck exact identities/resources/freshness and document any change before asking. Standalone tests/preparation do not authorize CFD.
 
-### 4. Execute the approved coupled check -> Gate 4
-Run only the approved case within its limits. Verify learner startup, collection, replay warmup, real updates, policy replacement and clean completion. Record logs, timing, resource usage and checkpoint-save results. Do not perform end-to-end interruption/resume qualification.
-Gate 4: present results for user review. If fixes or another coupled run are needed, propose the changes and obtain approval for a new bounded run before proceeding; do not automatically repeat or extend the campaign.
+4. After Gate3 approval only, execute the one approved bounded coupled check: startup, collection, replay warmup, actual updates, subsequent policy activation, clean completion and checkpoint-save evidence. Record CPU/GPU/RAM/time/storage/logs. Do not extend/retry, run a precursor or perform end-to-end interruption/resume qualification. Gate4 — stop for user review; proposed fixes/repeats need renewed bounded approval.
 
-### 5. Final checks and handoff
-Rerun affected checks and review the final diff against the minimal compatibility scope. Record reproducible build/launch instructions, evidence paths, checkpoint save/load test coverage, verified behavior versus expected workstation compatibility, unavailable workstation/performance checks and exact operator verification steps.
-Explicitly state that end-to-end resumable training remains unverified and record remaining production-readiness limits. Read the task-finalization guide before checking acceptance criteria or completing the task.
+5. Final checks/handoff only after the above: retain evidence, minimal diff and reproducible CPU/native/build/scheduler instructions; document unverified workstation, performance, scientific/learning/long-run and interrupted/resumed-training limits. Read task-finalization instructions before checking criteria or completing TASK-045.
 
-### Stop rules throughout
-New package installations, external solver edits, increased allocation/run/storage budgets, or proposed scientific-setting changes require renewed user approval. Scientific-setting changes remain outside the approved compatibility scope unless explicitly agreed. Unexpected failures must not be worked around by weakening validation, comparison rules or checkpoint/build identity checks.
-
-Gate1 approved: use Re550 level1 / STEP2000000 flow and supplied 11-bin mapping, scoring and PI references. Execute only the approved stage2 inspection/test work, then stop at Gate2. Submit equivalent sbatch requests (rather than interactive salloc) with unchanged account/partition/CPU/RAM/GPU/time limits; record scripts, submission IDs, input validation and resource evidence under /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate2/. Complete CPU suite once; no automatic retry. GPU inspection only, with preserved assigned visibility and no native GPU kernels/CFD. Enforce aggregate4GiB scratch and64MiB retained evidence bounds. No package installs, production builds or external edits. Keep To Do until implementation as already specified.
-
-Gate2 proposal of record: see /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate2/gate2.md for exact build commands, evidence and conditional sequence. User approval is still required. First correct the assistant test wrapper to short node-local scratch and recheck failed groups/file-size-limit behavior without changing assertions. If unresolved, stop. Proposed next resources are CPU8CPUs/32G/2h and standaloneGPU4CPUs/16G/oneVolta/20min, with16GiB scratch+512MiB logs. No installs or original external source edits proposed: use upstream JSON build-tree export and a source-only isolated solver copy. Preserve original CUDA12.4/sm80 defaults, strict arithmetic and build/checkpoint validation; add only opt-in cluster policy and scheduler ownership checks. No CFD until a separate Gate3 approval.
-
-Gate2 APPROVED by user. Execute failed-group recheck first with direct pytest and a short node-local TMPDIR (no custom Python test runner). Proceed only if those failures clear. Use salloc --no-shell with the approved CPU resources and direct srun steps so test/build commands are independently reproducible. Retain the110min deadline and release early; no budget extension/replacement. Implement in small regression-first slices: explicit named CUDA profile/build identity, then Slurm UUID ownership, then opt-in build/launch documentation. Clean native/adapter and isolated solver/common builds follow. Run bounded native GPU checks only after successful build; final complete CPU suite and evidence precede Gate3 handoff.
-
-Stage3 paused: debug-cpu nodes lack reviewed CUDA12.9 toolkit. Proposed partition/placement change needs user approval before a replacement job: CPU-only8CPUs/32G/90min on debug-gpu, no GPU reservation, same storage limits, then the separately approved native GPU test job only after successful build. All71earlier failures cleared unchanged on short local scratch. Retain partial CUDA-profile TDD work as unqualified; no scientific/validation changes or external edits. See gate3/build-blocker.md.
-
-Approved placement change now executing: allocation6140960, debug-gpu CPU-only on d-7-5-2,8CPUs/32G/90min,85min work deadline. No GPU requested or used. Use fresh native build directory native-txe1-sm70-cuda129-v2; retain prior failed configure. Existing JSON build-tree export is reused (no compilation/install dependency). Original solver stays untouched; isolated source-only copy and matching common/core rebuild as approved. Same16GiB scratch/build and512MiB log limits, separate20min GPU tests only after build success.
-
-Current stage3 pause supersedes prior tool-placement blocker: builds and205native GPU tests passed, but the one complete post-change CPU run hit the25000-file per-user /tmp quota (1839pass/205skip/352setup errors). No automatic retry. Await user approval for a single30min CPU-only8CPU/32G debug-gpu run using /dev/shm with2GiB temporary-data cap and unchanged aggregate16GiB scratch/512MiB evidence limits. No CFD until that regression gate clears and the exact proposed16-step case receives Gate3 approval. See gate3/status.md and docs/txe1.md.
+Stop rules: no new package install, original external solver edit, enlarged allocation/time/storage budget, numerical tolerance/warning relaxation, learning/CFD arithmetic/scientific-setting change or checkpoint identity bypass without explicit review. All current CPU/GPU allocations are released. Task remains In Progress; no criteria checked.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -159,4 +141,12 @@ Preserved all ordinary owned CPU/GPU temporary files in gate3/node-local-test-fi
 NEW APPROVAL REQUEST, not submitted: one CPU-only debug-gpu/default_group allocation,1node/1task/8CPUs/32G/30min,NO GPU, to run ordinary full pytest once with short RAM-backed /dev/shm scratch capped2GiB (charged within32GiB RAM and existing16GiB aggregate scratch budget), same512MiB logs,25min work deadline plus cleanup. Inspected /dev/shm has189GiB available and ~49million inodes. No rebuild, GPU-test repeat, installs, original external edits or CFD needed for that retry. Preserve failure evidence/clean only owned scratch and stop on new failure/limit. Gate3/coupled-run approval has NOT been reached. End-to-end interrupted/resumed training, direct workstation execution, physical/useful-learning and performance claims remain unverified.
 
 Scratch retry caution: /dev/shm is only a candidate. Its execution mount flags were not inspected before releasing the CPU allocation; some systems mount it noexec, which would prevent executing native test helpers. Any approved retry must check mount/execute permissions and quota first, stop if unsuitable and ask for an approved executable local scratch path. Do not remount or bypass execution restrictions. No replacement allocation or retry submitted.
+
+LATEST SESSION HANDOFF — user is ending the session; do not start jobs now.
+User approved pytest built-in `-o tmp_path_retention_policy=failed` on short node-local /tmp. This SUPERSEDES the prior /dev/shm/RAM proposal. Installed pytest9.2.0 implementation was inspected: passing tmp_path folders are removed at test teardown; direct/shared tmp_path_factory folders may remain and cleanup is best-effort. No full-suite run with the option has occurred. README.md and docs/txe1.md now show the approved option, without changing pyproject defaults, test assertions, checkpoint formats or numerical parameters.
+Authoritative fresh-agent handoff: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/session-handoff.md. Implementation Plan replaced with current clean continuation steps; earlier notes remain historical. Current source/build/GPU results and pending full CPU gate are summarized there and at the top of Description.
+Preserve uncommitted working tree: modified README.md; src/channel_sgs/{gpu_guard,live_run,resume_gpu,run_storage}.py; tests/test_resume_gpu_policy.py. New/untracked tests/test_cuda_profiles.py, tests/test_slurm_gpu.py, scripts/txe1-environment.sh, scripts/slurm-live-txe1.sh, docs/txe1.md, configs/task045_txe1_smoke/{live.toml,charles_ig.in}. No commits requested or made for this implementation. Build outputs, evidence and user production inputs are mostly Git-ignored but present; do not reset/clean/rebuild blindly.
+Successful native build build/native-txe1-sm70-cuda129-v2; isolated solver build build/charles-txe1-sm70-cuda129/src/BFM_RL_HC_TEST/charles_ig_gpu.exe; JSON build-tree package build/txe1-json3113. Original external sources untouched, matching common/core/common GPU libraries rebuilt.563source hashes,33sm70 ELF/PTX unit pairs and dependency/local-symbol checks passed. Retain first failed configure build/native-txe1-sm70-cuda129; it is not the usable library.
+Evidence root /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/: gate2/inputs.log holds exact real-case file identities; gate3/ holds build-v2.log, source-copy.json, built-library-hashes.json, final-built-identity.json, native-6140997.log/native-device.json/native-parity.json, full-cpu.log/local-quota.log, node-local-test-files.tar.gz+index+SHA256, prepared-review.json, mpi-probe.log, accounting-v2.txt and shell-checks.log.205native tests passed30.77s;71baseline failures passed unchanged;44latest focused checks passed (overlap). Full CPU result1839pass/205expected skips/352quota setup errors is NOT a pass. Archive counts show9282array files among19846regular files plus4675directories; checkpoint arrays are typically50files/checkpoint and test copies multiply them. /tmp quota25000files/512MiB caused failure, not code assertions. Owned temporary data archived/cleaned; node user quota then zero. No /dev/shm run or CPU retry submitted.
+No running/reserved jobs (squeue checked at handoff), no CFD run, no real proposed run preparation. runs/t45-smoke-001 remains fresh; build/task045-review-run was CPU-only disposable preparation and must not be launched. Next action is a confirmed bounded CPU-only full rerun with the approved cleanup option, then Gate3 approval for the exact coupled case. Latest user accepted cleanup while closing session; confirm any new allocation budget before submitting. All scientific, checkpoint identity, no-auto-retry and gated-run boundaries remain. End-to-end resumed training, direct old-machine execution/performance and physical/useful-learning qualification remain unverified/out of scope. Do not check ACs or finish task prematurely.
 <!-- SECTION:NOTES:END -->
