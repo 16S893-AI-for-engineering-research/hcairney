@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:28'
+updated_date: '2026-11-03 17:32'
 labels: []
 dependencies:
   - TASK-044
@@ -90,6 +90,8 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 6. Final checks/handoff later only; read task-finalization before checking criteria/completing task. Document workstation/performance/scientific/useful-learning/long-run limits and remaining readiness boundaries.
 
 No installs,original external edits,numerical/warning/tolerance relaxation,scientific changes or identity bypass without explicit review. All allocations released; task In Progress; no criteria checked.
+
+User explicitly APPROVED Gate3 exact case/budget and evidence checks. Implement approved observation-only telemetry in scheduler script, syntax/environment review, readonly pins/freshness recheck, then ONE coupled job: debug-gpu/default_group1node/1task/4CPUs/16GiB/1V100/10min,16CFDsteps,300s+15s,8GiB total/512MiBlogs. Record collection/updates/activation/checkpoints/resources. STOP Gate4 after attempt, no retry/fix-and-rerun or extension.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -164,4 +166,6 @@ User explicitly approved the test-helper-only2s to5s shutdown timeout change and
 Made approved test-helper shutdown_timeout2.0to5.0 plus comment only; real launcher/config and all assertions/scientific settings unchanged. Submitted complete CPU job6143570 (debug-gpu/default_group,8CPUs/32GiB/30min,NO GPU,no requeue), ordinary full pytest once with builtin cleanup and1400s test deadline within25min work. Evidence gate3/cpu-five-second/. No further retry/CFD authorized.
 
 Gate3 REACHED and STOPPED for explicit approval. Approved full CPU job6143570 on d-7-1-1:2191passed/205expected device skips/zero failures in516.33s,jobexit0,8m39s,batchMaxRSS843768KiB,totalCPU6m57.336s,NO GPU. Sampled scratch30760470bytes/max758entries;owned scratch cleaned,quota0files/0bytes. Approved test-helper-only shutdown_timeout2to5s plus comment;no other test/scientific/production settings changed. Earlier2s delay still unexplained;retain evidence. Final pins,source/binary/input/inspector,config freshness,shell syntax/diff checks passed;existing205GPU-test/build evidence unaffected. Exact coupled proposal/evidence gate3/gate3-review.md and cpu-five-second/. Proposed16steps/4episodes,4CPU16GiB1V10010min,300s+15s,8GiB/512MiB remains NOT approved/submitted;request includes observation-only resource logging before launch within same limits. No CFD/rebuild/GPU repeat/retry. docs/txe1.md updated,tracked test/docs changes uncommitted;no agent commit. Gate4 follows one separately approved coupled attempt.
+
+Gate3 APPROVED by user following explanation of collection384rows/episode,updates after episodes2/3/4,activation-to-subsequent-episode association and committed checkpoint verification. Begin approved telemetry/review and one coupled attempt; no job submitted yet. Preserve current uncommitted docs/test changes.
 <!-- SECTION:NOTES:END -->
