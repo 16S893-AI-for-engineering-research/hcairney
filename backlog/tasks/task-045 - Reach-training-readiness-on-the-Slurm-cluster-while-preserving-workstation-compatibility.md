@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:34'
+updated_date: '2026-11-03 17:37'
 labels: []
 dependencies:
   - TASK-044
@@ -22,6 +22,7 @@ references:
     /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/session-handoff.md
   - >-
     /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/gate3-review.md
+  - /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/review.md
 type: task
 ordinal: 48000
 ---
@@ -29,12 +30,12 @@ ordinal: 48000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-## Current continuation state — Gate3 reached, awaiting explicit coupled-run approval
-Approved full CPU rerun job6143570 PASSED:2191passed,205expected unconfigured device-executable skips,zero failures in516.33s on d-7-1-1. The user explicitly approved changing only tests/restart_cpu_support.py generated shutdown_timeout from2to5seconds to match the existing launcher default/proposed coupled case; other assertions/startup/scientific/production settings are unchanged. This is a test-budget adjustment, not an established root-cause fix: the earlier2s shutdown delay remains unexplained and historical evidence is retained.
+## Current continuation state — STOP at Gate4: GPU ownership preflight failure
+User approved Gate3 exact case/budget and evidence checks. The ONE approved job6143702 (debug-gpu/default_group,1node/1task/4CPUs/16GiB/oneVolta/10min,no-requeue) failed in2s on d-7-5-1 BEFORE learner/solver/live-train preparation: allocated_gpu_selection(None) raised Cannot establish allocated GPU: SLURM_JOB_GPUS disagrees with the assigned UUID. Preserved visibleUUID GPU-2391d56e-6cb2-575a-6c26-d0e377950173; raw token/NVIDIA-index values were not saved before exception. Exact cause (site numbering vs allocation inconsistency) UNESTABLISHED. Do not bypass guard or overwrite visibility.
 
-Final read-only review reconfirmed existing source/binary/input/inspector hashes and fresh runs/t45-smoke-001; shell syntax and diff whitespace checks passed. Existing native/adapter/isolated solver builds and205allocated-GPU standalone tests remain valid; no rebuild/GPU repeat or CFD occurred. All allocations released,owned scratch cleaned,quota0files/0bytes. Current tracked changes are test helper and docs/txe1.md; no agent commit made.
+Actual0CFDsteps/0episodes/0updates/0activations/0checkpoints. runs/t45-smoke-001 still absent/fresh. All allocations released; no retry/fix/fallback. Owned /tmp/sgs-live-6143702 was created before preflight and is expected empty but NOT subsequently inspected/archived/cleaned (early exit preceded cleanup); do not claim cleaned scratch. Stop for user review before any new allocation/source fix/repeat.
 
-STOP at Gate3. Exact approval package: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/gate3-review.md. Proposed16-step coupled case/resources remain NOT approved/submitted. Approval request also includes observation-only CPU/GPU/time logging in the existing batch script before launch,within unchanged resources,with syntax/environment checks. No production training/precursor/automatic retry. Task remains In Progress; no criteria checked off prematurely. Older baseline/blocker notes are historical.
+Authoritative latest findings and next diagnostic recommendation: /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate4/review.md. Logs artifacts/slurm-6143702/ and copied/hash-recorded gate4/ bundle. Prelaunch source/binary/input/freshness pins matched. Approved observation-only scheduler changes and no-requeue are retained; actual successful telemetry path unexercised. No production policy/arithmetic/checkpoint change. Previous fullCPU2191pass/205expected skips and205standaloneGPU passes remain valid but do NOT demonstrate coupled readiness. Earlier test2s delay remains unexplained; user-approved helper5s matched production default. Current tracked changes scripts/slurm-live-txe1.sh and docs/txe1.md; prior test/docs changes committed separately by user. No agent commit. Task In Progress; no premature criteria checkoff.
 
 ## Purpose and change constraints
 The repository was moved from the original workstation/A100 environment to the TXE1 Slurm cluster. Complete the remaining compatibility and bounded verification work needed to start a fresh training run here.
@@ -80,18 +81,16 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-## Current continuation plan — STOP at Gate3 for explicit approval
+## Current continuation plan — STOP at Gate4 after approved preflight failure
 
-1. COMPLETE: user-approved test-helper shutdown_timeout2to5s,otherwise unchanged tests; full CPU job6143570 passed2191/205expected skips/zero failures. Retain earlier intermittent2s failure history: cause remains unexplained. Evidence gate3/cpu-five-second/; no further CPU retry needed absent relevant changes.
-2. COMPLETE: final available diff/coverage/hash review. Original/copied sources,binaries,production inputs,project digest and inspector match retained evidence; proposed real run still absent/fresh; existing205GPU tests/build evidence unaffected. No native arithmetic change. Direct workstation/performance execution remains unavailable,operator checks documented.
-3. Gate3 NOW: present gate3/gate3-review.md for explicit user approval BEFORE CFD. Existing Re550level1/STEP2000000 case,4episodes x(1warmup+3collection)=16steps toSTEP2000016,fresh runs/t45-smoke-001; proposed debug-gpu/default_group1node/1task/4CPUs/16GiB/oneV100/10min,300s launcher+15s cleanup,8GiB total storage/512MiB logs remains NOT approved. Include observation-only CPU/GPU/time telemetry addition/review in batch script within the same resources; no launch/scientific change.
-4. AFTER approval only: implement/review telemetry,shell syntax/environment preservation; recheck identities/freshness/allocation ownership/device; submit one bounded coupled check. Demonstrate startup,collection,replay warmup,real updates,subsequent policy activation,finite clean completion and checkpoint saving; retain logs/resources. Never launch build/task045-review-run. No fallback/retry/extension.
-5. Gate4: STOP for user review after the single attempt. Any fixes/repeats/source changes/extra allocation need renewed approval. Actual end-to-end interrupted/resumed CFD training is excluded/unverified.
-6. Final checks/handoff later only; read task-finalization before checking criteria/completing task. Document workstation/performance/scientific/useful-learning/long-run limits and remaining readiness boundaries.
+1. Return Gate4 findings: job6143702 failed in2s before live-train/CFD on existing GPU-ownership token/index comparison. No retry or source fix. Full observed/expected evidence,limits and exact unknowns in gate4/review.md. All allocations released;real run fresh;owned empty-expected tmp directory not cleaned/verified after early exit.
+2. Before ANY new compute,agree a bounded read-only GPU diagnostic request. Capture raw Slurm job/stepGPU tokens,unchanged visibleUUID,assignedUUID NVIDIA index/PCI identity and available schedulerGRES/device-file mapping in batch+step;no CFD/kernels. Establish explicit site-supported ownership mapping instead of assuming numeric namespaces agree. Current evidence does not contain actual conflicting token/index values.
+3. If diagnostics justify a narrow compatibility fix,obtain scope approval,add focused regression coverage for unequal identifier namespaces and truly conflicting/unallocated selections,preserve fail-closed ownership and workstation behavior. Review raw pre-guard logging and early-exit scratch handling. Rerun proportionate CPU checks;source changes invalidate relevant identity evidence and need matching qualification. No guard bypass.
+4. Any coupled repeat requires fresh explicit case/resource/time/storage approval. Original proposal16steps,4episodes,4CPU16GiB1V10010min,300s+15s,8GiB/512MiB is NOT a reusable authorization. Never launch build/task045-review-run.
+5. Only after separately approved coupled success: review real collection/update/activation/checkpoint/clean-completion evidence,resources and final minimal diff/documentation. Actual interrupted/resumed CFD training excluded/unverified;direct workstation/performance/scientific/useful-learning/long-run evidence unavailable.
+6. Read task-finalization before eventual criteria checkoff/finalization;task remains In Progress now.
 
-No installs,original external edits,numerical/warning/tolerance relaxation,scientific changes or identity bypass without explicit review. All allocations released; task In Progress; no criteria checked.
-
-User explicitly APPROVED Gate3 exact case/budget and evidence checks. Implement approved observation-only telemetry in scheduler script, syntax/environment review, readonly pins/freshness recheck, then ONE coupled job: debug-gpu/default_group1node/1task/4CPUs/16GiB/1V100/10min,16CFDsteps,300s+15s,8GiB total/512MiBlogs. Record collection/updates/activation/checkpoints/resources. STOP Gate4 after attempt, no retry/fix-and-rerun or extension.
+No installs,original external edits,numerical/warning/tolerance relaxation,scientific changes,extra allocations/automatic retries or identity bypass without explicit review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -172,4 +171,6 @@ Gate3 APPROVED by user following explanation of collection384rows/episode,update
 Approved observation-only scheduler changes complete: scoped assigned-UUID GPU sampling, timestamp/storage/log-budget records, optional verified job-cgroup memory/CPU records, process time and allocation/quota records, owned scratch archive+cleanup; no-requeue enforces one attempt. Launch args/case/resources/scientific settings unchanged. Bash syntax,UUID-preservation and whitespace checks passed;readonly prelaunch source/binary/input/freshness pins match. Exact submitted script/diff/hashes retained in gate4/. Preparing single approved submission now.
 
 Submitted the ONE approved coupled job6143702: debug-gpu/default_group,1node/1task/4CPUs/16GiB/oneVolta/10min,no requeue;4episodes/16CFDsteps,300s launcher+15s cleanup,8GiB total/512MiB logs. No retry/extension authorized. Logs artifacts/slurm-6143702/ and run runs/t45-smoke-001;submission log gate4/slurm-6143702.out. Stop Gate4 after this attempt.
+
+Gate4 STOP: approved ONE coupled job6143702 failed in2s on d-7-5-1 before live-train/srun/solver on allocated_gpu_selection(None): SLURM_JOB_GPUS disagrees with the assigned UUID. VisibleGPU-2391d56e-6cb2-575a-6c26-d0e377950173 preserved. Raw jobtoken/NVIDIAindex not persisted before exception,so exact cause remains UNESTABLISHED;do not claim wrong allocation or bypass guard.0CFDsteps/episodes/updates/activations/checkpoints,realrun still absent. Slurmexit1,Requeue0/Restarts0,batchMaxRSS28092KiB,totalCPU0.189s,alljobs released. No retry/fix. Owned /tmp/sgs-live-6143702 created,expectedempty but not inspected/archived/cleaned after earlyexit;documented limitation. Evidence artifacts/slurm-6143702 and copied/hash-recorded gate4/,authoritative gate4/review.md. Approved telemetry-only scheduler changes/no-requeue retained;shell/UUID/whitespace checks passed but successful telemetry path unexercised. Previous CPU2191pass/205skip and standaloneGPU205pass still valid,not coupled success. docs/txe1.md updated;return findings for review,new diagnostic allocation/fix/repeat needs explicit approval.
 <!-- SECTION:NOTES:END -->
