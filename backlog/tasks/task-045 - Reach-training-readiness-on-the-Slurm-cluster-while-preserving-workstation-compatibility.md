@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:08'
+updated_date: '2026-11-03 17:09'
 labels: []
 dependencies:
   - TASK-044
@@ -152,4 +152,6 @@ Submitted the single approved CPU-only retry as job 6143343 (debug-gpu/default_g
 Approved retry6143343 completed on d-7-1-1 with NO GPU:2190passed,205expected skips,1failure in672.90s; job11m42s/exit1, batchMaxRSS962412KiB. Built-in cleanup avoided quota failure: sampled scratch31,574,424bytes/max979entries; owned scratch archived with verified gzip+SHA256 then cleaned, quota0files/0bytes. Remaining failure test_restart_controller.py::test_three_phase_controller_uses_real_cpu_restart_and_stops_on_failures[None]: baseline learner recorded final checkpoint and finish acknowledgement, solver exited0, learner.wait exceeded fixture shutdown_timeout2s; cleanup terminated learner -15. Cause unestablished, NOT a green suite. No automatic retry, code/timeout/assertion fix, rebuild/GPU repeat or CFD. STOP for user review before further compute; Gate3 remains blocked. Detailed evidence/handoff gate3/cpu-retry/review-stop.md; docs/txe1.md updated. Read-only pin review found no source/binary/input mismatch and runs/t45-smoke-001 remains fresh. All jobs released; prior implementation committed68fdc6e.
 
 User approved the proposed one-node unchanged failing-test rerun with diagnostics and requested findings. No code/timeout changes authorized. Starting diagnostic preparation; no test or job submitted yet.
+
+Submitted approved single-test diagnostic CPU-only job6143503: debug-gpu/default_group,1node/1task/4CPUs/8GiB/15min,NO GPU,no requeue. Exact failing node unchanged;540s test deadline leaves cleanup within approved10min work/15min job limits. External read-only /proc observer samples descendant states/wait locations and snapshots small operational files at100ms; no project imports/patches/debugger/signals injected into learner. Evidence gate3/cpu-diagnostic/. No full-suite retry or CFD.
 <!-- SECTION:NOTES:END -->
