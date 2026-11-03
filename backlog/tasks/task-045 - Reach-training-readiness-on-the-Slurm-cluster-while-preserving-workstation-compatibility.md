@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 17:37'
+updated_date: '2026-11-03 17:39'
 labels: []
 dependencies:
   - TASK-044
@@ -91,6 +91,8 @@ Checkpoint saving and loading remain in scope: address any fixes needed for the 
 6. Read task-finalization before eventual criteria checkoff/finalization;task remains In Progress now.
 
 No installs,original external edits,numerical/warning/tolerance relaxation,scientific changes,extra allocations/automatic retries or identity bypass without explicit review.
+
+User approved one read-only diagnostic allocation and return findings,not source fix/CFD repeat. Bound diagnostic to failed node d-7-5-1,debug-gpu/default_group,1node/1task/2CPUs/8GiB/oneVolta/5min,180s work deadline,no requeue/retry,64MiB evidence/16MiB diagnostic scratch. Capture raw allocation/visibility variables BEFORE guard,only assignedUUID nvidia-smi index/PCI/minor and sysfs/device mapping,readable Slurm GRES metadata,batch+one srun step,caught existing ownership-check result. No CUDA runtime initialization/kernels/CFD,visibility changes,device access bypass,install or source/config edit. Release and report; Gate4 remains stop pending separately approved fix/repeat.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -173,4 +175,6 @@ Approved observation-only scheduler changes complete: scoped assigned-UUID GPU s
 Submitted the ONE approved coupled job6143702: debug-gpu/default_group,1node/1task/4CPUs/16GiB/oneVolta/10min,no requeue;4episodes/16CFDsteps,300s launcher+15s cleanup,8GiB total/512MiB logs. No retry/extension authorized. Logs artifacts/slurm-6143702/ and run runs/t45-smoke-001;submission log gate4/slurm-6143702.out. Stop Gate4 after this attempt.
 
 Gate4 STOP: approved ONE coupled job6143702 failed in2s on d-7-5-1 before live-train/srun/solver on allocated_gpu_selection(None): SLURM_JOB_GPUS disagrees with the assigned UUID. VisibleGPU-2391d56e-6cb2-575a-6c26-d0e377950173 preserved. Raw jobtoken/NVIDIAindex not persisted before exception,so exact cause remains UNESTABLISHED;do not claim wrong allocation or bypass guard.0CFDsteps/episodes/updates/activations/checkpoints,realrun still absent. Slurmexit1,Requeue0/Restarts0,batchMaxRSS28092KiB,totalCPU0.189s,alljobs released. No retry/fix. Owned /tmp/sgs-live-6143702 created,expectedempty but not inspected/archived/cleaned after earlyexit;documented limitation. Evidence artifacts/slurm-6143702 and copied/hash-recorded gate4/,authoritative gate4/review.md. Approved telemetry-only scheduler changes/no-requeue retained;shell/UUID/whitespace checks passed but successful telemetry path unexercised. Previous CPU2191pass/205skip and standaloneGPU205pass still valid,not coupled success. docs/txe1.md updated;return findings for review,new diagnostic allocation/fix/repeat needs explicit approval.
+
+Starting user-approved read-only GPU allocation diagnostic,using conservative2CPU/8GiB/1Volta/5min budget on the failed node and180s work limit. Evidence64MiB/scratch16MiB,no retry,no scientific/launch-policy changes. Raw identifiers will be captured before calling existing guard so exception cannot hide the mapping. No job submitted yet.
 <!-- SECTION:NOTES:END -->
