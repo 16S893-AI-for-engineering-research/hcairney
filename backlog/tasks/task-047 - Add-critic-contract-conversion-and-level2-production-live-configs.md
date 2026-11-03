@@ -1,9 +1,11 @@
 ---
 id: TASK-047
 title: Add critic-contract conversion and level2 production live configs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-03 23:58'
+updated_date: '2026-11-03 23:58'
 labels: []
 dependencies: []
 ordinal: 50000
