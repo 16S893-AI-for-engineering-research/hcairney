@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 08:43'
+updated_date: '2026-11-03 08:45'
 labels: []
 dependencies:
   - TASK-044
@@ -157,4 +157,6 @@ Implemented explicit named cluster CUDA profile with old CUDA12.4/sm80 default p
 Full post-change CPU run:1839passed,205expected native-executable skips,352setup errors in461.97s. No assertion failures reported, but NOT a green suite. Root cause shown by errno122 and quota -vs: node /tmp is ext2 with per-user512MiB AND25000file limits; at failure235MiB and24997files, while filesystem had4.5GiB free. Byte/storage budget was not exhausted. No automatic CPU retry or quota/test weakening occurred. Current complete-CPU/readiness gate remains blocked.
 Preserved all ordinary owned CPU/GPU temporary files in gate3/node-local-test-files.tar.gz (~19MiB), with tar index and SHA256; archive decompression/listing verified before cleaning only /tmp/sgs45-6140960 and /tmp/sgs45-gpu-6140997. Tar omits a live Unix socket as expected, not file payloads. User quota then showed0files/0bytes. All evidence retained under /home/gridsan/hcairney/tmp/channel-sgs-task045-gate1-9Kzzy2/gate3/; status.md describes exact state/remaining limits; local-quota.log, full-cpu.log, native-parity.json, source-copy.json, built-library-hashes.json, final-built-identity.json and accounting-v2.txt record evidence.
 NEW APPROVAL REQUEST, not submitted: one CPU-only debug-gpu/default_group allocation,1node/1task/8CPUs/32G/30min,NO GPU, to run ordinary full pytest once with short RAM-backed /dev/shm scratch capped2GiB (charged within32GiB RAM and existing16GiB aggregate scratch budget), same512MiB logs,25min work deadline plus cleanup. Inspected /dev/shm has189GiB available and ~49million inodes. No rebuild, GPU-test repeat, installs, original external edits or CFD needed for that retry. Preserve failure evidence/clean only owned scratch and stop on new failure/limit. Gate3/coupled-run approval has NOT been reached. End-to-end interrupted/resumed training, direct workstation execution, physical/useful-learning and performance claims remain unverified.
+
+Scratch retry caution: /dev/shm is only a candidate. Its execution mount flags were not inspected before releasing the CPU allocation; some systems mount it noexec, which would prevent executing native test helpers. Any approved retry must check mount/execute permissions and quota first, stop if unsuitable and ask for an approved executable local scratch path. Do not remount or bypass execution restrictions. No replacement allocation or retry submitted.
 <!-- SECTION:NOTES:END -->
