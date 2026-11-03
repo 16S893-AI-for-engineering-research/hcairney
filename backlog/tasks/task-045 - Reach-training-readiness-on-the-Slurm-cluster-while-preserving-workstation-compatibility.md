@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@coding-agent'
 created_date: '2026-11-03 06:18'
-updated_date: '2026-11-03 18:39'
+updated_date: '2026-11-03 18:40'
 labels: []
 dependencies:
   - TASK-044
@@ -204,4 +204,6 @@ Gate4 returned after approved revision+conditionalrepeat. FullCPU6143927:2201pas
 User explicitly approved creating output parent and retrying once with same limits. Starting mkdir/write/freshness/hash checks;no new source change or job yet.
 
 Created runs/parentONLY(mode770,owned hcairney),write/remove check passed,free-space check recorded;managed run remains absent. All submitted source/script/config hashes and12library/input file hashes unchanged. Reusing exact wrapper/verifier with ONLY external evidence destination changed to gate4/output-parent-retry/. No source/config/build changes or extra CPU/GPUfeature tests. Submitting approved ONE same-limit attempt.
+
+Submitted ONE approved parent-corrected coupled job6144320:debug-gpu/default_group1node/1task/4CPU16GiB1Volta10min,no-requeue,unchanged16steps/4episodes/300s+15s/8GiB512MiB. Logs artifacts/slurm-6144320/ and gate4/output-parent-retry/;readonly verification sameallocation. No further attempt authorized;STOPGate4 after result.
 <!-- SECTION:NOTES:END -->
