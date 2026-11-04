@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 01:55'
+updated_date: '2026-11-04 01:58'
 labels: []
 dependencies: []
 references:
@@ -54,3 +54,10 @@ The user wants a controlled eight-case comparison using the existing level2 DSM-
 4. Add bounded smoke evidence checks and a review packet with resolved settings, input/build identities, exact proposed commands, resource budgets and pass/fail criteria. Run CPU regression checks only.
 5. Stop at mandatory user review: no solver launch, expensive rebuild, production preparation or training. Leave execution explicitly blocked pending separate approvals.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Partial implementation, stopped for user clarification before proceeding: live [returns] validation and propagation to frozen collection/admission, native collector objective validation, explicit reporting metadata, and CPU restore coverage for both rewards and eta/pi10 critics are implemented. Focused CPU checks: 45 passed (excluding launcher-child tests), native objective validator 8 passed with documented CPLUS_INCLUDE_PATH. No solver launch, expensive rebuild, production preparation, or historical evidence changes. Baseline regression before changes: 187 passed / 1 timing-sensitive launcher cleanup_error failure (boundary_timeout rather than cleanup_failure).
+Blocking compatibility decision: retained production charles_ig.in uses SYNC_INTERVAL 500 and CONDITIONAL_PROBE. Inspected selected solver cti_solver_ig_gpu.cu:6285-6290 rejects LOCAL_RESTORE unless sync_interval==1 and ndp==nsdp==0 (no probes), with no stats/training dumps. TASK-049 permits documented validated compatibility exceptions, but changing baseline synchronization and removing probe output is material; asking user whether to apply these consistently to all eight production pairs or preserve baseline and explicitly mark resume unsupported. Seven pairs, conversions, smoke configuration and review packet are not yet created. Execution remains unapproved and blocked.
+<!-- SECTION:NOTES:END -->
