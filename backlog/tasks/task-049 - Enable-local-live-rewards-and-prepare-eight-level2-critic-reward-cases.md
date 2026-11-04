@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 01:54'
+updated_date: '2026-11-04 01:55'
 labels: []
 dependencies: []
 references:
@@ -44,3 +44,13 @@ The user wants a controlled eight-case comparison using the existing level2 DSM-
 - [ ] #10 After approval, execute only the approved bounded smoke using a compatible rebuilt solver, retain commands/results and independent checks, and report failures or blocked checks honestly. Without approval, leave execution explicitly blocked; do not claim the smoke passed from CPU tests.
 - [ ] #11 Production preparation/training remains gated on successful precursor completion and verification of runs/precursor_Re550_level2_dsm_actor_11bins_txe1/solver/final.03000000.sles at STEP 3000000. No production case is launched under this task; provide reviewed submission/resume/check guidance and prerequisites for later explicit approval.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Inspect baseline, live collection/admission/reporting and restart contracts; run CPU baseline tests.
+2. Add validated live [returns] selection (global_volume/local_bin, absolute only), propagate it through frozen collection and admission, preserve common reporting and checkpoint compatibility; add independent CPU/native-header tests.
+3. Convert the level2 actor critic contracts to pi5/pi10 without fitting; add seven production pairs and one fresh finite pi10/local_bin smoke based on t45-smoke-001. Verify exact actor preservation and settings parity without production preparation.
+4. Add bounded smoke evidence checks and a review packet with resolved settings, input/build identities, exact proposed commands, resource budgets and pass/fail criteria. Run CPU regression checks only.
+5. Stop at mandatory user review: no solver launch, expensive rebuild, production preparation or training. Leave execution explicitly blocked pending separate approvals.
+<!-- SECTION:PLAN:END -->
