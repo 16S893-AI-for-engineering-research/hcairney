@@ -1,9 +1,11 @@
 ---
 id: TASK-048
 title: Support larger live update cycles with compact replies and episode diagnostics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-04 00:19'
+updated_date: '2026-11-04 00:19'
 labels: []
 dependencies: []
 ordinal: 51000
