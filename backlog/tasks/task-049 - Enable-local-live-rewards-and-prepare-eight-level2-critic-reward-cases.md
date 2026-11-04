@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 02:24'
+updated_date: '2026-11-04 02:44'
 labels: []
 dependencies: []
 references:
@@ -55,6 +55,8 @@ The user wants a controlled eight-case comparison using the existing level2 DSM-
 5. Stop at mandatory user review: no solver launch, expensive rebuild, production preparation or training. Leave execution explicitly blocked pending separate approvals.
 
 User clarification: preserve configs/live_Re550_level2_dsm_actor_11bins_txe1/ settings, including SYNC_INTERVAL 500 and CONDITIONAL_PROBE, across all eight production cases. Document production resume as unsupported; defer changing these settings or extending native restore. Keep checkpoint/export settings unchanged; smoke retains inspected sync-1/no-probe settings.
+
+User approved the documented CPU-only build on this turn. Verify review pins and fresh paths, submit exactly one 4-CPU/16-GiB/30-minute build attempt, inspect source copies/binaries/CUDA units/dependencies without launching the solver, record concrete final identities and return for separate smoke approval. No production preparation or execution.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -69,6 +71,8 @@ Recorded the user-approved production resume limitation in docs/actor-critic-con
 
 Implementation is now at the user review gate. docs/task049-review.md and docs/task049-review-inputs.json contain the production resume decision, exact proposed smoke settings/source hashes, retained build identity, separate proposed build/launch/check commands and finite budgets. Current native/solver build cannot launch local_bin; smoke points to a fresh, intentionally absent target. No build or smoke has been approved or run. Build proposal: one CPU-only attempt, 4 CPUs/16 GiB/30 min/8 GiB outputs. After build approval and successful inspection, final rebuilt executable/native/source identities must be presented for separate launch approval. Proposed smoke: one V100, 4 CPUs/16 GiB, 4 episodes/16 steps, 300-second launcher/10-minute job caps, 8 GiB output/512 MiB logs, no automatic solver retry.
 Final expanded CPU regression: 392 passed in 283.98 seconds across live, local labels, native validator, restore, reporting, admission, replay, learning, conversions, matrix, connected resume/preflight/segments and update diagnostics. bash -n and git diff --check pass; 62 current review input/script pins reverified. Native CUDA/solver integration and actual smoke/resource checks remain unverified. AC2/8/9/10 remain unchecked pending the approved native smoke and/or final post-build launch review. Task remains In Progress, not Done. Production result.json and expected final STEP3000000 flow are currently absent; production remains blocked. No existing run evidence or production settings were changed.
+
+Explicit build-only approval received: user said "actually, go ahead and run the build, check the solver and return to me before launching the smoke". Approved limits are those in docs/task049-review.md: one build attempt, debug-cpu, 4 CPUs, 16 GiB RAM, 30 minutes (1700-second command timeout), no GPU, 8 GiB new output/512 MiB logs. Smoke launch remains NOT approved.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
