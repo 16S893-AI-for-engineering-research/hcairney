@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 02:14'
+updated_date: '2026-11-04 02:24'
 labels: []
 dependencies: []
 references:
@@ -32,17 +32,17 @@ The user wants a controlled eight-case comparison using the existing level2 DSM-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Live configuration can select global_volume or local_bin with absolute error; omitted selection preserves existing global_volume/absolute behavior, and invalid selections reject clearly.
+- [x] #1 Live configuration can select global_volume or local_bin with absolute error; omitted selection preserves existing global_volume/absolute behavior, and invalid selections reject clearly.
 - [ ] #2 The selected training objective is carried consistently through preparation, generated collection settings, native collection, episode labels, admission/replay, learning and checkpoint/resume compatibility. Incompatible objective changes reject rather than silently relabel or mix replay.
-- [ ] #3 Reporting and best-observed behavior selection continue to use global-volume absolute error for both training rewards. Run metadata and reporting clearly distinguish the training objective from the common comparison measure.
-- [ ] #4 Tests independently verify local-bin absolute-error row labels by bin, unchanged global-volume labels and reporting, invalid/mismatched settings, and persistence/resume consistency. Existing live configurations remain compatible.
-- [ ] #5 Two reproducible critic-contract conversions produce pi5 and pi10 artifacts from artifacts/dsm-pretraining-level2-actor.json, preserving exact actor weights/predictions and provenance without refitting. Reuse the existing eta source artifact and pi5_eta converted artifact. No reward-specific actor artifacts are created.
-- [ ] #6 Seven new live.toml/charles_ig.in pairs plus the retained baseline cover exactly {eta,pi5,pi5_eta,pi10} x {global_volume,local_bin}, all absolute error. Each pair has unique run/environment identities, a fresh output directory, matching generated-include path and correct actor artifact; no existing run outputs are overwritten.
-- [ ] #7 Production pairs preserve baseline physics, shared precursor restart, mesh/reference/11-bin mapping, seeds, critic hidden layers/activation, pi5 actor and optimized execution, 100 episodes, episode/sampling schedule, 100 critic and 10 actor updates, replay, budgets and checkpoint/export settings except where a validated compatibility requirement is documented for review. pi10 critic runs prepare required filtered gradients.
+- [x] #3 Reporting and best-observed behavior selection continue to use global-volume absolute error for both training rewards. Run metadata and reporting clearly distinguish the training objective from the common comparison measure.
+- [x] #4 Tests independently verify local-bin absolute-error row labels by bin, unchanged global-volume labels and reporting, invalid/mismatched settings, and persistence/resume consistency. Existing live configurations remain compatible.
+- [x] #5 Two reproducible critic-contract conversions produce pi5 and pi10 artifacts from artifacts/dsm-pretraining-level2-actor.json, preserving exact actor weights/predictions and provenance without refitting. Reuse the existing eta source artifact and pi5_eta converted artifact. No reward-specific actor artifacts are created.
+- [x] #6 Seven new live.toml/charles_ig.in pairs plus the retained baseline cover exactly {eta,pi5,pi5_eta,pi10} x {global_volume,local_bin}, all absolute error. Each pair has unique run/environment identities, a fresh output directory, matching generated-include path and correct actor artifact; no existing run outputs are overwritten.
+- [x] #7 Production pairs preserve baseline physics, shared precursor restart, mesh/reference/11-bin mapping, seeds, critic hidden layers/activation, pi5 actor and optimized execution, 100 episodes, episode/sampling schedule, 100 critic and 10 actor updates, replay, budgets and checkpoint/export settings except where a validated compatibility requirement is documented for review. pi10 critic runs prepare required filtered gradients.
 - [ ] #8 A fresh finite pi10-critic/local_bin smoke configuration is based on the inspected runs/t45-smoke-001/ baseline without modifying its evidence. Its checks cover filtered-feature collection, independent local row labels, real critic/actor updates and subsequent policy use, global-volume reporting, finite completion and resource limits; no additional global-volume smoke is required.
 - [ ] #9 MANDATORY USER REVIEW GATE: before launching the pi10+local_bin smoke, present the exact resolved configuration, source flow/build/artifact identities, build and launch/check commands, CPU/GPU allocation and idle/exclusivity checks, finite episode/step/time/memory/output/attempt budgets, expected artifacts and pass/fail checks. Stop and obtain explicit user approval before any smoke solver launch; document that approval and do not infer it from task creation or implementation approval. Any expensive rebuild also requires a declared budget and separate approval.
 - [ ] #10 After approval, execute only the approved bounded smoke using a compatible rebuilt solver, retain commands/results and independent checks, and report failures or blocked checks honestly. Without approval, leave execution explicitly blocked; do not claim the smoke passed from CPU tests.
-- [ ] #11 Production preparation/training remains gated on successful precursor completion and verification of runs/precursor_Re550_level2_dsm_actor_11bins_txe1/solver/final.03000000.sles at STEP 3000000. No production case is launched under this task; provide reviewed submission/resume/check guidance and prerequisites for later explicit approval.
+- [x] #11 Production preparation/training remains gated on successful precursor completion and verification of runs/precursor_Re550_level2_dsm_actor_11bins_txe1/solver/final.03000000.sles at STEP 3000000. No production case is launched under this task; provide reviewed submission/resume/check guidance and prerequisites for later explicit approval.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -66,4 +66,17 @@ Blocking compatibility decision: retained production charles_ig.in uses SYNC_INT
 User explicitly chose to preserve the named production baseline and document resume as unsupported, deferring a fix. This approval changes neither the smoke-launch gate nor the expensive-build approval requirement.
 
 Recorded the user-approved production resume limitation in docs/actor-critic-conversion.md and docs/restart.md, plus comments in the named baseline inputs. Parsed TOML and comment-stripped CFD directives compare exactly with HEAD: no baseline settings changed. Added seven matching production pairs, pi5/pi10 conversion TOMLs and generated artifacts (CPU-only; no fitting), plus the fresh t49-smoke-001 case. Matrix/exact-weight/prediction checks pass. Focused regression: 353 passed in 154.90 seconds; CPU preparation of the real smoke artifacts with a non-launching /bin/true process placeholder also passes (no production preparation). The earlier baseline timing-sensitive launcher test passed on this regression. Still no expensive rebuild or solver launch.
+
+Implementation is now at the user review gate. docs/task049-review.md and docs/task049-review-inputs.json contain the production resume decision, exact proposed smoke settings/source hashes, retained build identity, separate proposed build/launch/check commands and finite budgets. Current native/solver build cannot launch local_bin; smoke points to a fresh, intentionally absent target. No build or smoke has been approved or run. Build proposal: one CPU-only attempt, 4 CPUs/16 GiB/30 min/8 GiB outputs. After build approval and successful inspection, final rebuilt executable/native/source identities must be presented for separate launch approval. Proposed smoke: one V100, 4 CPUs/16 GiB, 4 episodes/16 steps, 300-second launcher/10-minute job caps, 8 GiB output/512 MiB logs, no automatic solver retry.
+Final expanded CPU regression: 392 passed in 283.98 seconds across live, local labels, native validator, restore, reporting, admission, replay, learning, conversions, matrix, connected resume/preflight/segments and update diagnostics. bash -n and git diff --check pass; 62 current review input/script pins reverified. Native CUDA/solver integration and actual smoke/resource checks remain unverified. AC2/8/9/10 remain unchecked pending the approved native smoke and/or final post-build launch review. Task remains In Progress, not Done. Production result.json and expected final STEP3000000 flow are currently absent; production remains blocked. No existing run evidence or production settings were changed.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @pi
+created: 2026-11-04 02:24
+---
+Ready for user review of the separate proposed build budget in docs/task049-review.md. Smoke launch is not authorized; concrete rebuilt identities require a second launch review after an approved build.
+---
+<!-- COMMENTS:END -->
