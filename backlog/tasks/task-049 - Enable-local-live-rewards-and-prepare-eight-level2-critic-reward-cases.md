@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 02:46'
+updated_date: '2026-11-04 02:51'
 labels: []
 dependencies: []
 references:
@@ -57,6 +57,8 @@ The user wants a controlled eight-case comparison using the existing level2 DSM-
 User clarification: preserve configs/live_Re550_level2_dsm_actor_11bins_txe1/ settings, including SYNC_INTERVAL 500 and CONDITIONAL_PROBE, across all eight production cases. Document production resume as unsupported; defer changing these settings or extending native restore. Keep checkpoint/export settings unchanged; smoke retains inspected sync-1/no-probe settings.
 
 User approved the documented CPU-only build on this turn. Verify review pins and fresh paths, submit exactly one 4-CPU/16-GiB/30-minute build attempt, inspect source copies/binaries/CUDA units/dependencies without launching the solver, record concrete final identities and return for separate smoke approval. No production preparation or execution.
+
+User approved one fresh compilation retry on debug-gpu. Preserve failed attempt 6155604; use fresh v2 native/solver directories with unchanged CUDA/compiler/architecture settings and 4 CPUs/16 GiB/30-minute budget, no GPU computation. Check the pinned compiler before source copying/build, inspect any resulting solver without executing it, and return for separate smoke approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -77,6 +79,8 @@ Explicit build-only approval received: user said "actually, go ahead and run the
 Approved build-only attempt submitted as Slurm job 6155604 using the exact reviewed command: debug-cpu, 4 CPUs, 16G RAM, 30-minute job limit, 1700-second command timeout, no GPU, no retry. Actual node d-5-1-1. FAILED exit 1:0 after 23 seconds during CMake CUDA compiler identification: /usr/local/pkg/cuda/cuda-12.9/bin/nvcc was not an existing compiler tool on that CPU node. Batch MaxRSS=75860K. No native library or solver executable was produced, so fresh solver CUDA/symbol/dependency checks are blocked, not passed.
 Evidence retained in artifacts/task049-build-6155604/ (build.log, copied-sources.json, allocation.txt, accounting.txt, node.txt, inspection.json), artifacts/task049-build-approval-6155604.json and docs/task049-build-6155604.md. All 62 review input hashes and retained executable hashes remain unchanged. All 562 copied source files still match originals. New build payload approximately 25 MB, within budget. Smoke output runs/t49-smoke-001 remains absent; no smoke preparation/launch, GPU test or production execution occurred.
 The single approved build attempt is consumed. Failed build directories are retained and must not be cleared or reused. Stopped for user review rather than resubmitting on another node or substituting a compiler. A new attempt requires explicit approval, confirmed compiler availability on the allocation, and fresh output paths. docs/task049-review.md now reflects this failure. Smoke-launch approval remains absent and task remains In Progress.
+
+Explicit retry approval: user said "yes I believe compilation should happen in a debug-gpu node. can you retry compilation and return to me before launching the smoke run?". One additional build-only attempt on debug-gpu; retain original 6155604 evidence. Same 4-CPU/16-GiB/30-minute/1700-second command, 8-GiB output/512-MiB log limits. No GPU allocation requested and CUDA_VISIBLE_DEVICES will be empty; compilation only. Smoke remains unapproved.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
