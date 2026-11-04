@@ -1,11 +1,11 @@
 ---
 id: TASK-049
 title: Enable local live rewards and prepare eight level2 critic/reward cases
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 03:17'
+updated_date: '2026-11-04 03:18'
 labels: []
 dependencies: []
 references:
@@ -14,6 +14,9 @@ references:
   - configs/dsm-pretraining-level2-critic-pi5-eta-convert.toml
   - scripts/convert_pretrained_actor.py
   - scripts/slurm-live-minimal-txe1.sh
+  - docs/task049-results.md
+  - artifacts/task049-smoke-6156251-check.json
+  - artifacts/task049-smoke-6156251-audit.json
 documentation:
   - docs/actor-critic-conversion.md
   - docs/live-run.md
@@ -123,3 +126,9 @@ created: 2026-11-04 02:58
 Build-only retry 6156147 succeeded and solver inspection passed. Ready for separate smoke-launch review using docs/task049-launch-review.json and docs/task049-build-6156147.md. No smoke launch is approved or performed.
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Enabled live global_volume/local_bin absolute training rewards with consistent collection/admission/replay/persistence and unchanged global-volume reporting/selection. Added exact pi5/pi10 critic-contract conversions, seven production pairs plus the retained baseline, and one bounded pi10/local_bin smoke. Explicit build/retry/smoke approvals retained. Smoke job6156251 completed four episodes/16 steps with1536 independently checked rows, three critic/three actor updates, later updated-policy use and a verified final checkpoint. Independent checker and saved-replay/resource audit passed; prior392 CPU tests and final focused42 tests passed, with the incomplete330-second broad rerun documented honestly. Results: docs/task049-results.md. No production launch; baseline settings preserved and production resume remains unsupported/deferred.
+<!-- SECTION:FINAL_SUMMARY:END -->
