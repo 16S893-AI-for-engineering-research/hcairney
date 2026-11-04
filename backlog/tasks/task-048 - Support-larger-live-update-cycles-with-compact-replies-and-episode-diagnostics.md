@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 00:19'
-updated_date: '2026-11-04 00:20'
+updated_date: '2026-11-04 00:42'
 labels: []
 dependencies: []
 ordinal: 51000
@@ -33,3 +33,9 @@ The approved level2 production run needs 100 critic and 10 actor updates per epi
 3. Extend cycle journal records additively with full existing cycle diagnostics; size journal reservations from the configured update count. Commit diagnostics when learning returns, before publishing the next behavior; record partial CycleFailure results without exporting an actor or allowing checkpoint/continuation. Preserve existing fsync/retry/segment-prefix behavior.
 4. Add failing CPU tests first, then implement; run Python regressions, unchanged native boundary/retry/checkpoint tests, and 100/10 checkpoint/resume checks. Update configs/docs; do not prepare or launch the production run.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented compact protocol transaction replies with unchanged C++ source and 64 KiB control ceilings. Full cycle diagnostics remain in service/checkpoint/completed state. Added independent cycle/history sizing and 256-total-update bound; production history raised to 512 MiB (reservation 300359680 bytes), existing 1000-episode example to 2 GiB. Cycle journal records now include cycle_diagnostics_version=1 and full existing results, fsynced before next behavior publication; caught failed cycles log partial results but cannot checkpoint or continue. Same-writer retries compare an in-memory diagnostic identity, avoiding a new numerical-result hash in checkpoint state. CPU tests cover batch256/minimum8/100+10, invalid schedules, independent history budget, failure phases, duplicate/conflicting retries and 100/10 resume. Native tests exercise unchanged C++ at both small and 100/10 schedules with lost activation/handoff/advance/finish/capture replies. Final main regression 274 passed; native boundary suite 20 passed; checkpoint boundary/restore/restore-validation group 76 passed. Initial native build attempts lacked local header paths and used Conda g++; reran successfully with system g++ and documented local JSON/fmt include paths. Earlier broad combined run timed out, then groups passed separately. No production preparation or solver launch.
+<!-- SECTION:NOTES:END -->
