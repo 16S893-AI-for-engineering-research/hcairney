@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-03 23:58'
-updated_date: '2026-11-03 23:58'
+updated_date: '2026-11-04 00:04'
 labels: []
 dependencies: []
 ordinal: 50000
@@ -33,3 +33,9 @@ The level2 pretrained actor records an eta-only critic contract. The user needs 
 3. Add level2 production live/solver inputs and conversion TOML; document minimal-wrapper three-day submission and reporting contents/limits.
 4. Run focused regression tests and perform CPU-only artifact conversion/validation; do not prepare or launch the pending-restart run.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented strict TOML converter and thin script using existing artifact loading/writing. Conversion provenance is nested in dataset_identity; original fitting history and metrics remain unchanged. All five critic observation schemas and both activations tested. Created separate level2 pi5_eta actor; exact weights and predictions agree on 101 deterministic input rows. Added production config pair as BLOCKED DRAFT: discovered current update cap20 and 65536-byte control ceiling cannot support requested110 steps. No limits changed without approval. Added explicit retry_records101 with corresponding transport budgets. No live preparation/launch performed. Baseline fitting test initially hit its 30s wall budget with unconstrained BLAS threads; rerun with OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 passed. Focused regression: 214 passed.
+<!-- SECTION:NOTES:END -->
