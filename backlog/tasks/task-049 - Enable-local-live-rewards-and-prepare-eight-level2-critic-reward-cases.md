@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 02:58'
+updated_date: '2026-11-04 03:01'
 labels: []
 dependencies: []
 references:
@@ -59,6 +59,8 @@ User clarification: preserve configs/live_Re550_level2_dsm_actor_11bins_txe1/ se
 User approved the documented CPU-only build on this turn. Verify review pins and fresh paths, submit exactly one 4-CPU/16-GiB/30-minute build attempt, inspect source copies/binaries/CUDA units/dependencies without launching the solver, record concrete final identities and return for separate smoke approval. No production preparation or execution.
 
 User approved one fresh compilation retry on debug-gpu. Preserve failed attempt 6155604; use fresh v2 native/solver directories with unchanged CUDA/compiler/architecture settings and 4 CPUs/16 GiB/30-minute budget, no GPU computation. Check the pinned compiler before source copying/build, inspect any resulting solver without executing it, and return for separate smoke approval.
+
+User approved the single reviewed pi10/local_bin smoke and checks, with conditional closeout only if everything passes. Verify final source/binary/config pins and freshness; submit one debug-gpu job (4 CPUs/16 GiB/one V100, 4 episodes/16 steps, 300-second launcher and 10-minute job caps, 8-GiB output/512-MiB log limits); run independent CPU checker; inspect resource/learning/checkpoint evidence. No automatic retry or production execution. Close only on verified acceptance criteria; otherwise retain evidence and report blocked checks.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -87,6 +89,8 @@ New solver: build/charles-task049-sm70-cuda129-v2/src/BFM_RL_HC_TEST/charles_ig_
 Non-executing inspection passed: solver has 33 matching sm_70 ELF/PTX units, native archive 2; required collection/filtered/episode/checkpoint symbols defined; objective validator header compiled and local-bin validation message linked; all ldd dependencies resolve to CUDA/OpenMPI/system libcrypto under reviewed environment. The archive listing parser initially rejected its member headings; only the five verified known headers were removed for parsing, raw listings retained, no source/build change. All 562 copied sources still match originals. All 62 original review pins matched before updating only the smoke TOML executable path to the successful v2 build (plus comments); all other resolved smoke settings unchanged.
 Evidence: artifacts/task049-build-6156147/, artifacts/task049-build-approval-6156147.json, docs/task049-build-6156147.md; final concrete config/build/input pins in docs/task049-launch-review.json. Focused post-build CPU checks: 13 passed in 28.37 seconds; bash -n and git diff --check pass. Transient du/CMake scratch-file race may stop the shell size observer; supplemental race-tolerant supervisor sampled the final build portion, all observed/final sizes in budget. Documented polling limitation rather than claiming uninterrupted telemetry.
 STOPPED before smoke as requested. No solver execution, GPU fixture/test, smoke preparation or launch, or production preparation/execution occurred. runs/t49-smoke-001 remains absent. Actual allocated GPU compatibility/idle checks and native integration are still unverified until separately approved smoke. Task remains In Progress at launch-review gate; AC2/8/9/10 remain unchecked.
+
+Explicit smoke approval received: user said "yes go ahead and proceed with the smoke run and checks. if everything works, go ahead and close out the task". Approval applies to the exact final configuration and built solver in docs/task049-launch-review.json, one smoke attempt and the previously reviewed limits. Conditional task closeout is authorized only if all required checks pass; production remains excluded.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
