@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 02:51'
+updated_date: '2026-11-04 02:58'
 labels: []
 dependencies: []
 references:
@@ -81,6 +81,12 @@ Evidence retained in artifacts/task049-build-6155604/ (build.log, copied-sources
 The single approved build attempt is consumed. Failed build directories are retained and must not be cleared or reused. Stopped for user review rather than resubmitting on another node or substituting a compiler. A new attempt requires explicit approval, confirmed compiler availability on the allocation, and fresh output paths. docs/task049-review.md now reflects this failure. Smoke-launch approval remains absent and task remains In Progress.
 
 Explicit retry approval: user said "yes I believe compilation should happen in a debug-gpu node. can you retry compilation and return to me before launching the smoke run?". One additional build-only attempt on debug-gpu; retain original 6155604 evidence. Same 4-CPU/16-GiB/30-minute/1700-second command, 8-GiB output/512-MiB log limits. No GPU allocation requested and CUDA_VISIBLE_DEVICES will be empty; compilation only. Smoke remains unapproved.
+
+Approved debug-gpu build-only retry submitted as Slurm job 6156147 on d-7-5-2: COMPLETED exit 0:0 in 166 seconds, 4 CPUs/16 GiB, no GPU requested/allocated, CUDA_VISIBLE_DEVICES empty. CUDA 12.9.41/GNU 13.3.0. Batch MaxRSS 1789852K (~1.7 GiB), final build/evidence ~541 MB, log 309439 bytes, all within the approved 30-minute/1700-second/8-GiB/512-MiB limits. Attempt 6155604 and original sources/binaries remain preserved. No further build attempt submitted.
+New solver: build/charles-task049-sm70-cuda129-v2/src/BFM_RL_HC_TEST/charles_ig_gpu.exe, SHA256 9b140a9f70004f084875c6760c38291ecef5ba32e7f914e503edfaf2d895289b. Native archive SHA256 8ee7e7df338dc39ccfc11437b68ba83dda0d5a5bb594f14e9b541011249ca709; adapter archive bf94d5167e3d936fbf2c9a0ad435265247d50155400278f445802b2e8356d2ee. Source digest unchanged: 823700a8b85e913596ad10408755b8947993735ac628b2134bde7c1cf649035a.
+Non-executing inspection passed: solver has 33 matching sm_70 ELF/PTX units, native archive 2; required collection/filtered/episode/checkpoint symbols defined; objective validator header compiled and local-bin validation message linked; all ldd dependencies resolve to CUDA/OpenMPI/system libcrypto under reviewed environment. The archive listing parser initially rejected its member headings; only the five verified known headers were removed for parsing, raw listings retained, no source/build change. All 562 copied sources still match originals. All 62 original review pins matched before updating only the smoke TOML executable path to the successful v2 build (plus comments); all other resolved smoke settings unchanged.
+Evidence: artifacts/task049-build-6156147/, artifacts/task049-build-approval-6156147.json, docs/task049-build-6156147.md; final concrete config/build/input pins in docs/task049-launch-review.json. Focused post-build CPU checks: 13 passed in 28.37 seconds; bash -n and git diff --check pass. Transient du/CMake scratch-file race may stop the shell size observer; supplemental race-tolerant supervisor sampled the final build portion, all observed/final sizes in budget. Documented polling limitation rather than claiming uninterrupted telemetry.
+STOPPED before smoke as requested. No solver execution, GPU fixture/test, smoke preparation or launch, or production preparation/execution occurred. runs/t49-smoke-001 remains absent. Actual allocated GPU compatibility/idle checks and native integration are still unverified until separately approved smoke. Task remains In Progress at launch-review gate; AC2/8/9/10 remain unchecked.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -96,5 +102,11 @@ author: @pi
 created: 2026-11-04 02:46
 ---
 Build-only attempt 6155604 failed before compilation: pinned CUDA compiler unavailable on debug-cpu node d-5-1-1. No solver to inspect and no smoke launched. Returning to user; no automatic retry.
+---
+
+author: @pi
+created: 2026-11-04 02:58
+---
+Build-only retry 6156147 succeeded and solver inspection passed. Ready for separate smoke-launch review using docs/task049-launch-review.json and docs/task049-build-6156147.md. No smoke launch is approved or performed.
 ---
 <!-- COMMENTS:END -->
