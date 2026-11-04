@@ -1,9 +1,11 @@
 ---
 id: TASK-049
 title: Enable local live rewards and prepare eight level2 critic/reward cases
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-04 01:50'
+updated_date: '2026-11-04 01:54'
 labels: []
 dependencies: []
 references:
