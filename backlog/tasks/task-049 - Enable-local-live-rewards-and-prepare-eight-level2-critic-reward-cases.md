@@ -1,0 +1,44 @@
+---
+id: TASK-049
+title: Enable local live rewards and prepare eight level2 critic/reward cases
+status: To Do
+assignee: []
+created_date: '2026-11-04 01:50'
+labels: []
+dependencies: []
+references:
+  - configs/live_Re550_level2_dsm_actor_11bins_txe1/
+  - runs/t45-smoke-001/
+  - configs/dsm-pretraining-level2-critic-pi5-eta-convert.toml
+  - scripts/convert_pretrained_actor.py
+  - scripts/slurm-live-minimal-txe1.sh
+documentation:
+  - docs/actor-critic-conversion.md
+  - docs/live-run.md
+  - docs/returns.md
+  - docs/training-reporting.md
+  - docs/restart.md
+type: feature
+ordinal: 52000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The user wants a controlled eight-case comparison using the existing level2 DSM-pretrained pi5 actor: critic observations eta, pi5, pi5_eta and pi10, each paired with global_volume or local_bin absolute-error training rewards. The existing configs/live_Re550_level2_dsm_actor_11bins_txe1/ pair is the pi5_eta/global_volume baseline. Keep actor weights and other production settings consistent so critic observations and training reward are the intended differences. Live training currently fixes global_volume/absolute despite lower-level local_bin support. Global-volume absolute error remains the common comparison and best-behavior selection measure, independent of the training reward. This is configuration and live-objective support, not the broader scientific pilot/analysis work in TASK-029/TASK-030. Production execution is excluded. One bounded pi10+local_bin smoke is sufficient, but requires an explicit user review and launch approval after its concrete settings and budget are presented; this task is not launch authorization.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Live configuration can select global_volume or local_bin with absolute error; omitted selection preserves existing global_volume/absolute behavior, and invalid selections reject clearly.
+- [ ] #2 The selected training objective is carried consistently through preparation, generated collection settings, native collection, episode labels, admission/replay, learning and checkpoint/resume compatibility. Incompatible objective changes reject rather than silently relabel or mix replay.
+- [ ] #3 Reporting and best-observed behavior selection continue to use global-volume absolute error for both training rewards. Run metadata and reporting clearly distinguish the training objective from the common comparison measure.
+- [ ] #4 Tests independently verify local-bin absolute-error row labels by bin, unchanged global-volume labels and reporting, invalid/mismatched settings, and persistence/resume consistency. Existing live configurations remain compatible.
+- [ ] #5 Two reproducible critic-contract conversions produce pi5 and pi10 artifacts from artifacts/dsm-pretraining-level2-actor.json, preserving exact actor weights/predictions and provenance without refitting. Reuse the existing eta source artifact and pi5_eta converted artifact. No reward-specific actor artifacts are created.
+- [ ] #6 Seven new live.toml/charles_ig.in pairs plus the retained baseline cover exactly {eta,pi5,pi5_eta,pi10} x {global_volume,local_bin}, all absolute error. Each pair has unique run/environment identities, a fresh output directory, matching generated-include path and correct actor artifact; no existing run outputs are overwritten.
+- [ ] #7 Production pairs preserve baseline physics, shared precursor restart, mesh/reference/11-bin mapping, seeds, critic hidden layers/activation, pi5 actor and optimized execution, 100 episodes, episode/sampling schedule, 100 critic and 10 actor updates, replay, budgets and checkpoint/export settings except where a validated compatibility requirement is documented for review. pi10 critic runs prepare required filtered gradients.
+- [ ] #8 A fresh finite pi10-critic/local_bin smoke configuration is based on the inspected runs/t45-smoke-001/ baseline without modifying its evidence. Its checks cover filtered-feature collection, independent local row labels, real critic/actor updates and subsequent policy use, global-volume reporting, finite completion and resource limits; no additional global-volume smoke is required.
+- [ ] #9 MANDATORY USER REVIEW GATE: before launching the pi10+local_bin smoke, present the exact resolved configuration, source flow/build/artifact identities, build and launch/check commands, CPU/GPU allocation and idle/exclusivity checks, finite episode/step/time/memory/output/attempt budgets, expected artifacts and pass/fail checks. Stop and obtain explicit user approval before any smoke solver launch; document that approval and do not infer it from task creation or implementation approval. Any expensive rebuild also requires a declared budget and separate approval.
+- [ ] #10 After approval, execute only the approved bounded smoke using a compatible rebuilt solver, retain commands/results and independent checks, and report failures or blocked checks honestly. Without approval, leave execution explicitly blocked; do not claim the smoke passed from CPU tests.
+- [ ] #11 Production preparation/training remains gated on successful precursor completion and verification of runs/precursor_Re550_level2_dsm_actor_11bins_txe1/solver/final.03000000.sles at STEP 3000000. No production case is launched under this task; provide reviewed submission/resume/check guidance and prerequisites for later explicit approval.
+<!-- AC:END -->
