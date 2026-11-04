@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-04 01:50'
-updated_date: '2026-11-04 02:06'
+updated_date: '2026-11-04 02:14'
 labels: []
 dependencies: []
 references:
@@ -64,4 +64,6 @@ Partial implementation, stopped for user clarification before proceeding: live [
 Blocking compatibility decision: retained production charles_ig.in uses SYNC_INTERVAL 500 and CONDITIONAL_PROBE. Inspected selected solver cti_solver_ig_gpu.cu:6285-6290 rejects LOCAL_RESTORE unless sync_interval==1 and ndp==nsdp==0 (no probes), with no stats/training dumps. TASK-049 permits documented validated compatibility exceptions, but changing baseline synchronization and removing probe output is material; asking user whether to apply these consistently to all eight production pairs or preserve baseline and explicitly mark resume unsupported. Seven pairs, conversions, smoke configuration and review packet are not yet created. Execution remains unapproved and blocked.
 
 User explicitly chose to preserve the named production baseline and document resume as unsupported, deferring a fix. This approval changes neither the smoke-launch gate nor the expensive-build approval requirement.
+
+Recorded the user-approved production resume limitation in docs/actor-critic-conversion.md and docs/restart.md, plus comments in the named baseline inputs. Parsed TOML and comment-stripped CFD directives compare exactly with HEAD: no baseline settings changed. Added seven matching production pairs, pi5/pi10 conversion TOMLs and generated artifacts (CPU-only; no fitting), plus the fresh t49-smoke-001 case. Matrix/exact-weight/prediction checks pass. Focused regression: 353 passed in 154.90 seconds; CPU preparation of the real smoke artifacts with a non-launching /bin/true process placeholder also passes (no production preparation). The earlier baseline timing-sensitive launcher test passed on this regression. Still no expensive rebuild or solver launch.
 <!-- SECTION:NOTES:END -->
