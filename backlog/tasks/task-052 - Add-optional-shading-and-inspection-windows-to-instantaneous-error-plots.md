@@ -1,9 +1,11 @@
 ---
 id: TASK-052
 title: Add optional shading and inspection windows to instantaneous error plots
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-11-05 17:50'
+updated_date: '2026-11-05 17:51'
 labels: []
 dependencies: []
 references:
@@ -24,3 +26,11 @@ Users need to enable collection highlighting explicitly and inspect a solver-ste
 - [ ] #3 Default inspected filenames include the step range and preserve global/bin distinction; --output overrides the default.
 - [ ] #4 Tests cover both flags, their combination, axis limits and labels, validation, and output naming; documentation includes usage.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Make collection shading opt-in at the CLI and plotting function, preserving metadata eligibility.
+2. Test and add step-to-time interpolation for bounded inspection windows; retain full histories and original time origin, clip x limits, and show only window-relevant step ticks.
+3. Add range-bearing default filenames, CLI validation and combined-flag tests, and document usage; run the regression suite.
+<!-- SECTION:PLAN:END -->
