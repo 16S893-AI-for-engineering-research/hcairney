@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-05 21:58'
-updated_date: '2026-11-05 21:59'
+updated_date: '2026-11-05 22:00'
 labels: []
 dependencies: []
 references:
@@ -33,3 +33,9 @@ Users need to inspect PI controller history over a chosen step range with the sa
 2. Add inspection-window tests and CLI options matching instantaneous diagnostics, including interpolated endpoints and distinct filenames.
 3. Test invalid inputs, duplicate-step handling, singleton history, relative-error preservation, and end-to-end image output; run both plotting test suites.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Added PI time parsing, first-entry elapsed flow-through coordinates, shared lower time/upper step axes, interpolated inspection windows, positive finite Lx/Ux options, and distinct inspection filenames. Baseline instantaneous plotting tests: 49 passed. New coordinate tests first failed on missing time; window tests first failed on missing inspect_window support, then passed after implementation.
+<!-- SECTION:NOTES:END -->
