@@ -1,9 +1,11 @@
 ---
 id: TASK-051
 title: Highlight training collection periods in instantaneous error plots
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-11-05 17:44'
+updated_date: '2026-11-05 17:44'
 labels: []
 dependencies: []
 references:
@@ -23,3 +25,11 @@ Training error plots currently hide the distinction between warmup and collectio
 - [ ] #2 Precursor rows and CSVs without phase/run metadata remain unshaded; repeated bin rows do not duplicate shading.
 - [ ] #3 Tests cover metadata selection, period boundaries, both plot modes, and CLI output; plotting documentation explains shading.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Preserve existing history reader outputs; read optional training/collection metadata into unique solver steps.
+2. Test and add full-height transparent red spans from the first to last sampled entry of each consecutive collection group, with no extrapolation across warmup.
+3. Wire both CLI modes, document sample-boundary behavior, and run plotting regression tests.
+<!-- SECTION:PLAN:END -->
