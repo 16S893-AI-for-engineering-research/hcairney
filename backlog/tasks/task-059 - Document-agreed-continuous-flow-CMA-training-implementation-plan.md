@@ -1,9 +1,11 @@
 ---
 id: TASK-059
 title: Document agreed continuous-flow CMA training implementation plan
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-06 08:23'
+updated_date: '2026-11-06 08:23'
 labels: []
 dependencies: []
 documentation:
@@ -24,3 +26,11 @@ Record the user-approved CMA design as an authoritative project reference so fut
 - [ ] #2 The document identifies reusable code, implementation stages, validation requirements, deferred features, and its authority relative to older plans.
 - [ ] #3 No training implementation or solver execution is included.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Recheck the current reusable interfaces and agreed scope.
+2. Write docs/implement_cma_training.md as the authoritative CMA design and staged implementation reference.
+3. Review coverage, file references, and documentation-only diff; finalize the documentation task.
+<!-- SECTION:PLAN:END -->
