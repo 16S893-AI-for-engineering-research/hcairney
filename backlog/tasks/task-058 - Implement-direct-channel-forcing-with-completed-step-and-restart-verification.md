@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 06:27'
+updated_date: '2026-11-06 06:30'
 labels: []
 dependencies: []
 references:
@@ -114,6 +114,8 @@ Implementation execution (supersedes planning-only restriction above):
 5. Before any actual Charles test, present exact cases, commands, resources, runtime/storage bounds and pending build/resource needs to the user; await explicit approval. Never request allocations automatically. Keep task In Progress until both model/restart evidence exists.
 
 User approved explicitly rejecting direct forcing with LOCAL_RESTORE while supporting ordinary RESTART mesh flow.sles. User approved the six proposed three-step solver launches and use of the cluster debug-gpu partition (actual name confirmed by sinfo) for build/run allocations. Preserve 120-second/256-MiB per-launch limits and no retries; stop for review on failed launches or changed scope.
+
+User approved one fresh retry of the six three-step solver launches using srun --mpi=none --nodes=1 --ntasks=1 --gpus-per-task=1 /usr/local/pkg/openmpi/4.1.8/bin/mpirun -np 1 EXECUTABLE. Use artifacts/task058-retry-approved, preserve artifacts/task058-approved, retain 120-second/256-MiB per-launch bounds and stop at the first failed case. No solver/input/build changes for this launcher-only retry.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
