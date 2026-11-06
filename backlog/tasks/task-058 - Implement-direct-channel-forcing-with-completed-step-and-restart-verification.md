@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 06:30'
+updated_date: '2026-11-06 06:33'
 labels: []
 dependencies: []
 references:
@@ -134,4 +134,9 @@ User confirmed direct+LOCAL_RESTORE must fail and ordinary RESTART remains suppo
 Approved clean CUDA/LOCAL_ACTOR build completed in allocation 6178282 on debug-gpu/d-7-5-1 in 2m04s; pinned CUDA12.9.41/GCC13.3/OpenMPI4.1.8/sm70. Executable SHA256 a4b812ad9519cb1f5ad6a43e0b0ccf2b5a2240278ed02fa79b99a06acb6e8949. ldd/cuobjdump checks passed. Existing running live jobs use historical tree and were not modified.
 Approved test allocation 6178302 used one V100 GPU, four CPUs, 16GiB. First fresh DSM attempt failed in MPI_Init: direct srun lacks compatible PMI support with pinned OpenMPI. Zero flow timesteps advanced; -x stopped remaining five launches; no retry performed; allocation released. Shared input/executable SHA256 checks remained identical. Evidence under artifacts/task058-approved; docs/direct-channel-force-validation.md records exact failure and build/runtime identities.
 Paused for approval of corrected launcher: srun --mpi=none --nodes=1 --ntasks=1 --gpus-per-task=1 /usr/local/pkg/openmpi/4.1.8/bin/mpirun -np 1 EXECUTABLE. Propose a fresh six-launch attempt with unchanged cases and 120s/256MiB per-launch bounds, preserving failed evidence. No further solver launch until approval.
+
+User approved the modified srun --mpi=none -> mpirun -np 1 launcher retry. Executed in fresh artifacts/task058-retry-approved under allocation 6178313 (debug-gpu/d-7-5-1, one V100, four CPUs,16GiB), preserving first attempt and unchanged executable/input identities. Launcher worked: fresh DSM completed three timesteps and wrote its final ordinary SLES. Original pytest run failed the aggregate momentum check at step2; -x stopped remaining five launches. No extra solver launches/retries; allocation released after30s; evidence69MiB within bounds.
+Read-only field-diagnostic.json: failing total momentum discrepancy5.3971e-11 is totalmass34.1764 times per-cell increment discrepancy1.5792e-12. Current checker applies2e-12 to aggregate CHANGE with unit floor, while per-cell/energy checks use primary pre/post scale. Primary aggregate momentum scale474.6502 yields scale-relative discrepancy1.1371e-13. This indicates a checker scale inconsistency, not grounds to silently relax tolerances. No checker coefficient/scale or solver code has been changed.
+Independent offline checks of saved fields: after/completed arrays bit-identical at all three steps, rho/transverse unchanged during impulses, density evolves over steps, trace and final checkpoint comparison pass; scale-relative energy increment discrepancy~4.2e-16. Original pytest failure retained. docs/direct-channel-force-validation.md records exact failure/diagnosis.
+Paused before additional work/runs for approval of checker scale correction (retain2e-12 coefficient, add independently constructed near-zero-change/corruption regression), offline recheck of saved DSM output, then remaining five launches/15timesteps with unchanged resource bounds and modified launcher. Task remains In Progress.
 <!-- SECTION:NOTES:END -->
