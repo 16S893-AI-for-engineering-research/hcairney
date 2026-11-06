@@ -1,10 +1,11 @@
 ---
 id: TASK-058
 title: Implement direct channel forcing with completed-step and restart verification
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 05:40'
+updated_date: '2026-11-06 05:43'
 labels: []
 dependencies: []
 references:
@@ -105,3 +106,9 @@ Planning-only plan requested by the user; keep the task To Do. Source inspection
    - Write docs/direct-channel-force-validation.md with exact commands, build/runtime resource settings, profiles, checkpoint inspection method, tolerances, actual results and outstanding checks. Document input examples, unsupported scope, logging/verification controls, end-of-step rather than stage force interpretation, potentially large forces/no clipping and loss of slab-mean fluctuations.
    - Defer timestep-sensitivity assessment of forcing and flow statistics to later work; it is not required to close this task. Record the deferral in the validation document unless results are already available. Do not claim validated physics or retained RK integration order from exact slab matching. Stage-integrated enforcement remains out of scope.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation authorized by user. Actual solver tests require a proposal of exact runs and explicit user approval before execution. Existing uncommitted design-document changes will be preserved.
+<!-- SECTION:NOTES:END -->
