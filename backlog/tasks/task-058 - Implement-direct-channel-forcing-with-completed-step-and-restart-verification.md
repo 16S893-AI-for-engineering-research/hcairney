@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 05:44'
+updated_date: '2026-11-06 06:13'
 labels: []
 dependencies: []
 references:
@@ -118,4 +118,9 @@ Implementation execution (supersedes planning-only restriction above):
 
 <!-- SECTION:NOTES:BEGIN -->
 Implementation authorized by user. Actual solver tests require a proposal of exact runs and explicit user approval before execution. Existing uncommitted design-document changes will be preserved.
+
+Core implementation in canonical tree: shared profile/slab CPU/GPU measurement, shared standalone arithmetic/runtime/order guards, direct parsing/CUDA impulse, completed-step placement, ordinary restart_loaded observations, full-precision rhoE CSFD support, primary phase exports/traces and independent checker, opt-in isolated solver fixtures. No Charles executable launched; no CUDA build or allocation requested. Existing design-document edits preserved.
+Targeted command with CHANNEL_SGS_CHARLES_SOURCE pointing to canonical source: python -m pytest tests/test_channel_force_direct.py tests/test_channel_force_direct_check.py tests/test_channel_force_direct_solver.py tests/test_field_dump.py tests/test_field_dump_writer.py tests/test_dsm_dataset.py tests/test_actor_workflow.py => 166 passed, 4 solver tests skipped. Real-header non-CUDA syntax-only checks passed for shared measurement, PI, direct, ig.cpp and charlesCommon.cpp using OMPI_CXX=/usr/bin/g++. git diff --check passed.
+Full-suite attempt exposed and fixed optional-rhoE compatibility with historical eight-field DYNAMIC registry. Subsequent full suite had no reported failure before a 300-second bound but did not finish; not a full-suite pass. Console pytest entry point also has an existing scripts-import collection issue; python -m pytest avoids it.
+Paused for user clarification/approval before further solver work: LOCAL_RESTORE is a separate prepared-RHS/pending-tail training checkpoint path, not ordinary RESTART; direct forcing interaction needs an explicit support/rejection decision. Also need approved build allocation/resources; pinned CUDA toolkit unavailable on current login node. docs/direct-channel-force-validation.md records exact proposed six three-step solver launches (18 timesteps), resource candidates, commands, 120-second/256-MiB per-launch bounds and remaining evidence. Task remains In Progress; acceptance criteria not checked.
 <!-- SECTION:NOTES:END -->
