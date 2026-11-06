@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 06:46'
+updated_date: '2026-11-06 06:50'
 labels: []
 dependencies: []
 references:
@@ -141,4 +141,6 @@ User approved the modified srun --mpi=none -> mpirun -np 1 launcher retry. Execu
 Read-only field-diagnostic.json: failing total momentum discrepancy5.3971e-11 is totalmass34.1764 times per-cell increment discrepancy1.5792e-12. Current checker applies2e-12 to aggregate CHANGE with unit floor, while per-cell/energy checks use primary pre/post scale. Primary aggregate momentum scale474.6502 yields scale-relative discrepancy1.1371e-13. This indicates a checker scale inconsistency, not grounds to silently relax tolerances. No checker coefficient/scale or solver code has been changed.
 Independent offline checks of saved fields: after/completed arrays bit-identical at all three steps, rho/transverse unchanged during impulses, density evolves over steps, trace and final checkpoint comparison pass; scale-relative energy increment discrepancy~4.2e-16. Original pytest failure retained. docs/direct-channel-force-validation.md records exact failure/diagnosis.
 Paused before additional work/runs for approval of checker scale correction (retain2e-12 coefficient, add independently constructed near-zero-change/corruption regression), offline recheck of saved DSM output, then remaining five launches/15timesteps with unchanged resource bounds and modified launcher. Task remains In Progress.
+
+Approved checker fix implemented after red-green regression: three independently constructed zero/small-positive/small-negative correction cases failed the old aggregate momentum bound, then passed with the unchanged 2e-12 coefficient applied to summed mass-weighted primary velocity scales; deliberate all-cell/outside-slab errors remain rejected. Checker unit suite: 23 passed. A grouped host test command timed out before finishing; not recorded as a pass. Full offline saved fresh DSM check (three steps, density evolution, fields, trace, final ordinary checkpoint) now passes; rechecked-dsm.json preserves the new result alongside the original failed pytest evidence. Proceeding with only the user-approved remaining five launches, selected by three explicit test IDs, in artifacts/task058-remaining-approved; no solver/executable/input changes.
 <!-- SECTION:NOTES:END -->
