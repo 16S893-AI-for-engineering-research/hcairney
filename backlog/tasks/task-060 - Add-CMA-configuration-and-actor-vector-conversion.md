@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-06 09:30'
+updated_date: '2026-11-06 09:41'
 labels:
   - cma
 dependencies: []
@@ -63,3 +63,9 @@ Provide the validated inputs and policy representation needed by a separate CMA 
 3. Add lazy optional cma dependency access, commented configuration example, and configuration/snapshot/design documentation.
 4. Run focused CPU tests and existing snapshot/RL regressions, record results, and verify acceptance criteria. No solver launches.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented separate strict CMA TOML loading and read-only input preparation, restart-aware exact/bounded NSTEPS budgets, native mesh/flow hash and population checks, actor-only loading, canonical float64 vectors, direct zero-noise DPG v1 candidate export, lazy optional cma import, and illustrative example/documentation. Test-first missing API failures observed for budgets, conversion/export, and preparation; focused CPU suite currently 32 passed. Baseline existing snapshots/integration: 73 passed. No solver/GPU runs.
+<!-- SECTION:NOTES:END -->
