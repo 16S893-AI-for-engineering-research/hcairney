@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 06:20'
+updated_date: '2026-11-06 06:27'
 labels: []
 dependencies: []
 references:
@@ -127,4 +127,9 @@ Full-suite attempt exposed and fixed optional-rhoE compatibility with historical
 Paused for user clarification/approval before further solver work: LOCAL_RESTORE is a separate prepared-RHS/pending-tail training checkpoint path, not ordinary RESTART; direct forcing interaction needs an explicit support/rejection decision. Also need approved build allocation/resources; pinned CUDA toolkit unavailable on current login node. docs/direct-channel-force-validation.md records exact proposed six three-step solver launches (18 timesteps), resource candidates, commands, 120-second/256-MiB per-launch bounds and remaining evidence. Task remains In Progress; acceptance criteria not checked.
 
 Approval received for LOCAL_RESTORE rejection and proposed real-solver tests; compute allocations may now be requested on debug-gpu outside test fixtures. Before rebuilding, checking existing running jobs to avoid modifying an executable/source tree in use.
+
+User confirmed direct+LOCAL_RESTORE must fail and ordinary RESTART remains supported. Added shared runtime rejection, production host parsing tests and PI CPU measurement/integral/duplicate-stage/restart-history/disabled regressions. Actual host .cu units are compiled unchanged with test-only Charles interface/one-rank transport bindings.
+Approved clean CUDA/LOCAL_ACTOR build completed in allocation 6178282 on debug-gpu/d-7-5-1 in 2m04s; pinned CUDA12.9.41/GCC13.3/OpenMPI4.1.8/sm70. Executable SHA256 a4b812ad9519cb1f5ad6a43e0b0ccf2b5a2240278ed02fa79b99a06acb6e8949. ldd/cuobjdump checks passed. Existing running live jobs use historical tree and were not modified.
+Approved test allocation 6178302 used one V100 GPU, four CPUs, 16GiB. First fresh DSM attempt failed in MPI_Init: direct srun lacks compatible PMI support with pinned OpenMPI. Zero flow timesteps advanced; -x stopped remaining five launches; no retry performed; allocation released. Shared input/executable SHA256 checks remained identical. Evidence under artifacts/task058-approved; docs/direct-channel-force-validation.md records exact failure and build/runtime identities.
+Paused for approval of corrected launcher: srun --mpi=none --nodes=1 --ntasks=1 --gpus-per-task=1 /usr/local/pkg/openmpi/4.1.8/bin/mpirun -np 1 EXECUTABLE. Propose a fresh six-launch attempt with unchanged cases and 120s/256MiB per-launch bounds, preserving failed evidence. No further solver launch until approval.
 <!-- SECTION:NOTES:END -->
