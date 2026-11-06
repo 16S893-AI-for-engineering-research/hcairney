@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 06:13'
+updated_date: '2026-11-06 06:20'
 labels: []
 dependencies: []
 references:
@@ -112,6 +112,8 @@ Implementation execution (supersedes planning-only restriction above):
 3. Extend primary CSFD observations/trace guards and independent reader/checker regressions without changing ordinary output compatibility.
 4. Add opt-in isolated solver tests and validation documentation. Run host tests only initially.
 5. Before any actual Charles test, present exact cases, commands, resources, runtime/storage bounds and pending build/resource needs to the user; await explicit approval. Never request allocations automatically. Keep task In Progress until both model/restart evidence exists.
+
+User approved explicitly rejecting direct forcing with LOCAL_RESTORE while supporting ordinary RESTART mesh flow.sles. User approved the six proposed three-step solver launches and use of the cluster debug-gpu partition (actual name confirmed by sinfo) for build/run allocations. Preserve 120-second/256-MiB per-launch limits and no retries; stop for review on failed launches or changed scope.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -123,4 +125,6 @@ Core implementation in canonical tree: shared profile/slab CPU/GPU measurement, 
 Targeted command with CHANNEL_SGS_CHARLES_SOURCE pointing to canonical source: python -m pytest tests/test_channel_force_direct.py tests/test_channel_force_direct_check.py tests/test_channel_force_direct_solver.py tests/test_field_dump.py tests/test_field_dump_writer.py tests/test_dsm_dataset.py tests/test_actor_workflow.py => 166 passed, 4 solver tests skipped. Real-header non-CUDA syntax-only checks passed for shared measurement, PI, direct, ig.cpp and charlesCommon.cpp using OMPI_CXX=/usr/bin/g++. git diff --check passed.
 Full-suite attempt exposed and fixed optional-rhoE compatibility with historical eight-field DYNAMIC registry. Subsequent full suite had no reported failure before a 300-second bound but did not finish; not a full-suite pass. Console pytest entry point also has an existing scripts-import collection issue; python -m pytest avoids it.
 Paused for user clarification/approval before further solver work: LOCAL_RESTORE is a separate prepared-RHS/pending-tail training checkpoint path, not ordinary RESTART; direct forcing interaction needs an explicit support/rejection decision. Also need approved build allocation/resources; pinned CUDA toolkit unavailable on current login node. docs/direct-channel-force-validation.md records exact proposed six three-step solver launches (18 timesteps), resource candidates, commands, 120-second/256-MiB per-launch bounds and remaining evidence. Task remains In Progress; acceptance criteria not checked.
+
+Approval received for LOCAL_RESTORE rejection and proposed real-solver tests; compute allocations may now be requested on debug-gpu outside test fixtures. Before rebuilding, checking existing running jobs to avoid modifying an executable/source tree in use.
 <!-- SECTION:NOTES:END -->
