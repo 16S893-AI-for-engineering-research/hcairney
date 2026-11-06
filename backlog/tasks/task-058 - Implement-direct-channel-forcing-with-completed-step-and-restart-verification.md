@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 06:50'
+updated_date: '2026-11-06 06:58'
 labels: []
 dependencies: []
 references:
@@ -143,4 +143,9 @@ Independent offline checks of saved fields: after/completed arrays bit-identical
 Paused before additional work/runs for approval of checker scale correction (retain2e-12 coefficient, add independently constructed near-zero-change/corruption regression), offline recheck of saved DSM output, then remaining five launches/15timesteps with unchanged resource bounds and modified launcher. Task remains In Progress.
 
 Approved checker fix implemented after red-green regression: three independently constructed zero/small-positive/small-negative correction cases failed the old aggregate momentum bound, then passed with the unchanged 2e-12 coefficient applied to summed mass-weighted primary velocity scales; deliberate all-cell/outside-slab errors remain rejected. Checker unit suite: 23 passed. A grouped host test command timed out before finishing; not recorded as a pass. Full offline saved fresh DSM check (three steps, density evolution, fields, trace, final ordinary checkpoint) now passes; rechecked-dsm.json preserves the new result alongside the original failed pytest evidence. Proceeding with only the user-approved remaining five launches, selected by three explicit test IDs, in artifacts/task058-remaining-approved; no solver/executable/input changes.
+
+Implemented user-approved aggregate momentum scale correction; 2e-12 coefficient unchanged. Three independent zero/small positive/small negative correction cases reproduced the old scale failure and pass after fix; deliberate all-cell/outside-slab errors still fail. Full saved fresh DSM field/trace/density-evolution/final-checkpoint recheck passes without a new solver launch. Original failed report preserved; later offline result is artifacts/task058-retry-approved/rechecked-dsm.json.
+Conditional remaining-five batch executed in allocation6178369 on debug-gpu/d-7-5-1, one V100GPU-af0a01fe-fd4e-0ebe-1d1e-22a5448c6189, four CPUs16GiB, unchanged modified launcher and120s/256MiB bounds. Fresh LOCAL_ACTOR PASSED all three timestep checks and final checkpoint. DSM seed-restart was interrupted before first timestep by FileNotFoundError in output monitor: manifest.pending disappeared between is_file and stat during normal publication. -x stopped the other cases; allocation released after1m02s. Original outcome1passed1failed; evidence76MiB and matching input/executable/checker/fixture checksums under artifacts/task058-remaining-approved. No solver retry after failure.
+Fixed monitor race with test-first deterministic deletion regression: single stat per path, ignore only FileNotFoundError, count regular-file sizes, preserve permission/other error failures. No resource limit or solver-code changes. Forcing/checker tests37passed. Broader targeted suite177passed4intentional solver skips in244.16s; git diff --check passes. Earlier grouped180s host timeout not counted as pass.
+Task remains In Progress: both fresh model runs now have completed-step evidence; four ordinary-restart launches/twelve timesteps still need completed evidence. Proposed continuation is only the two ordinary-checkpoint-restart tests (DSM and LOCAL_ACTOR), same resources/inputs/limits, fresh output and preserved prior attempts. Await user approval before retrying interrupted DSM seed or launching more solver runs.
 <!-- SECTION:NOTES:END -->
