@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 06:58'
+updated_date: '2026-11-06 06:59'
 labels: []
 dependencies: []
 references:
@@ -118,6 +118,8 @@ User approved explicitly rejecting direct forcing with LOCAL_RESTORE while suppo
 User approved one fresh retry of the six three-step solver launches using srun --mpi=none --nodes=1 --ntasks=1 --gpus-per-task=1 /usr/local/pkg/openmpi/4.1.8/bin/mpirun -np 1 EXECUTABLE. Use artifacts/task058-retry-approved, preserve artifacts/task058-approved, retain 120-second/256-MiB per-launch bounds and stop at the first failed case. No solver/input/build changes for this launcher-only retry.
 
 User approved the aggregate momentum scale correction with unchanged 2e-12 coefficient: add up mass-weighted pre/post velocity-scale error allowances, add an independent small/zero-correction regression and corruption rejection checks, then recheck existing fresh DSM fields/checkpoint without solver execution. If that passes, execute only the remaining five launches (15 timesteps) with the previously approved modified launcher and unchanged 120-second/256-MiB limits; preserve both previous attempts and stop on first failure.
+
+User approved rerunning only the two ordinary-checkpoint-restart tests after the monitor fix: four launches (DSM seed/continuation and LOCAL_ACTOR seed/continuation), twelve timesteps total, modified srun --mpi=none -> mpirun -np 1 launcher, unchanged executable/inputs and 120-second/256-MiB bounds. Use fresh artifacts/task058-restarts-approved, preserve all previous attempts, and stop on first failure.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
