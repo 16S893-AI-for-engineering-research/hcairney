@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 01:01'
-updated_date: '2026-11-06 01:01'
+updated_date: '2026-11-06 01:02'
 labels: []
 dependencies: []
 ordinal: 60000
@@ -19,7 +19,7 @@ The user wants one in-repository CharLES source tree with its executable built b
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 charles/ contains the selected solver, common code and Makefiles, verified identical to the recorded 562-file source snapshot with no copied binaries or settings stamps
+- [ ] #1 charles/ contains the selected solver, common code and Makefiles, verified against the recorded 562-file snapshot, excluding four extensionless compiled programs and two empty test outputs; no binaries or settings stamps are copied
 - [ ] #2 Generated CharLES build files are excluded from Git while source files remain visible
 - [ ] #3 Documentation gives manual TXE1 allocation, dependency configuration, native build, solver build, rebuild and executable selection instructions, with no build or launch performed
 <!-- AC:END -->
@@ -30,4 +30,6 @@ The user wants one in-repository CharLES source tree with its executable built b
 1. Copy the exact recorded source-only solver/common/Makefile bundle into charles/ and verify all 562 hashes.
 2. Add scoped generated-file exclusions and local-source provenance/build documentation using the existing validated TXE1 recipe.
 3. Verify source integrity, Git exclusions and documented paths/commands without compilation, allocation or solver launch; preserve existing configurations and historical outputs.
+
+Inspection found four extensionless ELF/Mach-O programs and two empty test.out files in the historical 562-file bundle. Exclude these six generated files; verify the remaining 556 files exactly, without changing source.
 <!-- SECTION:PLAN:END -->
