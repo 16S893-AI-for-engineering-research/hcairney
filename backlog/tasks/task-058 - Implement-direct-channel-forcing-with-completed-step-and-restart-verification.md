@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
-updated_date: '2026-11-06 05:43'
+updated_date: '2026-11-06 05:44'
 labels: []
 dependencies: []
 references:
@@ -105,6 +105,13 @@ Planning-only plan requested by the user; keep the task To Do. Source inspection
    - Once an appropriate compute-node allocation, environment and explicit resources are provided, run pytest --run-charles -m charles_solver tests/test_channel_force_direct_solver.py. Tests consume the existing allocation; propose/review resource and storage limits before expensive execution. Require completed-step and restart evidence for both supported models; keep missing evidence pending rather than mark the task complete after equations-only tests.
    - Write docs/direct-channel-force-validation.md with exact commands, build/runtime resource settings, profiles, checkpoint inspection method, tolerances, actual results and outstanding checks. Document input examples, unsupported scope, logging/verification controls, end-of-step rather than stage force interpretation, potentially large forces/no clipping and loss of slab-mean fluctuations.
    - Defer timestep-sensitivity assessment of forcing and flow statistics to later work; it is not required to close this task. Record the deferral in the validation document unless results are already available. Do not claim validated physics or retained RK integration order from exact slab matching. Stage-integrated enforcement remains out of scope.
+
+Implementation execution (supersedes planning-only restriction above):
+1. Recheck canonical source; add required standalone production-helper tests and preserve PI measurement/controller behavior while sharing profile/slab arithmetic and CPU/GPU measurement ownership.
+2. Add strict direct inputs, runtime restrictions, final-startup selection, one completed-step CUDA impulse and cleanup; audit DSM/LOCAL_ACTOR refresh and restart paths.
+3. Extend primary CSFD observations/trace guards and independent reader/checker regressions without changing ordinary output compatibility.
+4. Add opt-in isolated solver tests and validation documentation. Run host tests only initially.
+5. Before any actual Charles test, present exact cases, commands, resources, runtime/storage bounds and pending build/resource needs to the user; await explicit approval. Never request allocations automatically. Keep task In Progress until both model/restart evidence exists.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
