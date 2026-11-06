@@ -1,10 +1,11 @@
 ---
 id: TASK-060
 title: Add CMA configuration and actor-vector conversion
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-06 09:25'
+updated_date: '2026-11-06 09:27'
 labels:
   - cma
 dependencies: []
