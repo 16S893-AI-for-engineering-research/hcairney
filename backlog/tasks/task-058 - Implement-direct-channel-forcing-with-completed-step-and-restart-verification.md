@@ -1,7 +1,7 @@
 ---
 id: TASK-058
 title: Implement direct channel forcing with completed-step and restart verification
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-06 05:08'
