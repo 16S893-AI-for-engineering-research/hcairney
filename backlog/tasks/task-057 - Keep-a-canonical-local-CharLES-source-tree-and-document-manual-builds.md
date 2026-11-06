@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 01:01'
-updated_date: '2026-11-06 01:02'
+updated_date: '2026-11-06 01:04'
 labels: []
 dependencies: []
 ordinal: 60000
@@ -33,3 +33,9 @@ The user wants one in-repository CharLES source tree with its executable built b
 
 Inspection found four extensionless ELF/Mach-O programs and two empty test.out files in the historical 562-file bundle. Exclude these six generated files; verify the remaining 556 files exactly, without changing source.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Created charles/ with 556 files hash-matching both the original external tree and recorded TASK-049 snapshot. Omitted four extensionless compiled programs and two empty outputs. Added scoped build-output exclusions, source provenance, docs/build-charles.md and links from README/boundary/TXE1 docs. Checks: all 556 hashes match; exact imported inventory; no ELF/Mach-O/archive signatures, objects, executables, outputs or symlinks; 558 source/docs files visible to Git; 11 generated paths ignored; all seven documented bash blocks pass bash -n; documentation links resolve; git diff --check passes. No allocation, compilation, launch, configuration migration, historical deletion or external modification. Preserved pre-existing README changes and unrelated plotting files.
+<!-- SECTION:NOTES:END -->
