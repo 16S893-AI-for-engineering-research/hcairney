@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-06 09:27'
+updated_date: '2026-11-06 09:30'
 labels:
   - cma
 dependencies: []
@@ -54,3 +54,12 @@ Provide the validated inputs and policy representation needed by a separate CMA 
 - [ ] #2 Configuration fields and actor-vector ordering are documented without inventing scientifically justified defaults for experiment choices.
 - [ ] #3 A commented CMA TOML example and documentation explain path/restart resolution, source-field precision reuse, existing-format candidate snapshot metadata conventions, and CMA-managed solver step budgeting; the approved design document is kept consistent. Example experiment settings are explicitly illustrative, not production recommendations.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add CPU tests and a separate strict CMA TOML loader with retained per-worker input/placement resolution and restart-aware step budgets. Reuse existing mapping/reference and source-field contracts.
+2. Add actor-only loading and explicit canonical float64 vector/layer conversion; export immutable DPG v1 candidates with original artifact provenance and zero behavior noise.
+3. Add lazy optional cma dependency access, commented configuration example, and configuration/snapshot/design documentation.
+4. Run focused CPU tests and existing snapshot/RL regressions, record results, and verify acceptance criteria. No solver launches.
+<!-- SECTION:PLAN:END -->
