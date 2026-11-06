@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-06 09:41'
+updated_date: '2026-11-06 09:55'
 labels:
   - cma
 dependencies: []
@@ -68,4 +68,13 @@ Provide the validated inputs and policy representation needed by a separate CMA 
 
 <!-- SECTION:NOTES:BEGIN -->
 Implemented separate strict CMA TOML loading and read-only input preparation, restart-aware exact/bounded NSTEPS budgets, native mesh/flow hash and population checks, actor-only loading, canonical float64 vectors, direct zero-noise DPG v1 candidate export, lazy optional cma import, and illustrative example/documentation. Test-first missing API failures observed for budgets, conversion/export, and preparation; focused CPU suite currently 32 passed. Baseline existing snapshots/integration: 73 passed. No solver/GPU runs.
+
+Final verification (CPU only):
+- Baseline: .venv/bin/python -m pytest tests/test_snapshots.py tests/test_snapshot_integration.py -q -> 73 passed.
+- Focused final CMA files: tests/test_cma_config.py, tests/test_cma_actor.py, tests/test_cma_integration.py -> all 43 cases passed (also included in final isolation run). Covers invalid TOML/settings, effective restarts, native mesh hashes/population, idle/resumed budgets, actor-only loading, pi5/pi10 layouts, signed zeros, float32 overflow/parity, behavior identity and exclusive publication.
+- Final optional-dependency isolation: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python with an import finder deliberately raising ModuleNotFoundError for cma, then pytest.main on the three CMA files plus tests/test_actor_pretraining.py tests/test_actor_learning.py tests/test_offline_learning.py tests/test_snapshots.py tests/test_snapshot_integration.py tests/test_config.py tests/test_contracts.py -q -> 422 passed in 107.07s. Separate subprocess test blocks cma/torch/numpy for foundation/config/explicit-weight imports and verifies actionable dependency error.
+- Broader run with tests/test_live_run.py and tests/test_precursor.py: 551 passed, one existing timeout-sensitive launcher case [None] failed; isolated rerun passed. Subsequent focused CMA/live/precursor run: 179 passed, existing launcher [cleanup_error] failed because its 0.2-second learner sleep races its 0.2-second shutdown deadline; isolated fresh-process rerun passed (1 passed in 0.87s). Neither existing launcher code nor tests were changed. These runs used substitute CPU children, not real solvers.
+- git diff --check and compileall on the three new modules passed. No real CharLES, GPU, native CUDA, or scientific validation runs.
+Documentation: docs/cma-configuration.md and examples/cma-run.toml describe the complete schema, retained optional diagnostics from human solver input, source-field precision reuse, native compatibility checks, original/effective input ownership, vector ordering and deterministic revision convention. Updated approved design, snapshot specification and README.
+Known boundary: configuration preparation checks fixed human DT and retains original input; full managed-input generation/conflicting-directive handling remains TASK-065, as agreed. Actual native source-type agreement remains TASK-064. No generation/CLI/solver work was added.
 <!-- SECTION:NOTES:END -->
