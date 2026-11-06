@@ -4,6 +4,7 @@ title: Add CMA configuration and actor-vector conversion
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:45'
+updated_date: '2026-11-06 09:25'
 labels:
   - cma
 dependencies: []
@@ -11,6 +12,8 @@ references:
   - src/channel_sgs/pretraining.py
   - src/channel_sgs/snapshot_export.py
   - pyproject.toml
+  - examples/live-run.toml
+  - src/channel_sgs/snapshots.py
 documentation:
   - docs/implement_cma_training.md
   - docs/dpg-snapshots.md
@@ -22,16 +25,25 @@ ordinal: 63000
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Provide the validated inputs and policy representation needed by a separate CMA training path, without constructing an RL learner or changing existing RL contracts. The approved design in docs/implement_cma_training.md is authoritative; TASK-059 documented it but did not implement it. This task owns configuration, actor loading, and explicit-weight candidate export, not the generation loop, CLI execution, or solver changes. Expected scope: 1–2 agent sessions. The initial delivery is single-node and explicitly supports multiple independent environments on the same assigned GPU; multi-node launching remains deferred. Production experiment settings must be supplied separately.
+
+## Agreed clarifications
+
+- Human-facing configuration is a separate versioned TOML file following existing RL conventions (see examples/live-run.toml): explicit cma_version, named sections, TOML-relative paths, rejection of unknown fields, and [[workers]] entries for placement. This task delivers the schema, loader, validation, resolved representation, commented example, and documentation. TASK-065 consumes it for train/resume execution; do not inherit critic, replay, tracking, RL exploration, or single-GPU safeguards into CMA.
+- A worker-specific ordinary flow restart overrides the common restart; otherwise the worker inherits the common restart. Reject missing effective restart inputs. Resolve and retain each worker's effective mesh/flow pair and placement; check applicable mesh/restart compatibility rather than assuming arbitrary pairs work.
+- Reuse existing snapshot source-field precision declarations and validation unchanged: gradient, cell_volume, rho, mu_lam, and filtered_gradient for pi10, each float32 or float64. These describe actual solver field types, not CMA tuning choices or search/deployment weight precision. Pass the declaration through to export without introducing CMA-specific precision defaults. Checking declarations against actual native solver types belongs to later solver integration.
+- Keep the existing DPG v1 snapshot format and readers; do not create a CMA-specific binary format. Add a dedicated explicit-weight CMA export adapter. base_version is a caller-assigned policy revision, not a pretraining update or necessarily an RL learner step; document a deterministic CMA revision convention. source_artifact_sha256 remains the original pretrained artifact hash. behavior_identity is computed from actual candidate float64 weights and the deployment contract. Set noise.scale=0.0 and noise.seed=0, with no additional behavior-noise operation. CMA's search perturbations are candidate selection, not snapshot behavior noise. Keep campaign/segment/generation/candidate identities and original search vectors in campaign records linked to the snapshot hash, rather than adding fields to the closed snapshot metadata schema. Record these interpretations in the snapshot documentation while preserving existing RL behavior.
+- CMA owns the effective solver NSTEPS rather than requiring the human solver input to predict it. This task defines and tests step-budget calculation/validation; later launcher work generates and retains both original and effective solver inputs. Account for restart STEP, initial warmup on the first actual evaluation, ordinary warmup thereafter, and every collection window. For K>0 evaluations, added steps are initial_warmup + K*collection_steps + (K-1)*ordinary_warmup; idle workers do not advance. A safe pre-assignment upper bound is acceptable. On resume use the new restart and remaining generation budget, applying initial warmup again. Check solver integer limits and finite time endpoints. Do not launch solvers in this task.
+- No further scientific settings are selected here: actual paths, DT, warmup/collection lengths, population, sigma0, and placement remain explicit experiment choices. Keep docs/implement_cma_training.md consistent with these agreed conventions during implementation.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A separate versioned CMA configuration covers actor and solver inputs, common/per-worker ordinary flow restarts, mapping/reference, fixed DT, initial/ordinary warmups, collection length, population, sigma0, seed, generation budget, worker/node/device placement, bind/advertised addresses, port, three timeout classes, campaign output, and optional solver diagnostics; fully resolved settings can be retained.
-- [ ] #2 Invalid or inconsistent settings fail before launch, including invalid counts, nonfinite/nonpositive required scales and durations, duplicate worker identities, and evaluation windows exceeding solver step limits. Version 1 fixes the documented volume-weighted absolute profile objective.
+- [ ] #1 A separate versioned CMA TOML schema, loader, and resolved representation follow existing RL TOML conventions, with explicit cma_version, named sections, TOML-relative paths, unknown-field rejection, and worker tables. Fields cover actor and solver inputs, common/per-worker ordinary flow restarts, mapping/reference, fixed DT, initial/ordinary warmups, collection length, population, sigma0, seed, generation budget, worker/node/device placement, bind/advertised addresses, port, three timeout classes, campaign output, and optional solver diagnostics. Effective per-worker inputs and settings can be retained.
+- [ ] #2 Invalid or inconsistent settings fail before launch, including invalid counts, nonfinite/nonpositive required scales and durations, duplicate worker identities, missing effective restart inputs, and schedules exceeding solver step/time limits. Define and CPU-test CMA-managed NSTEPS budgeting from restart position, first/subsequent warmups, collection windows, and evaluation-count bounds, including idle workers and resumed remaining budgets. Version 1 fixes the documented volume-weighted absolute profile objective.
 - [ ] #3 Repeated assigned GPU devices are accepted explicitly, and population size is not rounded or constrained by worker/GPU counts. Device identifiers preserve scheduler assignment semantics.
 - [ ] #4 The selected pretrained actor loads without a critic and retains feature definitions, architecture, clipping bounds, and direct C_S² output meaning; no extra parameter noise, adaptive normalization, or bound expansion is introduced.
 - [ ] #5 All actor weights and biases round-trip through an explicit canonical layer order with W[out,in] row-major and bias ordering. Search-vector precision is kept separate from float32 deployment conversion.
-- [ ] #6 Immutable candidate snapshots can be exported directly from explicit weights without fabricated pretraining artifacts. Their metadata describes the selected candidate without behavior noise, and snapshot compatibility/inference parity is verified.
+- [ ] #6 A dedicated CMA adapter exports immutable existing-format DPG v1 snapshots directly from explicit candidate weights without fabricated pretraining artifacts or behavior-noise operations. Retain the original actor hash, compute behavior identity from actual candidate weights, use documented policy-revision semantics for base_version and zero noise scale/seed, and reuse existing source-field precision declarations/validation unchanged. Verify unchanged original vectors, expected float32 parameters, reader compatibility/inference parity, and existing RL snapshot behavior. CMA provenance belongs in campaign records linked by snapshot hash, not new snapshot metadata fields.
 - [ ] #7 The cma package is an optional dependency: foundation and existing RL imports/tests work without it, while attempting CMA functionality without it produces an actionable error.
 <!-- AC:END -->
 
@@ -39,4 +51,5 @@ Provide the validated inputs and policy representation needed by a separate CMA 
 <!-- DOD:BEGIN -->
 - [ ] #1 CPU tests for configuration validation, parameter round trips, float32 deployment parity, and optional-dependency isolation pass; commands and results are recorded in the task.
 - [ ] #2 Configuration fields and actor-vector ordering are documented without inventing scientifically justified defaults for experiment choices.
+- [ ] #3 A commented CMA TOML example and documentation explain path/restart resolution, source-field precision reuse, existing-format candidate snapshot metadata conventions, and CMA-managed solver step budgeting; the approved design document is kept consistent. Example experiment settings are explicitly illustrative, not production recommendations.
 <!-- DOD:END -->
