@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-07 23:12'
+updated_date: '2026-11-07 23:26'
 labels:
   - cma
 dependencies:
@@ -66,4 +66,6 @@ Implementation detail: reuse the in-memory DPG snapshot codec and a caller-suppl
 
 <!-- SECTION:NOTES:BEGIN -->
 Implemented solver-independent single-owner controller and immutable in-memory DPG assignments. First test failed on missing module as expected; implemented core and expanded to 27 passing real-CMA fake-evaluator tests (3.40s). Baseline existing CMA tests: 43 passed (87.32s). No solver/GPU runs. Reviewing publication/RNG and adapter boundaries before final regression.
+
+Full-suite attempt outside Slurm was interrupted before completion (incomplete output included two setup errors; not a completed verification). Per user direction, submitted the full CPU suite to debug-gpu as job 6190830, using README host compiler/header setup, one CPU thread per numerical library, CUDA hidden, native GPU/solver opt-ins unset, short node-local TMPDIR, and JUnit output runs/task061-cpu-tests/results.xml. Focused verification already passed: 197 tests in 16.64s.
 <!-- SECTION:NOTES:END -->
