@@ -1,10 +1,11 @@
 ---
 id: TASK-061
 title: Implement deterministic CMA generations with fake evaluators
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-07 22:59'
+updated_date: '2026-11-07 23:06'
 labels:
   - cma
 dependencies:
