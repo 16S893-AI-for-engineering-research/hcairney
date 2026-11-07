@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-07 23:08'
+updated_date: '2026-11-07 23:12'
 labels:
   - cma
 dependencies:
@@ -61,3 +61,9 @@ Agreed approach (planning only; implementation has not started):
 
 Implementation detail: reuse the in-memory DPG snapshot codec and a caller-supplied summary validator (production scoring/step validation remains in the later exchange adapter). Add frozen assignment/receipt/generation records, an owner-thread controller, and synchronous publication snapshots with copied optimizer state. Follow test-first slices and run CPU regressions only.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented solver-independent single-owner controller and immutable in-memory DPG assignments. First test failed on missing module as expected; implemented core and expanded to 27 passing real-CMA fake-evaluator tests (3.40s). Baseline existing CMA tests: 43 passed (87.32s). No solver/GPU runs. Reviewing publication/RNG and adapter boundaries before final regression.
+<!-- SECTION:NOTES:END -->
