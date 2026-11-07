@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-07 23:06'
+updated_date: '2026-11-07 23:08'
 labels:
   - cma
 dependencies:
@@ -58,4 +58,6 @@ Agreed approach (planning only; implementation has not started):
 6. Use the real optional cma package: ask once for the configured population, accept results in any arrival order, and tell once with original vectors and corresponding errors in candidate order only after all results are valid. Stop at the fixed generation budget; report convergence indications without automatic restarts. Evaluation failures stop the campaign without penalties, retries, or replacement workers.
 
 7. Add focused CPU fake-evaluator tests for a known objective, exact ask/tell counts, original-vector preservation and snapshot separation, deterministic queues, out-of-order arrivals, repeated assignment requests, uneven/idle workers including delayed first warmup, duplicate/error handling, budget stopping, and generation-zero/completed-generation publication failure gating. Document controller/evaluator/publisher boundaries and record test commands/results. No solver/GPU runs, networking, launch code, or checkpoint/resume implementation in this task.
+
+Implementation detail: reuse the in-memory DPG snapshot codec and a caller-supplied summary validator (production scoring/step validation remains in the later exchange adapter). Add frozen assignment/receipt/generation records, an owner-thread controller, and synchronous publication snapshots with copied optimizer state. Follow test-first slices and run CPU regressions only.
 <!-- SECTION:PLAN:END -->
