@@ -4,6 +4,7 @@ title: Implement deterministic CMA generations with fake evaluators
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:45'
+updated_date: '2026-11-07 22:59'
 labels:
   - cma
 dependencies:
@@ -37,3 +38,23 @@ Establish the optimizer and scheduling behavior independently of solver executio
 - [ ] #1 Focused CPU tests pass with reproducible seeds and recorded commands/results; no solver or GPU runs are needed.
 - [ ] #2 The generation/evaluator and persistence boundaries are documented so later transport and storage work does not move CMA mutation into worker handlers.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Agreed approach (planning only; implementation has not started):
+
+1. Add a small solver-independent controller with start(), next_assignment(worker_id), submit_result(result), and fail(reason), or equivalent clearly documented operations. A single owning thread mutates CMA; future connection handlers forward requests to that owner. next_assignment returns assignment, wait, or stop. Repeated requests while an evaluation is outstanding return the same assignment; only an accepted result advances the worker queue.
+
+2. Bind assignments/results to campaign, segment, generation, candidate, worker, worker-episode, and snapshot identities. Retain original search vectors separately from immutable float32 deployment snapshots. Assignments specify initial or ordinary warmup and collection steps. Apply initial warmup on each environment’s first actual evaluation, even if initially idle, and hold its policy fixed throughout warmup and collection.
+
+3. Use a dedicated campaign-owned random.Random(seed), separate from CMA randomness. In configured worker order, distribute a shuffled list of candidate IDs 0..P-1 round-robin into fixed queues. Preserve queue order, record assignments, and expose the shuffle RNG state for later checkpointing. Never steal or redistribute work based on completion timing; idle workers wait without advancing flow. Shuffling avoids fixed candidate-index-to-worker/order associations but does not remove continuous-flow history effects.
+
+4. Provide a synchronous Python publisher.publish(boundary_state) interface called only by the controller, never by solvers. Publish generation zero before the first ask(): initialized optimizer and RNG state with zero completed generations, not an extra evaluation. Publish again after every tell(), including the final generation, before permitting another ask(). Expose optimizer state, assignment RNG state, completed-generation count, and relevant generation records needed by TASK-062; TASK-062 owns serialization, atomic disk publication, exports, and resume. Use an in-memory/failing publisher in TASK-061 tests. Publication failure permanently stops this controller; do not roll back or retry in-process. Later transport must keep servicing waiting connections during publication.
+
+5. Accept each valid result once. Compare validated result content, not raw message bytes: an identical duplicate is acknowledged without changing state; conflicting, unknown, stale, misassigned, or wrong-snapshot results stop the campaign. Retain accepted-result receipts across generation transitions within the current segment so delayed identical duplicates remain harmless. Never admit old-segment results into a resumed segment.
+
+6. Use the real optional cma package: ask once for the configured population, accept results in any arrival order, and tell once with original vectors and corresponding errors in candidate order only after all results are valid. Stop at the fixed generation budget; report convergence indications without automatic restarts. Evaluation failures stop the campaign without penalties, retries, or replacement workers.
+
+7. Add focused CPU fake-evaluator tests for a known objective, exact ask/tell counts, original-vector preservation and snapshot separation, deterministic queues, out-of-order arrivals, repeated assignment requests, uneven/idle workers including delayed first warmup, duplicate/error handling, budget stopping, and generation-zero/completed-generation publication failure gating. Document controller/evaluator/publisher boundaries and record test commands/results. No solver/GPU runs, networking, launch code, or checkpoint/resume implementation in this task.
+<!-- SECTION:PLAN:END -->
