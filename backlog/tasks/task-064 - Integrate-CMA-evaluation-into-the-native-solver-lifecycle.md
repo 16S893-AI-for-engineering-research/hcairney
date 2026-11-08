@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 18:23'
+updated_date: '2026-11-08 18:27'
 labels:
   - cma
 dependencies:
@@ -135,4 +135,6 @@ Tests on debug-gpu d-7-5-1, CPU-only: 6193719 intentional missing-header red; 61
 Remaining: strict versioned native worker configuration and actual solver-setting verification; bounded framing/TCP session with communication/error handling; fully allocated device installation/collector reset and sample wiring; thin canonical mode/boundary/wait/stop hooks; isolated native/canonical builds. No design clarification was needed for this owner-core slice; TASK-065 launcher remains out of scope.
 
 User-requested review boundary: the next fresh session should implement the first three numbered remaining-work items (1 native worker configuration, 2 persistent controller connection, 3 snapshot installation and collection), run relevant checks and document evidence, then STOP for user review. This explicitly includes native installation/collector wiring in Stage A; canonical solver integration (point 4) and final canonical build checks (point 5) remain Stage B and require explicit approval after review. The current implementation plan replaces the older sequential/append-only plan so the stopping point is unambiguous. No implementation, builds or runs were performed for this planning update.
+
+Stage A continuation started. Existing three-point Stage A plan remains authoritative. First slice: strict native worker configuration with independent actual-setting verification, then persistent protocol and installation/collector wiring if completed in this session. Mandatory review gate retained; no Stage B or solver runs authorized.
 <!-- SECTION:NOTES:END -->
