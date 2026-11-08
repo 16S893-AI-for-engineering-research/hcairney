@@ -1,10 +1,11 @@
 ---
 id: TASK-064.01
 title: Simplify CMA timing checks and restore pre-TASK-064 solver compiler settings
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-08 20:54'
-updated_date: '2026-11-08 21:20'
+updated_date: '2026-11-08 21:21'
 labels:
   - cma
 dependencies: []
