@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 09:04'
+updated_date: '2026-11-08 17:48'
 labels:
   - cma
 dependencies:
@@ -66,6 +66,8 @@ Connect the CMA worker exchange to the canonical CharLES lifecycle while preserv
 3. Define strict versioned native configuration and separate CMA evaluation owner; implement bounded exchange and validated snapshot installation.
 4. Add thin canonical lifecycle hooks for activation, initial/ordinary warmup, post-step collection, wait/stop/error, preserving RL/precursor behavior.
 5. Run host regressions and isolated canonical build checks on debug-gpu; document evidence and remaining separately approved qualification.
+
+Next focused slice: implement and host-test the separate native CMA evaluation owner before transport/canonical wiring. Reuse the real snapshot decoder; enforce validated prepare -> solver installation/reset confirmation -> exact activation acknowledgement -> warmup/collection -> result acknowledgement. Track first actual assignment, exact continuous boundaries and queue/episode identity; prohibit advancement while waiting/stopped/failed. Configuration, bounded TCP framing, collector wiring and canonical hooks remain subsequent slices.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
