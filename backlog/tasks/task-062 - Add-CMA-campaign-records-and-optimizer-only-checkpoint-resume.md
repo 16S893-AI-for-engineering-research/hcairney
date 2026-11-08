@@ -1,10 +1,11 @@
 ---
 id: TASK-062
 title: Add CMA campaign records and optimizer-only checkpoint resume
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-08 00:54'
+updated_date: '2026-11-08 00:56'
 labels:
   - cma
 dependencies:
