@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:44'
+updated_date: '2026-11-08 22:45'
 labels:
   - cma
 dependencies:
@@ -146,4 +146,16 @@ This decision supersedes the earlier suggestion that TASK-065 needs a native sha
 ## Allocation-check authorization and bounded checklist
 
 The user has explicitly released the allocation-check hold point. Perform one single-node allocation in default_group/debug-gpu with two Volta GPUs, four CPUs, 8 GiB RAM, five-minute ceiling and no requeue. Capture batch/host/child allocation and MPI metadata; compile only a tiny host-only probe against pinned OpenMPI; directly launch three independent probe processes with distinct cwd/TMPDIR and device tokens [first, second, first]. Verify each has MPI rank 0/size 1 and independent reduction/finalization, with a bounded readiness/release phase to establish overlapping lifetimes. Disable MPI GPU support and use host TCP/self transports; do not call CUDA or run CharLES. Preserve exact scripts, hashes, logs and outcomes in the development checkout. No automatic retries or mpirun fallback; stop and report failures. This is an investigation checklist, not the deferred TASK-065 implementation plan.
+
+## Approved allocation check: job 6195274
+
+The user explicitly authorized this check after approving sequential validated-registration worker startup. One submission ran in default_group/debug-gpu on d-7-1-2: one node/task, four CPUs, 8 GiB RAM, two Volta GPUs, five-minute ceiling, no requeue. Accounting reports FAILED, exit 1:0, elapsed 00:00:01; allocation released. No retry or mpirun fallback was attempted.
+
+- GPU metadata established: batch and srun --mpi=none Python host both inherited the same two-entry CUDA_VISIBLE_DEVICES UUID list, with SLURM_JOB_GPUS=0,1 and SLURM_GPUS_ON_NODE=2. The host step additionally supplied SLURM_STEP_GPUS=0,1. Local hostname d-7-1-2 and FQDN d-7-1-2.supercloud.mit.edu agreed with the allocated node. No physical NVIDIA indices were queried or inferred.
+- Three independent host-only MPI probe children were started directly with device strings [first UUID, second UUID, first UUID], distinct process sessions/cwd, and short per-worker TMPDIR paths. This tested supplied process environments, not actual GPU access or shared-GPU computation.
+- The pinned OpenMPI 4.1.8 probe compiled successfully. MPI CUDA support was disabled and ob1/self,tcp transports selected; no CUDA calls, GPU queries, CharLES execution, native-library/solver builds, shared-environment changes or original-checkout writes occurred.
+- Direct MPI startup FAILED: worker 0 exited code 1 in MPI_Init with OPAL ERROR Unreachable in ext3x_client.c:111 and the diagnostic that the application appeared directly launched by srun but OpenMPI lacked the required Slurm PMI support. No probe reached initialized/readiness state. The host stopped its other two owned probe process groups (exit -15); no retries, replacements or environment-filtering experiments were performed.
+- This rules out direct child startup with this unfiltered inherited host-step environment as a working recipe. It does not rule out explicitly isolated singleton MPI startup or establish behavior outside this host environment. The probe did not contain CharLES /cti_shm code: the failure is separate from the startup race and does not change the no-CharLES-change, registration-gated sequential launch decision.
+- Exact scripts, source/executable hashes, batch/host/child environments, logs, accounting, result and detailed findings are retained under artifacts/task065-allocation-20261108/ in the development checkout (findings.md). All four recorded source/executable hash checks passed. Evidence was about 113 KiB before the findings report.
+- Stop point: report the failure before another allocation or fallback. A further approved host-only check could test explicit singleton MPI environment isolation, or a separately reviewed design decision could allow one-rank MPI launchers per worker. Neither is authorized/executed by this result. No implementation plan has been added; TASK-065 remains In Progress.
 <!-- SECTION:NOTES:END -->
