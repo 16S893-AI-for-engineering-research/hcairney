@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 18:56'
+updated_date: '2026-11-08 19:16'
 labels:
   - cma
 dependencies:
@@ -24,6 +24,9 @@ references:
   - native/include/channel_sgs/cma_configuration.hpp
   - native/include/channel_sgs/cma_connection.hpp
   - native/include/channel_sgs/cma_session.hpp
+  - native/include/channel_sgs/cma_worker.hpp
+  - native/include/channel_sgs/cma_device.hpp
+  - native/include/channel_sgs/cma_collection.hpp
 documentation:
   - docs/implement_cma_training.md
   - docs/episodes.md
@@ -155,4 +158,6 @@ Evidence on debug-gpu d-7-5-1, CPU-only allocations: intentional missing-header 
 Safety: cma-development worktree; inspected symlinks/local build configuration; shared .venv read-only with worktree imports verified; host fixtures compiled into node-local scratch. No GPU request/execution, real solver run, native-library/canonical-executable rebuild, canonical lifecycle/mode edit, dependency change or original-checkout/active-precursor modification. No material clarification was needed for implemented points 1–2. Stopping with Stage A unfinished as permitted by its session boundary; next continuation must finish point 3 and then stop for the mandatory Stage A review. Stage B still requires explicit approval.
 
 Stage A point 3 continuation: retain the existing approved plan and review gate. Implement a native worker joining Session to concrete Evaluator/Collector ownership, with complete candidate allocation before replacement and stream retirement before destruction; independently check single-rank all-cell setup against prepared scoring inputs, assemble summaries from collected sources, and route external failures through Session. Add host orchestration/source-validation fixtures plus an opt-in concrete device fixture; run CPU-only regressions and compile device-facing fixture where the supported toolchain is available. No canonical lifecycle edits, final canonical builds or real solver runs.
+
+Stage A point 3 implementation is in place: CollectionPlan independently validates complete single-rank ownership/actual geometry and frozen static source sums; Worker joins the real Session to a concrete Device using existing Evaluator/Collector, with full candidate allocation before replacement, stream retirement, collector-only reset, accepted post-warmup sampling, real source-summary construction, exact activation/result gating and terminal device-error delivery. No canonical hooks or Stage B work. Focused job 6193910: 95 passed/1 unavailable device execution check. Concrete fixture final compile/link job 6193923: success with pinned CUDA 12.9.41, strict flags, sm_70; NOT executed. Wider job 6193922: 706 passed/1 failed/28 skipped, an unchanged live cleanup test raced /proc disappearance after successful process cleanup. Leaving that unrelated test unchanged and rerunning its file plus the full wider command before the Stage A handoff. Earlier wider 6193901 was 707 passed/28 skipped. Details/logs in docs/cma-native-worker.md and build/task064.
 <!-- SECTION:NOTES:END -->
