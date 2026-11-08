@@ -4,6 +4,7 @@ title: Add the CMA controller persistent worker exchange
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:46'
+updated_date: '2026-11-08 03:37'
 labels:
   - cma
 dependencies:
@@ -12,6 +13,8 @@ references:
   - src/channel_sgs/live.py
   - src/channel_sgs/returns.py
   - src/channel_sgs/training_reporting.py
+  - src/channel_sgs/cma_controller.py
+  - src/channel_sgs/cma_storage.py
 documentation:
   - docs/implement_cma_training.md
   - docs/live-boundary.md
@@ -43,3 +46,36 @@ Provide a separate controller-side CMA exchange so independent continuous-flow s
 - [ ] #1 Python protocol and score-validation tests pass with recorded commands/results; existing transport/scoring regression tests remain passing.
 - [ ] #2 The message/version/state contract and fixtures are documented for the native implementation, including identity fields, waiting semantics, and failure handling.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Write the precise CMA wire/message/state contract and fake/native-facing fixtures using the agreed design; identify and document native timing assumptions for TASK-064.
+2. Add bounded network-capable framing/session handling, per-worker connection service, and owner-thread request routing without changing existing RL contracts.
+3. Add registration/activation tracking and the production summary validator; integrate existing assignment, receipt, recording, and failure hooks.
+4. Implement explicit pushed waiting, separately configurable deadlines, strict campaign failure, and bounded stop delivery, including owner/publication-busy cases.
+5. Add deterministic TCP fake-peer tests for normal/uneven/concurrent scheduling, identities/activation, score and timing validation, duplicate handling across generation boundaries, errors/disconnects, all timeout classes, waiting, and stop.
+6. Run focused Python protocol/scoring tests and existing transport/scoring regressions; record commands/results and finalize protocol documentation for TASK-064. No real solver runs.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+## Agreed design from user discussion
+
+- Scope: Python protocol endpoint, production result validation, protocol documentation, and fake-worker tests only. TASK-064 owns the C++/CharLES endpoint, real collection, boundary waiting, and normal early shutdown; TASK-065 owns launcher/startup wiring and generated effective solver inputs. No implementation or solver runs were authorized by this task-record update.
+- Registration is the first worker message after connection. Solver CMA startup code (TASK-064), configured by the launcher (TASK-065), supplies worker/campaign/segment identity, restart step/time, deployment and scoring identities, protocol version, and fixed DT. Validate against independently expected settings; reject unexpected workers, duplicate connections, and old segments.
+- Send assignment metadata and complete existing-format snapshot bytes together. Proposed sequence: register -> assignment/wait/stop; assignment -> activated -> activation accepted; only then run warmup and collection; result -> result accepted -> next assignment/wait/stop. Exact schemas and sequencing must be specified before coding.
+- Use controller-pushed assignments and stop on persistent connections, not worker polling. After explicit Wait, the solver main thread blocks on network input without advancing flow or busy-looping. Assignment resumes work; Stop enters normal shutdown without another flow step. No heartbeat extension initially; socket-loss detection and applicable deadlines remain required.
+- Use one Python connection-service thread per configured worker and one controller-owning thread. Forward requests through bounded queues; only the owner invokes CMAController and mutates CMA. Requests may queue while the owner is busy. Connection servicing must remain responsive to disconnection/shutdown while awaiting owner responses or checkpoint publication. A detected failure must prevent later assignments from being released, including during publication.
+- Startup timeout: service readiness until all expected workers finish registration. Boundary timeout: bounded registration, assignment/snapshot delivery, activation exchange, result transfer/acknowledgement, and stop delivery operations. Evaluation timeout: activation acceptance until a complete result arrives, covering warmup plus collection. Use monotonic whole-operation deadlines, not deadlines extended indefinitely by byte progress. Explicit generation/publication waiting is not active evaluation and has no evaluation timeout. Stop delivery is best-effort within a bound, never an indefinite shutdown wait.
+- Evaluation timeout is configurable wall-clock time and must allow the longest expected warmup/collection plus margin, including initial warmup and GPU sharing. Initially one sufficiently generous configured limit is adequate. Timeout fails the campaign; it never shortens collection or creates a partial score.
+- Results carry the existing compact all-cell bin summary, not merely a worker-computed fitness scalar. Supply a production validate_summary callback using independently expected scoring settings and episode_error, plus activation and timing checks; reuse controller duplicate handling and storage hooks. Fitness is computed independently and retained with the validated summary.
+- Track worker positions from registration. Activation must match the restart position or previous evaluation endpoint. Require exact step/sample counts: collection start = activation step + assigned warmup; collection end = collection start + assigned collection steps; accepted samples = assigned collection steps; duration = collection steps * fixed DT. Exclude warmup/imported state and reject reported advancement while waiting. Define finite-time comparison tolerances accounting for repeated fixed-DT addition, with native-arithmetic assumptions documented and fixtures prepared for TASK-064; do not silently invent an unqualified universal tolerance.
+- Accepted sample count is evidence of completed collection and catches off-by-one/incomplete-window errors; endpoints, duration, and count are checked together. TASK-064 must produce these fields from actual collector/lifecycle state. Consistent reports do not prove producer arithmetic or actual flow behavior; native tests and separately approved TASK-066 runs supply that evidence.
+- Uneven queues intentionally permit different worker step/time endpoints. NSTEPS is a safe overall bound, not the evaluation scheduler. Exhausted workers wait without extra steps and stop normally on the controller message even below NSTEPS. Generated input budgeting belongs to TASK-065; solver early-stop handling belongs to TASK-064.
+- Add a separate CMA protocol module/identifier/version with configurable network-capable bind/advertised addresses. Reuse snapshot codecs, strict JSON/canonicalization, scoring helpers, and framing primitives only where compatible. Do not relax existing RL restrictions globally or inherit replay/reconnect behavior. Specify bounded control/summary/snapshot sizes, buffered data, pending requests, one connection per worker, and one active evaluation per worker.
+- Fake workers are Python TCP test clients, not production supervisors. They register, decode snapshots, acknowledge activation, simulate step/time bookkeeping, return synthetic bin summaries with known fitness, and obey wait/stop. Use controllable threads/signals for concurrent and out-of-order scenarios rather than arbitrary sleeps. Inject bad identities/snapshots/counts/times/summaries, duplicates, disconnects, worker errors, and all timeout classes without solver/GPU execution.
+
+Before implementation, finish exact field schemas, version/size checks, state transitions, duplicate acknowledgement semantics (including after generation completion), publication-time failure/shutdown behavior, and the documented time-comparison rule. These are remaining specification details, not a reopening of the approved scientific/CMA design.
+<!-- SECTION:NOTES:END -->
