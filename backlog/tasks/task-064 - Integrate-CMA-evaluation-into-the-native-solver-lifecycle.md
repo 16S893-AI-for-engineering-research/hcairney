@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 19:34'
+updated_date: '2026-11-08 19:40'
 labels:
   - cma
 dependencies:
@@ -170,4 +170,6 @@ Final evidence: job 6193910 focused collection/worker/session/owner checks 95 pa
 Safety/review gate: cma-development worktree, local/symlink configuration inspected, read-only shared .venv with development imports verified, host builds in node-local scratch and isolated device fixture output under this worktree. No GPU requested or executed, no real solver run, no final native-library/canonical build, no canonical lifecycle/mode/solver_collection hook edit, no dependency change, no original-checkout or active precursor modification. No acceptance criteria/DoD newly checked; task remains In Progress. Stage B, TASK-065 launching and TASK-066 solver qualification were not started. Stage B requires explicit user approval; actual solver runs require separate approval. No unresolved Stage A design clarification remains.
 
 User-requested planning update: make the previously unexecuted GPU checks mandatory in Stage B, including the concrete CMA device/session fixture and existing device collector regression suite. Updated plan point 5, description, acceptance criteria and Definition of Done. Supported GPU execution with configured executables and retained commands/device/toolchain/results/logs is required; compile-only evidence and skips do not fulfill it. Hardware/runtime unavailability must be reported as a blocker. This request updates the task only: it does not approve starting Stage B, request an allocation, or authorize real solver runs. Stage A review gate remains in place, TASK-064 stays In Progress, and TASK-066 solver-run approval remains separate.
+
+Stage B explicitly approved by the user. Proceed under existing Stage B points 4–5: inspect canonical lifecycle and independent actual-setting suppliers, add test-first native/C bridge and thin CMA hooks, run isolated builds/regressions and mandatory allocated CUDA 12.9/sm_70 device fixtures. No real solver runs authorized. Stop for any unclear requirement or unavailable required GPU/runtime.
 <!-- SECTION:NOTES:END -->
