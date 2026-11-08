@@ -1,10 +1,10 @@
 ---
 id: TASK-064.01
-title: Simplify CMA timing consistency checks without changing solver compilation
+title: Simplify CMA timing checks and restore pre-TASK-064 solver compiler settings
 status: To Do
 assignee: []
 created_date: '2026-11-08 20:54'
-updated_date: '2026-11-08 21:07'
+updated_date: '2026-11-08 21:20'
 labels:
   - cma
 dependencies: []
@@ -60,5 +60,10 @@ Verification must rerun the full TASK-064 final Stage B host and GPU regression 
 created: 2026-11-08 21:07
 ---
 User-approved scope addition: replace the initIgGpuImpl/runIgGpuImpl forwarding-wrapper arrangement with the small solver-side failure guard described in acceptance criteria 12-14. This is the only additional solver refactoring authorized by this task; the timing simplification and mandatory build/host/GPU verification requirements remain unchanged. Specification update only: task stays To Do; no implementation, build or solver run performed.
+---
+
+created: 2026-11-08 21:20
+---
+User-confirmed clarification: the solver compilation baseline is the compiler settings that existed before TASK-064 was implemented, not the current post-TASK-064 settings. Remove the timing-only compiler flags and qualification restrictions introduced by TASK-064, as required by acceptance criteria 6-7; preserve the pre-existing CharLES compiler settings and numerical advancement. Title updated to make that baseline explicit. Specification clarification only: task remains To Do; no implementation, builds or solver execution authorized or performed.
 ---
 <!-- COMMENTS:END -->
