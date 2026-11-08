@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-08 20:54'
-updated_date: '2026-11-08 21:22'
+updated_date: '2026-11-08 21:31'
 labels:
   - cma
 dependencies: []
@@ -64,6 +64,12 @@ Verification must rerun the full TASK-064 final Stage B host and GPU regression 
 4. Run isolated clean native/canonical builds with explicit development paths, then full documented Stage B host and allocated supported-GPU selections plus revised timing/guard tests. Retain commands, logs, toolchain and hashes.
 5. Document superseded guarantees and limitations, review each acceptance criterion against evidence, and report any timing discrepancy or verification blocker without widening tolerance. No real solver runs.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Timing simplification, protocol/configuration/C bridge field removals, restored solver flags and solver-side C++11 unwinding guard are implemented. Focused job 6194643: 157 passed (31.63s), no skips, including host/nvcc stage fixtures and guard modes. Initial clean build 6194649 exposed one stale fixture weights reference; replaced with synthetic fixed-DT endpoint, consistent with other fixtures. Dependent unstarted GPU job 6194652 cancelled; clean build rerun 6194675 submitted. Full regression/build evidence pending; no real solver execution.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
