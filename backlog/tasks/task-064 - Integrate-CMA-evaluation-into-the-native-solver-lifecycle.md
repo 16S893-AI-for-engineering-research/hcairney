@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 19:40'
+updated_date: '2026-11-08 20:02'
 labels:
   - cma
 dependencies:
@@ -172,4 +172,6 @@ Safety/review gate: cma-development worktree, local/symlink configuration inspec
 User-requested planning update: make the previously unexecuted GPU checks mandatory in Stage B, including the concrete CMA device/session fixture and existing device collector regression suite. Updated plan point 5, description, acceptance criteria and Definition of Done. Supported GPU execution with configured executables and retained commands/device/toolchain/results/logs is required; compile-only evidence and skips do not fulfill it. Hardware/runtime unavailability must be reported as a blocker. This request updates the task only: it does not approve starting Stage B, request an allocation, or authorize real solver runs. Stage A review gate remains in place, TASK-064 stays In Progress, and TASK-066 solver-run approval remains separate.
 
 Stage B explicitly approved by the user. Proceed under existing Stage B points 4–5: inspect canonical lifecycle and independent actual-setting suppliers, add test-first native/C bridge and thin CMA hooks, run isolated builds/regressions and mandatory allocated CUDA 12.9/sm_70 device fixtures. No real solver runs authorized. Stop for any unclear requirement or unavailable required GPU/runtime.
+
+Stage B implementation in progress: distinct LOCAL_CMA effective-input mode, C/C++11 bridge with bounded/checksummed independent inputs, actual solver/RK suppliers and exclusive early-mode checks, thin startup/boundary/inference/post-step/stop/error/shutdown hooks. First allocated GPU run 6194087 on V100/CUDA12.9 executed collector suite (27 passed) but exposed a float64-source mismatch in the previously unexecuted CMA device fixture; corrected fixture/source contracts to actual canonical float32 fields, no numerical tolerance changed. Rerun 6194098 passed concrete CMA device plus all collector checks (28 passed; newly added bridge variant was not configured and skipped, so final combined GPU checks still pending). Initial isolated native/canonical build 6194097 succeeded. Clean final build 6194173 exposed unqualified b_app in CERR expansion in the new main-level mode checks; fixed namespace binding and submitted rebuild 6194205. No real solver execution or original-checkout artifacts touched; task remains In Progress pending final bridge/GPU/regression evidence.
 <!-- SECTION:NOTES:END -->
