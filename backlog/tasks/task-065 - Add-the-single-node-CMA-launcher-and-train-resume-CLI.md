@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:45'
+updated_date: '2026-11-08 22:50'
 labels:
   - cma
 dependencies:
@@ -158,4 +158,8 @@ The user explicitly authorized this check after approving sequential validated-r
 - This rules out direct child startup with this unfiltered inherited host-step environment as a working recipe. It does not rule out explicitly isolated singleton MPI startup or establish behavior outside this host environment. The probe did not contain CharLES /cti_shm code: the failure is separate from the startup race and does not change the no-CharLES-change, registration-gated sequential launch decision.
 - Exact scripts, source/executable hashes, batch/host/child environments, logs, accounting, result and detailed findings are retained under artifacts/task065-allocation-20261108/ in the development checkout (findings.md). All four recorded source/executable hash checks passed. Evidence was about 113 KiB before the findings report.
 - Stop point: report the failure before another allocation or fallback. A further approved host-only check could test explicit singleton MPI environment isolation, or a separately reviewed design decision could allow one-rank MPI launchers per worker. Neither is authorized/executed by this result. No implementation plan has been added; TASK-065 remains In Progress.
+
+## Approved per-worker mpirun probe follow-up
+
+The user explicitly authorized a bounded host-only follow-up after pointing to the existing precursor mpirun -np 1 command. One new allocation will use the same bounds as job 6195274: default_group/debug-gpu, one node, two Volta GPUs, four CPUs, 8 GiB RAM, five-minute ceiling, no requeue. Start separate pinned OpenMPI mpirun -np 1 invocations from the Python host, with scheduler UUID assignments [first, second, first], separate cwd/TMPDIR and sequential validated probe readiness. Keep all three alive together; verify actual rank/size/reduction/device strings. Start one additional owned cancellation probe, stop only its launcher group, verify its rank exits while the other three stay alive, then release/finalize the other three normally. These are synthetic probe readiness checks, not CMA registration or solver qualification. Disable MPI CUDA support and use host-only transports. Preserve earlier failed evidence; no solver/native builds, CUDA work, environment stripping, automatic retries, or implementation plan. Report results before implementation.
 <!-- SECTION:NOTES:END -->
