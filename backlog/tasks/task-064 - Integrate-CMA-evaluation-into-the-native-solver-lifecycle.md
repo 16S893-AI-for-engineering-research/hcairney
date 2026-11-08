@@ -4,6 +4,7 @@ title: Integrate CMA evaluation into the native solver lifecycle
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:46'
+updated_date: '2026-11-08 08:30'
 labels:
   - cma
 dependencies:
@@ -15,11 +16,16 @@ references:
   - native/adapter/episodes.inc
   - native/adapter/collection.inc
   - charles/src/BFM_RL_HC_TEST/charles_ig.cu
+  - native/include/channel_sgs/solver_collection.inc
+  - charles/src/BFM_RL_HC_TEST/cti_solver_ig_gpu.cu
+  - charles/src/common/cti_solver_rk.hpp
+  - src/channel_sgs/cma_exchange.py
 documentation:
   - docs/implement_cma_training.md
   - docs/episodes.md
   - docs/device-returns.md
   - docs/dpg-snapshots.md
+  - docs/cma-exchange.md
 type: feature
 ordinal: 67000
 ---
@@ -40,6 +46,8 @@ Connect the CMA worker exchange to the canonical CharLES lifecycle while preserv
 - [ ] #6 Workers with no assignment or exhausted queues wait without advancing flow; generation waiting is explicit, and campaign stop releases waiting workers without an extra step.
 - [ ] #7 Native protocol violations, invalid snapshots, lost communication, and solver errors follow strict campaign failure semantics rather than retrying or substituting penalties. Available error context reaches the controller or retained worker logs.
 - [ ] #8 Host/native fixtures exercise protocol compatibility, activation/installation ordering, first versus ordinary warmup, repeated candidates on continuous flow, collector resets, summary identities, and wait/stop behavior. Existing RL and precursor modes retain their documented contracts.
+- [ ] #9 A separate CMA evaluation owner and documented versioned native worker configuration are implemented and tested; TASK-065 owns configuration generation, effective solver inputs and launching. Canonical solver changes remain thin integration hooks, preserving existing numerical advancement and RL/precursor behavior.
+- [ ] #10 Controller assignment preflight and result validation use a documented, conservatively evaluated timing bound for the actual supported compiled RK stage arithmetic, with separate collector-duration validation, exact step/sample/boundary identity checks, and rejection when the bound reaches DT/4. Native fixtures qualify both supported schemes and unsafe cases; no per-step solver bound calculation is introduced.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -48,3 +56,51 @@ Connect the CMA worker exchange to the canonical CharLES lifecycle while preserv
 - [ ] #2 Canonical build checks are performed where the supported toolchain is available, with any unavailable check clearly recorded for solver qualification; native mode/configuration documentation is updated.
 - [ ] #3 No real solver runs are performed without separate explicit approval, and source-level test evidence is not represented as solver or scientific qualification.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Before implementation, arrange the separately discussed isolated worktree/build setup without touching active precursor artifacts; retain the existing in-source solver build behavior.
+2. Finalize the versioned native worker configuration and CMA-specific evaluation-owner interface, documenting TASK-065's generator/launcher responsibilities.
+3. Qualify compiled RK coefficients/compiler arithmetic; implement and document the agreed conservative timing-bound replacement in the Python validator and native fixtures, including assignment preflight and result checks.
+4. Implement bounded CMA native framing/session handling and validated snapshot installation with activation acceptance before advancement; keep RL transport behavior unchanged.
+5. Wire first/ordinary warmup, actual post-step all-cell collection, collector resets and identity-bound summaries into thin canonical solver hooks, preserving continuous flow and numerical ordering.
+6. Implement blocking wait, normal early stop and strict error propagation, including premature NSTEPS exhaustion and no extra flow steps on shutdown.
+7. Run focused host/native protocol, timing, lifecycle and collector fixtures plus existing RL/precursor regressions; perform supported canonical build checks and record commands/results and unavailable checks. Update native configuration/mode and protocol documentation. No real solver runs without separate explicit approval.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+## Agreed specification from user discussion
+
+Specification update only: implementation, worktree creation, builds and solver runs have not started. No further user-level design decisions remain; coefficient/build verification and concrete field naming are implementation work. Keep task To Do until implementation starts.
+
+### Ownership and solver integration
+- Use a small separate CMA evaluation owner, rather than forcing CMA through the existing policy-list/RL/row lifecycle. Reuse snapshot validation, inference, safe installation and all-cell collection helpers where their contracts fit; avoid unrelated RL refactoring.
+- Most new behavior belongs in the native library: worker configuration parsing, persistent protocol, assignment/activation state, first versus ordinary warmup, collector reset, summary assembly, wait/stop/error handling.
+- Canonical solver changes are thin integration hooks: select/init CMA mode, enter a boundary before stepping, install/wait/stop, report completed steps and post-step velocities, finish summaries, identify the compiled RK scheme, and perform normal early shutdown. Shared solver_collection.inc wiring may be used alongside canonical CharLES source changes.
+- Preserve flow equations, RK coefficients, existing time advancement and policy installation ordering. No flow reset, forced RHS/field refresh, critic, replay, tracked-cell training rows or learner updates. Fully validate/allocate before replacement; exact activation identity must be accepted by the controller before any warmup/collection advancement.
+- The CMA owner resets collection and captures actual activation/collection boundaries. Completed summaries go directly to CMA, not through training-row completion. Wait blocks before the next step; stop performs normal cleanup without another step. Hitting NSTEPS before controller-directed campaign completion is a failure, not a partial success. Send errors when communication permits; otherwise retain context in worker logs. No retries or penalties.
+
+### Native worker configuration and task boundary
+- TASK-064 defines, documents and parses a small versioned machine-facing worker configuration, with hand-written/test-generated fixtures. It is not a second human experiment configuration.
+- Specify campaign/segment/worker identity, controller connection/address and timeout settings, trusted deployment/scoring contracts, fixed DT, and required native mode settings. Reject unknown fields, incompatible mode combinations and disagreements with actual solver state/settings. Avoid unnecessary duplicated settings; independently validate any duplicated values.
+- TASK-065 generates this configuration from resolved campaign settings, provides expected registrations, generates effective solver inputs/NSTEPS and launches workers. TASK-064 does not implement the launcher or train/resume CLI.
+
+### Agreed timing-bound replacement
+- The current docs/cma-exchange.md assumption of one time += DT per completed solver step does not match the canonical solver. Preserve time += RK_WGT_SUM[irk] * dt at each stage. TASK-064 explicitly includes the focused Python validator, protocol documentation and fixture changes needed to replace that assumption; do not silently loosen an epsilon or alter solver arithmetic.
+- Source references: cti_solver_ig_gpu.cu stage-time update; cti_solver_charlesCommon.hpp selects the default five-stage scheme or EXPLICIT_RK3; common/cti_solver_rk.hpp defines coefficients. Three-stage increments are [1, -0.5, 0.5] * DT. Negative stage increments are intentional; do not require stage time to increase monotonically.
+- For n completed steps starting at recorded binary64 t0 with fixed DT=d, let s be the stage count and a_j the actual stored binary64 stage coefficients. Define exact mathematical S=sum(a_j), A=sum(abs(a_j)), u=2^-53 and gamma(k)=k*u/(1-k*u).
+- Under qualified round-to-nearest binary64 arithmetic with no overflow/unsupported underflow, use the conservative solver endpoint bound B_solver=gamma(2*s*n)*(abs(t0)+n*d*A)+n*d*abs(S-1). Against the ordinary binary64 comparison endpoint fl(t0+fl(n*d)), add B_comparison=gamma(2)*(abs(t0)+n*d). Accept only if the absolute endpoint difference is <= B_solver+B_comparison, evaluated conservatively with upward-rounded bounds/comparison arithmetic. Handle n=0 as exact boundary equality if applicable.
+- Confirm the actual compiled coefficients and arithmetic/compiler behavior before adopting this formula. Cover permitted contraction or other transformations, or reject unsupported builds; no unrestricted reassociation/fast-math assumptions. Scheme/coefficient identity must agree with independently expected supported values, not arbitrary worker-supplied coefficients. Document and test the final derivation and outward-rounded implementation; any material departure from the agreed contract requires discussion.
+- Check activation -> collection start and collection start -> end separately. Validate the reported collection-start timestamp before using it as the next interval origin. Keep exact activation/previous-boundary timestamps and exact step/sample counts. Collector duration retains a separately derived single-DT-addition bound from zero; it must not receive the larger RK allowance.
+- Reject bounds >= DT/4, invalid/nonfinite arithmetic and time/DT combinations that cannot advance reliably; never increase tolerances to accept an unsafe case. Completed-step advancement is required even though individual stage increments can be negative.
+- Calculate supported scheme constants once. On the controller, preflight each assignment using its known position, DT and window lengths before releasing it; use conservative planning bounds where an eventual boundary is not yet known. On result arrival, calculate/reuse bounds with actual validated interval origins and check duration. The solver records boundaries/counters and does not calculate bounds per step or stage. Bound evaluation is fixed-size arithmetic, not replaying n solver steps, and adds no GPU work, field transfer or synchronization specifically for timing validation.
+- Native fixtures execute the actual time-update arithmetic for both schemes over awkward DT values, long windows and large restart times, including reject cases, missing/extra steps and collector duration. Tests qualify implementation arithmetic, not real-flow or scientific behavior; actual solver qualification remains TASK-066 with separate approval.
+
+### Active precursor protection / deferred workspace setup
+- Existing precursor runs must remain untouched: do not overwrite their executables, native libraries, inputs, restarts or outputs. Preserve the current in-source solver build behavior.
+- Agreed development approach is a separate Git worktree/branch with its own solver objects/executable and native build, checking local configuration and absolute paths so builds cannot target the original checkout. Worktree creation/setup is deferred until after this specification update.
+- The existing .venv may be shared read-only; verify imports select the new worktree (for example with PYTHONPATH pointing at its src). Do not install/upgrade/remove dependencies or redirect editable installs in the shared environment while runs are active. Use a separate environment if dependency changes are needed.
+<!-- SECTION:NOTES:END -->
