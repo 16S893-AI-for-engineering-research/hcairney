@@ -1,0 +1,50 @@
+---
+id: TASK-064.01
+title: Simplify CMA timing consistency checks without changing solver compilation
+status: To Do
+assignee: []
+created_date: '2026-11-08 20:54'
+labels:
+  - cma
+dependencies: []
+references:
+  - src/channel_sgs/cma_timing.py
+  - src/channel_sgs/cma_exchange.py
+  - native/include/channel_sgs/cma_configuration.hpp
+  - native/include/channel_sgs/solver_cma.inc
+  - native/include/channel_sgs/cma_adapter.h
+  - native/adapter/cma.cpp
+  - charles/src/BFM_RL_HC_TEST/Makefile
+documentation:
+  - docs/cma-native-worker.md
+  - docs/cma-exchange.md
+  - docs/build-charles.md
+parent_task_id: TASK-064
+type: enhancement
+ordinal: 73000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+User-approved follow-up to TASK-064: its compiler-qualified RK rounding bounds are more complicated and intrusive than the intended safeguard. Trust the existing solver to advance using its independently verified configured fixed DT; validate exact accounting and check reported physical time for consistency, rather than independently qualifying numerical integration or compiler arithmetic. This deliberately supersedes the RK-specific timing-bound, assignment timing-preflight and timing-only compiler-qualification requirements in TASK-064, including acceptance criterion 10 and the agreed timing-bound replacement notes. It does not weaken other CMA contracts or reopen unrelated solver refactoring.
+
+The agreed tolerance is an internal, documented absolute tolerance of 0.01 * DT, with no new user setting, no total-time-relative allowance and no automatic widening. The user has confirmed the existing candidate-boundary behavior: prepare the next RHS with the current candidate before waiting; preserve that prepared work across waits and installation of the next candidate, without forced refresh.
+
+Verification must rerun the full TASK-064 final Stage B host and GPU regression selection, plus new or revised timing tests, and isolated native/canonical build checks. The historical baseline is 719 host and 181 GPU checks, with 46 mandatory device/bridge/collector checks included in those 181; these counts identify prior evidence, not immutable targets after replacing obsolete timing tests. Use docs/cma-native-worker.md, Stage B reproduction and evidence, as the suite reference. GPU execution is required, not compile-only or skipped evidence. This task records future work only; no implementation or real solver execution is authorized by its creation.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The configured worker DT is independently checked against the actual solver fixed DT; nonfinite or nonpositive DT and variable-timestep operation are rejected. Existing non-timing mode, deployment, geometry, snapshot and installation validation remains strict.
+- [ ] #2 Warmup and collection step counts, collection sample counts, candidate identities and shared evaluation boundaries remain exact; missing or extra steps/samples and inconsistent boundary identities fail rather than being tolerated by timestamp checks.
+- [ ] #3 Warmup and collection timestamps are checked separately using abs(reported_end_time - (validated_start_time + number_of_steps * DT)) <= 0.01 * DT. Collection-start time is validated before it is used as the collection origin. Timestamp discrepancies outside the tolerance are hard failures.
+- [ ] #4 Collector duration is checked against collection_steps * DT using the same absolute 0.01 * DT tolerance; sample counts remain exact and collector sampling/accumulation behavior is unchanged.
+- [ ] #5 Nonfinite reported timestamps or duration and positive-step intervals whose reported endpoint does not advance are rejected. The tolerance is internal and documented, is not relative to total simulation time, and is never automatically widened for long intervals or large restart timestamps.
+- [ ] #6 CMA no longer derives or evaluates RK-coefficient-specific timing bounds or assignment timing preflights. RK identity/coefficient matching, compiler-version restrictions and floating-point arithmetic attestations required solely for the old timing bound are removed from runtime/configuration/protocol requirements, with all producers, consumers and fixtures updated consistently.
+- [ ] #7 The CMA-added host -fno-fast-math/-ffp-contract=off flags and CHANNEL_SGS_CMA_HOST_STRICT requirement are removed. Existing CharLES compiler settings and numerical advancement, RK coefficients, stage-time update, speculative RHS preparation, candidate installation ordering and no-refresh behavior remain unchanged.
+- [ ] #8 Tests cover accepted rounding differences, equality at and rejection beyond the tolerance boundary, wrong timestamps/duration, exact count and identity failures, invalid values, both existing RK schemes, and representative timesteps, evaluation lengths and restart times. Legitimate rounding discrepancies exceeding 0.01 * DT are reported for user review rather than silently widening the tolerance. Obsolete arithmetic-qualification tests are replaced, not retained as contradictory requirements.
+- [ ] #9 Isolated native-library and canonical CharLES build checks pass with the restored compiler settings in the cma-development worktree. Follow docs/build-charles.md and explicitly set CHANNEL_SGS_ROOT and CHANNEL_SGS_BUILD to development paths on solver build commands; preserve the original checkout, active runs and shared environment.
+- [ ] #10 The full TASK-064 final Stage B regression selection documented in docs/cma-native-worker.md passes, including all selected host checks and actual allocated supported-GPU execution of the concrete CMA device/session and C bridge fixtures, collector suite, native GPU and collection bridge suites. Configure all required executable environment variables; no unavailable or skipped required device check counts as success. Unavailable hardware/runtime is a completion blocker, and obsolete timing-test replacements and changed test counts are explained.
+- [ ] #11 Documentation and retained evidence describe the simpler trust-based contract, fixed tolerance, superseded guarantees and limitations; record exact build/test commands, suite membership, results, logs, toolchain/GPU details and executable identities. Do not present fixtures as real-flow or scientific qualification, and do not run real CharLES simulations without separate explicit approval.
+<!-- AC:END -->
