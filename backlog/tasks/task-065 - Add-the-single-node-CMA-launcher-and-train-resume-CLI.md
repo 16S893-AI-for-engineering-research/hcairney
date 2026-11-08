@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:42'
+updated_date: '2026-11-08 22:44'
 labels:
   - cma
 dependencies:
@@ -142,4 +142,8 @@ This decision supersedes the earlier suggestion that TASK-065 needs a native sha
 - The user approved the startup decision above and requested that it be recorded, then reported back before performing the proposed allocation check. No allocation check, probe build/execution, solver run, or implementation is authorized by this notes update.
 - The proposed check remains a short single-node, two-GPU allocation (suggested bounds discussed: four CPUs, 8 GiB RAM, five minutes), recording batch/host/child assignment metadata and using host-only independent MPI rank/size probes, with no CUDA calls or CharLES execution. Do not submit or perform it until the user explicitly releases this hold point.
 - No implementation plan has been added.
+
+## Allocation-check authorization and bounded checklist
+
+The user has explicitly released the allocation-check hold point. Perform one single-node allocation in default_group/debug-gpu with two Volta GPUs, four CPUs, 8 GiB RAM, five-minute ceiling and no requeue. Capture batch/host/child allocation and MPI metadata; compile only a tiny host-only probe against pinned OpenMPI; directly launch three independent probe processes with distinct cwd/TMPDIR and device tokens [first, second, first]. Verify each has MPI rank 0/size 1 and independent reduction/finalization, with a bounded readiness/release phase to establish overlapping lifetimes. Disable MPI GPU support and use host TCP/self transports; do not call CUDA or run CharLES. Preserve exact scripts, hashes, logs and outcomes in the development checkout. No automatic retries or mpirun fallback; stop and report failures. This is an investigation checklist, not the deferred TASK-065 implementation plan.
 <!-- SECTION:NOTES:END -->
