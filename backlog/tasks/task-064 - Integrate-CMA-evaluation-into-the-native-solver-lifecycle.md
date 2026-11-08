@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 18:50'
+updated_date: '2026-11-08 18:56'
 labels:
   - cma
 dependencies:
@@ -153,4 +153,6 @@ IMPORTANT unfinished Stage A point 3: Session currently accepts caller-provided 
 Evidence on debug-gpu d-7-5-1, CPU-only allocations: intentional missing-header red jobs 6193811/6193817/6193819; initial configuration+owner job 6193815: 118 passed. Connection job 6193818: 40 passed/1 failed exposed invalid-UTF-8 diagnostic serialization in the fixture; corrected fixture escaping and ensured production session sanitizes diagnostics. Job 6193820: 42 passed. Session fault job 6193823: 13 passed. Final focused job 6193850: 192 passed in 65.16s. Final wider job 6193851: 674 passed/27 skipped in 222.92s, including both pinned-nvcc RK timing schemes. All skips are unavailable opt-in device collector executable checks. Earlier wider 6193848 (662 passed/27 skipped) is superseded. Exact commands, schema/interface details, limitations and job evidence are in docs/cma-native-worker.md, linked from docs/cma-exchange.md; logs under build/task064/*-*.log with matching .err.
 
 Safety: cma-development worktree; inspected symlinks/local build configuration; shared .venv read-only with worktree imports verified; host fixtures compiled into node-local scratch. No GPU request/execution, real solver run, native-library/canonical-executable rebuild, canonical lifecycle/mode edit, dependency change or original-checkout/active-precursor modification. No material clarification was needed for implemented points 1–2. Stopping with Stage A unfinished as permitted by its session boundary; next continuation must finish point 3 and then stop for the mandatory Stage A review. Stage B still requires explicit approval.
+
+Stage A point 3 continuation: retain the existing approved plan and review gate. Implement a native worker joining Session to concrete Evaluator/Collector ownership, with complete candidate allocation before replacement and stream retirement before destruction; independently check single-rank all-cell setup against prepared scoring inputs, assemble summaries from collected sources, and route external failures through Session. Add host orchestration/source-validation fixtures plus an opt-in concrete device fixture; run CPU-only regressions and compile device-facing fixture where the supported toolchain is available. No canonical lifecycle edits, final canonical builds or real solver runs.
 <!-- SECTION:NOTES:END -->
