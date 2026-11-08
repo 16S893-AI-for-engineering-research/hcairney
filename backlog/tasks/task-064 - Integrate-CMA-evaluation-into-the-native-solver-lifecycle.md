@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 17:48'
+updated_date: '2026-11-08 18:06'
 labels:
   - cma
 dependencies:
@@ -68,6 +68,8 @@ Connect the CMA worker exchange to the canonical CharLES lifecycle while preserv
 5. Run host regressions and isolated canonical build checks on debug-gpu; document evidence and remaining separately approved qualification.
 
 Next focused slice: implement and host-test the separate native CMA evaluation owner before transport/canonical wiring. Reuse the real snapshot decoder; enforce validated prepare -> solver installation/reset confirmation -> exact activation acknowledgement -> warmup/collection -> result acknowledgement. Track first actual assignment, exact continuous boundaries and queue/episode identity; prohibit advancement while waiting/stopped/failed. Configuration, bounded TCP framing, collector wiring and canonical hooks remain subsequent slices.
+
+Owner core is implemented and host-verified (41 focused; 523 passed/27 skipped wider). Next: add the strict versioned native worker configuration and bounded persistent exchange, then integrate the existing owner with safe device installation, collector and canonical lifecycle hooks; retain the pending isolated build checks and separately approved TASK-066 run boundary.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -114,4 +116,10 @@ Timing slice implemented (task remains In Progress; no acceptance criteria claim
 Test evidence on debug-gpu d-7-5-2, CPU-only allocations: 6192768 baseline 18 passed and intentional red 9 missing-module failures; 6192769 pinned CUDA12.9 nvcc/GCC fixture and disassembly (mulsd/addsd); 6192777 focused final 101 passed in 15.86s; 6192786 wider CMA/returns/reporting/live/native lifecycle regressions 482 passed, 27 skipped in 156.88s. Skips are opt-in device collector fixtures. An earlier wider command timed out at the harness output-forwarding layer; its Slurm test step completed exit0 but count evidence was lost; its idle allocation 6192773 was explicitly released, and the wider suite rerun with node-direct logging. Reproduction commands and limitations are in docs/cma-exchange.md; local logs under build/task064/. No GPU request, real solver execution, original-checkout build, dependency change, or active precursor modification.
 
 Remaining work: strict versioned native worker configuration; separate CMA evaluation owner and bounded framing/session implementation; fully validated snapshot install plus activation acceptance; thin canonical mode, warmup/post-step collector/wait/stop/error hooks; actual compiled scheme/coefficient/runtime-setting verification; isolated native/canonical build checks. No native integration or canonical-executable qualification is claimed yet. TASK-065 launcher remains out of scope. No design clarification was needed for the timing slice.
+
+Native owner core slice implemented; task remains In Progress with no acceptance criteria claimed complete. Added native/include/channel_sgs/cma_evaluation.hpp (cma::Evaluation), a separate CPU-only owner using the real snapshot decoder, closed assignment/identity checks, exact generation/queue/episode ordering, initial-versus-ordinary warmup, validated prepare -> actual boundary/hash installation confirmation -> exact activation acknowledgement gating, consecutive completed-step bookkeeping, post-step collection eligibility and exact summary boundaries, result acknowledgement/wait/stop, and permanent failure/NSTEPS-exhaustion semantics. No rows/replay/learner or per-step timing-bound dependency. Solver/device installation and collector reset/sampling are explicit caller responsibilities, not implemented or qualified by this core. Native result boundaries are cross-checked with the independent Python exchange validator. docs/cma-exchange.md documents the interface, evidence and limitations.
+
+Tests on debug-gpu d-7-5-1, CPU-only: 6193719 intentional missing-header red; 6193737 23 passed/1 failed exposed floating-point identity counter acceptance (fixed for both receipt types); 6193753 3 failed exposed absent actual installation boundary/hash confirmation (fixed); 6193754 final owner fixtures 41 passed in 14.72s; 6193758 final wider suite 523 passed/27 skipped in 173.19s, including both pinned-nvcc timing schemes. Skips are opt-in device collector executable tests. Earlier wider run 6193743 (before final installation-confirmation change) 510 passed/37 skipped without the ten opt-in pinned timing fixtures; superseded by final run. Logs under build/task064/owner-*.log; reproduction uses the documented wider timing command, whose CMA glob now includes owner fixtures. Shared .venv stayed read-only and imports were verified to this worktree. Initial srun forwarding failures ran no tests; explicitly released the remaining idle allocation 6193702 and used batch jobs with direct logs. No GPU requests, real solver runs, native-library/canonical-executable rebuilds, original-checkout artifacts or active precursor modifications.
+
+Remaining: strict versioned native worker configuration and actual solver-setting verification; bounded framing/TCP session with communication/error handling; fully allocated device installation/collector reset and sample wiring; thin canonical mode/boundary/wait/stop hooks; isolated native/canonical builds. No design clarification was needed for this owner-core slice; TASK-065 launcher remains out of scope.
 <!-- SECTION:NOTES:END -->
