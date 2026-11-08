@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:51'
+updated_date: '2026-11-08 22:53'
 labels:
   - cma
 dependencies:
@@ -29,6 +29,8 @@ ordinal: 68000
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Assemble the CMA components into usable fresh/resumed campaigns inside one shared single-node Slurm allocation. This task owns the thin launcher, CLI, and end-to-end assembly rather than a second worker-supervisor layer or changes to the RL launcher. Multiple independent environments on one GPU are explicitly in scope, as are multiple GPUs on one node. Keep placement/launch separate from training so future remote launch does not require redesigning CMA; actual multi-node launch/qualification is deferred. The approved guide is authoritative. Expected scope: 2–3 agent sessions using substitute solver processes, not real GPU runs.
+
+For TXE1, the controller may invoke a separate pinned mpirun -np 1 command per worker, following the successful host-only probe and existing precursor convention. This still means independent single-rank environments, not one multi-rank simulation or a second Python worker supervisor. Launch the next worker only after the previous worker's registration has been received and validated. Keep this local launch mechanism separate from training so later Slurm node placement can wrap the same per-worker MPI command; the exact multi-node launch/termination recipe remains deferred and unqualified.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -174,4 +176,17 @@ PASSED. One approved follow-up allocation ran on d-7-5-1 in default_group/debug-
 - No CharLES execution/source changes, solver/native-library builds, CUDA calls, GPU queries, dependency changes or original-checkout writes occurred. MPI CUDA support was disabled and host-only transports selected. Probe readiness is not CMA registration; /cti_shm was not exercised. The agreed actual-worker validated-registration launch gate remains unchanged.
 - Detailed report and exact commands/source/hashes/metadata/logs/results/accounting: artifacts/task065-mpirun-20261108/findings.md and neighboring evidence. All four source/executable hashes verified; evidence was about 161 KiB before the report. Earlier failed evidence was preserved unchanged.
 - Report back before implementation. The result supports one pinned mpirun -np 1 per independent worker, not one multi-rank simulation or a second Python worker supervisor. Clarify this in the authoritative design/task wording before implementing. No detailed implementation plan has been added; TASK-065 remains In Progress.
+
+## Agreed launch interpretation and future multi-node compatibility
+
+Following the successful per-worker MPI probe and user review, record the following interpretation for TASK-065. This supersedes earlier notes treating all mpirun wrappers as outside the direct-launch scope; it does not authorize a worker supervisor or multi-rank environment.
+
+- The single-node controller directly owns one command/process group per worker. On TXE1 that command may be the pinned /usr/local/pkg/openmpi/4.1.8/bin/mpirun -np 1 SOLVER, as in the existing precursor configuration. Every invocation represents a separate single-rank solver with its own flow, cwd, temporary paths, log, assigned device and connection identity. Never combine the workers into one mpirun -np WORKER_COUNT simulation. Preserve bounded cleanup of the owned launcher and its solver child.
+- Keep the explicit sequential startup gate: launch a worker, wait for its received and validated CMA registration, then launch the next worker. Earlier workers wait without advancing flow until all expected registrations and publication requirements are satisfied. Do not substitute fixed sleeps or probe-only readiness for actual validated CMA registration. Leave CharLES source unchanged for /cti_shm.
+- The successful evidence is job 6195287 on d-7-5-1: three concurrent independent rank-0/size-1 jobs, distinct and repeated GPU UUID environment assignments, separate TMPDIR, normal MPI finalization, and targeted launcher cancellation that stopped its rank while other jobs survived. See artifacts/task065-mpirun-20261108/findings.md. This is host-only single-node launch evidence, not CUDA/GPU-sharing/flow qualification.
+- Future multi-node operation can preserve one controller and one mpirun -np 1 per independent worker. The additional launch layer must arrange execution on each explicit assigned node using cluster-supported Slurm job steps, preserve that step's GPU restrictions, and stop owned remote work through its Slurm step. A multi-node resource request alone does not place ordinary child processes. Do not assume the local MPI command automatically stays on an intended remote node without placement validation.
+- Confine local/remote process startup, node/device translation and termination to launch/placement code. Candidate scheduling, TCP exchange, scoring, optimizer state and checkpoint logic should not depend on local process inspection, local GPU numbering or controller reads of node-local files. Retain shared project/input/output paths and configurable reachable controller addresses.
+- Exact Slurm job-step flags, concurrent step resource sharing, MPI node confinement, GPU assignment inheritance, remote cancellation and inter-node controller reachability remain later implementation/qualification work. The generic Slurm-step -> one-rank-MPI-command arrangement is a compatible extension boundary, not a tested multi-node recipe. No SSH workaround, remote launch service, multi-node code or new allocation is included now.
+- A future multi-node implementation can initially retain global sequential registration-gated startup. Parallel startup across different nodes with sequencing within each node is only a possible later improvement, not a TASK-065 requirement or a decision to implement now.
+- Reflect this agreed single-rank MPI launch interpretation in docs/implement_cma_training.md before implementation, resolving its direct-launch wording without broadening operational scope. This request updates the task only: no implementation plan, production setting, solver run or further probe is added. TASK-065 remains In Progress.
 <!-- SECTION:NOTES:END -->
