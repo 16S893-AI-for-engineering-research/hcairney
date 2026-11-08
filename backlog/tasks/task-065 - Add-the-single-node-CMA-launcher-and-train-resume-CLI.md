@@ -1,10 +1,11 @@
 ---
 id: TASK-065
 title: Add the single-node CMA launcher and train-resume CLI
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:20'
+updated_date: '2026-11-08 22:25'
 labels:
   - cma
 dependencies:
