@@ -1,11 +1,11 @@
 ---
 id: TASK-063
 title: Add the CMA controller persistent worker exchange
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 04:05'
+updated_date: '2026-11-08 04:12'
 labels:
   - cma
 dependencies:
@@ -20,6 +20,7 @@ documentation:
   - docs/implement_cma_training.md
   - docs/live-boundary.md
   - docs/returns.md
+  - docs/cma-exchange.md
 type: feature
 ordinal: 66000
 ---
@@ -32,20 +33,20 @@ Provide a separate controller-side CMA exchange so independent continuous-flow s
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The versioned network exchange covers worker registration, assignment and complete snapshot delivery, activation acknowledgement, completed summary, explicit waiting, stop, and error. Every evaluation is bound to campaign, resumed segment, generation, candidate, worker, worker-episode, and deployed snapshot identities.
-- [ ] #2 The controller validates registration and exact assignment/snapshot activation before admitting results, including actual step/time boundaries, accepted sample count, collection duration, and scoring contract. Incomplete/invalid snapshots and identity mismatches are rejected.
-- [ ] #3 Fitness is independently checked from the validated all-cell bin summary using the existing mapping/reference and normalization floor: sum(V_b * abs((U_b-Uref_b)/max(abs(Uref_b),u_floor)))/sum(V_b). Warmup/imported initial state are excluded, and means follow fixed-DT post-step time averaging before volume-weighted bin reduction, not averaging instantaneous errors.
-- [ ] #4 Each result is counted once: an identical duplicate has no additional effect; conflicting, stale, misassigned, nonfinite, or otherwise invalid results stop the campaign. Validated bin summaries are retained alongside positive fitness for storage.
-- [ ] #5 Multiple connections are serviced while other workers explicitly wait for generation completion. Startup, evaluation, and boundary timeouts are separately configurable and do not mistake legitimate waiting for ongoing evaluation.
-- [ ] #6 Lost communication, timeout, or explicit worker error stops the campaign without retry, replacement worker, or failure penalty. Stop can release idle/waiting workers without requiring another evaluation or flow step.
-- [ ] #7 Connections use configurable network-capable addresses and do not depend on shared Python memory or controller reads of node-local files. Communication remains separate from launch and CMA mutation stays with the generation owner.
-- [ ] #8 Fake-peer tests cover concurrent and out-of-order workers, activation/identity mismatch, identical/conflicting duplicates, malformed or invalid scores/summaries, disconnects, all timeout classes, waiting, and stop, without critic/replay/tracked-row dependencies.
+- [x] #1 The versioned network exchange covers worker registration, assignment and complete snapshot delivery, activation acknowledgement, completed summary, explicit waiting, stop, and error. Every evaluation is bound to campaign, resumed segment, generation, candidate, worker, worker-episode, and deployed snapshot identities.
+- [x] #2 The controller validates registration and exact assignment/snapshot activation before admitting results, including actual step/time boundaries, accepted sample count, collection duration, and scoring contract. Incomplete/invalid snapshots and identity mismatches are rejected.
+- [x] #3 Fitness is independently checked from the validated all-cell bin summary using the existing mapping/reference and normalization floor: sum(V_b * abs((U_b-Uref_b)/max(abs(Uref_b),u_floor)))/sum(V_b). Warmup/imported initial state are excluded, and means follow fixed-DT post-step time averaging before volume-weighted bin reduction, not averaging instantaneous errors.
+- [x] #4 Each result is counted once: an identical duplicate has no additional effect; conflicting, stale, misassigned, nonfinite, or otherwise invalid results stop the campaign. Validated bin summaries are retained alongside positive fitness for storage.
+- [x] #5 Multiple connections are serviced while other workers explicitly wait for generation completion. Startup, evaluation, and boundary timeouts are separately configurable and do not mistake legitimate waiting for ongoing evaluation.
+- [x] #6 Lost communication, timeout, or explicit worker error stops the campaign without retry, replacement worker, or failure penalty. Stop can release idle/waiting workers without requiring another evaluation or flow step.
+- [x] #7 Connections use configurable network-capable addresses and do not depend on shared Python memory or controller reads of node-local files. Communication remains separate from launch and CMA mutation stays with the generation owner.
+- [x] #8 Fake-peer tests cover concurrent and out-of-order workers, activation/identity mismatch, identical/conflicting duplicates, malformed or invalid scores/summaries, disconnects, all timeout classes, waiting, and stop, without critic/replay/tracked-row dependencies.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Python protocol and score-validation tests pass with recorded commands/results; existing transport/scoring regression tests remain passing.
-- [ ] #2 The message/version/state contract and fixtures are documented for the native implementation, including identity fields, waiting semantics, and failure handling.
+- [x] #1 Python protocol and score-validation tests pass with recorded commands/results; existing transport/scoring regression tests remain passing.
+- [x] #2 The message/version/state contract and fixtures are documented for the native implementation, including identity fields, waiting semantics, and failure handling.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -83,4 +84,16 @@ Implementation approach: keep the agreed six-step plan; specify a separate bound
 Before implementation, finish exact field schemas, version/size checks, state transitions, duplicate acknowledgement semantics (including after generation completion), publication-time failure/shutdown behavior, and the documented time-comparison rule. These are remaining specification details, not a reopening of the approved scientific/CMA design.
 
 Implemented separate cma_protocol.py framing, cma_exchange.py activation/timing/scoring checks, and cma_server.py persistent TCP service with bounded queues and a single CMA owner. Added protocol documentation and real TCP fake peers. Baseline attempts on login shell exposed missing C++ headers/compiler setup; with README environment, focused CMA/scoring/transport suite passed 326 tests. User then required debug-gpu for test execution: all further tests, including repeated final verification, will run there. No solver runs.
+
+Final verification (all subsequent test execution on debug-gpu as requested): Slurm job 6191746, d-7-5-2, 326 passed in 57.81s. Expanded final run: job 6191768, d-7-5-2, 400 passed in 65.60s. Command inside allocation with README CPU compiler/header/thread/TMPDIR environment: .venv/bin/python -B -m pytest tests/test_cma*.py tests/test_returns.py tests/test_device_returns.py tests/test_training_reporting*.py tests/test_live.py tests/test_live_protocol.py tests/test_live_faults.py tests/test_live_shutdown.py -q. Allocation: srun --account=default_group --partition=debug-gpu --nodes=1 --ntasks=1 --cpus-per-task=4 --mem=16G --time=00:15:00 bash --noprofile --norc -c <environment and pytest command>. No GPU allocation, native solver execution, or real flow runs.
+
+Evidence: TCP peers exercise uneven/out-of-order/concurrent generations, snapshot decoding, activation acceptance, positive independently computed receipts, duplicates including across generations, conflicting/stale/misassigned identities, malformed/nonfinite/scoring/timing/count failures, all three timeout classes, explicit idle waiting, worker errors, disconnects and cancellation while publication is blocked. Direct fixtures reject incomplete/corrupted/incompatible snapshots and verify fixed-DT temporal means versus instantaneous errors. Framing fixtures test structural bounds, JSON/checksum failures, bounded nonreading-peer stop, and the synchronized failure/write gate. An active evaluation deadline continues even if a duplicate queues behind another worker storage call. Existing CMA/storage/transport/scoring/reporting regressions pass.
+
+Handoff: docs/cma-exchange.md specifies closed schemas, framing/version/ceilings, no-poll waiting, duplicate acknowledgement/state rules, bounded queues, failure/shutdown while synchronous publication is busy, and the qualified binary64 repeated-addition timing bound. TASK-064 must verify native counter arithmetic and actual lifecycle sampling; aggregate reports alone cannot establish these. TASK-065 supplies expected registration settings and the controller factory/launcher wiring. Existing RL transport restrictions were unchanged.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented the versioned CMA-only persistent TCP exchange, production registration/activation/timing/bin-summary admission, independent positive profile fitness, and bounded single-owner scheduling/failure/stop handling. Documented native-facing contracts and executable fixtures in docs/cma-exchange.md. Verified 400 CMA/storage/scoring/reporting/transport tests on debug-gpu (Slurm 6191768); no solver runs. Native endpoint/lifecycle and launcher remain TASK-064/065.
+<!-- SECTION:FINAL_SUMMARY:END -->
