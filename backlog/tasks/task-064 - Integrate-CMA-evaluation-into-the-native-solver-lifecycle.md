@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 18:06'
+updated_date: '2026-11-08 18:23'
 labels:
   - cma
 dependencies:
@@ -34,7 +34,7 @@ ordinal: 67000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Connect the CMA worker exchange to the canonical CharLES lifecycle while preserving continuous flow and existing RL/precursor behavior. This is the main native/solver integration task: the Python protocol contract is supplied by its dependency, while this task owns the native endpoint, episode ownership, collection, and canonical solver wiring. The approved guide is authoritative. Expected scope: 2–3 agent sessions. Host/native fixtures and build checks belong here; actual solver qualification requires separate approval and is tracked separately.
+Connect the CMA worker exchange to the canonical CharLES lifecycle while preserving continuous flow and existing RL/precursor behavior. This is the main native/solver integration task: the Python protocol contract is supplied by its dependency, while this task owns the native endpoint, episode ownership, collection, and canonical solver wiring. The approved guide is authoritative. Timing validation and the separate native evaluation owner core are implemented and host-tested; solver CMA mode is not yet usable. Remaining work is split into two review-separated stages in the implementation plan. The next session must stop for user review after native configuration, controller connection, and snapshot installation/collection work, before canonical solver hooks or final canonical build checks. Host/native fixtures and build checks belong here; actual solver qualification requires separate approval and is tracked separately.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -61,15 +61,26 @@ Connect the CMA worker exchange to the canonical CharLES lifecycle while preserv
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Verify isolated worktree/import/build paths (completed).
-2. Qualify actual RK coefficients and compiler time arithmetic on debug-gpu; implement conservative controller preflight and separate endpoint/duration checks, with test-first host fixtures.
-3. Define strict versioned native configuration and separate CMA evaluation owner; implement bounded exchange and validated snapshot installation.
-4. Add thin canonical lifecycle hooks for activation, initial/ordinary warmup, post-step collection, wait/stop/error, preserving RL/precursor behavior.
-5. Run host regressions and isolated canonical build checks on debug-gpu; document evidence and remaining separately approved qualification.
+## Completed foundation
+- Isolated cma-development worktree/import/build safety checks.
+- Conservative controller RK timing preflight/result validation and host arithmetic fixtures for both supported schemes.
+- Separate native evaluation owner core with full snapshot decoding, activation gating, first/ordinary warmup bookkeeping, continuous boundaries and wait/stop/failure checks. Latest recorded regression: 523 passed, 27 skipped; this is not solver qualification.
 
-Next focused slice: implement and host-test the separate native CMA evaluation owner before transport/canonical wiring. Reuse the real snapshot decoder; enforce validated prepare -> solver installation/reset confirmation -> exact activation acknowledgement -> warmup/collection -> result acknowledgement. Track first actual assignment, exact continuous boundaries and queue/episode identity; prohibit advancement while waiting/stopped/failed. Configuration, bounded TCP framing, collector wiring and canonical hooks remain subsequent slices.
+## Stage A — next fresh session: implement points 1–3, then STOP FOR USER REVIEW
+1. Native worker configuration: define, document and strictly parse the versioned machine-facing configuration; validate identities, controller address/timeouts, trusted deployment/scoring contracts, fixed DT and evaluation lengths. Reject unknown fields, incompatible modes and disagreements with supplied actual solver settings. Define/test the setting-verification interface, including the supported compiled RK scheme; wiring actual values from the canonical solver belongs to Stage B. TASK-065 still owns configuration generation and launching.
+2. Persistent controller connection: implement the native registration/assignment/activation/result/wait/stop/error exchange against the existing Python protocol. Enforce bounded messages, checksums, strict JSON and deadlines; lost communication or protocol errors fail the campaign without retries or penalties and retain useful diagnostics. Add real native-to-Python protocol fixtures.
+3. Snapshot installation and collection: connect the owner to existing native device-policy allocation/installation and all-cell collector helpers. Validate and allocate fully before replacement; confirm the exact installed identity before advancement. Reset collection without resetting flow or forcing prepared-calculation refresh; collect accepted post-step velocities only after warmup, reduce the source values and assemble/send exact summaries. Add native installation/collector/session integration fixtures and relevant regressions; distinguish host-only evidence from any opt-in device checks and explicitly report unavailable checks. No canonical solver lifecycle/mode wiring in this stage.
 
-Owner core is implemented and host-verified (41 focused; 523 passed/27 skipped wider). Next: add the strict versioned native worker configuration and bounded persistent exchange, then integrate the existing owner with safe device installation, collector and canonical lifecycle hooks; retain the pending isolated build checks and separately approved TASK-066 run boundary.
+MANDATORY REVIEW GATE: after points 1–3 and their relevant checks/documentation, stop and report implemented behavior, commands/results, limitations and remaining work. Keep TASK-064 In Progress. Do not proceed to Stage B, canonical lifecycle/mode changes or final canonical build checks without explicit user approval. If Stage A cannot be completed in one session, record the unfinished portions and stop; do not bypass the review gate to chase the original session estimate. Ask before proceeding whenever a requirement or material design choice is unclear.
+
+## Stage B — only after explicit review approval
+4. Canonical solver integration: add distinct CMA mode selection and thin startup/boundary/install/wait/post-step/result/error/normal-shutdown hooks. Supply and independently verify actual solver settings and compiled RK identity/arithmetic assumptions. Preserve existing numerical advancement and installation ordering, keep RL/precursor behavior unchanged, and do not enter replay/learner paths. Controller stop must prevent another step; premature NSTEPS exhaustion is failure.
+5. Final integration and build checks: qualify the combined native/canonical wiring with relevant fixtures and regressions; perform isolated native-library and canonical solver builds on the supported toolchain with explicit development checkout/build paths; document evidence and remaining limitations. Verify acceptance criteria only against actual evidence.
+
+## Boundaries applying to both stages
+- Use channel_sgs-cma on cma-development and its own writable build paths; leave the original checkout and active precursors untouched. Shared .venv stays read-only with verified worktree imports. Read docs/build-charles.md before builds.
+- No real solver runs without separate explicit approval. Actual solver qualification is TASK-066; launcher/train-resume work is TASK-065. Neither is brought into scope by this split.
+- The two-stage split is a work/review boundary, not a guarantee that Stage A fits a single session. Native fixtures do not establish real-flow or scientific qualification.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -122,4 +133,6 @@ Native owner core slice implemented; task remains In Progress with no acceptance
 Tests on debug-gpu d-7-5-1, CPU-only: 6193719 intentional missing-header red; 6193737 23 passed/1 failed exposed floating-point identity counter acceptance (fixed for both receipt types); 6193753 3 failed exposed absent actual installation boundary/hash confirmation (fixed); 6193754 final owner fixtures 41 passed in 14.72s; 6193758 final wider suite 523 passed/27 skipped in 173.19s, including both pinned-nvcc timing schemes. Skips are opt-in device collector executable tests. Earlier wider run 6193743 (before final installation-confirmation change) 510 passed/37 skipped without the ten opt-in pinned timing fixtures; superseded by final run. Logs under build/task064/owner-*.log; reproduction uses the documented wider timing command, whose CMA glob now includes owner fixtures. Shared .venv stayed read-only and imports were verified to this worktree. Initial srun forwarding failures ran no tests; explicitly released the remaining idle allocation 6193702 and used batch jobs with direct logs. No GPU requests, real solver runs, native-library/canonical-executable rebuilds, original-checkout artifacts or active precursor modifications.
 
 Remaining: strict versioned native worker configuration and actual solver-setting verification; bounded framing/TCP session with communication/error handling; fully allocated device installation/collector reset and sample wiring; thin canonical mode/boundary/wait/stop hooks; isolated native/canonical builds. No design clarification was needed for this owner-core slice; TASK-065 launcher remains out of scope.
+
+User-requested review boundary: the next fresh session should implement the first three numbered remaining-work items (1 native worker configuration, 2 persistent controller connection, 3 snapshot installation and collection), run relevant checks and document evidence, then STOP for user review. This explicitly includes native installation/collector wiring in Stage A; canonical solver integration (point 4) and final canonical build checks (point 5) remain Stage B and require explicit approval after review. The current implementation plan replaces the older sequential/append-only plan so the stopping point is unambiguous. No implementation, builds or runs were performed for this planning update.
 <!-- SECTION:NOTES:END -->
