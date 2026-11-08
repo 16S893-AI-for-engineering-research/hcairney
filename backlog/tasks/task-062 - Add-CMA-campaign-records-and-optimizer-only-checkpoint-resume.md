@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-08 00:56'
+updated_date: '2026-11-08 01:06'
 labels:
   - cma
 dependencies:
@@ -95,4 +95,7 @@ The example 5 -> 8 -> 8 -> 1 actor has 129 parameters. CPU-only measurements of 
 
 <!-- SECTION:NOTES:BEGIN -->
 User clarification: run TASK-062 tests inside a Slurm allocation on this cluster’s debug-gpu partition (the documented partition spelling, referred to conversationally as debug_gpu), not on the login node. Follow README.md, "CPU tests on the Slurm cluster", for the host compiler/header environment, single-threaded numerical libraries, hidden CUDA devices, short node-local TMPDIR, and temporary-file retention settings. Keep native GPU/solver execution opt-ins disabled: TASK-062 remains CPU-only validation even though the allocation is on debug-gpu. Record the Slurm job ID, test commands, results, and retained evidence paths; docs/cma-controller.md provides the preceding TASK-061 debug-gpu test example. This note does not authorize real solver or GPU execution.
+
+Implemented version-1 compact evidence and coherent checkpoint/export bundles in src/channel_sgs/cma_storage.py, plus controller prepare/accept recording hooks and restored-boundary initialization. Documented formats, compatibility and recovery before implementation in docs/cma-storage.md.
+CPU red/baseline job 6191142 (debug-gpu, d-7-5-2): expected missing storage API failure, 29 existing controller tests passed. Green job 6191159: 64 passed. Expanded focused regression job 6191165: 239 passed in 57.75 s (CMA storage/controller/actor/config/integration, snapshots, returns). Logs and JUnit files: runs/task062-cpu-tests/slurm-<job>.out and results-<job>.xml. Full CPU suite job 6191167 is in progress. All jobs use scripts/test-task062-cpu.sh with README compiler/headers, hidden CUDA, disabled device/solver opt-ins and short /tmp storage.
 <!-- SECTION:NOTES:END -->
