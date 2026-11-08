@@ -1,10 +1,11 @@
 ---
 id: TASK-063
 title: Add the CMA controller persistent worker exchange
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 03:37'
+updated_date: '2026-11-08 03:46'
 labels:
   - cma
 dependencies:
@@ -56,6 +57,8 @@ Provide a separate controller-side CMA exchange so independent continuous-flow s
 4. Implement explicit pushed waiting, separately configurable deadlines, strict campaign failure, and bounded stop delivery, including owner/publication-busy cases.
 5. Add deterministic TCP fake-peer tests for normal/uneven/concurrent scheduling, identities/activation, score and timing validation, duplicate handling across generation boundaries, errors/disconnects, all timeout classes, waiting, and stop.
 6. Run focused Python protocol/scoring tests and existing transport/scoring regressions; record commands/results and finalize protocol documentation for TASK-064. No real solver runs.
+
+Implementation approach: keep the agreed six-step plan; specify a separate bounded TCP protocol and binary64 repeated-addition timing bound, then build score/session checks test-first and a connection-thread/owner-thread server. Reuse controller/storage hooks and snapshot/JSON codecs without importing RL state. Exercise CPU TCP peers and existing regressions only.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
