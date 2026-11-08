@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 23:07'
+updated_date: '2026-11-08 23:32'
 labels:
   - cma
 dependencies:
@@ -306,4 +306,14 @@ Following the successful per-worker MPI probe and user review, record the follow
 - Reflect this agreed single-rank MPI launch interpretation in docs/implement_cma_training.md before implementation, resolving its direct-launch wording without broadening operational scope. This request updates the task only: no implementation plan, production setting, solver run or further probe is added. TASK-065 remains In Progress.
 
 Stage 1 started: implementing the approved preparation/input scope only on cma-development. First aligned docs/implement_cma_training.md with separate one-rank MPI commands, validated-registration startup, publication/deadline requirements, /cti_shm limitation and deferred Slurm placement. No solver/native build or GPU execution authorized.
+
+## Stage 1 handoff — complete for documented supported forms
+
+Aligned docs/implement_cma_training.md before launch preparation changes. Added cma_launch.py (read-only allocation/local-node/visible-ordinal device/command/endpoint checks), cma_solver_input.py (literal input handling, managed fields, confined optional outputs, forcing-profile dependencies), and cma_run.py. Interfaces: prepare_cma_run(CONFIG, completed_generations=0) returns canonical prepared data; worker_file_payloads(prepared, segment_id, segment_directory) validates/renders all files in memory; write_worker_files(...) exclusively materializes workers under an already-owned store segment and returns cwd/placement/command/owned-short-tmp manifests. Neither preparation nor materialization launches workers. Generic cma_config retains snapshot precision flexibility, now returns full collectors/input preparation; canonical run preparation enforces float32 fields/float64 volumes and batched_dense. Human bytes including CRLF are preserved. Actual solver behind mpirun and referenced scientific content now participate in retained identities/resume science checks. Supported forms and limits: docs/cma-preparation.md.
+
+Executable substitutes tests/fixtures/cma_solver.py and tests/fixtures/mpirun read generated inputs and exercise real persistent TCP, snapshots, valid summaries, invalid registration/results; early-exit, FIFO registration gate and disconnect controls are ready for Stage 2. Initial fixture integration exposed two failures from pending WAIT frames; fixed fixture receive handling, then all final checks passed.
+
+Final verification command: sbatch artifacts/task065-stage1/cpu-tests.sh tests/test_cma_run.py tests/test_cma_solver_input.py tests/test_cma_launch.py tests/test_cma_config.py tests/test_cma_integration.py tests/test_cma_storage.py tests/test_cma_actor.py tests/test_cma_controller.py tests/test_cma_exchange.py tests/test_cma_tcp.py tests/test_cma_protocol.py tests/test_cma_timing.py. CPU-only job 6195375: 292 passed, 10 skipped in 24.92 s, exit 0. Skips are opt-in CUDA timing-compiler fixtures. git diff --check passed. Shared ../channel_sgs/.venv used read-only, Python 3.12.3 with PYTHONPATH selecting this development checkout; two CPUs/4 GiB/no GPU resource requests. Full commands, intermediate results (including the two corrected fixture failures), logs and allocation accounting: artifacts/task065-stage1/findings.md and adjacent files. No solver/native-library build, real MPI/GPU/CharLES execution, production choices, dependency changes or original-checkout writes.
+
+Next: Stage 2 owns actual process groups/environments, initial-publication readiness and validated per-worker registration notifications/gates, the single startup deadline and bounded cleanup. Stage 3 owns store/CLI assembly; avoid repeatedly embedding full prepared collector assembly payloads in compact checkpoints while retaining generated collector JSON/hashes. No preparation blocker or unresolved user decision identified. TASK-065 remains In Progress; no overall acceptance/DoD items checked and no later stage implemented.
 <!-- SECTION:NOTES:END -->
