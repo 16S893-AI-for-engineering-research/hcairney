@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-08 20:54'
-updated_date: '2026-11-08 21:21'
+updated_date: '2026-11-08 21:22'
 labels:
   - cma
 dependencies: []
@@ -54,6 +54,16 @@ Verification must rerun the full TASK-064 final Stage B host and GPU regression 
 - [ ] #13 During C++ exception unwinding, the guard reports failure when a CMA owner exists and releases CMA resources without throwing, suppressing or replacing the original exception. Normal completion and normal early returns, including controller-directed startup stop, do not trigger failure or guard cleanup. The explicit end-of-run exhaustion check and existing finalization handling remain, including safe finalization after guard cleanup. Guard support stays in the solver-side integration helper; no new separately compiled native-library responsibility is introduced.
 - [ ] #14 Verification covers guard behavior for exceptions before and after CMA owner creation, propagation of the original exception, normal completion, initial controller stop, premature exhaustion and finalization after guard cleanup. These checks accompany the full required TASK-064 host/GPU suite. Documentation states that exception unwinding is covered, but forced termination, MPI_Abort and fatal signals are not; this limitation already exists with the replaced catch-all wrappers and is not a regression.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Replace RK-derived timing bounds/preflight with internal absolute 0.01*DT checks; preserve exact counts, identities and separate validated interval origins. Add test-first boundary/invalid-input coverage.
+2. Remove timing-only RK/arithmetic metadata and compiler restrictions across native configuration, C bridge, protocol and fixtures; retain independent actual fixed-DT and all other validation.
+3. Restore original initIgGpu/runIgGpu bodies with a C++11 solver-side exception-unwinding guard, retaining explicit exhaustion/finalization and no-refresh ordering; add executable guard and source-preservation tests.
+4. Run isolated clean native/canonical builds with explicit development paths, then full documented Stage B host and allocated supported-GPU selections plus revised timing/guard tests. Retain commands, logs, toolchain and hashes.
+5. Document superseded guarantees and limitations, review each acceptance criterion against evidence, and report any timing discrepancy or verification blocker without widening tolerance. No real solver runs.
+<!-- SECTION:PLAN:END -->
 
 ## Comments
 
