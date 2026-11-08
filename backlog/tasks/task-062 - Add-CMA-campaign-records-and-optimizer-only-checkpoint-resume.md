@@ -82,6 +82,15 @@ The example 5 -> 8 -> 8 -> 1 actor has 129 parameters. CPU-only measurements of 
 - [ ] #2 Record/checkpoint versions and the optimizer-only resume limitations are documented, including why resumed runs do not reproduce uninterrupted flow histories.
 <!-- DOD:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Document compact versioned records, atomic bundle publication, compatibility checks, and trusted optimizer-only recovery before implementation.
+2. Add preparation/result recording hooks and a restored-boundary controller path; implement packed evidence, coherent checkpoints/exports, and two-bundle retention.
+3. Add CPU tests for generation zero, RNG recovery, partial evidence exclusion, configuration compatibility, torn appends, and publication/cleanup failures. Run red/green and regression checks only inside debug-gpu Slurm allocations.
+4. Record job IDs, commands, results and evidence; verify acceptance criteria and document limitations.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
