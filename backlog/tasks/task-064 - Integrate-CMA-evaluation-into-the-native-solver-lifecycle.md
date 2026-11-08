@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 18:27'
+updated_date: '2026-11-08 18:48'
 labels:
   - cma
 dependencies:
@@ -21,12 +21,16 @@ references:
   - charles/src/BFM_RL_HC_TEST/cti_solver_ig_gpu.cu
   - charles/src/common/cti_solver_rk.hpp
   - src/channel_sgs/cma_exchange.py
+  - native/include/channel_sgs/cma_configuration.hpp
+  - native/include/channel_sgs/cma_connection.hpp
+  - native/include/channel_sgs/cma_session.hpp
 documentation:
   - docs/implement_cma_training.md
   - docs/episodes.md
   - docs/device-returns.md
   - docs/dpg-snapshots.md
   - docs/cma-exchange.md
+  - docs/cma-native-worker.md
 type: feature
 ordinal: 67000
 ---
@@ -34,7 +38,7 @@ ordinal: 67000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Connect the CMA worker exchange to the canonical CharLES lifecycle while preserving continuous flow and existing RL/precursor behavior. This is the main native/solver integration task: the Python protocol contract is supplied by its dependency, while this task owns the native endpoint, episode ownership, collection, and canonical solver wiring. The approved guide is authoritative. Timing validation and the separate native evaluation owner core are implemented and host-tested; solver CMA mode is not yet usable. Remaining work is split into two review-separated stages in the implementation plan. The next session must stop for user review after native configuration, controller connection, and snapshot installation/collection work, before canonical solver hooks or final canonical build checks. Host/native fixtures and build checks belong here; actual solver qualification requires separate approval and is tracked separately.
+Connect the CMA worker exchange to the canonical CharLES lifecycle while preserving continuous flow and existing RL/precursor behavior. This task owns the native endpoint, episode ownership, collection, and canonical solver wiring; the approved guide is authoritative. Timing validation, the separate evaluation owner core, strict native worker configuration/actual-setting verification, and the persistent native controller session are implemented and host-tested. Solver CMA mode is not yet usable. Stage A remains incomplete: actual device snapshot installation and all-cell collector/session integration (implementation plan point 3) are still required. Stop for review before Stage B; canonical lifecycle/mode hooks and final build checks require explicit approval. Host fixtures do not establish device, solver, or scientific qualification. Actual solver runs require separate explicit approval and remain tracked separately.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
