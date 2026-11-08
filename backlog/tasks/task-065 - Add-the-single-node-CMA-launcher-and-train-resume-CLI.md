@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:26'
+updated_date: '2026-11-08 22:42'
 labels:
   - cma
 dependencies:
@@ -121,4 +121,25 @@ Read-only inspection completed on cma-development. Sources included development 
 - No broad scheduler audit is necessary. The main operational gaps are the actual multi-GPU visibility list and independent MPI child startup in the exact intended host environment. A minimal follow-up, if approved, would capture batch/host/child allocation metadata in one short single-node two-GPU allocation, with no solver or CUDA work, and run a tiny host-only MPI rank/size probe in concurrent owned children. That requires separately approved resources; it was not submitted. An MPI-only allocation check would not by itself exercise the CharLES-specific /cti_shm race.
 - A minimal host-only reproduction of the CharLES shared-memory startup sequence can test the identified race separately without a real solver; any actual correction or build must follow worktree/build safety and agreed task scope.
 - These findings are reported for review before writing the implementation plan. No new production settings, retry behavior, multi-node implementation, or real solver authorization is implied.
+
+## Agreed startup decision after investigation review
+
+This decision supersedes the earlier suggestion that TASK-065 needs a native shared-memory startup correction or a separate prerequisite for that correction. Leave CharLES source unchanged for this issue.
+
+- Launch workers sequentially at the start of each fresh campaign or resumed segment. After launching a worker, explicitly wait until the controller has received and validated that specific worker's registration before starting the next worker. Merely accepting a socket, receiving unvalidated registration bytes, sleeping for a fixed interval, or seeing a log message is not sufficient.
+- Validated CMA registration occurs after CharLES MPI/shared-memory initialization, so it provides the startup completion milestone. Add a small thread-safe Python-side notification/access point for accepted per-worker registration; keep MPI/node/process assumptions out of the generation controller.
+- Earlier workers wait without advancing flow. Release evaluations only after all expected workers have registered and the existing publication requirements are satisfied. Account for the full sequential startup in the configured campaign startup deadline; do not silently extend deadlines or introduce a delay-based workaround.
+- Worker exit, invalid registration, or startup deadline expiry fails the campaign and invokes bounded owned-process cleanup. No retries or replacement workers.
+- Workers remain alive across candidates/generations. This sequential launch cost occurs once per segment, not once per candidate or generation.
+
+### Clarified shared-memory limitation
+- /cti_shm is temporary MPI startup scratch, not intentionally shared flow/policy/collector state. In charles/src/common/cti_mpi.cpp it is removed and closed before startup completes.
+- Rechecked every CTI_Mmap/CTI_Mmap_rw overload in charles/src/common/Mmap_Munmap.hpp: for a one-rank node-local communicator they use private new[] allocations instead of /cti_shm. Thus independent single-rank workers do not continually contend for that named object after initialization. Multi-rank helpers can reuse the name, but multi-rank workers are outside this task's scope.
+- Previous successful concurrent single-rank runs are consistent with a brief startup-overlap risk, not evidence of a general inability to run alongside one another. No concurrent failure or failure frequency has been measured.
+- Registration-gated startup avoids this overlap among workers owned by this campaign. An unrelated CharLES startup in the same shared-memory namespace could still overlap; document this narrow existing limitation rather than claim universal isolation. No exclusive-node requirement, global shared-memory cleanup, or native modification is introduced.
+
+### Hold point before allocation check
+- The user approved the startup decision above and requested that it be recorded, then reported back before performing the proposed allocation check. No allocation check, probe build/execution, solver run, or implementation is authorized by this notes update.
+- The proposed check remains a short single-node, two-GPU allocation (suggested bounds discussed: four CPUs, 8 GiB RAM, five minutes), recording batch/host/child assignment metadata and using host-only independent MPI rank/size probes, with no CUDA calls or CharLES execution. Do not submit or perform it until the user explicitly releases this hold point.
+- No implementation plan has been added.
 <!-- SECTION:NOTES:END -->
