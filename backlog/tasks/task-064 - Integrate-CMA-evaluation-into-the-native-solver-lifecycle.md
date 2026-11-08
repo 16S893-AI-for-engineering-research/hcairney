@@ -4,7 +4,7 @@ title: Integrate CMA evaluation into the native solver lifecycle
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 08:30'
+updated_date: '2026-11-08 08:39'
 labels:
   - cma
 dependencies:
@@ -103,4 +103,6 @@ Specification update only: implementation, worktree creation, builds and solver 
 - Existing precursor runs must remain untouched: do not overwrite their executables, native libraries, inputs, restarts or outputs. Preserve the current in-source solver build behavior.
 - Agreed development approach is a separate Git worktree/branch with its own solver objects/executable and native build, checking local configuration and absolute paths so builds cannot target the original checkout. Worktree creation/setup is deferred until after this specification update.
 - The existing .venv may be shared read-only; verify imports select the new worktree (for example with PYTHONPATH pointing at its src). Do not install/upgrade/remove dependencies or redirect editable installs in the shared environment while runs are active. Use a separate environment if dependency changes are needed.
+
+Permanent workspace/build guidance added to AGENTS.md and docs/build-charles.md: use cma-development in channel_sgs-cma for remaining CMA work; pass CHANNEL_SGS_ROOT as that checkout and CHANNEL_SGS_BUILD as its own native build directory. These are explicit Makefile inputs, not runtime settings; .channel_sgs_settings only records prior inputs. Keep in-source solver output but isolate all writable build paths, inspect ignored configuration/absolute paths/symlinks, and use the original .venv read-only with verified worktree imports. The numbered build recipe defaults to the original checkout and must be adjusted throughout. At this documentation update the worktree exists, but these new documentation/task changes are in the original checkout and must be carried into the CMA branch before development. No builds, environment changes or solver runs were performed.
 <!-- SECTION:NOTES:END -->
