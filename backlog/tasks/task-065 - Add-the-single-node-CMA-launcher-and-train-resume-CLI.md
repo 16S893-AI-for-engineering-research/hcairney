@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 23:52'
+updated_date: '2026-11-08 23:56'
 labels:
   - cma
 dependencies:
@@ -172,6 +172,12 @@ Use these stage numbers when starting a session, for example: "Implement TASK-06
 2. Add a small local owned-worker launcher using Stage 1 manifests, actual inherited allocation revalidation, explicit cwd/log/TMPDIR/device environments and independent process groups. Start sequentially only after readiness and validated registration; check all owned children during startup/evaluation.
 3. Use one bounded protocol-stop/grace/terminate/kill/reap cleanup path, retaining logs and protecting storage resources while owner_done is unresolved. Expose cleanup outcome for Stage 3 assembly without adding CLI/store assembly yet.
 4. Add deterministic CPU subprocess/TCP tests for readiness, registration ordering, waiting workers, deadlines, early exits, cancellation, blocked/failing publication and owned-tree cleanup with an unrelated sentinel. Run focused tests and relevant CMA regressions in a CPU-only Slurm allocation, retain exact commands/results and append a Stage 2 handoff.
+
+### Stage 3 execution plan
+1. Add read-only committed-boundary inspection and keep large collector assembly payloads out of retained checkpoint preparation. Preserve full trusted resume validation.
+2. Assemble fresh/resumed stores, unique segments, owner-thread controllers, real summary checks, generated workers and bounded launch cleanup. Record completion/failure/interruption outcomes without masking original errors or releasing unresolved owner resources.
+3. Add lazy cma-train/cma-resume CLI dispatch and focused actual CLI/subprocess/TCP tests for fresh/resume, budget extension, changed placement/count/restarts, warmup and evidence.
+4. Run focused CPU tests and relevant regressions in a CPU-only allocation, retain commands/logs, document interfaces and append a Stage 3 handoff. Leave full failure permutations and final acceptance to Stages 4–5.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
