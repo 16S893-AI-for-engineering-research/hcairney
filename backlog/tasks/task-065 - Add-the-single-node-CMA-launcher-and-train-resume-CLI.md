@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:58'
+updated_date: '2026-11-08 23:02'
 labels:
   - cma
 dependencies:
@@ -124,6 +124,48 @@ This plan supersedes historical notes saying no implementation plan exists. Reco
 - Record exact commands, environment, passed/failed/skipped counts and retained logs. Identify pre-existing unrelated failures honestly; do not alter active-run inputs/outputs to make tests pass. Existing probe evidence remains retained and is not relabeled as solver qualification.
 - Update examples/cma-run.toml, relevant CMA configuration/exchange/storage docs, README and user launch instructions as needed. Include fresh/resume commands, a minimal single-node submit-script example, distinct/shared-GPU placement and numeric-token rules, managed-input/path rules, startup deadline sequencing, optional diagnostics, shared-filesystem assumptions, trusted checkpoint warning, optimizer-only limits and deferred multi-node boundary.
 - Before checking acceptance criteria or finalizing TASK-065, read the finalization guide and map each criterion/Definition of Done item to objective evidence. No real CharLES run, production experiment choice, performance claim, CUDA sharing qualification or multi-node implementation is authorized by this plan.
+
+## Five-stage session roadmap (user-approved)
+
+Use these stage numbers when starting a session, for example: "Implement TASK-065 Stage 2." This roadmap groups the detailed plan sections 1–9 above; it does not replace their requirements or broaden scope. The working estimate is five focused agent sessions (plausible range four to six), superseding the earlier 2–3-session estimate in the description. A stage is a handoff boundary, not a guarantee that it fits one session.
+
+### Stage 1 — Design alignment, validation, and effective inputs
+- Cover detailed plan sections 1, the preparation/fixture foundations of 2, and sections 3–4.
+- First align the authoritative guide with the approved one-rank MPI launch and registration-gated startup decisions.
+- Implement readable preparation/input helpers, allocation/node/device/command/endpoint validation, scientific dependency identities, managed solver inputs, and isolated generated files.
+- Establish substitute solver/MPI fixtures and focused tests. Invalid preparation must launch zero workers.
+- Handoff: record implemented interfaces, supported input/command forms, tests and results, and any remaining preparation gaps.
+
+### Stage 2 — Worker launch, startup gates, and cleanup
+- Cover detailed plan section 6, the launch/placement parts of 2, and the core cleanup path in 7.
+- Implement owned per-worker command/process groups, explicit placement and scheduler device preservation, separate directories/logs/temporary paths, and sequential startup gated on validated registration.
+- Honor initial publication readiness, the single campaign startup deadline, and waiting-worker behavior.
+- Add bounded protocol-stop/terminate/kill cleanup with focused subprocess tests, including owned child trees and unrelated-process protection.
+- Handoff: record launcher/server interfaces, cleanup guarantees, test evidence, and any unresolved failure paths.
+
+### Stage 3 — Fresh/resumed campaign assembly and CLI
+- Cover detailed plan section 5 and complete the normal-path assembly using the foundations from Stages 1–2.
+- Add lazy CLI dispatch, fresh campaign creation, trusted optimizer-only resume, unique segments, committed-boundary budget preparation, real summary validation, storage recording, and segment outcome reporting.
+- Demonstrate complete fresh and resumed campaigns through actual CLI/substitute-process/TCP tests, including shared/distinct devices, uneven populations, and worker isolation.
+- Handoff: record working commands, retained evidence layout, resume behavior, and test results.
+
+### Stage 4 — Failure and recovery verification
+- Complete detailed plan sections 7–8 and close integration gaps exposed by end-to-end tests.
+- Exercise startup ordering and deadline failures, child exits, disconnects, invalid results, interruption, waiting-worker stop, checkpoint failure, and cancellation during publication.
+- Verify partial-generation discard, committed-boundary recovery, bounded cleanup, retained evidence, and preservation of the original failure.
+- Handoff: record the failure/recovery coverage, exact test results, fixes, and remaining regression/documentation work.
+
+### Stage 5 — Regressions, documentation, and acceptance evidence
+- Cover detailed plan section 9.
+- Run focused and relevant existing CPU regressions; fix in-scope integration issues and record exact commands, environment, results, skips, and retained logs.
+- Finish fresh/resume instructions, submit-script and shared-GPU examples, supported input/path/device rules, shared-filesystem assumptions, checkpoint trust warning, optimizer-only limits, and the single-node boundary.
+- Read the finalization guide before checking acceptance criteria or Definition of Done; map each item to objective evidence and finalize only when supported.
+
+### Session handoff and scope rules
+- At each stage end, append concise progress notes identifying completed work, exact test commands/results, blockers, and the next stage or unfinished portion. Do not claim a stage complete without its evidence.
+- Start later sessions by reading the task, the requested stage, and previous handoff notes; inspect current code rather than assuming the earlier proposed interfaces were implemented unchanged.
+- Investigation and host-only launch probes are already complete; do not repeat them as routine stage work.
+- Use substitute processes only for implementation verification. No real solver runs, new GPU probes, production experiment choices, or multi-node implementation are authorized. TASK-066 remains separate.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
