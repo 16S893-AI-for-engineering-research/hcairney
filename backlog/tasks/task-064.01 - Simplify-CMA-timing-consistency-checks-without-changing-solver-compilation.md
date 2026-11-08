@@ -4,6 +4,7 @@ title: Simplify CMA timing consistency checks without changing solver compilatio
 status: To Do
 assignee: []
 created_date: '2026-11-08 20:54'
+updated_date: '2026-11-08 21:07'
 labels:
   - cma
 dependencies: []
@@ -15,6 +16,7 @@ references:
   - native/include/channel_sgs/cma_adapter.h
   - native/adapter/cma.cpp
   - charles/src/BFM_RL_HC_TEST/Makefile
+  - charles/src/BFM_RL_HC_TEST/cti_solver_ig_gpu.cu
 documentation:
   - docs/cma-native-worker.md
   - docs/cma-exchange.md
@@ -47,4 +49,16 @@ Verification must rerun the full TASK-064 final Stage B host and GPU regression 
 - [ ] #9 Isolated native-library and canonical CharLES build checks pass with the restored compiler settings in the cma-development worktree. Follow docs/build-charles.md and explicitly set CHANNEL_SGS_ROOT and CHANNEL_SGS_BUILD to development paths on solver build commands; preserve the original checkout, active runs and shared environment.
 - [ ] #10 The full TASK-064 final Stage B regression selection documented in docs/cma-native-worker.md passes, including all selected host checks and actual allocated supported-GPU execution of the concrete CMA device/session and C bridge fixtures, collector suite, native GPU and collection bridge suites. Configure all required executable environment variables; no unavailable or skipped required device check counts as success. Unavailable hardware/runtime is a completion blocker, and obsolete timing-test replacements and changed test counts are explained.
 - [ ] #11 Documentation and retained evidence describe the simpler trust-based contract, fixed tolerance, superseded guarantees and limitations; record exact build/test commands, suite membership, results, logs, toolchain/GPU details and executable identities. Do not present fixtures as real-flow or scientific qualification, and do not run real CharLES simulations without separate explicit approval.
+- [ ] #12 The original initIgGpu() and runIgGpu() function names and bodies are restored without Impl functions or forwarding wrappers. Exception cleanup is provided by a C++11-compatible scope guard defined in native/include/channel_sgs/solver_cma.inc, with one declaration near the start of each function; avoid large try/catch blocks, unrelated solver refactoring and bulk whitespace changes.
+- [ ] #13 During C++ exception unwinding, the guard reports failure when a CMA owner exists and releases CMA resources without throwing, suppressing or replacing the original exception. Normal completion and normal early returns, including controller-directed startup stop, do not trigger failure or guard cleanup. The explicit end-of-run exhaustion check and existing finalization handling remain, including safe finalization after guard cleanup. Guard support stays in the solver-side integration helper; no new separately compiled native-library responsibility is introduced.
+- [ ] #14 Verification covers guard behavior for exceptions before and after CMA owner creation, propagation of the original exception, normal completion, initial controller stop, premature exhaustion and finalization after guard cleanup. These checks accompany the full required TASK-064 host/GPU suite. Documentation states that exception unwinding is covered, but forced termination, MPI_Abort and fatal signals are not; this limitation already exists with the replaced catch-all wrappers and is not a regression.
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-11-08 21:07
+---
+User-approved scope addition: replace the initIgGpuImpl/runIgGpuImpl forwarding-wrapper arrangement with the small solver-side failure guard described in acceptance criteria 12-14. This is the only additional solver refactoring authorized by this task; the timing simplification and mandatory build/host/GPU verification requirements remain unchanged. Specification update only: task stays To Do; no implementation, build or solver run performed.
+---
+<!-- COMMENTS:END -->
