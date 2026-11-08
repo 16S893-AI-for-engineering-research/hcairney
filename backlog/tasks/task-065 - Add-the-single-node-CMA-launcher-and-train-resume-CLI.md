@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 23:02'
+updated_date: '2026-11-08 23:07'
 labels:
   - cma
 dependencies:
@@ -304,4 +304,6 @@ Following the successful per-worker MPI probe and user review, record the follow
 - Exact Slurm job-step flags, concurrent step resource sharing, MPI node confinement, GPU assignment inheritance, remote cancellation and inter-node controller reachability remain later implementation/qualification work. The generic Slurm-step -> one-rank-MPI-command arrangement is a compatible extension boundary, not a tested multi-node recipe. No SSH workaround, remote launch service, multi-node code or new allocation is included now.
 - A future multi-node implementation can initially retain global sequential registration-gated startup. Parallel startup across different nodes with sequencing within each node is only a possible later improvement, not a TASK-065 requirement or a decision to implement now.
 - Reflect this agreed single-rank MPI launch interpretation in docs/implement_cma_training.md before implementation, resolving its direct-launch wording without broadening operational scope. This request updates the task only: no implementation plan, production setting, solver run or further probe is added. TASK-065 remains In Progress.
+
+Stage 1 started: implementing the approved preparation/input scope only on cma-development. First aligned docs/implement_cma_training.md with separate one-rank MPI commands, validated-registration startup, publication/deadline requirements, /cti_shm limitation and deferred Slurm placement. No solver/native build or GPU execution authorized.
 <!-- SECTION:NOTES:END -->
