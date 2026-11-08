@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 23:32'
+updated_date: '2026-11-08 23:38'
 labels:
   - cma
 dependencies:
@@ -166,6 +166,12 @@ Use these stage numbers when starting a session, for example: "Implement TASK-06
 - Start later sessions by reading the task, the requested stage, and previous handoff notes; inspect current code rather than assuming the earlier proposed interfaces were implemented unchanged.
 - Investigation and host-only launch probes are already complete; do not repeat them as routine stage work.
 - Use substitute processes only for implementation verification. No real solver runs, new GPU probes, production experiment choices, or multi-node implementation are authorized. TASK-066 remains separate.
+
+### Stage 2 execution plan
+1. Add immutable/thread-safe initial-readiness and per-worker validated-registration notifications to CMAServer, sharing its original startup deadline and waking waits on failure/cancellation. Preserve all-worker assignment and owner_done barriers.
+2. Add a small local owned-worker launcher using Stage 1 manifests, actual inherited allocation revalidation, explicit cwd/log/TMPDIR/device environments and independent process groups. Start sequentially only after readiness and validated registration; check all owned children during startup/evaluation.
+3. Use one bounded protocol-stop/grace/terminate/kill/reap cleanup path, retaining logs and protecting storage resources while owner_done is unresolved. Expose cleanup outcome for Stage 3 assembly without adding CLI/store assembly yet.
+4. Add deterministic CPU subprocess/TCP tests for readiness, registration ordering, waiting workers, deadlines, early exits, cancellation, blocked/failing publication and owned-tree cleanup with an unrelated sentinel. Run focused tests and relevant CMA regressions in a CPU-only Slurm allocation, retain exact commands/results and append a Stage 2 handoff.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
