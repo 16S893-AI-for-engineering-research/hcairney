@@ -4,6 +4,7 @@ title: Add the single-node CMA launcher and train-resume CLI
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:46'
+updated_date: '2026-11-08 22:20'
 labels:
   - cma
 dependencies:
@@ -48,3 +49,38 @@ Assemble the CMA components into usable fresh/resumed campaigns inside one share
 - [ ] #2 User documentation includes fresh/resume commands, explicit shared-GPU placement examples, shared-filesystem assumptions, trusted-checkpoint warning, optimizer-only resume limits, and the boundary between supported single-node execution and deferred multi-node support.
 - [ ] #3 No real solver execution or production experiment configuration is claimed as authorized by this implementation task.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+## Agreed clarifications from user discussion
+
+These decisions clarify the existing approved scope; they are not an implementation plan. This update records the discussion only. Investigation, planning, and implementation follow separately.
+
+### Allocation, placement, and future multi-node support
+- Production execution requires an existing single-node Slurm allocation. Launch one independent single-rank solver process per worker directly on that node; reject placements on other nodes before launching anything. Substitute-process tests need no real GPU use.
+- A submit script requests resources and invokes the CMA command. Future multi-node resource requests alone will not distribute child processes: a later launcher will need Slurm-supported job steps (for example, srun) to start/stop workers on their assigned nodes. This is not SSH or a new supervisor service, and multi-node implementation/qualification remains deferred.
+- Keep worker ID -> node -> assigned device placement and process launch/termination separate from candidate scheduling, scoring, and optimizer state. Later Slurm job-step launch should not require redesigning the generation controller.
+- Preserve scheduler device restrictions. Device-token translation belongs to the launcher, including any later remote job-step environment; do not assume numeric tokens are physical NVIDIA indices or mean the same thing in every process environment.
+
+### Human solver input and worker isolation
+- Preserve the original human solver input unchanged. Generate an effective copy by replacing only explicitly CMA-owned fields: resolved worker mesh/flow restart selection, managed NSTEPS, and required CMA/local-actor directives. Retain permitted physical/numerical settings and optional ordinary diagnostics; reject conflicting modes, initialization, and stopping directives rather than silently reinterpret them.
+- Place the effective input in the worker directory and explicitly launch with that directory as cwd. Relative diagnostic outputs may resolve to subdirectories within that worker directory. Create required supported output directories; reject or explicitly handle absolute/escaping output paths so workers cannot overwrite one another.
+- Keep path handling narrow: resolve supported input-file references, and reject unsupported includes or ambiguous references rather than build a general solver-input rewriting system. Exact supported directives require investigation.
+
+### Communication
+- Keep configurable bind address, advertised address, and port. Human configuration may supply a hostname or numeric IP; resolve and validate before worker launch, write a numeric IP into native worker configuration, and retain the configured hostname and selected endpoint. Reject wildcard advertised addresses and incompatible or ambiguous address selections. Do not bake loopback assumptions into training.
+- Map existing startup/boundary settings to native connection/frame limits and validate native limits before launching. No additional user decision or new timeout setting is currently required.
+
+### Shutdown and campaign conventions
+- Use one bounded cleanup path for completion, failure, and interruption: protocol stop, bounded exit wait, termination of owned children, bounded wait, then forced termination of remaining owned children. Never terminate unrelated processes; retain logs and partial evidence.
+- Automatically generate readable unique segment IDs and create directories exclusively. Fresh campaign output must not already exist.
+- For cma-resume RUN CONFIG, RUN identifies the existing campaign and the resolved campaign.directory in CONFIG must match it. Read the committed generation count before preparing remaining worker step budgets.
+- Do not require an explicit checkpoint trust flag. Clearly document that resume loads executable serialization and only trusted campaigns may be resumed; the CLI supplies the storage API trust acknowledgement internally.
+- Keep separate worker directories under segments/<segment>/workers/<worker>/, containing effective input, worker configuration, logs, temporary paths, and required generated native inputs. Retain a small segment outcome record distinguishing completion, failure, and interruption with its reason.
+
+### Next steps: investigation before the implementation plan
+- No further user decisions are currently needed. First perform a focused read-only investigation of existing Slurm scripts/retained allocation environments, CUDA_VISIBLE_DEVICES/device-token handling, local-node identification, and exact solver-input/path rules. This is not a broad scheduler audit.
+- Use findings to write the detailed implementation plan in this task; do not write that plan around unverified scheduler assumptions. If existing evidence is insufficient, describe the smallest allocation-only check and seek approval before running it.
+- Investigation and implementation are not performed by this notes update. No real solver execution or production experiment settings are authorized; TASK-066 remains the separately approved real-run qualification boundary.
+<!-- SECTION:NOTES:END -->
