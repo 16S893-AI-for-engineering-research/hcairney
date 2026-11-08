@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 03:46'
+updated_date: '2026-11-08 04:05'
 labels:
   - cma
 dependencies:
@@ -81,4 +81,6 @@ Implementation approach: keep the agreed six-step plan; specify a separate bound
 - Fake workers are Python TCP test clients, not production supervisors. They register, decode snapshots, acknowledge activation, simulate step/time bookkeeping, return synthetic bin summaries with known fitness, and obey wait/stop. Use controllable threads/signals for concurrent and out-of-order scenarios rather than arbitrary sleeps. Inject bad identities/snapshots/counts/times/summaries, duplicates, disconnects, worker errors, and all timeout classes without solver/GPU execution.
 
 Before implementation, finish exact field schemas, version/size checks, state transitions, duplicate acknowledgement semantics (including after generation completion), publication-time failure/shutdown behavior, and the documented time-comparison rule. These are remaining specification details, not a reopening of the approved scientific/CMA design.
+
+Implemented separate cma_protocol.py framing, cma_exchange.py activation/timing/scoring checks, and cma_server.py persistent TCP service with bounded queues and a single CMA owner. Added protocol documentation and real TCP fake peers. Baseline attempts on login shell exposed missing C++ headers/compiler setup; with README environment, focused CMA/scoring/transport suite passed 326 tests. User then required debug-gpu for test execution: all further tests, including repeated final verification, will run there. No solver runs.
 <!-- SECTION:NOTES:END -->
