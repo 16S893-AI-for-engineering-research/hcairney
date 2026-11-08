@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:53'
+updated_date: '2026-11-08 22:58'
 labels:
   - cma
 dependencies:
@@ -52,6 +52,79 @@ For TXE1, the controller may invoke a separate pinned mpirun -np 1 command per w
 - [ ] #2 User documentation includes fresh/resume commands, explicit shared-GPU placement examples, shared-filesystem assumptions, trusted-checkpoint warning, optimizer-only resume limits, and the boundary between supported single-node execution and deferred multi-node support.
 - [ ] #3 No real solver execution or production experiment configuration is claimed as authorized by this implementation task.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+## Scope and evidence
+
+Implement the single-node CLI/launcher assembly only, using the decisions and investigation recorded above. Dependencies TASK-062/063/064 are complete. Existing probes establish that inherited direct MPI startup failed in job 6195274 and separate pinned mpirun -np 1 jobs worked in job 6195287, including assignment-string inheritance and targeted cancellation. They do not qualify CUDA, actual GPU sharing, CharLES flow or multi-node execution.
+
+This plan supersedes historical notes saying no implementation plan exists. Recording the plan does not execute it.
+
+### 1. Align the approved guide as the first implementation step
+- Update docs/implement_cma_training.md before writing launch behavior: direct ownership means one Python controller owning a separate command/process group per independent solver; explicitly allow the TXE1 precursor-style pinned mpirun -np 1 SOLVER command. Prohibit combining environments into one multi-rank simulation or introducing a second Python supervisor.
+- Document sequential startup gated on each worker's received and validated CMA registration, not socket connection, log output or fixed sleeps. All workers wait without flow advancement until expected registrations and publication requirements are satisfied.
+- Explain the narrow /cti_shm startup-overlap mitigation and its unrelated-job limitation; leave CharLES unchanged. Preserve single-node allocation requirements, no monitoring/retries, optimizer-only resume, separate TASK-066 approval, and deferred multi-node qualification.
+- State the future boundary: Slurm node placement/termination can wrap the same per-worker MPI command later; candidate scheduling, scores, TCP exchange and checkpoints remain independent of launch locality. Do not add remote launching now.
+
+### 2. Establish a small assembly boundary and substitute-process fixtures
+- Add small readable CMA-specific preparation/assembly and local launch helpers (proposed modules cma_run.py, cma_launch.py and a solver-input helper only if needed for clarity). Reuse cma_config, cma_actor, cma_storage, cma_controller, cma_server and device_returns rather than duplicate them.
+- Keep placement, environment construction and owned-process handles separate from generation logic. Do not wrap or refactor the RL/precursor resource supervisors.
+- Build executable substitute solver and MPI-launcher fixtures that read generated worker files and implement the real persistent TCP sequence with real candidate snapshots and controlled valid summaries. Provide controlled early exits, delayed/invalid registration, disconnects, invalid results and waiting behavior. Test seams must not introduce a public bypass of allocation validation.
+- Add focused tests with each implementation slice, using deterministic readiness/barrier signals rather than timing guesses.
+
+### 3. Finish read-only validation before worker launch
+- Extend/reuse prepare_cma_config to validate the supported solver command/input form and actual canonical source-field types, and produce the data needed for native worker/deployment/collector files. Preserve generic snapshot/config foundation contracts where possible; canonical launch checks can be narrower.
+- For real launches require an existing single-node Slurm allocation and establish the actual local node from consistent allocation/hostname evidence; allow documented local short/FQDN aliases and reject uncertain or remote placements. Do not require optional Slurm variables that were absent from retained captures.
+- Resolve every explicit worker device against inherited scheduler visibility. Define and document numeric visible-ordinal mapping into the inherited list, preserve actual selected UUID/device tokens, permit repeated assignments, and reject missing/out-of-allocation/ambiguous settings. Never infer NVIDIA physical indices, query GPU state, choose hardware automatically or round population size.
+- Accept a direct executable or a narrowly supported one-rank MPI command form, including the pinned TXE1 mpirun -np 1 form; reject multi-rank/multi-application, remote-placement or managed-input-bypass arguments. Keep later arguments literal rather than guess path meanings. Validate and hash the actual solver executable as well as its launcher; hashing only command[0]=mpirun is insufficient.
+- Resolve configured advertised hostnames to a usable numeric address with a matching listener family; reject wildcard advertised endpoints and ambiguous/incompatible selections. Retain configured and effective endpoints. Map startup/boundary settings to native connect/frame limits in (0,86400]; evaluation timeout remains a separate controller setting.
+- Validate all workers, scientific inputs, contracts, remaining step budgets, paths and command arguments before the first Popen. Invalid preparation must launch zero workers.
+
+### 4. Generate narrowly managed effective solver inputs and isolated files
+- Preserve the human input text unchanged. Parse the supported literal directive structure with case normalization, comments, continuations and NAME=value handling, while retaining ordinary arithmetic DEFINE expressions and physical/numerical settings. Reject includes, conditional/dynamic managed settings and ambiguous substitutions rather than emulate the complete CharLES parser.
+- Replace only CMA-owned restart selection, absolute NSTEPS, SGS_MODEL/LOCAL_CMA and required one-rank RUN_SERIAL settings. Retain fixed DT agreement. Reject RL/precursor/training settings, alternative initialization and stopping directives, including actual RUNTIME/SIMTIME. Do not require the human input to predict NSTEPS.
+- Resolve supported scientific file references (including forcing-reference profiles) against the original input directory; retain content identities and enforce them on resume. Do not treat changed referenced content as compatible merely because the human input text stayed unchanged. Reject unsupported/ambiguous file-reference forms.
+- Preserve permitted ordinary diagnostic directives and worker-relative output names. Check confinement, native path limits, duplicate/colliding names and collisions with generated files; create required directories. Keep full-field dumps and final/per-candidate flow restarts optional, never automatically enabled.
+- Create segments/<unique-id>/workers/<worker>/ exclusively, with original/effective input, worker JSON, deployment JSON, prepared collector JSON, required hashes and solver.log. Use the supported batched_dense execution selector for the initial canonical path and document it; do not add experiment defaults.
+- Set each child cwd explicitly to its worker directory. Give every worker a unique temporary directory; use short temporary paths where required by MPI socket limits and retain their identities. Keep retained evidence on shared storage; temporary-file access must not become a generation-controller requirement.
+
+### 5. Assemble fresh campaigns and optimizer-only resume
+- Add channel-sgs cma-train CONFIG and cma-resume RUN CONFIG to cli.py with lazy CMA imports, existing JSON/text reporting conventions, and clear configuration/failure/interruption exit behavior. Keep unrelated commands usable without optional CMA dependencies.
+- Fresh execution requires a non-existing campaign directory; use CampaignStore.create/start_segment and automatically generated safe unique segment IDs. Retain resolved settings and generated inputs before worker startup.
+- Resume treats RUN as the existing campaign and requires resolved campaign.directory to match. Obtain the committed generation count before preparing remaining budgets, then verify it agrees with fully validated restored state. Add a narrow read-only storage inspection entry point if needed rather than duplicate checkpoint internals or weaken validation.
+- Call trusted storage loading internally without adding a user trust flag; document the executable-checkpoint warning. Retain existing version/integrity/scientific compatibility checks, including the added actual-executable and supported-input dependency identities. If stored evidence is insufficient for required validation, fail clearly rather than silently accept it.
+- Restore the optimizer and assignment RNG only, start new workers from common/per-worker ordinary mesh/flow restart pairs, apply initial warmup again, and never merge old partial-generation scores or overwrite earlier evidence. Allow the established runtime changes and budget extension without changing population/distribution.
+- Construct CMAController only through the CMAServer owner-thread factory, passing the real summary validator, store publisher/recorder and restored state. Preserve packed candidate/vector/snapshot evidence, assignments, validated summaries/scores, statistics and distinct mean/best-observed exports using existing storage.
+
+### 6. Add explicit publication/registration startup gates
+- Add minimal thread-safe server notifications for successful initial controller readiness and each validated expected-worker registration. Set registration notification only after owner-thread validation; do not expose mutable owner state for launch-thread polling. Failure/cancellation must wake startup waits.
+- Distinguish listener binding from successful generation-zero publication/controller preparation. Require the appropriate initial committed boundary/readiness before launching workers; on resume use the restored completed boundary without republishing/reapplying it. Preserve the existing completed-generation publication-before-next-ask/assignment barriers.
+- Start one owned local command/process group, wait for that worker's validated registration, and only then start the next. Check child exit and server failure while waiting. Use the single configured campaign startup deadline for the complete sequence; do not reset it per worker, add fixed sleeps or silently extend it.
+- Continue servicing earlier waiting connections. Do not release assignments until all expected workers are registered. Once started, workers persist across candidates/generations; no replacement or per-generation launches.
+
+### 7. Unify completion, failure and interruption cleanup
+- Keep basic owned-child exit checks in the normal launcher loop, not a resource monitor or watchdog service. Unexpected exit (including code zero before intended campaign stop), server failure, invalid result, disconnection, timeout, storage failure and user interruption all stop the campaign.
+- Use one bounded cleanup path: protocol stop, bounded graceful exit wait, terminate remaining owned launcher groups, bounded wait, then force-stop remaining owned groups. Reap handles, close logs and clean only exclusively owned temporary paths. Never signal all users of a GPU or inspect/kill unrelated jobs.
+- Respect server owner_done: bounded socket close does not prove synchronous publication has ended. Do not dispose of resources still used by the storage owner or report successful completion while storage outcome remains unresolved. Test blocked/failing publication without introducing an unbounded shutdown wait.
+- Retain useful completed and partial records/logs, plus a segment outcome record identifying completion/failure/interruption and reason. Do not mask the original failure with a secondary cleanup/reporting error. No automatic retries, penalties or replacement workers.
+
+### 8. Verify end-to-end behavior without GPUs or real solvers
+- New focused tests (proposed test_cma_run.py/test_cma_launcher.py and input-generation tests) cover actual CLI dispatch, lazy imports, valid generation-zero/multi-generation campaigns, fresh/resume segments, restart overrides, changed worker count/placement, initial versus ordinary warmup, total-target budget extension, partial-generation discard and committed-boundary recovery.
+- Exercise one worker, distinct/shared assigned GPUs, uneven population and more workers than candidates. Verify every worker process/directory/log/tmp/identity is distinct; idle/waiting workers do not advance or receive incorrect warmup.
+- Prove startup ordering by withholding or invalidating a registration and checking that later workers never start; test initial publication failure/blocked startup, exit before registration and deadline expiry. Merely connecting must not satisfy the gate.
+- Test generated files/hashes/step limits, supported relative scientific inputs/outputs, modified referenced content, actual solver identity changes behind an unchanged MPI launcher, unsafe paths, conflicting/conditional settings, invalid endpoints/timeouts, nonlocal placement and out-of-allocation devices. Assert zero worker launches for validation failures.
+- Exercise real subprocess/TCP completion, early exit during evaluation, disconnect, malformed/nonfinite/misassigned results, waiting-worker stop, cancellation during startup/evaluation/publication, checkpoint failure, bounded terminate/kill fallback, and cleanup of substitute launcher/child trees without affecting sentinel processes. Preserve evidence after failure.
+- Reuse existing CMA controller/storage/protocol tests for seeded queues, exact vectors, duplicate results and atomic recovery; extend only where assembly introduces a new boundary. Use substitute MPI-launcher processes for routine tests; no real GPU/CharLES dependency or repeat allocation probe is required.
+
+### 9. Run regressions, finish user documentation and record evidence
+- Run the focused new tests plus relevant existing cma_config/actor/controller/storage/exchange/TCP/protocol/integration/timing tests and affected CLI, live-run, precursor and gpu-guard regressions. Include existing host-native CMA/input wiring tests where supported; keep actual device/solver execution opt-ins disabled. Run a broader CPU regression if the available CPU test allocation permits.
+- Follow README CPU-test environment guidance and worktree safety. Use the shared original .venv read-only only after verifying imports select this worktree; do not alter dependencies/installations. Do not compile solver/native libraries for this task unless a separately justified need is reviewed. CPU tests may use an ordinary CPU-only Slurm allocation under project guidance; no further GPU probe or solver allocation is implied.
+- Record exact commands, environment, passed/failed/skipped counts and retained logs. Identify pre-existing unrelated failures honestly; do not alter active-run inputs/outputs to make tests pass. Existing probe evidence remains retained and is not relabeled as solver qualification.
+- Update examples/cma-run.toml, relevant CMA configuration/exchange/storage docs, README and user launch instructions as needed. Include fresh/resume commands, a minimal single-node submit-script example, distinct/shared-GPU placement and numeric-token rules, managed-input/path rules, startup deadline sequencing, optional diagnostics, shared-filesystem assumptions, trusted checkpoint warning, optimizer-only limits and deferred multi-node boundary.
+- Before checking acceptance criteria or finalizing TASK-065, read the finalization guide and map each criterion/Definition of Done item to objective evidence. No real CharLES run, production experiment choice, performance claim, CUDA sharing qualification or multi-node implementation is authorized by this plan.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
