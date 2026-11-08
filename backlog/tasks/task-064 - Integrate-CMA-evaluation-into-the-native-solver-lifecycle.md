@@ -1,10 +1,11 @@
 ---
 id: TASK-064
 title: Integrate CMA evaluation into the native solver lifecycle
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 08:39'
+updated_date: '2026-11-08 08:50'
 labels:
   - cma
 dependencies:
@@ -60,13 +61,11 @@ Connect the CMA worker exchange to the canonical CharLES lifecycle while preserv
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Before implementation, arrange the separately discussed isolated worktree/build setup without touching active precursor artifacts; retain the existing in-source solver build behavior.
-2. Finalize the versioned native worker configuration and CMA-specific evaluation-owner interface, documenting TASK-065's generator/launcher responsibilities.
-3. Qualify compiled RK coefficients/compiler arithmetic; implement and document the agreed conservative timing-bound replacement in the Python validator and native fixtures, including assignment preflight and result checks.
-4. Implement bounded CMA native framing/session handling and validated snapshot installation with activation acceptance before advancement; keep RL transport behavior unchanged.
-5. Wire first/ordinary warmup, actual post-step all-cell collection, collector resets and identity-bound summaries into thin canonical solver hooks, preserving continuous flow and numerical ordering.
-6. Implement blocking wait, normal early stop and strict error propagation, including premature NSTEPS exhaustion and no extra flow steps on shutdown.
-7. Run focused host/native protocol, timing, lifecycle and collector fixtures plus existing RL/precursor regressions; perform supported canonical build checks and record commands/results and unavailable checks. Update native configuration/mode and protocol documentation. No real solver runs without separate explicit approval.
+1. Verify isolated worktree/import/build paths (completed).
+2. Qualify actual RK coefficients and compiler time arithmetic on debug-gpu; implement conservative controller preflight and separate endpoint/duration checks, with test-first host fixtures.
+3. Define strict versioned native configuration and separate CMA evaluation owner; implement bounded exchange and validated snapshot installation.
+4. Add thin canonical lifecycle hooks for activation, initial/ordinary warmup, post-step collection, wait/stop/error, preserving RL/precursor behavior.
+5. Run host regressions and isolated canonical build checks on debug-gpu; document evidence and remaining separately approved qualification.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -105,4 +104,6 @@ Specification update only: implementation, worktree creation, builds and solver 
 - The existing .venv may be shared read-only; verify imports select the new worktree (for example with PYTHONPATH pointing at its src). Do not install/upgrade/remove dependencies or redirect editable installs in the shared environment while runs are active. Use a separate environment if dependency changes are needed.
 
 Permanent workspace/build guidance added to AGENTS.md and docs/build-charles.md: use cma-development in channel_sgs-cma for remaining CMA work; pass CHANNEL_SGS_ROOT as that checkout and CHANNEL_SGS_BUILD as its own native build directory. These are explicit Makefile inputs, not runtime settings; .channel_sgs_settings only records prior inputs. Keep in-source solver output but isolate all writable build paths, inspect ignored configuration/absolute paths/symlinks, and use the original .venv read-only with verified worktree imports. The numbered build recipe defaults to the original checkout and must be adjusted throughout. At this documentation update the worktree exists, but these new documentation/task changes are in the original checkout and must be carried into the CMA branch before development. No builds, environment changes or solver runs were performed.
+
+Safety checks: confirmed clean cma-development branch in /home/gridsan/hcairney/ALD/channel_sgs-cma. No symlinks, CMakeCache.txt or .channel_sgs_settings present. Shared ../channel_sgs/.venv read with PYTHONDONTWRITEBYTECODE=1 and PYTHONPATH=$PWD/src; channel_sgs and cma_exchange imports resolve to this worktree. No dependency/environment modifications. Build commands will explicitly select this checkout and build/native-cma; real solver execution remains prohibited.
 <!-- SECTION:NOTES:END -->
