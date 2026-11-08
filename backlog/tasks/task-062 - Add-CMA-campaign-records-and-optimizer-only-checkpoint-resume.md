@@ -4,6 +4,7 @@ title: Add CMA campaign records and optimizer-only checkpoint resume
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:45'
+updated_date: '2026-11-08 00:50'
 labels:
   - cma
 dependencies:
@@ -19,6 +20,43 @@ ordinal: 65000
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Make interrupted campaigns recoverable without claiming to recover the original flow trajectory. Continuous-flow scores carry worker history, so partial evaluations must remain inspectable but must never leak into a new resumed attempt. This task owns CMA records, checkpoint publication, and resume compatibility, not RL checkpoint/replay recovery or exact worker-flow capture. The approved implementation guide is authoritative. Expected scope: 2–3 agent sessions; CPU-only validation.
+
+## Agreed storage and scope clarifications
+
+- Keep file count low: use a small, fixed set of append-only files per segment for evaluation records and packed candidate data, rather than files/directories per candidate, result, or generation. Retain every original search vector, immutable deployed snapshot, assignment, validated summary, and score, including partial-generation evidence. Total retained bytes will grow with evaluations; this is not a constant-size archive.
+- Record generation preparation before evaluations and accepted results as they arrive. The existing completed-boundary publisher alone cannot preserve interrupted-generation evidence, so add a small recording interface alongside it. Production summary/scoring validation remains owned by TASK-063; storage retains validated output. Fitness is finite and nonnegative; zero is valid (the existing acceptance criterion wording "positive fitness" does not exclude zero).
+- Keep only the current and previous valid full optimizer checkpoint bundles. Delete older bundles only after the new checkpoint and required policy exports are safely committed. Arbitrary historical-generation resume is not supported. Keep historical evaluation evidence even after its full optimizer checkpoint is removed. Avoid unnecessary repeated copies of unchanged best-policy exports where this preserves the committed bundle's integrity.
+- Publish optimizer state, required exports, and record references as one coherent committed boundary, for example through an immutable bundle and an atomically replaced latest manifest. Recovery must tolerate an interrupted final append without invalidating earlier committed evidence; partial or uncommitted data cannot enter optimizer updates or restored best-policy state. Document handling of incomplete writes versus damaged committed checkpoints; do not silently skip a committed update.
+- CMA must not trigger flowfield or solver-state saves at generation boundaries. Resume references existing ordinary mesh/flow restart inputs; do not copy those inputs into every checkpoint. Separately requested ordinary solver diagnostics remain optional. No new full-field output, replay recovery, or coordinated worker-flow capture is introduced.
+- Multiple workers on one node, including workers sharing a GPU, are supported by records and resume. Retain separate worker identities, assignments, restart inputs, and placement metadata, with separate worker working directories/logs within each segment when assembled by TASK-065. There is one campaign optimizer, not one optimizer per worker. TASK-063 owns communication; TASK-065 owns process launching, GPU assignment, CLI commands, and assembly. Changing worker count or placement on resume does not change population or rebuild the distribution; every newly started environment receives initial warmup.
+- Exact filenames and directory names below are illustrative, not an additional file-format contract. Keep components small and document the selected formats, compatibility rules, and recovery behavior before implementation.
+
+## Illustrative run layout
+
+run/
+  campaign.json                     Original actor, contracts, format versions
+  checkpoints/
+    latest.json                     Pointer to committed checkpoint bundle
+    checkpoint-000004/              Previous valid bundle
+      state.pkl                     Full optimizer/RNG state and metadata
+      mean.dpg
+      best-observed.dpg              Only when an observed best exists
+    checkpoint-000005/              Current committed bundle, same structure
+  segments/
+    segment-0001/
+      segment.json                  Effective settings, placement, restart inputs
+      records.jsonl                 Append-only assignments/results/statistics/failures
+      candidates.bin                Packed original vectors and snapshot bytes
+      workers/
+        worker-0/                   Effective input, working files, solver log
+        worker-1/
+    segment-0002/                   New resume attempt; prior evidence untouched
+
+Generation completion appends evidence and publishes one replacement checkpoint bundle; it does not create an accumulating set of per-generation record files or flowfield dumps. Temporary publication files may exist during writes. Keep current and previous bundles after successful cleanup. New segments add a fresh set of segment files; worker files grow with worker count.
+
+## Storage sizing context (not an acceptance limit)
+
+The example 5 -> 8 -> 8 -> 1 actor has 129 parameters. CPU-only measurements of the installed CMA optimizer with population 8 produced about 0.305 MiB after one generation and 0.307 MiB after 20 generations, or roughly 0.6 MiB for two retained optimizer states, excluding surrounding metadata/exports. Larger full-matrix optimizers scale approximately as 16 * parameter_count^2 bytes plus bookkeeping and population-dependent storage. Worker count does not multiply optimizer state. These estimates do not prescribe the production actor or population.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -31,6 +69,10 @@ Make interrupted campaigns recoverable without claiming to recover the original 
 - [ ] #6 Resume rejects incompatible actor layout, scoring contract, optimizer/checkpoint state, and population changes. Documented runtime changes such as restart paths, placement, initial warmup, timeouts, and budget extension are allowed; other scientific-setting changes are explicitly declared or rejected, never silently accepted as equivalent.
 - [ ] #7 CPU interruption/fault tests before, during, and after update/publication show no skipped unapplied update or double application of a committed update, preserve the last valid checkpoint after failed writes, and demonstrate correct restoration of all RNG state and exclusion of partial results across segments.
 - [ ] #8 Checkpoint loading is explicitly restricted/documented for trusted campaign files when executable serialization is used; no solver-state snapshots, replay restore, or coordinated worker-flow capture are required.
+- [ ] #9 Campaign storage uses a bounded number of packed/append-only evidence files per segment, not per-candidate/result/generation files; generation preparation and accepted results are retained before completion. Interrupted trailing writes preserve earlier committed evidence and cannot contaminate resumed optimizer or best-policy state.
+- [ ] #10 After successful publication and cleanup, only the current and previous valid full optimizer checkpoint bundles are retained. Older bundles are removed only after the new coherent checkpoint/export boundary commits; historical evaluation evidence remains available. Arbitrary historical-generation resume is not promised.
+- [ ] #11 CMA triggers no generation-boundary flowfield or solver-state saves and does not copy ordinary restart inputs into each checkpoint. Separately requested ordinary solver diagnostics remain optional.
+- [ ] #12 CPU fault tests cover interrupted evidence appends and checkpoint retention/cleanup ordering as well as coherent state/export publication; documentation describes the compact layout, retained-evidence growth, two-checkpoint recovery window, and multiple-workers-per-node/shared-GPU storage support.
 <!-- AC:END -->
 
 ## Definition of Done
