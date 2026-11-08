@@ -4,7 +4,7 @@ title: Add CMA campaign records and optimizer-only checkpoint resume
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:45'
-updated_date: '2026-11-08 00:50'
+updated_date: '2026-11-08 00:54'
 labels:
   - cma
 dependencies:
@@ -80,3 +80,9 @@ The example 5 -> 8 -> 8 -> 1 actor has 129 parameters. CPU-only measurements of 
 - [ ] #1 Checkpoint, compatibility, and interruption tests pass; commands and evidence are recorded, including the generation-zero recovery case.
 - [ ] #2 Record/checkpoint versions and the optimizer-only resume limitations are documented, including why resumed runs do not reproduce uninterrupted flow histories.
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User clarification: run TASK-062 tests inside a Slurm allocation on this cluster’s debug-gpu partition (the documented partition spelling, referred to conversationally as debug_gpu), not on the login node. Follow README.md, "CPU tests on the Slurm cluster", for the host compiler/header environment, single-threaded numerical libraries, hidden CUDA devices, short node-local TMPDIR, and temporary-file retention settings. Keep native GPU/solver execution opt-ins disabled: TASK-062 remains CPU-only validation even though the allocation is on debug-gpu. Record the Slurm job ID, test commands, results, and retained evidence paths; docs/cma-controller.md provides the preceding TASK-061 debug-gpu test example. This note does not authorize real solver or GPU execution.
+<!-- SECTION:NOTES:END -->
