@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-08 22:50'
+updated_date: '2026-11-08 22:51'
 labels:
   - cma
 dependencies:
@@ -162,4 +162,16 @@ The user explicitly authorized this check after approving sequential validated-r
 ## Approved per-worker mpirun probe follow-up
 
 The user explicitly authorized a bounded host-only follow-up after pointing to the existing precursor mpirun -np 1 command. One new allocation will use the same bounds as job 6195274: default_group/debug-gpu, one node, two Volta GPUs, four CPUs, 8 GiB RAM, five-minute ceiling, no requeue. Start separate pinned OpenMPI mpirun -np 1 invocations from the Python host, with scheduler UUID assignments [first, second, first], separate cwd/TMPDIR and sequential validated probe readiness. Keep all three alive together; verify actual rank/size/reduction/device strings. Start one additional owned cancellation probe, stop only its launcher group, verify its rank exits while the other three stay alive, then release/finalize the other three normally. These are synthetic probe readiness checks, not CMA registration or solver qualification. Disable MPI CUDA support and use host-only transports. Preserve earlier failed evidence; no solver/native builds, CUDA work, environment stripping, automatic retries, or implementation plan. Report results before implementation.
+
+## Per-worker mpirun probe result: job 6195287
+
+PASSED. One approved follow-up allocation ran on d-7-5-1 in default_group/debug-gpu with one node/task, four CPUs, 8 GiB RAM, two Volta GPUs, five-minute ceiling and no requeue. Accounting: COMPLETED, exit 0:0, elapsed 00:00:04; allocation released. No automatic retry or alternate launch experiment.
+
+- Python host ran under srun --mpi=none. Each worker was a separate Popen invocation of /usr/local/pkg/openmpi/4.1.8/bin/mpirun -np 1 PROBE, with its own cwd, short node-local TMPDIR, process session and assigned scheduler-visible UUID. Slurm/MPI variables were not stripped.
+- Started three normal jobs sequentially, explicitly validating each synthetic readiness record before launching the next. All three were simultaneously initialized/alive with rank 0, size 1 and independent reduction result 17. Inside-rank records confirmed local hostname, separate TMPDIR and device strings [first UUID, second UUID, first UUID]. Batch/host preserved the same two-UUID scheduler visibility list. This verifies environment inheritance, not actual GPU access/sharing.
+- While those three waited, started a fourth cancellation probe. SIGTERM to only that owned launcher process group stopped its MPI rank; launcher exit 1 was expected for cancellation. The other three jobs stayed alive and subsequently all confirmed MPI_Finalize, launcher exit zero and no still-executing rank. No forced-kill fallback was needed for the targeted cancellation.
+- This provides positive evidence for independent precursor-style single-rank MPI launches in a shared allocation. The earlier direct-child failure was on d-7-1-2, while this success was on d-7-5-1, so do not call it a controlled same-node A/B comparison or universal MPI qualification.
+- No CharLES execution/source changes, solver/native-library builds, CUDA calls, GPU queries, dependency changes or original-checkout writes occurred. MPI CUDA support was disabled and host-only transports selected. Probe readiness is not CMA registration; /cti_shm was not exercised. The agreed actual-worker validated-registration launch gate remains unchanged.
+- Detailed report and exact commands/source/hashes/metadata/logs/results/accounting: artifacts/task065-mpirun-20261108/findings.md and neighboring evidence. All four source/executable hashes verified; evidence was about 161 KiB before the report. Earlier failed evidence was preserved unchanged.
+- Report back before implementation. The result supports one pinned mpirun -np 1 per independent worker, not one multi-rank simulation or a second Python worker supervisor. Clarify this in the authoritative design/task wording before implementing. No detailed implementation plan has been added; TASK-065 remains In Progress.
 <!-- SECTION:NOTES:END -->
