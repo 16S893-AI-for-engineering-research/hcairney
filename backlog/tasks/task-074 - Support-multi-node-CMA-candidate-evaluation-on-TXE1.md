@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 21:30'
+updated_date: '2026-11-09 21:31'
 labels: []
 dependencies:
   - TASK-065
@@ -86,4 +86,6 @@ User approved verification and launch of the exact packet with SHA256SUMS digest
 Submitted approved unchanged packet once: Slurm job 6204402 at 2026-11-09T16:24:32. squeue and scontrol confirm PENDING, Reason=AssocGrpNodeLimit, StartTime=Unknown. Accepted request: debug-gpu/default_group, exactly 2 nodes, 8 CPUs/16G/4 Volta GPUs total, five minutes, no requeue. Thus queued successfully but blocked by association group node limit; no resources allocated or probe execution yet. Output path: artifacts/task074-two-node-probe/slurm-6204402.out; eventual evidence: artifacts/task074-two-node-probe/attempts/job-6204402/. No resubmission or changes made.
 
 Correction to prior queue interpretation: debug-gpu user association has GrpNodes=1/GrpTRES=node=1, so approved two-node job 6204402 could not start under current limits, not merely wait for existing jobs. User cancelled it; sacct confirms CANCELLED by 64164, Start=None. User authorized preparation only of an equivalent xeon-g6-volta packet. Changed job.sh partition and docs, preserving probe.py/probe.c/environment hashes and all other resource bounds. Live xeon-g6-volta partition UP, MaxNodes=UNLIMITED, ExclusiveUser=YES; user association allows four nodes total. Parent/account limits and current usage may still delay scheduling. Snapshots and static checks retained in artifacts/task074-two-node-probe/review/xeon-g6-volta-revision/. bash -n, Python AST parse, diff whitespace check and all five checksum entries pass. Revised SHA256SUMS digest: 8dd12bea4fcdf249f225e2d83d02f56d088455cf024c1e01be7746de9bfc5d47. Awaiting separate approval to submit revised packet; no new submission, compilation or probe execution performed.
+
+User explicitly approved one submission of the revised xeon-g6-volta packet with digest 8dd12bea4fcdf249f225e2d83d02f56d088455cf024c1e01be7746de9bfc5d47 and requested scheduler-state confirmation before returning. Digest and all five file checksums reverified immediately before submission.
 <!-- SECTION:NOTES:END -->
