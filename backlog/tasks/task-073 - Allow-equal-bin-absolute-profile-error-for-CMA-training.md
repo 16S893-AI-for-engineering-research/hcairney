@@ -1,10 +1,11 @@
 ---
 id: TASK-073
 title: Allow equal-bin absolute profile error for CMA training
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-09 06:31'
-updated_date: '2026-11-09 06:49'
+updated_date: '2026-11-09 06:51'
 labels: []
 dependencies: []
 references:
