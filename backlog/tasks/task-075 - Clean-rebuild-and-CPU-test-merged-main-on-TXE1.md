@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 08:08'
-updated_date: '2026-11-09 08:09'
+updated_date: '2026-11-09 08:12'
 labels: []
 dependencies: []
 ordinal: 76000
@@ -34,4 +34,6 @@ User authorizes rebuilding original checkout after merge 2e30099, overriding dev
 
 <!-- SECTION:NOTES:BEGIN -->
 Stopped before any build command: CPU-only debug-gpu allocation 6198111 on d-7-5-2 was granted, but step 6198111.0 could not launch: "Slurmd could not connect IO" (CANCELLED 0:53). No fallback/retry attempted. All backed-up original artifact/settings hashes still match. Backup and logs: /home/gridsan/hcairney/ALD/channel_sgs-rebuild-backups/20261109T080842Z-2e30099. Original Python imports verified; no pre-existing Slurm jobs or local solver processes found; sibling clean at 33f1c6a. No tests executed. Backlog CLI automatically commits task records; solver/application source is unchanged.
+
+User approved retry via sbatch after Slurm IO launch failure. Rechecked no active jobs and unchanged original artifacts. Same CPU-only debug-gpu allocation and original checkout paths; log files outside checkout; stop on first build/test failure.
 <!-- SECTION:NOTES:END -->
