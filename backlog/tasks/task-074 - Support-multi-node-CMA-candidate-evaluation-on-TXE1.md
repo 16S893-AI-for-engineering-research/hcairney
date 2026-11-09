@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 22:22'
+updated_date: '2026-11-09 22:27'
 labels: []
 dependencies:
   - TASK-065
@@ -106,4 +106,6 @@ Read-only remote MPI investigation complete; report: docs/task074-remote-mpi-inv
 Audited sibling rl_sgs current persistent CMA implementation read-only at user request; report docs/task074-sibling-cma-audit.md, source hashes retained under review/sibling-cma-audit/ (sibling has no discoverable Git repo). Actual multi-node path: auto-discovered allocation nodes/hardware GPU counts, one Python controller with per-worker threads/listeners and queues, direct head-node solver startup, SSH wrapper startup on remote nodes, TCP weights/results, no inter-node MPI communicator and no nested srun/mpirun. charles_launcher is bypassed in TCP mode; old scripts/configs mentioning srun are misleading, while communication_protocol.md documents actual SSH path. One worker per detected GPU, numeric GPU IDs, fixed stagger, per-worker startup timeouts, rounded CMA population, automatic restarts/retry and missing-score penalties differ from TASK-074 contract. Exception-path killing of local SSH handle and timed thread joins do not establish bounded remote descendant cleanup. Reuse architectural precedent (one optimizer/independent solvers/TCP/shared paths), not launch qualification. SSH remains explicitly out of scope absent approved scope change; direct MPI startup also remains unqualified for our environment given TASK-065 evidence. No historical campaign provenance inferred, source imported/executed, SSH/GPU command run, job submitted or launcher/probe changed.
 
 Prepared corrected probe at user request, returning before launch. probe.py now validates exact single-node step identity and one-node/one-task counts, changes only MPI child SLURM_NODELIST to verified SLURM_STEP_NODELIST, retains original wrapper metadata and allocation-wide SLURM_JOB_NODELIST, records effective allocation inputs/explicit override in launch.json, and adds --display-allocation to mpirun. C probe, job.sh, pinned environment, resources, deadlines, GPU selection, TCP and cancellation/cleanup checks unchanged. docs/task074-two-node-probe.md updated with actual approval/run history and precise corrected recipe. Static checks only: AST parsing (no import/execution), bash -n, source whitespace, documentation diff check and all checksum entries PASS; retained review/mpi-step-node-revision/static-checks.txt. New SHA256SUMS digest c1b5b5fec5b8370ad2a6d5d1f64447b09c61e3927edb3b778fb9b39ecd8291a1. Prior attempt evidence untouched. No submission, compilation, MPI execution, network probe or solver work. Corrected packet awaits separate launch approval.
+
+User explicitly approved one submission of corrected packet digest c1b5b5fec5b8370ad2a6d5d1f64447b09c61e3927edb3b778fb9b39ecd8291a1; requested return after submission if awaiting resources. Digest and all five checksums verified immediately before submission. No alternate recipe or automatic retry authorized.
 <!-- SECTION:NOTES:END -->
