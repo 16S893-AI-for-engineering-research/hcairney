@@ -5,11 +5,14 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 03:40'
+updated_date: '2026-11-09 04:30'
 labels:
   - cma
 dependencies:
   - TASK-065
+references:
+  - docs/task066-qualification.md
+  - build/task066/review/specification.json
 documentation:
   - docs/implement_cma_training.md
   - docs/episodes.md
@@ -69,6 +72,8 @@ Scientific improvement claims, duration/convergence studies, independent best-po
 Use the debug-gpu partition for all real solver qualification tests: CMA start/interruption/resume and the short RL and precursor regressions. The user is already using the normal GPU allocation for other jobs; do not request normal GPU-partition resources or interfere with those jobs. Check debug-gpu availability and partition limits during preparation, and include the exact debug-gpu allocation request in the final approval specification. If the required two-GPU single-node placement or bounded tests cannot be supported there, stop and ask rather than silently switching partitions or changing the design. This partition choice does not bypass the mandatory approval gate before solver execution.
 
 User-approved clarification: preserve CHANNEL_FORCE_DIRECT for CMA and precursor; use established CHANNEL_FORCE_PI smoke forcing for the 16-step RL check, retaining the selected actor, mesh, ordinary flow restart and common integrated executable. No direct-forcing RL checkpoint extension is in scope. Preparation and CPU tests only until final exact run approval.
+
+Preparation handoff: docs/task066-qualification.md and build/task066/review/specification.json now hold the final proposed run specification. Specification SHA256 31098bcb49e97e3b010cbbabfaf2355ad6ff87772a8de97a8b2f4359b771c6d4; all 747 pins rechecked. Proposed single-node request: debug-gpu, d-7-2-1, 8 CPUs, 64 GiB RAM, two Volta GPUs, 45 minutes. CMA uses its normal thin launcher/cleanup, with no new resource supervisor, GPU-memory polling or watchdog; fixed step/writer counts and a hard inherited 64 MiB per-file limit bound planned output, with a 4 GiB aggregate check after each stage. Existing RL/precursor safeguards remain unchanged. Stop here for explicit user approval bound to this specification before any GPU allocation or real solver execution. No acceptance criteria or Definition of Done items are checked by this preparation-only handoff.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -82,4 +87,9 @@ Preparation started at the user's request; stopped for clarification before code
 Blocking regression-design decision: the selected precursor human input uses CHANNEL_FORCE_DIRECT, but managed RL preparation unconditionally emits LOCAL_CHECKPOINTS (src/channel_sgs/live_run.py), and native/include/channel_sgs/solver_collection.inc rejects LOCAL_CHECKPOINTS without CHANNEL_FORCE_PI. Thus reusing the selected direct-forcing input for RL would fail before stepping. Do not silently change forcing, omit mandatory checkpoint handling, or expand solver/checkpoint support. Asked the user whether to keep direct forcing for CMA/precursor and use the established PI-forcing smoke input for the 16-step RL regression, with the same selected actor, mesh/restart and integrated executable. Final run approval gate remains unconsumed; no solver qualification evidence exists.
 
 User explicitly approved the forcing split: direct forcing for CMA/precursor and PI forcing for RL. This resolves the input-design blocker but is not authorization to execute solvers.
+
+Preparation completed up to the mandatory final approval gate; no real solver invocation or GPU resource request occurred. Added opt-in CMA assignment/counter/PID/device/monotonic traces, retained post-step velocity capture plus imported/warmup context, exact existing 15-array flow/prepared-field audits across install/result waits, and detailed precursor step tracing. Normal disabled paths do not emit these qualification files. Added a deterministic owner-side interruption after exactly one accepted generation-2 score, using the ordinary SIGINT/owned cleanup path, plus independent normalized/floor-aware float64 retained-field scoring and qualification check/approval helpers. No solver advancement, pressure-history, candidate refresh or numerical timing behavior was changed.
+Copied and hashed the selected original-checkout actor/mesh/flow/mapping/reference/forcing inputs read-only. Actual restart STEP 5000000/TIME 298.98140852404634 confirmed; supported pi5 5-8-8-1 actor/eta critic confirmed. CMA/precursor retain direct forcing; user-approved RL variant uses established PI forcing with SYNC_INTERVAL 1, common selected actor/restart/executable, smoke learner thresholds and independent source-row checks. Final configs, generated batch request/commands, CPU-only preparation, fixed numerical comparison rule and cleanup/output limits are retained under build/task066/review/ and documented in docs/task066-qualification.md. Runtime allocation validation has not been bypassed.
+Isolated clean canonical build succeeded in CPU-only debug-gpu job 6197188 (4:06, peak reported RSS 1839236 KiB; no requested GPU). Executable SHA256 3fc1dc121e35816a30978df0185a34ce2bac11d9c72e829b265cabc22ce16736. Explicit development CHANNEL_SGS_ROOT/CHANNEL_SGS_BUILD used; original checkout builds and shared Python installation unchanged. ldd/CUDA ELF/PTX inspections retained. Target suite: 138 passed with 10 initially optional compiler skips; separately enabled host+nvcc timing fixtures: 47 passed/no skips. Broader RL/precursor/cleanup/CMA suite: 433 passed (job 6197196). Final score/approval/containment checks: 7 passed. Controlled interruption/resume substitute-process cases, including population 8/four workers/two simulated tokens: 2 passed. Counts overlap; these are not actual solver/GPU qualification results. Earlier environmental/test/checker failures remain in intermediate logs; the initial independent-score normalization omission was corrected against the documented golden/floor fixture before any execution.
+Final specification SHA256 31098bcb49e97e3b010cbbabfaf2355ad6ff87772a8de97a8b2f4359b771c6d4, 747 hashes verified at handoff. No approval.json or runs/t66-* execution directory exists. Task remains In Progress, all actual-run criteria pending. User approval of the forcing split does not authorize this final specification. Pressure-history limitation retained without investigation/correction; no physical convergence, learning quality, throughput, historical trajectory or multi-node claim.
 <!-- SECTION:NOTES:END -->
