@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 06:31'
-updated_date: '2026-11-09 06:52'
+updated_date: '2026-11-09 07:08'
 labels: []
 dependencies: []
 references:
@@ -46,3 +46,9 @@ CMA currently fixes its fitness to global-volume absolute profile error. The use
 3. Normalize the default for old campaign resume checks; update authoritative design, configuration, exchange, native-worker docs and example.
 4. Run Python and CPU-native regression tests only; no solver launches.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented strict objective selection, CMA-only shared collector preparation, retained native summary labels, expected-settings admission, shared return scoring, and backward-compatible campaign comparison. Added hand-calculated 0.4 volume / 0.5 equal-bin cases, invalid settings, preparation, mismatch and resume tests. Initial local checks were stopped after user reminder; remaining verification runs in CPU-only debug-gpu allocation with documented include paths and short node-local TMPDIR. No real solver execution.
+<!-- SECTION:NOTES:END -->
