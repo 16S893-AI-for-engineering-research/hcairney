@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 07:37'
+updated_date: '2026-11-09 21:24'
 labels: []
 dependencies:
   - TASK-065
@@ -68,6 +68,8 @@ Investigation/preparation only, authorized in the current conversation:
 2. Prepare an isolated two-node GPU-requesting, host-only probe packet with exact resource bounds, candidate step flags, MPI/node/device/TCP checks, targeted remote cancellation, evidence retention and bounded cleanup. Preparation may write probe sources and documentation only; static checks only on the login node.
 3. Present findings and packet for explicit allocation/probe-build/execution approval. No submission, compilation, MPI execution, CUDA work or solver execution before approval.
 4. After separately approved evidence is available, research and record the production implementation plan for review; do not implement the multi-node launcher in this investigation slice.
+
+User explicitly approved one submission of the unchanged reviewed host-only probe packet. Verify packet hashes, submit the exact approved request once, and confirm scheduler acceptance and current pending/running state before returning. Collect outcomes/accounting after execution; stop on failure without retries or production changes.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -76,4 +78,6 @@ Investigation/preparation only, authorized in the current conversation:
 User clarified that the probe must explicitly request GPUs on both nodes because TXE1 also has CPU-only nodes. Current authorization is read-only inspection plus preparation of a two-node approval packet, not job submission. Initial inspection found Slurm 25.11.6 and debug-gpu exposing two Volta GPUs per node. Existing unrelated staged/worktree changes are present and will be left untouched. Login-node /tmp is full; avoid local scratch/builds there. This does not establish compute-node scratch availability.
 
 Read-only inspection and probe preparation complete; awaiting user approval before any submission/build/execution. Review packet: docs/task074-two-node-probe.md. Sources: artifacts/task074-two-node-probe/{job.sh,probe.py,probe.c}; raw scheduler/manual/config evidence and static checks are in review/. Candidate recipe uses one CPU-only controller step (--gres=none), overlapping explicitly node-placed worker steps seeing both allocated local GPUs, and pinned mpirun with isolated PLM plus explicit local host for independent rank-0/size-1 jobs. Installed library exports the isolated component, but runtime support is unverified. Six normal probes (ordinals 0,1,0 on each node) plus one extra remote cancellation target test concurrent lifetimes, node-local UUID selection, cross-node TCP, and targeted Slurm cancellation verified by a surviving same-node peer inspecting PID/start ticks and scratch removal. Proposed one-shot request: default_group/debug-gpu, exactly two nodes, 2 Volta GPUs/4 CPUs/8 GiB per node (4 GPUs/8 CPUs/16 GiB total), five minutes, no requeue. No GPU computation or queries, solver/native build, dependencies or production launcher changes. Python AST parsing, bash -n, packet whitespace checks and SHA256SUMS verification passed; probe sources were not executed and no MPI compilation occurred. Reviewed SHA256SUMS digest: 6fff730030133a9e326c240b70537e15d9156581980f990555c12c9d8a05e4f4. Failure stops for review; no alternate recipe or resubmission authorized. No acceptance criteria checked and no production implementation plan added.
+
+User approved verification and launch of the exact packet with SHA256SUMS digest 6fff730030133a9e326c240b70537e15d9156581980f990555c12c9d8a05e4f4, and requested confirmation of successful submission and resource wait. Verified cma-development worktree, matching digest and all five sha256sum entries OK. Existing unrelated worktree changes untouched.
 <!-- SECTION:NOTES:END -->
