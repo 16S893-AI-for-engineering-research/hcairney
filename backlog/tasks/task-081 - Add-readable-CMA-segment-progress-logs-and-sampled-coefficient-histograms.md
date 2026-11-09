@@ -1,9 +1,11 @@
 ---
 id: TASK-081
 title: Add readable CMA segment progress logs and sampled coefficient histograms
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-09 21:07'
+updated_date: '2026-11-09 21:13'
 labels: []
 dependencies: []
 references:
