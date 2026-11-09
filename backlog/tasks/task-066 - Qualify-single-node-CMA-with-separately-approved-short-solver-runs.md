@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:01'
+updated_date: '2026-11-09 05:02'
 labels:
   - cma
 dependencies:
@@ -98,4 +98,6 @@ Final specification SHA256 31098bcb49e97e3b010cbbabfaf2355ad6ff87772a8de97a8b2f4
 Explicit final execution approval received from user: "I approve the task 66 solver test runs. go ahead and launch these and observe the results. if everything passes go ahead and close out the task. if anything is not clear, or if something unexpected happens, return to me for review". Approval recorded in build/task066/review/approval.json, bound to specification SHA256 31098bcb49e97e3b010cbbabfaf2355ad6ff87772a8de97a8b2f4359b771c6d4. Reverified all 747 pinned files and fresh execution paths before launch; approved debug-gpu node d-7-2-1 is idle. Execute the unchanged reviewed batch sequence; stop without retry or tolerance changes on any unexpected result.
 
 STOPPED FOR USER REVIEW: approved unchanged batch submitted as debug-gpu job 6197560 on d-7-2-1. Slurm reports FAILED exit 2:0 after 4 seconds; allocation completed/released. build/task066/qualification-6197560.log reports shell parse error at line 16: unexpected EOF while looking for matching apostrophe. Read-only bash -n reproduces it; apparent cause is receipt apostrophe in the parameter-expansion error text. No runs/t66-* directories exist and no solver was launched. No correction, retry, tolerance change or further allocation attempted. docs/task066-qualification.md records the failed submission and retained approval. Task remains In Progress; run-dependent criteria remain unverified. Request user review before repairing pinned batch/specification and resubmitting.
+
+User authorized the proposed fix/resubmission: "yes go ahead and fix and resubmit". Preserved old batch/specification/approval under build/task066/submission-6197560/. Removed unmatched apostrophe from receipt-path error message in reviewed batch and preparation template only. bash -n now passes. Updated only those two pins; settings/limits and all other specification fields unchanged. Refreshed specification SHA256 ed3032549d8f7b22e1f73db69c1985101a22b9a6980798f2fa493fdcce117c57 and approval receipt; reverified all 747 pins and fresh execution paths. Resubmitting unchanged allocation and test sequence; stop on any new unexpected result.
 <!-- SECTION:NOTES:END -->
