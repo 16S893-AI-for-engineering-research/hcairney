@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 22:14'
+updated_date: '2026-11-09 22:20'
 labels: []
 dependencies:
   - TASK-065
@@ -78,6 +78,8 @@ Prepare a revised approval packet for xeon-g6-volta only; keep all resource boun
 User authorized investigation and report of the failed remote MPI launch. Inspect retained evidence, installed OpenMPI help/manuals and local library strings/configuration read-only; do not submit jobs, execute MPI, compile or change the probe recipe in this slice. Identify supported explanations and propose a minimal separately approved follow-up.
 
 Before further probe changes, audit sibling PyCharLES_SGS_HC_MOD/rl_sgs CMA multi-node implementation read-only: node/GPU discovery, actual launch path versus examples, controller communication, candidate dispatch, restart and cleanup. Compare with TASK-074 requirements and report reuse opportunities and differences. Do not run its code, submit jobs or change either launcher.
+
+User authorized preparation of a new probe only, with return before launch. Apply the reviewed MPI-child-only node-list correction, validate one-node/one-task step inputs, retain original and effective environment evidence and add MPI allocation diagnostics. Keep resources and all other checks unchanged; refresh documentation, static checks and packet digest. No submission, compilation or runtime probe execution.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
