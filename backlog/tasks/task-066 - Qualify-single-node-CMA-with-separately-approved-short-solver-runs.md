@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:08'
+updated_date: '2026-11-09 05:10'
 labels:
   - cma
 dependencies:
@@ -104,4 +104,6 @@ STOPPED FOR USER REVIEW: approved unchanged batch submitted as debug-gpu job 619
 User authorized the proposed fix/resubmission: "yes go ahead and fix and resubmit". Preserved old batch/specification/approval under build/task066/submission-6197560/. Removed unmatched apostrophe from receipt-path error message in reviewed batch and preparation template only. bash -n now passes. Updated only those two pins; settings/limits and all other specification fields unchanged. Refreshed specification SHA256 ed3032549d8f7b22e1f73db69c1985101a22b9a6980798f2fa493fdcce117c57 and approval receipt; reverified all 747 pins and fresh execution paths. Resubmitting unchanged allocation and test sequence; stop on any new unexpected result.
 
 STOPPED FOR USER REVIEW after approved quoting fix/resubmission: job 6197580 FAILED exit 1:0 after 2:23; allocation ended. CMA start executed and controlled interruption accepted generation counts {1:8, 2:1}, committed generation 1. Segment runs/t66-cma/segments/20261109T050414Z-339811a8bd42 outcome is interrupted, owner_done=true, cleanup_errors=[]; sentinel survived. However start checker failed at scripts/check_task066.py:73 because w0 has no stop observation (read-only inspection also shows none for w1; w2/w3 each have one). No root cause assumed; remaining checks not claimed passed. set -e stopped before resume, precursor or RL. Retained log build/task066/qualification-6197580.log and all run evidence; docs/task066-qualification.md updated. No further fixes, checker relaxations, retries or stages attempted. Task remains In Progress pending user review.
+
+Investigation/report only completed at user request. Missing stops are actual communication failures, not just dropped trace lines: w0/w1 solver.log:2399 report lost CMA controller communication; both finish step 5000013 after w3 has observed STOP. Source shows controller sends STOP then closes socket (cma_server.py:283,347), whereas native Session::result sends RESULT before reading STOP (cma_session.hpp:92-97). A CPU-only localhost probe using unchanged production Wire reproduces late-result BrokenPipeError despite queued STOP bytes; read-first control receives STOP. Precise original syscall/errno remains unrecorded, so this is a demonstrated shutdown race consistent with retained timing, not a packet-level reconstruction. Existing native result-stop test waits for RESULT before STOP and holds socket open, missing this overlap. Outcome cleanup_errors=[] establishes owned cleanup, not graceful protocol completion. No solver/checker/specification changes, builds or further solver jobs. Evidence/probe under build/task066/investigation-stop-6197580{.py,-probe.json,-evidence.json}; detailed findings and proposed bounded shutdown-handshake regression/fix in docs/task066-qualification.md. Recommend fixing protocol, not relaxing checker; require approval for implementation and revised fresh-run specification. Task stays In Progress.
 <!-- SECTION:NOTES:END -->
