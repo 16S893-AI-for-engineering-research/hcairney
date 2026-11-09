@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:16'
+updated_date: '2026-11-09 05:28'
 labels:
   - cma
 dependencies:
@@ -13,6 +13,8 @@ dependencies:
 references:
   - docs/task066-qualification.md
   - build/task066/review/specification.json
+  - docs/task066-r2-approval.md
+  - build/task066/review-r2/specification.json
 documentation:
   - docs/implement_cma_training.md
   - docs/episodes.md
@@ -108,4 +110,6 @@ User authorized the proposed fix/resubmission: "yes go ahead and fix and resubmi
 STOPPED FOR USER REVIEW after approved quoting fix/resubmission: job 6197580 FAILED exit 1:0 after 2:23; allocation ended. CMA start executed and controlled interruption accepted generation counts {1:8, 2:1}, committed generation 1. Segment runs/t66-cma/segments/20261109T050414Z-339811a8bd42 outcome is interrupted, owner_done=true, cleanup_errors=[]; sentinel survived. However start checker failed at scripts/check_task066.py:73 because w0 has no stop observation (read-only inspection also shows none for w1; w2/w3 each have one). No root cause assumed; remaining checks not claimed passed. set -e stopped before resume, precursor or RL. Retained log build/task066/qualification-6197580.log and all run evidence; docs/task066-qualification.md updated. No further fixes, checker relaxations, retries or stages attempted. Task remains In Progress pending user review.
 
 Investigation/report only completed at user request. Missing stops are actual communication failures, not just dropped trace lines: w0/w1 solver.log:2399 report lost CMA controller communication; both finish step 5000013 after w3 has observed STOP. Source shows controller sends STOP then closes socket (cma_server.py:283,347), whereas native Session::result sends RESULT before reading STOP (cma_session.hpp:92-97). A CPU-only localhost probe using unchanged production Wire reproduces late-result BrokenPipeError despite queued STOP bytes; read-first control receives STOP. Precise original syscall/errno remains unrecorded, so this is a demonstrated shutdown race consistent with retained timing, not a packet-level reconstruction. Existing native result-stop test waits for RESULT before STOP and holds socket open, missing this overlap. Outcome cleanup_errors=[] establishes owned cleanup, not graceful protocol completion. No solver/checker/specification changes, builds or further solver jobs. Evidence/probe under build/task066/investigation-stop-6197580{.py,-probe.json,-evidence.json}; detailed findings and proposed bounded shutdown-handshake regression/fix in docs/task066-qualification.md. Recommend fixing protocol, not relaxing checker; require approval for implementation and revised fresh-run specification. Task stays In Progress.
+
+User authorized the shutdown bug fix and preparation of a new run for approval, not execution. Added a CPU regression first; it failed with BrokenPipeError on the old controller (build/task066/shutdown-red.log). Fixed cma_server.py terminal delivery: STOP is sent promptly, then raw in-flight bytes are discarded until peer close within one min(boundary,2s) send+drain deadline; no late scoring/owner requests/assignment. Existing process cleanup limits unchanged. No production native/solver code change or solver rebuild. A test-only native session gate forces late RESULT after queued STOP and verifies STOP without communication failure or another step. Added late activation and silent/partial-frame/nonclosing-peer checks including boundary120s capped at2s. CPU job6197625:200 passed/no skips (native/protocol/launcher/interruption/recovery); CPU job6197639:441 passed plus actual-input preparation; final TCP/approval41 passed; hard-bound6 passed; approval/output5 passed (overlapping counts). Both jobs requested no GPU and ended. Pinned executable remains SHA256 3fc1dc121e35816a30978df0185a34ce2bac11d9c72e829b265cabc22ce16736. Fresh packet build/task066/review-r2, prefix t66-r2; spec SHA256 dd1e6c608cb8c2edc9ffb8729ae0883807340326d1b2b7d3b87b8313a2ce0edb. All747 pins reverified; launch configs/human inputs match prior approved ones except paths/IDs. Fresh outputs absent; old failed worker logs hash-verified unchanged. Helpers support explicit packet/prefix bound to approval, count only fresh outputs/current batch log, reject reused execution paths, and syntax-check generated batch. Detailed exact approval request/settings/input+build hashes/commands/fixed tolerance/resources/limits in docs/task066-r2-approval.md. Same proposed debug-gpu d-7-2-1,8CPUs,64GiB,twoVolta GPUs,45min. New specification approved=false and no approval receipt; no new solver/GPU allocation requested. Stop for explicit approval before any real execution; all qualification criteria remain open.
 <!-- SECTION:NOTES:END -->
