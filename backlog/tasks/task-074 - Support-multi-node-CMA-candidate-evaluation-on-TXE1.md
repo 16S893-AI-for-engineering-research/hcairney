@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 22:27'
+updated_date: '2026-11-09 22:28'
 labels: []
 dependencies:
   - TASK-065
@@ -108,4 +108,6 @@ Audited sibling rl_sgs current persistent CMA implementation read-only at user r
 Prepared corrected probe at user request, returning before launch. probe.py now validates exact single-node step identity and one-node/one-task counts, changes only MPI child SLURM_NODELIST to verified SLURM_STEP_NODELIST, retains original wrapper metadata and allocation-wide SLURM_JOB_NODELIST, records effective allocation inputs/explicit override in launch.json, and adds --display-allocation to mpirun. C probe, job.sh, pinned environment, resources, deadlines, GPU selection, TCP and cancellation/cleanup checks unchanged. docs/task074-two-node-probe.md updated with actual approval/run history and precise corrected recipe. Static checks only: AST parsing (no import/execution), bash -n, source whitespace, documentation diff check and all checksum entries PASS; retained review/mpi-step-node-revision/static-checks.txt. New SHA256SUMS digest c1b5b5fec5b8370ad2a6d5d1f64447b09c61e3927edb3b778fb9b39ecd8291a1. Prior attempt evidence untouched. No submission, compilation, MPI execution, network probe or solver work. Corrected packet awaits separate launch approval.
 
 User explicitly approved one submission of corrected packet digest c1b5b5fec5b8370ad2a6d5d1f64447b09c61e3927edb3b778fb9b39ecd8291a1; requested return after submission if awaiting resources. Digest and all five checksums verified immediately before submission. No alternate recipe or automatic retry authorized.
+
+Submitted corrected approved packet once as Slurm job 6206180 at 2026-11-09T17:27:53. squeue/scontrol confirm PENDING on xeon-g6-volta, Reason=None, StartTime=Unknown, no allocated resources. Accepted exactly two nodes/four Volta GPUs/eight CPUs/16G total, five minutes, no requeue. Returning while queued as requested; no probe execution observed. Output artifacts/task074-two-node-probe/slurm-6206180.out; eventual evidence attempts/job-6206180/.
 <!-- SECTION:NOTES:END -->
