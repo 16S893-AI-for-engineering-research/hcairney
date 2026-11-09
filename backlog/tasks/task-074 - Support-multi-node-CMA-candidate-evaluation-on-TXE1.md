@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 22:06'
+updated_date: '2026-11-09 22:09'
 labels: []
 dependencies:
   - TASK-065
@@ -18,6 +18,7 @@ references:
   - artifacts/task074-two-node-probe/job.sh
   - artifacts/task074-two-node-probe/probe.py
   - artifacts/task074-two-node-probe/SHA256SUMS
+  - docs/task074-remote-mpi-investigation.md
 documentation:
   - docs/implement_cma_training.md
   - docs/cma-preparation.md
@@ -94,4 +95,6 @@ User explicitly approved one submission of the revised xeon-g6-volta packet with
 Submitted revised approved packet once as Slurm job 6204654 at 2026-11-09T16:31:55. scontrol confirms xeon-g6-volta/default_group, exactly two nodes, four Volta GPUs/eight CPUs/16G total, five minutes, no requeue. Two squeue checks confirm PENDING; Reason=None (scheduler has not reported a specific waiting reason), StartTime=Unknown, AllocTRES=(null). No resources allocated or probe execution yet. Output: artifacts/task074-two-node-probe/slurm-6204654.out; eventual evidence directory: artifacts/task074-two-node-probe/attempts/job-6204654/. No retries submitted.
 
 Reviewed completed approved job 6204654. Retained sacct.txt in attempt directory: batch FAILED 1:0 after 12 seconds on d-10-2-1 and d-12-14-1; all launched steps terminal and squeue empty. Tiny MPI build succeeded (empty build.log, binary retained). First-node workers a0/a1/a2 reached independent rank=0,size=1,sum=17 with device ordinal pattern 0,1,0 and distinct short scratch; controller registrations retained. Remote Slurm worker b0 reached d-12-14-1 and inherited two local GPU UUIDs, but its mpirun exited before MPI readiness: "All nodes which are allocated for this job are already filled." No remote MPI readiness or cross-node TCP registration, full seven-worker overlap, targeted remote cancellation audit or normal MPI finalization established. Suspect MPI interpretation of inherited allocation/slot metadata despite isolated PLM/local --host; exact cause not yet established, and message does not establish GPU exhaustion. Controller stopped at first failure and cleaned up: result.json passed=false, cleanup_errors=[], all four worker outcomes report scratch_removed=true; first-node Signal 15 exits are failure cleanup, not independent initiating errors. Scheduler terminal state and wrapper cleanup do not substitute for the unreached remote descendant audit. No CUDA/solver work or retries. Stop for review per approval boundary; further recipe changes/execution need review and separate approval.
+
+Read-only remote MPI investigation complete; report: docs/task074-remote-mpi-investigation.md, raw installed-library disassembly/string tables/manual excerpts and worker summary under review/remote-mpi-failure/. Strong explanation: all wrappers inherit SLURM_NODELIST with both allocation nodes but SLURM_TASKS_PER_NODE=1. Installed Slurm RAS allocator reads that pair by default independently of isolated PLM; its parser zero-initializes one slot count per hostname, fills the first count from 1 and leaves the second zero at end of string. This explains first-host success and second-host failure under explicit --host. Not runtime-confirmed because allocation tracing was not enabled. Recommend review of narrow MPI-child-only SLURM_NODELIST adaptation to validated one-node step, preserving original environment and allocation identity, validating task count and retaining allocation-display diagnostics. No oversubscription, full-allocation exposure, environment stripping or fallback recommended. No MPI execution, build, submission, packet edit or production code change performed; existing five packet checksum entries still pass. A revised packet and separate execution approval are required for follow-up.
 <!-- SECTION:NOTES:END -->
