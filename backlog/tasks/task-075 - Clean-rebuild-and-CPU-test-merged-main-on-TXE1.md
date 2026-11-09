@@ -1,11 +1,11 @@
 ---
 id: TASK-075
 title: Clean-rebuild and CPU-test merged main on TXE1
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-09 08:08'
-updated_date: '2026-11-09 09:13'
+updated_date: '2026-11-09 09:15'
 labels: []
 dependencies: []
 ordinal: 76000
@@ -21,7 +21,7 @@ User authorizes rebuilding original checkout after merge 2e30099, overriding dev
 <!-- AC:BEGIN -->
 - [x] #1 Existing canonical artifacts and build settings are backed up with verified hashes before cleaning
 - [x] #2 Merged native libraries and canonical solver are clean-built with documented TXE1 settings and inspected
-- [ ] #3 CPU regression results, skips and remaining approval-gated checks are recorded
+- [x] #3 CPU regression results, skips and remaining approval-gated checks are recorded
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -54,4 +54,12 @@ User approved documented passing-test cleanup retry. Found sibling has untracked
 Cleanup-enabled CPU retry 6198155 on d-7-5-2: confirmed /tmp quota 24,998/25,000 files (287/512 MiB). Archived/read-verified/hashed and removed only our two previous scratch directories, reducing baseline to 17,670 files / 241 MiB. Used documented tmp_path_retention_policy=failed and short local path. Result 1,618 passed, 78 skipped, 1 failed in 427.76 s. Stopped at tests/test_live_faults.py::test_cleanup_kills_resistant_descendant_even_after_leader_exit[True]: /proc/PID/stat exists check succeeded, read_text raised ProcessLookupError as process disappeared; apparent test observation race. No fix/retry. Remaining scratch archived, verified and removed, final quota back to baseline. Storage sampler ended early on benign du/pytest-cleanup race, so no complete peak measurement claimed. Skips: 4 real solver, 69 CUDA-linked fixtures, 5 optional CPU field writer due omitted CHANNEL_SGS_CHARLES_SOURCE (configure original solver source on next approved attempt). Full suite still incomplete. Artifacts unchanged, no jobs active. Sibling concurrent user changes left untouched. See updated external REPORT.md and cpu-retention-6198155 evidence. Proposed next scope: approval to fix test observation race without weakening assertion, configure field writer fixture and rerun CPU suite.
 
 User-approved test-only fix implemented in tests/test_live_faults.py; no production changes. CPU red job 6198174 demonstrated both controlled disappearing-file cases fail with original observation. Green focused job 6198183: 17 passed in 0.78 s, including both real cleanup scenarios, missing/zombie acceptance, running/sleeping rejection and permission-error propagation. Then external selector excluded previously completed cases (1707 deselected including focused module) and selected 1700 remaining/omitted cases, not a full rerun. Remaining result: 1388 passed, 155 intentionally unconfigured CUDA fixture skips, 1 failed in 369.09 s; 156 selected cases not reached. Five CPU field writer fixtures explicitly configured to original CharLES source now pass. Stopped at test_task049_cases.py::test_eight_cases_change_only_identities_actor_and_training_reward: line39 asserts production run directory absent, but preserved runs/live_Re550_level2_dsm_actor_11bins_txe1 exists (dated Nov5). Historical run was not changed or deleted. No further retry or weakening. Evidence, exact selection and not-reached node lists in external focused-remaining-6198183/. Scratch archived/verified/removed; quota baseline restored; artifact hashes unchanged; no active jobs. Task remains In Progress pending decision about historical-output-sensitive test and final 156 cases.
+
+Final user-approved CPU-only job 6198191 ran exact 156 not-reached cases with --maxfail=0 (no fail-fast): 156 passed in 63.10 s. Historical-output absence test excluded only for this validation by user approval, not permanently marked skipped or counted passed. Cross-checked every node against complete 3407-case collection across prior reports: 3178 unique passes, 228 intentional skips (224 CUDA-linked fixture checks +4 real-solver checks), 1 user exclusion, no missing coverage IDs and no other unresolved failures. Exact per-case provenance in external coverage-summary.json. No full-suite repetition. Current scratch archived/read-verified/hashed/removed; quota baseline restored, no active jobs. Native/solver artifact hashes unchanged. Test-only process-race fix remains uncommitted; no production code, historical run or config edits. GPU fixture checks and real-solver/training approval remain outstanding.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Clean-built merged original-checkout native archives and canonical solver in CPU-only TXE1 allocation; backed up originals with hashes/settings and verified runtime dependencies and sm_70 code/PTX. Fixed pre-existing process-observation test race with deterministic red/green tests. Completed CPU coverage across non-overlapping selected runs: 3178 unique passes, 228 intentional GPU/solver skips, one user-approved historical-output exclusion. No further failures or unaccounted test IDs. Full report and evidence: /home/gridsan/hcairney/ALD/channel_sgs-rebuild-backups/20261109T080842Z-2e30099/REPORT.md. Real solver/GPU checks and training remain separately approval-gated; historical executable config paths unchanged.
+<!-- SECTION:FINAL_SUMMARY:END -->
