@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 21:07'
-updated_date: '2026-11-09 21:14'
+updated_date: '2026-11-09 21:37'
 labels: []
 dependencies: []
 references:
@@ -52,3 +52,9 @@ Existing records.jsonl fields and other artifacts remain intact; the agreed exce
 3. Add focused configuration, numerical, scheduling, compatibility and readable-event tests; run baseline and regression checks on debug-gpu only, with no solver episodes.
 4. Document settings and outputs, review all acceptance criteria, and record test evidence.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented native sampled clipped-coefficient reductions, solver-step scheduling/reset, additive candidate summaries, and flushed segment progress logs. Focused host check job 6204488 on debug-gpu passed 173 tests and built isolated native libraries/device fixtures. Initial wider attempts exposed test-environment issues (missing documented host include paths, then overlong temporary paths); corrected the environment and use a short explicit pytest base directory. Wider host regression and separate GPU fixtures are in progress. No solver executable or solver episode has been launched, and the original checkout/shared environment remain untouched.
+<!-- SECTION:NOTES:END -->
