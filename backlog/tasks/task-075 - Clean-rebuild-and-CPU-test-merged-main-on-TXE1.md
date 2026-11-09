@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 08:08'
-updated_date: '2026-11-09 09:10'
+updated_date: '2026-11-09 09:13'
 labels: []
 dependencies: []
 ordinal: 76000
@@ -32,6 +32,8 @@ User authorizes rebuilding original checkout after merge 2e30099, overriding dev
 6. Approved quota-safe retry: inspect quota, archive/verify/remove only earlier owned node-local test scratch, use documented tmp_path_retention_policy=failed with short fresh scratch, monitor storage and preserve remaining fixtures before owned cleanup.
 
 7. User approved test-only /proc observation fix and focused plus remaining tests, NOT full-suite repeat. Add deterministic disappearance regression, demonstrate expected red in CPU allocation, fix only test observation, verify stopped/running/error cases. Select remaining node IDs by subtracting prior JUnit passed/skipped results, adding complete focused live-fault module and five omitted CPU field-writer cases. Configure original CHANNEL_SGS_CHARLES_SOURCE, retention cleanup and pinned host fixtures; stop on unexpected failure.
+
+8. User approved excluding historical-output absence test for this validation run and disabling fail-fast. Run exact 156 not-reached node IDs with --maxfail=0, no retries or numerical changes; aggregate failures and preserve logs. Exclusion is run-specific, not a permanent skip or source change.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
