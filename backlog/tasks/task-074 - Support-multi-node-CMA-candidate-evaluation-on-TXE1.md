@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 07:26'
+updated_date: '2026-11-09 07:27'
 labels: []
 dependencies:
   - TASK-065
@@ -55,3 +55,19 @@ Out of scope: distributing a single simulation across ranks/nodes, automatic pla
 - [ ] #9 Separately approved short real-solver two-node qualification demonstrates concurrent independent evaluations, shared-GPU placement, a complete CMA generation, interruption/optimizer resume and clean owned remote shutdown, with retained evidence and no performance or scientific-validity claim.
 - [ ] #10 Documentation and a multi-node submit example explain explicit placement, shared-path assumptions, node/step device interpretation, controller reachability, resource-sharing requirements, failure/resume behavior, approval boundaries and remaining limitations; the existing single-node example remains usable.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Investigation/preparation only, authorized in the current conversation:
+1. Read local Slurm help/manuals/configuration, current CMA launch boundaries and retained TASK-065 MPI evidence without submitting jobs or executing MPI/CUDA/CharLES.
+2. Prepare an isolated two-node GPU-requesting, host-only probe packet with exact resource bounds, candidate step flags, MPI/node/device/TCP checks, targeted remote cancellation, evidence retention and bounded cleanup. Preparation may write probe sources and documentation only; static checks only on the login node.
+3. Present findings and packet for explicit allocation/probe-build/execution approval. No submission, compilation, MPI execution, CUDA work or solver execution before approval.
+4. After separately approved evidence is available, research and record the production implementation plan for review; do not implement the multi-node launcher in this investigation slice.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User clarified that the probe must explicitly request GPUs on both nodes because TXE1 also has CPU-only nodes. Current authorization is read-only inspection plus preparation of a two-node approval packet, not job submission. Initial inspection found Slurm 25.11.6 and debug-gpu exposing two Volta GPUs per node. Existing unrelated staged/worktree changes are present and will be left untouched. Login-node /tmp is full; avoid local scratch/builds there. This does not establish compute-node scratch availability.
+<!-- SECTION:NOTES:END -->
