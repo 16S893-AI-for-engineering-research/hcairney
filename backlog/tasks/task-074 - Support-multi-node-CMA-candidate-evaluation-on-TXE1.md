@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 23:38'
+updated_date: '2026-11-09 23:49'
 labels: []
 dependencies:
   - TASK-065
@@ -164,6 +164,8 @@ Standing development-test authorization (latest user clarification; overrides th
 - The agent may proceed with a specifically requested implementation stage and its eligible debug-gpu tests without another test-submission approval gate.
 
 Stage 1 execution (current request): retain the reviewed stages; add a strict flat [launch] table (mode defaults to local; slurm requires cpus_per_task, memory_mib, gpu_type and gpus_per_step). Keep ordered [[workers]] node/device fields. Test configuration and bounded scontrol allocation expansion/canonical node matching before implementation; defer GPU-token resolution to the execution step. Exclude launch settings from scientific compatibility, preserve local behavior and reject Slurm execution/materialization until Stage 2. Document schema and handoff; run baseline/red and green CPU-only debug-gpu jobs with retained commands/results, no builds or solver execution.
+
+Stage 2 execution: add a launch-only SlurmSteps owner and execution-node entrypoint, leaving launch_cma Slurm integration guarded for Stage 3. First test step identity/visibility and literal MPI/srun commands; then test shared manifest materialization and wrapper path/hash/scratch checks; then test authenticated ownership, races, monitoring, scheduler confirmation and bounded targeted shutdown using fake Slurm/substitute processes. Retain atomic entry/launch/outcome/cleanup evidence and primary failures separately. Run red/green and local regressions in bounded CPU-only debug-gpu jobs (one node, four CPUs, 16 GiB, no GPUs, ten minutes, no requeue), record results and hand off before Stage 3. No build, actual remote step/MPI or real solver execution.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
