@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 08:08'
-updated_date: '2026-11-09 08:28'
+updated_date: '2026-11-09 08:30'
 labels: []
 dependencies: []
 ordinal: 76000
@@ -38,4 +38,6 @@ Stopped before any build command: CPU-only debug-gpu allocation 6198111 on d-7-5
 User approved retry via sbatch after Slurm IO launch failure. Rechecked no active jobs and unchanged original artifacts. Same CPU-only debug-gpu allocation and original checkout paths; log files outside checkout; stop on first build/test failure.
 
 Batch retry 6198116 on d-7-5-2 succeeded in clean rebuilding native archives and canonical solver with documented toolchain and explicit original checkout paths. Executable SHA256 3b3c450a47ec7e37cf1697c3b9a2ce4ea4a891cc749631412ead4f90073c84a9. ldd resolved all dependencies; cuobjdump lists 35 sm_70 ELF and 35 PTX units. CPU suite stopped at first failure: 566 passed, 20 skipped, 1 failed in 612.64 s. Failure test_cma_campaign.py::test_controlled_partial_generation_interrupt_and_resume[5-2]: long external pytest basetemp exceeded native diagnostic output path limit. No numerical/code/test weakening or retry after failure. 4 real-solver skips and 16 CMA C-bridge fixture skips (GPU-bearing fixtures deliberately unconfigured). Remaining suite not reached. Proposed next step: user-approved fresh CPU batch test allocation with short unique /tmp basetemp and logs/XML in backup evidence directory. Complete report: /home/gridsan/hcairney/ALD/channel_sgs-rebuild-backups/20261109T080842Z-2e30099/REPORT.md. Task remains In Progress.
+
+User approved rerunning CPU suite with short unique /tmp basetemp, keeping persistent logs/XML outside checkout. No rebuild or code/settings changes. Reverified built artifact hashes, no active user jobs, and clean sibling. Same CPU-only debug-gpu batch allocation; stop at first unexpected failure.
 <!-- SECTION:NOTES:END -->
