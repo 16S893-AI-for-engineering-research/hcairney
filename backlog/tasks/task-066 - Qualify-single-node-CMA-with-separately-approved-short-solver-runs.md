@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:58'
+updated_date: '2026-11-09 06:00'
 labels:
   - cma
 dependencies:
@@ -93,6 +93,8 @@ Preparation-only revision approved: retain passing r2 CMA evidence without rerun
 Explicit r3 launch approval received. Run only approved single-GPU precursor/RL batch, retaining passing r2 CMA without rerun. Observe execution and unchanged checkers; on any unexpected result stop for review without retries or fixes. If both pass, verify every criterion from retained r2/r3 evidence, complete report and task closeout.
 
 User authorized read-only missing precursor trace investigation/report only. Inspect r3 logs, launch environment construction and native trace gates; use CPU-only diagnostic probes if needed without solver invocation/build. Preserve pinned files and passing CMA evidence; record established cause versus uncertainty and proposed fix, then return for review. No implementation or solver/GPU launch authorized.
+
+Authorized preparation-only trace fix: preserve existing CHANNEL_SGS_TRACE opt-in in precursor child environment while retaining EVENT_SOCKET removal. Add failing CPU environment-boundary test, apply minimal Python-only fix, test enabled/disabled/unset values and GPU/thread/cleanup invariants. Run relevant CPU regressions and actual-input preparation into fresh review-r4/t66-r4 paths; verify pinned identities, unchanged previous evidence, settings equivalence and bash syntax. Prepare exact precursor/RL-only single-GPU approval request and STOP before any GPU allocation or solver run. No CMA rerun, checker relaxation, native change or solver rebuild.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
