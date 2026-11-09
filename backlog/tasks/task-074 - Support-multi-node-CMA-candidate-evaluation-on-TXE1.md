@@ -1,9 +1,11 @@
 ---
 id: TASK-074
 title: Support multi-node CMA candidate evaluation on TXE1
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@assistant'
 created_date: '2026-11-09 07:15'
+updated_date: '2026-11-09 07:26'
 labels: []
 dependencies:
   - TASK-065
