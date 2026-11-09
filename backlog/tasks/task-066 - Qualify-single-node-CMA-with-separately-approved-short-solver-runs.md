@@ -1,10 +1,11 @@
 ---
 id: TASK-066
 title: Qualify single-node CMA with separately approved short solver runs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 03:32'
+updated_date: '2026-11-09 03:34'
 labels:
   - cma
 dependencies:
