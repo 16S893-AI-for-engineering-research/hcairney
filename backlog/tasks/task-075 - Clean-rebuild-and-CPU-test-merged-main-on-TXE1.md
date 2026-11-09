@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 08:08'
-updated_date: '2026-11-09 08:34'
+updated_date: '2026-11-09 08:41'
 labels: []
 dependencies: []
 ordinal: 76000
@@ -28,6 +28,8 @@ User authorizes rebuilding original checkout after merge 2e30099, overriding dev
 
 <!-- SECTION:PLAN:BEGIN -->
 1. Inspect Git, paths, imports and jobs. 2. Back up artifacts and settings outside checkout. 3. Clean-build in CPU-only debug-gpu allocation. 4. Configure CPU test fixtures and run regressions, stopping on failures. 5. Record build identity and remaining checks.
+
+6. Approved quota-safe retry: inspect quota, archive/verify/remove only earlier owned node-local test scratch, use documented tmp_path_retention_policy=failed with short fresh scratch, monitor storage and preserve remaining fixtures before owned cleanup.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -42,4 +44,6 @@ Batch retry 6198116 on d-7-5-2 succeeded in clean rebuilding native archives and
 User approved rerunning CPU suite with short unique /tmp basetemp, keeping persistent logs/XML outside checkout. No rebuild or code/settings changes. Reverified built artifact hashes, no active user jobs, and clean sibling. Same CPU-only debug-gpu batch allocation; stop at first unexpected failure.
 
 Approved short-path CPU retry job 6198137 on d-7-5-2 stopped at first unexpected failure: 436 passed, 4 real-solver skips, 1 failed in 39.98 s. Failure tests/test_checkpoint_restore_validation.py::test_invalid_saved_learner_rejected_before_launch[missing_moment-critic], OSError errno 122 Disk quota exceeded writing /tmp/sgs.TwFgKj/t/.../array-00008.npy. No evidence of numerical/assertion failure; node-local temporary storage quota blocked test setup. No deletion, weakening, changes or additional retry. Built artifact hashes reverified unchanged; sibling clean; no active jobs. Logs/XML/accounting in backup directory cpu-short-6198137. Full regressions remain incomplete. Need storage/quota investigation and sufficient short-path test scratch before another attempt.
+
+User approved documented passing-test cleanup retry. Found sibling has untracked tests/test_analyze_cma_sigma.py; leave untouched. All new scripts/evidence outside checkout. No rebuild or source/numerical/test assertion changes.
 <!-- SECTION:NOTES:END -->
