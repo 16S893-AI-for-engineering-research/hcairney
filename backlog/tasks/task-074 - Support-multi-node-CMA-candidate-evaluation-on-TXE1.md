@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 23:17'
+updated_date: '2026-11-09 23:23'
 labels: []
 dependencies:
   - TASK-065
@@ -156,6 +156,12 @@ Testing policy for all stages:
 - Separately approved real single-node Slurm/MPI/GPU/solver checks may also use debug-gpu with the exact resources appropriate to the check. Keep these distinct from simulated Slurm tests.
 - Reserve xeon-g6-volta for separately approved actual two-node checks/qualification. Live user associations inspected during review: debug-gpu GrpNodes=1 and GrpTRES=node=1; xeon-g6-volta GrpNodes=4 and GrpTRES=node=4. One GPU on each of two debug-gpu nodes still violates the node limit; splitting jobs does not bypass the aggregate association limit. Recheck limits before preparing future packets.
 - Test location is agreed, not blanket job authorization. Obtain explicit bounded resource/command approval before allocation-only/host probes, test job submissions, builds or solver execution, as required by the task boundaries. No new jobs were authorized or submitted by this plan update.
+
+Standing development-test authorization (latest user clarification; overrides the per-submission approval requirement above only within this scope):
+- Agents may submit bounded single-node debug-gpu development test jobs without asking for separate approval when those jobs do not involve the real solver. This includes routine automated substitute-process/fake-Slurm tests in the documented project environment; request no GPUs unless the non-solver check actually needs them.
+- Record exact commands, resource/time limits, job IDs and outcomes. Respect the one-node association limit, worktree isolation and shared-environment read-only rules. Do not interpret this as permission for unbounded retries or unrelated workloads.
+- This does not authorize real-solver execution or real-solver qualification; those require separate explicit approval. Existing separate build approval/safety requirements remain in force. Actual two-node probes outside debug-gpu also retain their separate approval boundary.
+- The agent may proceed with a specifically requested implementation stage and its eligible debug-gpu tests without another test-submission approval gate.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -192,4 +198,6 @@ Reviewed corrected approved job 6206180: host-only probe PASSED. Batch COMPLETED
 Recorded production implementation plan for user review after passing host-only probe 6206180. Plan preserves explicit Slurm ownership, per-step GPU translation, child-only MPI node-list correction, registration-gated startup, fail-fast cleanup and optimizer-only resume. Includes test-first phases, documentation/example updates and separate build/real-solver approval gates. No implementation, build or submission performed; awaiting plan approval.
 
 User review accepted assistant-proposed run-configuration specifics, clarified abnormal-shutdown reporting and agreed four separately addressable stages. Added stage scope/handoffs to the plan, preserving the detailed technical plan. Confirmed existing docs/cma-exchange.md records CPU-only debug-gpu automated tests; routine tests should follow that project environment rather than run on the login node. Read-only live association inspection confirms debug-gpu one-node aggregate limit and xeon-g6-volta four-node limit. No implementation, build, test execution or submission performed.
+
+User granted standing authorization for debug-gpu development test submissions that do not involve the solver. Updated the plan to remove per-submission approval within that scope while retaining bounded resources/evidence, separate build requirements, and explicit approval for real-solver qualification. No jobs submitted or implementation performed in this update.
 <!-- SECTION:NOTES:END -->
