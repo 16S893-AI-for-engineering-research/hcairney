@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 22:28'
+updated_date: '2026-11-09 22:48'
 labels: []
 dependencies:
   - TASK-065
@@ -20,6 +20,7 @@ references:
   - artifacts/task074-two-node-probe/SHA256SUMS
   - docs/task074-remote-mpi-investigation.md
   - docs/task074-sibling-cma-audit.md
+  - artifacts/task074-two-node-probe/attempts/job-6206180/findings.md
 documentation:
   - docs/implement_cma_training.md
   - docs/cma-preparation.md
@@ -110,4 +111,6 @@ Prepared corrected probe at user request, returning before launch. probe.py now 
 User explicitly approved one submission of corrected packet digest c1b5b5fec5b8370ad2a6d5d1f64447b09c61e3927edb3b778fb9b39ecd8291a1; requested return after submission if awaiting resources. Digest and all five checksums verified immediately before submission. No alternate recipe or automatic retry authorized.
 
 Submitted corrected approved packet once as Slurm job 6206180 at 2026-11-09T17:27:53. squeue/scontrol confirm PENDING on xeon-g6-volta, Reason=None, StartTime=Unknown, no allocated resources. Accepted exactly two nodes/four Volta GPUs/eight CPUs/16G total, five minutes, no requeue. Returning while queued as requested; no probe execution observed. Output artifacts/task074-two-node-probe/slurm-6206180.out; eventual evidence attempts/job-6206180/.
+
+Reviewed corrected approved job 6206180: host-only probe PASSED. Batch COMPLETED 0:0 after 16 seconds on d-7-6-2,d-12-8-1; accounting retained in attempt/sacct.txt and findings.md. Executed digest matches c1b5b5fec5b8370ad2a6d5d1f64447b09c61e3927edb3b778fb9b39ecd8291a1. Seven independent rank0/size1/sum17 probes registered and alive simultaneously, ordinary node-local ordinals 0,1,0 per node plus extra remote target. Each MPI allocation display shows one intended host with one slot, validating corrected child-only node list while wrapper/allocation identity remains preserved. Cross-node TCP worked. Targeted scancel TERM 6206180.7 stopped remote wrapper/launcher/rank per surviving same-node peer PID/start-tick audit and removed scratch; six peers survived, finalized normally and exited zero. Target FAILED 1:0 is expected deliberate cancellation, not a failed check. All seven scratch directories reported removed, cleanup_errors empty, all steps terminal in subsequent sacct, squeue empty. Initial final-step snapshot batch/extern RUNNING was inside exit handler; later accounting confirms completed. Evidence does not test GPU computation/access enforcement/capacity, native registration, CharLES, real generation or resume; no performance/scientific claim. No new job or production implementation performed. Next: reviewed production implementation plan, not more speculative launcher changes or unapproved real runs. No acceptance criteria checked in this review.
 <!-- SECTION:NOTES:END -->
