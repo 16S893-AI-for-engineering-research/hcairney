@@ -4,7 +4,7 @@ title: Qualify single-node CMA with separately approved short solver runs
 status: To Do
 assignee: []
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 03:31'
+updated_date: '2026-11-09 03:32'
 labels:
   - cma
 dependencies:
@@ -63,10 +63,15 @@ Scientific improvement claims, duration/convergence studies, independent best-po
 ## Only after explicit approval
 7. Execute the approved CMA start/interruption/resume sequence and the 7-step precursor and 16-step RL regressions, retaining logs and evidence. Use the CMA interruption to check owned cleanup and protection of unrelated processes. Stop on comparison/failure/budget mismatch for review; do not automatically retry or relax tolerances.
 8. Produce a criterion-by-criterion qualification report with retained paths/commands/results and limitations. Unavailable/failed required cases keep the task incomplete. No pressure-history correction/investigation, historical trajectory equivalence, convergence, scientific quality, throughput or multi-node claims.
+
+## Solver-test partition constraint
+Use the debug-gpu partition for all real solver qualification tests: CMA start/interruption/resume and the short RL and precursor regressions. The user is already using the normal GPU allocation for other jobs; do not request normal GPU-partition resources or interfere with those jobs. Check debug-gpu availability and partition limits during preparation, and include the exact debug-gpu allocation request in the final approval specification. If the required two-GPU single-node placement or bounded tests cannot be supported there, stop and ask rather than silently switching partitions or changing the design. This partition choice does not bypass the mandatory approval gate before solver execution.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
 User discussion agreed the minimal qualification design and preparation settings recorded in the plan: one four-worker/two-GPU CMA campaign with interruption/resume, plus short precursor and RL regressions. Repeated evaluations on the four workers replace the former separate one-worker campaign requirement. The user requested this task update, explicitly including the final approval gate before actual runs. No implementation, build, allocation or solver execution is authorized by this documentation update; task remains To Do. No further design decisions are presently needed; exact execution specification and resource/output limits still require explicit final user approval. Pressure-history work is excluded; carry its existing limitation into the report only.
+
+User additionally selected debug-gpu for solver qualification because their normal GPU allocation is occupied by other jobs. Preserve unrelated running jobs. No allocation requested or solver execution started by this update.
 <!-- SECTION:NOTES:END -->
