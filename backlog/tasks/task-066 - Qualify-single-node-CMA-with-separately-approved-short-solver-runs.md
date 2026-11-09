@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:06'
+updated_date: '2026-11-09 05:08'
 labels:
   - cma
 dependencies:
@@ -76,6 +76,8 @@ User-approved clarification: preserve CHANNEL_FORCE_DIRECT for CMA and precursor
 Preparation handoff: docs/task066-qualification.md and build/task066/review/specification.json now hold the final proposed run specification. Specification SHA256 31098bcb49e97e3b010cbbabfaf2355ad6ff87772a8de97a8b2f4359b771c6d4; all 747 pins rechecked. Proposed single-node request: debug-gpu, d-7-2-1, 8 CPUs, 64 GiB RAM, two Volta GPUs, 45 minutes. CMA uses its normal thin launcher/cleanup, with no new resource supervisor, GPU-memory polling or watchdog; fixed step/writer counts and a hard inherited 64 MiB per-file limit bound planned output, with a 4 GiB aggregate check after each stage. Existing RL/precursor safeguards remain unchanged. Stop here for explicit user approval bound to this specification before any GPU allocation or real solver execution. No acceptance criteria or Definition of Done items are checked by this preparation-only handoff.
 
 User approved fixing and resubmitting after job 6197560 shell-parse failure. Correct only batch error-message quoting (including its preparation template), preserve old packet/approval, refresh only affected file hashes and approval binding, verify bash syntax and all pins, and resubmit identical resources/settings. Observe checks; stop for review on any new unexpected result.
+
+User requested investigation/report only for missing w0/w1 stop observations. Inspect retained worker/controller records and shutdown/observation code; use read-only analysis or CPU-only diagnostic probes if needed. Do not modify pinned solver/checker, rebuild, resume, or launch solver runs. Record evidence, distinguish established cause from uncertainty, and return proposed next steps for review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
