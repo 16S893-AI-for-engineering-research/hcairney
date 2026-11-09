@@ -1,9 +1,11 @@
 ---
 id: TASK-076
 title: Add offline CMA sigma output-sensitivity analysis
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-09 08:38'
+updated_date: '2026-11-09 08:39'
 labels: []
 dependencies: []
 ordinal: 76000
@@ -21,3 +23,11 @@ Select an initial CMA search scale around a pretrained actor using representativ
 - [ ] #2 Reports reproducible raw/applied output changes, mean shifts, tail changes and clipping with per-candidate JSON and aggregate console summaries.
 - [ ] #3 Analytical and CLI tests plus usage documentation cover the analysis and its offline limitations.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reuse validated actor loading, canonical parameter layout and original-dataset identity checks.
+2. Add CPU-only CLI with seeded paired Gaussian directions, configurable row subsampling, raw/applied metrics and JSON results.
+3. Test analytical metrics and reproducibility/errors, run a bounded check on the copied dataset, and document usage/limitations.
+<!-- SECTION:PLAN:END -->
