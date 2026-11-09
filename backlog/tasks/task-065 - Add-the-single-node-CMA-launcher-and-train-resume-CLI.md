@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-09 00:13'
+updated_date: '2026-11-09 00:25'
 labels:
   - cma
 dependencies:
@@ -178,6 +178,12 @@ Use these stage numbers when starting a session, for example: "Implement TASK-06
 2. Assemble fresh/resumed stores, unique segments, owner-thread controllers, real summary checks, generated workers and bounded launch cleanup. Record completion/failure/interruption outcomes without masking original errors or releasing unresolved owner resources.
 3. Add lazy cma-train/cma-resume CLI dispatch and focused actual CLI/subprocess/TCP tests for fresh/resume, budget extension, changed placement/count/restarts, warmup and evidence.
 4. Run focused CPU tests and relevant regressions in a CPU-only allocation, retain commands/logs, document interfaces and append a Stage 3 handoff. Leave full failure permutations and final acceptance to Stages 4–5.
+
+### Stage 4 execution plan
+1. Extend actual campaign/CLI failure tests for registration ordering/deadlines, early/evaluation exits, disconnects, invalid results, interruption and waiting-worker stop, reusing owned-tree cleanup coverage.
+2. Exercise partial-generation failure after a committed boundary and verify resumed candidate vectors, full reevaluation, initial warmup and immutable earlier evidence against an uninterrupted reference. Inject real checkpoint filesystem failures and cancellation during later publication, checking bounded return and deferred owner cleanup.
+3. Test secondary cleanup/outcome faults preserve the original failure; fix only integration gaps demonstrated by tests.
+4. Run focused and relevant CPU regressions in a CPU-only Slurm allocation with read-only shared Python environment and development imports; retain exact commands/logs/results and append Stage 4 handoff. Leave full documentation and overall acceptance to Stage 5.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
