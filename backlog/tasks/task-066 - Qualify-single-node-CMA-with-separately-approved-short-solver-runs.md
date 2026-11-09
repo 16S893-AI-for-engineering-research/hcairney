@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:36'
+updated_date: '2026-11-09 05:41'
 labels:
   - cma
 dependencies:
@@ -84,6 +84,8 @@ User requested investigation/report only for missing w0/w1 stop observations. In
 Authorized fix/preparation only: add failing CPU TCP regression for STOP queued before late RESULT send; fix controller terminal delivery by bounded raw draining until peer close (no late scoring/assignment), keeping existing process cleanup budget and native numerics unchanged. Test late-result/activation/partial-frame and bounded nonresponsive-peer cases plus relevant native/launcher/recovery regressions. Preserve old packet and failed execution directory; prepare distinct fresh packet/output paths and fixed comparison rules, verify all hashes/shell syntax, present new specification for explicit approval. No solver runs or GPU allocation authorized by this request.
 
 User has explicitly approved the revised r2 packet. Execute its unchanged start/interruption, resume, precursor and RL sequence; observe all checks. If all pass, verify criteria and finish the qualification report/task; otherwise stop for review.
+
+Preparation-only revision approved: retain passing r2 CMA evidence without rerun. Add a regression-only packet/batch mode requesting one real Slurm GPU, preserving all solver/input/settings/check rules and GPU guard. Test approval case restrictions, one-GPU validation and batch generation first; prepare fresh t66-r3 precursor/RL paths, verify pins and bash syntax, record exact resources/commands/limits and stop for explicit launch approval. No GPU allocation or solver execution authorized.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
