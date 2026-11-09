@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:49'
+updated_date: '2026-11-09 05:51'
 labels:
   - cma
 dependencies:
@@ -88,6 +88,8 @@ Authorized fix/preparation only: add failing CPU TCP regression for STOP queued 
 User has explicitly approved the revised r2 packet. Execute its unchanged start/interruption, resume, precursor and RL sequence; observe all checks. If all pass, verify criteria and finish the qualification report/task; otherwise stop for review.
 
 Preparation-only revision approved: retain passing r2 CMA evidence without rerun. Add a regression-only packet/batch mode requesting one real Slurm GPU, preserving all solver/input/settings/check rules and GPU guard. Test approval case restrictions, one-GPU validation and batch generation first; prepare fresh t66-r3 precursor/RL paths, verify pins and bash syntax, record exact resources/commands/limits and stop for explicit launch approval. No GPU allocation or solver execution authorized.
+
+Explicit r3 launch approval received. Run only approved single-GPU precursor/RL batch, retaining passing r2 CMA without rerun. Observe execution and unchanged checkers; on any unexpected result stop for review without retries or fixes. If both pass, verify every criterion from retained r2/r3 evidence, complete report and task closeout.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -124,4 +126,6 @@ Explicit user approval received for the revised r2 launch: "I approve launch of 
 STOPPED FOR USER REVIEW: approved unchanged r2 sequence submitted as debug-gpu job 6197668 on d-7-2-1. Job ended FAILED exit1:0 after2:52 and allocation released. CMA start checker PASSED: accepted {1:8,2:1}, intended interrupted outcome, all four STOP observations, independent-score/boundary/concurrency checks and sentinel survival. Resume checker PASSED: accepted {1:0,2:8}, completed target2, retained prior segment/checkpoint and all worker/score checks; both outcomes owner_done=true, cleanup_errors=[]. Reports runs/t66-r2-operations/{start,resume}/checks.json. Precursor failed before solver launch at _device_preflight: Cannot establish allocated GPU: SLURM_GPUS_ON_NODE must be one. Existing single-GPU guard rejects two-GPU batch scheduler metadata despite narrowed CUDA_VISIBLE_DEVICES. result.json records failed/no restart. RL did not run; fail-fast batch stopped. Log build/task066/t66-r2-qualification-6197668.log. No repair, retry, metadata override, tolerance changes or further allocation. Updated docs/task066-qualification.md and docs/task066-r2-approval.md. Required regressions remain incomplete; task stays In Progress. Need review before preparing scheduler-owned single-GPU regression placement; do not bypass allocation guard.
 
 User approved preparation-only single-GPU regression fix, explicitly no CMA rerun and return before launch. Added failing CPU tests first (3 failed/5 passed); updated qualification preparer with --regressions-only and helper with specification-bound case/GPU-count validation. One-GPU packet allows only precursor/RL, calls unchanged production allocation/UUID guard before outputs, and never rewrites CUDA visibility or Slurm metadata. Two-GPU default batch now runs only CMA start/resume. No solver/native/guard change or rebuild. Expanded unit GPU checks:46 passed. CPU-only job6197704 (4CPUs/16GiB/noGPU) COMPLETED exit0 after2:33:505 tests passed/no skips and actual-input preparation succeeded. Fresh packet build/task066/review-r3, prefix t66-r3, cases precursor/rl only; spec SHA256 37afbb1b071c53cb71e1536ce164baa5a179baab6612fc45bff925e16fa98887, approved=false/no receipt. All743 pins and bash syntax verified; configs/human inputs match r2 except paths/IDs. All239 r2 packet/evidence hashes unchanged (build/task066/r2-retained-before-r3.json); passing CMA reports retained. Detailed exact approval request docs/task066-r3-approval.md: debug-gpu d-7-2-1, oneVoltaGPU,8CPUs,64GiB,45min; unchanged 7-step precursor/16-step RL, checks/tolerances/output/cleanup limits. Prior allocation evidence confirms scheduler UUID visibility on this node; future one-GPU metadata must still pass unchanged runtime guard. New execution paths absent; no GPU allocation or solver run requested. STOP for explicit r3 launch approval; task remains In Progress.
+
+Explicit user approval: "I approve, go ahead and launch the precursor and RL checks. if everything goes as expected proceed to task closeout". Receipt build/task066/review-r3/approval.json binds specification SHA256 37afbb1b071c53cb71e1536ce164baa5a179baab6612fc45bff925e16fa98887. All743 pins,239 retained r2 files, development Python import, fresh execution paths and batch syntax rechecked. Approved debug-gpu node d-7-2-1 idle. Launch unchanged r3 batch; no CMA rerun; stop for unexpected result.
 <!-- SECTION:NOTES:END -->
