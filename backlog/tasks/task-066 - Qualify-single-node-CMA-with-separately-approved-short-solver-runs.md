@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:10'
+updated_date: '2026-11-09 05:16'
 labels:
   - cma
 dependencies:
@@ -78,6 +78,8 @@ Preparation handoff: docs/task066-qualification.md and build/task066/review/spec
 User approved fixing and resubmitting after job 6197560 shell-parse failure. Correct only batch error-message quoting (including its preparation template), preserve old packet/approval, refresh only affected file hashes and approval binding, verify bash syntax and all pins, and resubmit identical resources/settings. Observe checks; stop for review on any new unexpected result.
 
 User requested investigation/report only for missing w0/w1 stop observations. Inspect retained worker/controller records and shutdown/observation code; use read-only analysis or CPU-only diagnostic probes if needed. Do not modify pinned solver/checker, rebuild, resume, or launch solver runs. Record evidence, distinguish established cause from uncertainty, and return proposed next steps for review.
+
+Authorized fix/preparation only: add failing CPU TCP regression for STOP queued before late RESULT send; fix controller terminal delivery by bounded raw draining until peer close (no late scoring/assignment), keeping existing process cleanup budget and native numerics unchanged. Test late-result/activation/partial-frame and bounded nonresponsive-peer cases plus relevant native/launcher/recovery regressions. Preserve old packet and failed execution directory; prepare distinct fresh packet/output paths and fixed comparison rules, verify all hashes/shell syntax, present new specification for explicit approval. No solver runs or GPU allocation authorized by this request.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
