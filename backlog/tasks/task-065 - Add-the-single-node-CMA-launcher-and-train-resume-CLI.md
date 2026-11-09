@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-09 00:40'
+updated_date: '2026-11-09 00:45'
 labels:
   - cma
 dependencies:
@@ -184,6 +184,11 @@ Use these stage numbers when starting a session, for example: "Implement TASK-06
 2. Exercise partial-generation failure after a committed boundary and verify resumed candidate vectors, full reevaluation, initial warmup and immutable earlier evidence against an uninterrupted reference. Inject real checkpoint filesystem failures and cancellation during later publication, checking bounded return and deferred owner cleanup.
 3. Test secondary cleanup/outcome faults preserve the original failure; fix only integration gaps demonstrated by tests.
 4. Run focused and relevant CPU regressions in a CPU-only Slurm allocation with read-only shared Python environment and development imports; retain exact commands/logs/results and append Stage 4 handoff. Leave full documentation and overall acceptance to Stage 5.
+
+### Stage 5 execution plan
+1. Review current documentation, examples and CPU/host-native test requirements; correct stale foundation-only wording and add an explicitly non-production single-node submit template with shared/distinct visible-device placement and resume instructions.
+2. Run the full CPU suite in a CPU-only Slurm allocation with supported host C++ headers, opt-in solver/CUDA execution disabled, read-only shared Python environment and verified development imports. Retain scripts, commands, logs, skips and accounting; investigate any failures before changing scope.
+3. Read the finalization guide, map every acceptance/DoD item to retained test/documentation evidence, and finalize TASK-065 only where supported. Preserve TASK-066 as the separately approved real-run boundary.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
