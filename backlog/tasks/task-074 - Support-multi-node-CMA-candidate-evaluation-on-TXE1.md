@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 23:24'
+updated_date: '2026-11-09 23:32'
 labels: []
 dependencies:
   - TASK-065
@@ -202,4 +202,6 @@ Recorded production implementation plan for user review after passing host-only 
 User review accepted assistant-proposed run-configuration specifics, clarified abnormal-shutdown reporting and agreed four separately addressable stages. Added stage scope/handoffs to the plan, preserving the detailed technical plan. Confirmed existing docs/cma-exchange.md records CPU-only debug-gpu automated tests; routine tests should follow that project environment rather than run on the login node. Read-only live association inspection confirms debug-gpu one-node aggregate limit and xeon-g6-volta four-node limit. No implementation, build, test execution or submission performed.
 
 User granted standing authorization for debug-gpu development test submissions that do not involve the solver. Updated the plan to remove per-submission approval within that scope while retaining bounded resources/evidence, separate build requirements, and explicit approval for real-solver qualification. No jobs submitted or implementation performed in this update.
+
+Stage 1 started on cma-development with a clean initial worktree. Proposed schema documented in docs/task074-stage1.md: optional flat [launch], local default, Slurm requires cpus_per_task/memory_mib/gpu_type/gpus_per_step, existing ordered worker tables retained. Test-first evidence: CPU-only debug-gpu job 6207131 (1 node, 1 task, 4 CPUs, 16 GiB, --gres=none, 10 minutes, no requeue), command sbatch --output=artifacts/task074-stage1/red-%j.out artifacts/task074-stage1/test-job.sh red. Baseline reached 62 passes then blocked in cl_sync_io_wait; bounded diagnostic ps step confirmed filesystem wait. Ran new tests in a bounded overlapping 1-CPU/2-GiB/2-minute CPU-only step inside that same allocation: 37 expected failures for missing launch schema/module and compatibility behavior, retained red-focused-6207131.out. Cancelled the stalled baseline allocation after five minutes before production edits, rather than treating it as a passing baseline. No solver/native/CUDA build or execution. Production changes now add read-only allocation expansion, unresolved remote devices, compatibility exclusion and explicit Stage-1 execution guards. Green regression job 6207240 submitted with the same bounded allocation resources; exact script and output retained under artifacts/task074-stage1/.
 <!-- SECTION:NOTES:END -->
