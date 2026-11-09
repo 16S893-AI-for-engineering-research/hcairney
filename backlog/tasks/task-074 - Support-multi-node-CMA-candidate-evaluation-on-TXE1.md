@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 22:48'
+updated_date: '2026-11-09 22:53'
 labels: []
 dependencies:
   - TASK-065
@@ -66,21 +66,66 @@ Out of scope: distributing a single simulation across ranks/nodes, automatic pla
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Investigation/preparation only, authorized in the current conversation:
-1. Read local Slurm help/manuals/configuration, current CMA launch boundaries and retained TASK-065 MPI evidence without submitting jobs or executing MPI/CUDA/CharLES.
-2. Prepare an isolated two-node GPU-requesting, host-only probe packet with exact resource bounds, candidate step flags, MPI/node/device/TCP checks, targeted remote cancellation, evidence retention and bounded cleanup. Preparation may write probe sources and documentation only; static checks only on the login node.
-3. Present findings and packet for explicit allocation/probe-build/execution approval. No submission, compilation, MPI execution, CUDA work or solver execution before approval.
-4. After separately approved evidence is available, research and record the production implementation plan for review; do not implement the multi-node launcher in this investigation slice.
+Production implementation plan — FOR USER REVIEW; not authorization to implement, build or run jobs.
 
-User explicitly approved one submission of the unchanged reviewed host-only probe packet. Verify packet hashes, submit the exact approved request once, and confirm scheduler acceptance and current pending/running state before returning. Collect outcomes/accounting after execution; stop on failure without retries or production changes.
+Evidence and boundaries
+- Host-only job 6206180 passed on two xeon-g6-volta nodes: overlapping owned steps, node-local GPU UUID selection including repeated assignments, seven concurrent independent rank-0/size-1 MPI processes, cross-node TCP, targeted remote cancellation with surviving-peer audit, and clean ordinary finalization. Retain its exact packet, accounting and findings alongside failed job 6204654.
+- This establishes only the tested host runtime recipe. GPU access/computation/capacity, native CMA registration, CharLES shared memory, real generations, interruption/resume and arbitrary node-failure cleanup remain unqualified.
+- Sibling CMA code supports the one-controller/independent-solvers/TCP architecture, but uses direct/SSH launch, automatic GPU discovery and different failure semantics. Do not adopt SSH, retries, missing-score penalties or population rounding.
 
-Prepare a revised approval packet for xeon-g6-volta only; keep all resource bounds and probe commands otherwise unchanged. Record partition/account limits and cancelled prior job, refresh packet hashes and static checks, then present for separate submission approval. No submission or probe execution authorized by this preparation request.
+1. Establish test-first launch boundaries and preserve the local path (AC 1,3,7).
+- Re-inspect the current worktree and overlapping changes before implementation; preserve unrelated work and original channel_sgs builds/runs.
+- Add failing substitute-process tests before each launch feature. Separate common startup/lifecycle coordination from execution ownership without rewriting scheduling, scoring or native protocol logic.
+- Keep LocalWorkers and existing single-node defaults/commands working. Introduce an explicit optional launch mode (local by default; slurm for step-owned placement), narrowly validated in cma_config.py; no arbitrary shell command or user-supplied Slurm-flag injection. Document the final small schema before committing it.
+- Primary files: cma_launch.py, cma_run.py, cma_config.py; add readable launch-only modules/worker entrypoint as needed. Do not broaden scheduling/storage abstractions with remote-process assumptions.
 
-User authorized investigation and report of the failed remote MPI launch. Inspect retained evidence, installed OpenMPI help/manuals and local library strings/configuration read-only; do not submit jobs, execute MPI, compile or change the probe recipe in this slice. Identify supported explanations and propose a minimal separately approved follow-up.
+2. Resolve allocation placement without controller GPU translation (AC 1,2,4).
+- In Slurm mode, expand SLURM_JOB_NODELIST using bounded scontrol calls and canonicalize node identities. Reject outside-allocation, ambiguous, duplicate-identity or invalid device syntax requests before any solver starts; preserve ordered explicit worker placement and allow repeated GPU selections.
+- Do not require controller GPU visibility: the tested controller is CPU-only. Numeric devices mean ordinals in each worker step's inherited visibility; literal tokens must belong to that list. Validate allocation membership at preparation, actual node/step/visibility at execution, and ordinal bounds before that worker's solver starts. Do not claim remote GPU visibility can be validated on the controller in advance.
+- Use a validated typed GPU count per worker node/step so workers inherit the intended allowed list (qualification baseline: two Volta GPUs per node). Reject unsupported or insufficient requests; do not query physical GPU indices or silently infer resources. Preserve explicit configured resource settings and actual inherited lists in evidence.
 
-Before further probe changes, audit sibling PyCharLES_SGS_HC_MOD/rl_sgs CMA multi-node implementation read-only: node/GPU discovery, actual launch path versus examples, controller communication, candidate dispatch, restart and cleanup. Compare with TASK-074 requirements and report reuse opportunities and differences. Do not run its code, submit jobs or change either launcher.
+3. Implement an execution-node worker entrypoint and manifests (AC 2,4).
+- Materialize shared immutable inputs, per-worker/segment output paths and retained logs on shared storage; keep input/executable hashes checked before launch and again at execution where needed. Validate shared checkout/Python/solver/input paths on the execution node, with explicit failure rather than staging/fallback.
+- Move disposable short TMPDIR creation, ownership checks and removal into the execution-node entrypoint for Slurm workers. cma_run.write_worker_files must not allocate remote scratch on the controller. Preserve current local scratch behavior.
+- Entrypoint records campaign/segment/worker identity, per-launch nonce, numeric job.step identity, node, affinity, inherited GPU list, selected token, commands, hashes, child identities and outcome through atomic shared evidence. Entrypoint readiness is not native CMA registration.
 
-User authorized preparation of a new probe only, with return before launch. Apply the reviewed MPI-child-only node-list correction, validate one-node/one-task step inputs, retain original and effective environment evidence and add MPI allocation diagnostics. Keep resources and all other checks unchanged; refresh documentation, static checks and packet digest. No submission, compilation or runtime probe execution.
+4. Launch each worker through the tested Slurm/MPI recipe (AC 1,2,4).
+- Use literal argument arrays and bounded Slurm commands: one node/task, explicit --nodelist, --mpi=none, --exact, --overlap, explicit CPUs/memory/typed GRES, --gpu-bind=none and a finite resource wait. Record requested and effective resource-sharing settings; no SSH or alternate launcher fallback.
+- Keep one controller, placed by the submit example in a CPU-only overlapping --gres=none step; do not automatically create a second controller. Validate the chosen TCP bind/advertised address for inter-node use rather than allowing an unusable loopback endpoint.
+- For multi-node mode, require the supported pinned one-rank MPI command form. Internally generate isolated PLM, explicit verified local host and allocation diagnostics, not arbitrary user MPI options. Preserve public local command validation.
+- Validate SLURM_STEP_NODELIST, one-node/one-task counts and SLURM_TASKS_PER_NODE=1. Only in the MPI child copy set SLURM_NODELIST to the verified step node; preserve SLURM_JOB_NODELIST and all original scheduler evidence. Record the effective inputs and selected GPU token. Retain runtime native one-rank checks; do not treat launcher flags as proof of confinement.
+
+5. Integrate registration-gated startup and failure propagation (AC 3,5).
+- Retain initial publication readiness, globally sequential launches in configured order, each gated on validated native registration, and one common campaign startup deadline including step resource wait. Bound each launch/wait by remaining time.
+- No evaluations before the required registrations/publication readiness. Keep fixed population, deterministic queues, idle/uneven-worker handling, scoring, continuous flow and generation/checkpoint rules unchanged.
+- Monitor both step/entrypoint exits and native connection failures throughout startup/evaluation. A failed step, malformed registration, disconnect or interrupt fails the campaign immediately; no retries, replacement workers or partial-generation score reuse.
+
+6. Implement bounded ownership-based remote cleanup (AC 4,5).
+- Track the local srun process group and entrypoint-authenticated numeric job.step identity for every launch. Reject stale/replaced reports and foreign job IDs. Record identity before starting MPI; handle entrypoint startup races and interruptions explicitly.
+- Prefer existing graceful native shutdown. Execution-node wrappers perform bounded owned MPI/solver-group shutdown, reap children and verify their own recorded process identities are no longer executing before scratch removal and outcome publication.
+- Escalate only to owned numeric steps with bounded TERM/KILL and scheduler-state checks; reap local launchers too. Never signal a remote PID from the controller or cancel by job-name/user/allocation pattern. Stop unknown pending launches through their owned srun groups; if remote ownership or termination remains unknown, report unresolved cleanup and fail, not success.
+- Require sufficient execution-node outcome and step-terminal evidence; local srun exit alone is not proof of remote shutdown. Missing reports, scheduler query failure, node loss, descendants still executing or forced cleanup must remain visible and prevent a success result. Preserve the primary error and partial evidence. Do not depend on a surviving peer as the sole production cleanup mechanism.
+
+7. Preserve optimizer-only resume and evidence compatibility (AC 6).
+- Keep launch/resource/node/device choices as segment execution metadata, not a new scientific compatibility requirement. Review cma_storage.py compatibility hashing so changed placement/launch mode can resume with identical scientific/optimizer contracts; do not relax solver/input/scoring checks accidentally.
+- Resume only a committed generation, preserve prior segments and partial evidence, discard incomplete-generation scores, and use new ordinary flow restarts with initial warmup. Revalidate the new allocation and placement; never reuse stale step IDs, scratch or native connections.
+
+8. Complete automated coverage without real allocations (AC 7).
+- Fake Slurm commands and substitute processes cover expanded/outside allocation nodes; per-node visibility, ordinal/literal device rejection and repeated assignments; controller without GPUs; child-only node-list correction; command/path/hash validation and execution-node scratch ownership.
+- Cover startup registration ordering and common deadline, publication readiness, uneven population and idle workers, step resource timeout, pre/post-identity launch failure, evaluation failure, disconnect, SIGINT/SIGTERM, normal shutdown, targeted cancellation, TERM-to-KILL escalation, stale reports, unavailable accounting and unresolved cleanup.
+- Cover fresh and resumed campaigns with changed placement and partial-generation discard. Run existing CMA/local-launch/storage/protocol/native-substitute tests plus relevant RL/precursor regressions. No compiler/solver/CUDA execution under this automated-test approval; any native/solver build follows a separate reviewed safety/toolchain step.
+
+9. Update documentation and submit examples (AC 8,10).
+- Publish the verified host-only recipe, exact evidence and limitations; explain Slurm placement versus independent MPI runtime versus controller TCP. Keep historical packet hashes/evidence intact rather than rewriting the executed packet.
+- Add examples/cma-multi-node.slurm and matching explicit-placement configuration using xeon-g6-volta, typed GPUs on both nodes, shared paths, CPU-only controller, repeated local assignments and finite time limits. Explain the debug-gpu one-node account limit, association usage/parent limits and checking eligibility rather than equating queue acceptance with run eligibility.
+- Document node/device interpretation, CPU/GPU resource sharing, expected command/environment adaptation, startup/failure/cleanup/resume behavior and troubleshooting. Keep examples/cma-single-node.slurm usable. Do not imply GPU-sharing capacity or performance was measured by the host probe.
+
+10. Separate approval gate for real solver qualification (AC 1,5,6,9).
+- After code/tests review, prepare exact short-run commands, fresh evidence directories, input/binary hashes, resources, budgets and cleanup expectations for explicit approval. Before any build read docs/build-charles.md, inspect configuration/symlinks, and set CHANNEL_SGS_ROOT/CHANNEL_SGS_BUILD to this development checkout and its own native build directory; do not alter shared dependencies or original executables.
+- Seek separate approval for any build and for each bounded solver qualification packet. Qualification must demonstrate two-node independent real evaluations, multiple workers sharing a GPU, a complete fixed-population generation, clean normal shutdown, deliberate interruption/remote shutdown and optimizer-only resume with changed placement as appropriate.
+- Inspect exact job/step accounting and retained worker/native evidence; stop at the first failure for review without automatic retries or a fallback recipe. Make no performance or scientific-validity claim. Only after objective evidence review consider acceptance-criteria updates/task completion using the finalization workflow.
+
+Review gate: This plan replaces the investigation-only plan, whose history remains in implementation notes. Await user review/approval before implementation. Current authorization is recording this plan only; no code changes, builds, submissions or real solver runs are included.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -113,4 +158,6 @@ User explicitly approved one submission of corrected packet digest c1b5b5fec5b83
 Submitted corrected approved packet once as Slurm job 6206180 at 2026-11-09T17:27:53. squeue/scontrol confirm PENDING on xeon-g6-volta, Reason=None, StartTime=Unknown, no allocated resources. Accepted exactly two nodes/four Volta GPUs/eight CPUs/16G total, five minutes, no requeue. Returning while queued as requested; no probe execution observed. Output artifacts/task074-two-node-probe/slurm-6206180.out; eventual evidence attempts/job-6206180/.
 
 Reviewed corrected approved job 6206180: host-only probe PASSED. Batch COMPLETED 0:0 after 16 seconds on d-7-6-2,d-12-8-1; accounting retained in attempt/sacct.txt and findings.md. Executed digest matches c1b5b5fec5b8370ad2a6d5d1f64447b09c61e3927edb3b778fb9b39ecd8291a1. Seven independent rank0/size1/sum17 probes registered and alive simultaneously, ordinary node-local ordinals 0,1,0 per node plus extra remote target. Each MPI allocation display shows one intended host with one slot, validating corrected child-only node list while wrapper/allocation identity remains preserved. Cross-node TCP worked. Targeted scancel TERM 6206180.7 stopped remote wrapper/launcher/rank per surviving same-node peer PID/start-tick audit and removed scratch; six peers survived, finalized normally and exited zero. Target FAILED 1:0 is expected deliberate cancellation, not a failed check. All seven scratch directories reported removed, cleanup_errors empty, all steps terminal in subsequent sacct, squeue empty. Initial final-step snapshot batch/extern RUNNING was inside exit handler; later accounting confirms completed. Evidence does not test GPU computation/access enforcement/capacity, native registration, CharLES, real generation or resume; no performance/scientific claim. No new job or production implementation performed. Next: reviewed production implementation plan, not more speculative launcher changes or unapproved real runs. No acceptance criteria checked in this review.
+
+Recorded production implementation plan for user review after passing host-only probe 6206180. Plan preserves explicit Slurm ownership, per-step GPU translation, child-only MPI node-list correction, registration-gated startup, fail-fast cleanup and optimizer-only resume. Includes test-first phases, documentation/example updates and separate build/real-solver approval gates. No implementation, build or submission performed; awaiting plan approval.
 <!-- SECTION:NOTES:END -->
