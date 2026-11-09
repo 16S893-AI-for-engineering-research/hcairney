@@ -1,11 +1,11 @@
 ---
 id: TASK-065
 title: Add the single-node CMA launcher and train-resume CLI
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-09 00:59'
+updated_date: '2026-11-09 01:08'
 labels:
   - cma
 dependencies:
@@ -35,22 +35,22 @@ For TXE1, the controller may invoke a separate pinned mpirun -np 1 command per w
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 cma-train CONFIG and cma-resume RUN CONFIG connect validated/resolved configuration, generation controller, records/checkpoints, exchange, and worker startup. Validation precedes launch, and the generation-zero/completed-generation publication barriers are honored.
-- [ ] #2 One Python controller launches independent single-rank solver processes directly inside the shared allocation. Explicit worker ID -> node -> assigned GPU placement supports distinct devices and repeated device assignments without population rounding or silently launching one multi-rank simulation.
-- [ ] #3 Each environment has a unique working directory, log, temporary paths, and connection identity. Scheduler device assignments are preserved; numerical device IDs are not assumed to be physical NVIDIA indices.
-- [ ] #4 Configurable bind/advertised address and port are used for network-capable communication. Project/input/retained-output shared paths are supported without requiring controller access to node-local files; the generation loop contains no localhost, local GPU numbering, or local process-inspection assumptions. Unsupported remote placements fail clearly rather than launching locally.
-- [ ] #5 Fresh and resumed workers start from configured ordinary mesh/flow restart pairs with a common restart or explicit per-worker overrides. Resume records a new segment, retains previous output, restores optimizer state, discards partial-generation scores, and applies initial warmup to each newly started environment.
-- [ ] #6 Completion, interruption, child exit, connection loss, invalid results, and checkpoint failure invoke owned-process cleanup and preserve useful completed/partial evidence. Unrelated processes are never terminated; there are no automatic retries, replacement workers, or failure penalties.
-- [ ] #7 The launcher introduces no idle-GPU checks, memory polling/reservations, resource monitors, watchdog wrappers, hardware auto-selection, MPS management, or performance-based scheduling. Existing RL launcher safeguards remain unchanged.
-- [ ] #8 Substitute solver process tests cover complete fresh/resumed campaigns, multiple workers on distinct and shared assigned GPUs, uneven populations, process/directory isolation, startup and early-exit failures, cancellation, waiting-worker stop, and cleanup without real GPU use.
-- [ ] #9 Retained campaign output includes resolved settings, worker logs, candidate snapshots/vectors, assignments, validated summaries/scores, generation statistics, checkpoints, and distinct mean/best-observed exports. Ordinary diagnostics stay optional; full-field dumps and per-candidate flow restarts are not mandatory.
+- [x] #1 cma-train CONFIG and cma-resume RUN CONFIG connect validated/resolved configuration, generation controller, records/checkpoints, exchange, and worker startup. Validation precedes launch, and the generation-zero/completed-generation publication barriers are honored.
+- [x] #2 One Python controller launches independent single-rank solver processes directly inside the shared allocation. Explicit worker ID -> node -> assigned GPU placement supports distinct devices and repeated device assignments without population rounding or silently launching one multi-rank simulation.
+- [x] #3 Each environment has a unique working directory, log, temporary paths, and connection identity. Scheduler device assignments are preserved; numerical device IDs are not assumed to be physical NVIDIA indices.
+- [x] #4 Configurable bind/advertised address and port are used for network-capable communication. Project/input/retained-output shared paths are supported without requiring controller access to node-local files; the generation loop contains no localhost, local GPU numbering, or local process-inspection assumptions. Unsupported remote placements fail clearly rather than launching locally.
+- [x] #5 Fresh and resumed workers start from configured ordinary mesh/flow restart pairs with a common restart or explicit per-worker overrides. Resume records a new segment, retains previous output, restores optimizer state, discards partial-generation scores, and applies initial warmup to each newly started environment.
+- [x] #6 Completion, interruption, child exit, connection loss, invalid results, and checkpoint failure invoke owned-process cleanup and preserve useful completed/partial evidence. Unrelated processes are never terminated; there are no automatic retries, replacement workers, or failure penalties.
+- [x] #7 The launcher introduces no idle-GPU checks, memory polling/reservations, resource monitors, watchdog wrappers, hardware auto-selection, MPS management, or performance-based scheduling. Existing RL launcher safeguards remain unchanged.
+- [x] #8 Substitute solver process tests cover complete fresh/resumed campaigns, multiple workers on distinct and shared assigned GPUs, uneven populations, process/directory isolation, startup and early-exit failures, cancellation, waiting-worker stop, and cleanup without real GPU use.
+- [x] #9 Retained campaign output includes resolved settings, worker logs, candidate snapshots/vectors, assignments, validated summaries/scores, generation statistics, checkpoints, and distinct mean/best-observed exports. Ordinary diagnostics stay optional; full-field dumps and per-candidate flow restarts are not mandatory.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 CLI/launcher end-to-end substitute-process tests and relevant existing CLI/launcher regressions pass with commands/results recorded.
-- [ ] #2 User documentation includes fresh/resume commands, explicit shared-GPU placement examples, shared-filesystem assumptions, trusted-checkpoint warning, optimizer-only resume limits, and the boundary between supported single-node execution and deferred multi-node support.
-- [ ] #3 No real solver execution or production experiment configuration is claimed as authorized by this implementation task.
+- [x] #1 CLI/launcher end-to-end substitute-process tests and relevant existing CLI/launcher regressions pass with commands/results recorded.
+- [x] #2 User documentation includes fresh/resume commands, explicit shared-GPU placement examples, shared-filesystem assumptions, trusted-checkpoint warning, optimizer-only resume limits, and the boundary between supported single-node execution and deferred multi-node support.
+- [x] #3 No real solver execution or production experiment configuration is claimed as authorized by this implementation task.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -375,4 +375,22 @@ Final exact command: sbatch --wait artifacts/task065-stage4/cpu-tests.sh tests/t
 Stage 4 complete; no blocker or unresolved user decision. Finalization guide read for handoff. Stage 5 remains broader CPU/host-native regressions where supported, submit/shared-GPU examples, remaining user documentation and acceptance evidence. TASK-065 remains In Progress with no overall acceptance/DoD items checked; TASK-066 real solver/device qualification remains separate.
 
 Stage 5 progress: added non-production single-node submit template, shared/distinct visible-device examples, canonical source-field example and updated current CLI/resume/network documentation. Template/config smoke check job 6195874 passed (37 tests). Example-dependent fixture paths/type mutation corrected after an expected failing run. Concurrent broad/relevant CPU jobs on the same host exposed that campaign tests reused the example fixed TCP port (20 address-in-use failures in job 6195907); isolated campaign rerun 6195912 passed 19 tests. Updated only the test fixture to choose a kernel-selected free local port and launched the final relevant suite. No production listener behavior or solver/RL/native implementation changed. Broad-suite production-input absolute-path mismatch reproduced separately (6195886); leaving active-run inputs untouched as required. Full final results/acceptance review still pending.
+
+## Stage 5 handoff — documentation, regressions and acceptance complete
+
+Completed README/configuration/exchange/campaign instructions, canonical source-field and in-source solver command examples, shared/distinct visible-ordinal placement, and examples/cma-single-node.slurm. The template starts one Python host using srun --mpi=none, preserves scheduler visibility, supports fresh/resume and requires explicit shared paths plus separately approved resource/experiment settings. Three substitute-srun smoke tests cover both commands, quoted paths, inherited visibility and missing settings. Trusted executable-checkpoint warning, optimizer-only resume/new restarts/initial warmup, shared-filesystem assumptions, optional outputs, sequential startup deadline and single-node/deferred multi-node limits are explicit.
+
+Corrected example-dependent fixture substitutions. Concurrent CPU suites exposed a test-only fixed TCP port collision; campaign fixtures now select a free local port and bind-failure injection reads the actual TOML port. Recorded failing runs (6195878, 6195907, 6195915), isolated campaign confirmation (6195912: 19 passed), and final bind checks (6195940: 2 passed). No launcher/controller/native/RL implementation change was necessary.
+
+Final exact relevant command: sbatch artifacts/task065-stage5/cpu-tests.sh tests/test_cma*.py tests/test_live_run.py tests/test_precursor.py tests/test_gpu_guard.py tests/test_mesh_cli.py tests/test_reference_cli.py tests/test_tracking_cli.py. CPU-only job 6195941: 816 passed, 29 skipped in 218.26 s, exit 0. Includes supported host-native CMA/input wiring tests. Skips: 16 unconfigured native C-bridge executable cases, 3 device/GPU executable cases, 10 opt-in CUDA timing compiler cases. Template/config smoke job 6195874: 37 passed. bash -n and git diff --check passed. Python 3.12.3/read-only shared ../channel_sgs/.venv, development import verified, /usr/bin/g++ and existing JSON/fmt headers, two CPUs/4 GiB/no GPU request.
+
+Broader command: sbatch artifacts/task065-stage5/cpu-tests.sh. Job 6195885: 3067 passed, 243 skipped, 11 failed in 830.83 s. Two CMA failures were the concurrent fixed-port collision, corrected and covered by the final green suite. Nine unrelated failures remain: one production draft absolute INCLUDE points to the original checkout, four probe-profile tests lack the local Re550 reference file, and four TASK-049 tests lack local actor/critic/run evidence or use an original-path RL INCLUDE. Unchanged tracked failing paths verified against pre-Stage-1 bb9244f; draft-path failure reproduced in isolated job 6195886. No production inputs were rewritten, data fabricated or unrelated assertions weakened. The full repository suite is NOT claimed all green.
+
+Exact scripts/commands, all red/green logs, import/toolchain environment, broad failure summary, CPU-only accounting and criterion-by-criterion acceptance/DoD map: artifacts/task065-stage5/findings.md and adjacent files. All nine AC and three DoD items verified from final relevant tests plus documented boundaries. Finalization guide read before checking them. TASK-065 complete; no in-scope blocker or unresolved user decision. No real solver/MPI/GPU execution, new GPU probe, solver/native-library build, dependency change, original-checkout write or production setting authorization. TASK-066 remains separate and unstarted.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented the single-node CMA train/resume CLI and owned independent one-rank worker launcher across Stages 1–5, including validated-registration startup, publication barriers, scheduler-token placement, isolated effective inputs, optimizer-only trusted resume and bounded evidence-preserving cleanup. Finished submit/shared-GPU examples and user documentation. Final CPU/host-native relevant job 6195941: 816 passed, 29 optional skips; syntax/whitespace checks pass. Broader job 6195885: 3067 passed, 243 skipped, 11 failed (two test-port collisions subsequently corrected/green; nine unrelated local-data/original-path failures documented, not altered). Acceptance/DoD evidence and exact commands/logs/accounting: artifacts/task065-stage5/findings.md. No real solver/device qualification or production experiment authorization; TASK-066 remains separate.
+<!-- SECTION:FINAL_SUMMARY:END -->
