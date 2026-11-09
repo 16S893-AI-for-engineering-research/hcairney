@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 21:24'
+updated_date: '2026-11-09 21:29'
 labels: []
 dependencies:
   - TASK-065
@@ -70,6 +70,8 @@ Investigation/preparation only, authorized in the current conversation:
 4. After separately approved evidence is available, research and record the production implementation plan for review; do not implement the multi-node launcher in this investigation slice.
 
 User explicitly approved one submission of the unchanged reviewed host-only probe packet. Verify packet hashes, submit the exact approved request once, and confirm scheduler acceptance and current pending/running state before returning. Collect outcomes/accounting after execution; stop on failure without retries or production changes.
+
+Prepare a revised approval packet for xeon-g6-volta only; keep all resource bounds and probe commands otherwise unchanged. Record partition/account limits and cancelled prior job, refresh packet hashes and static checks, then present for separate submission approval. No submission or probe execution authorized by this preparation request.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
