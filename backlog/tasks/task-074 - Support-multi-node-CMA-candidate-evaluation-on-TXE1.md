@@ -1,0 +1,55 @@
+---
+id: TASK-074
+title: Support multi-node CMA candidate evaluation on TXE1
+status: To Do
+assignee: []
+created_date: '2026-11-09 07:15'
+labels: []
+dependencies:
+  - TASK-065
+  - TASK-066
+references:
+  - src/channel_sgs/cma_launch.py
+  - src/channel_sgs/cma_run.py
+  - tests/test_cma_launcher.py
+documentation:
+  - docs/implement_cma_training.md
+  - docs/cma-preparation.md
+  - docs/cma-exchange.md
+  - docs/cma-storage.md
+  - docs/task066-qualification.md
+type: feature
+ordinal: 75000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+CMA evaluations are small independent single-rank simulations. The user wants to increase concurrent candidate evaluation across multiple compute nodes in the existing TXE1 Slurm environment, while retaining multiple workers per GPU. Single-node launching and short solver qualification are complete in TASK-065 and TASK-066; multi-node launching remains explicitly deferred in the current design.
+
+Agreed scope:
+- One controller in one existing multi-node Slurm allocation; independent persistent one-rank solver workers placed through supported Slurm job steps. Do not combine workers into one multi-rank simulation.
+- Explicit worker-to-node/device placement, including repeated GPU assignments. Numeric devices refer to the allowed visibility on the assigned node/step, never the controller device list or physical NVIDIA indices.
+- Shared paths for checkout, Python environment, solver, inputs and retained campaign evidence; only disposable launch scratch is node-local.
+- Preserve globally sequential startup gated by each validated CMA registration, the common startup deadline, deterministic queues, fixed population, scoring, continuous worker flow and checkpoint publication rules.
+- Preserve fail-fast campaign shutdown and optimizer-only resume from a committed generation with new ordinary flow restarts and initial warmup. No retries, replacement workers or partial-generation score reuse.
+- Keep the existing single-node path working. Confine node placement, device translation, local scratch and remote termination to launch-related code; do not introduce remote process assumptions into scheduling/scoring/storage.
+
+Investigation boundary: exact concurrent Slurm step resource-sharing flags, node/step GPU visibility, controller-step resource occupancy, MPI confinement, remote cancellation and inter-node reachability are not established. Verify these rather than treating illustrative srun commands as a tested recipe. Any allocation-only or host-only probe needs separate explicit approval of resources and commands. Real solver qualification also needs separate explicit approval; task creation authorizes neither jobs nor builds nor solver execution.
+
+Out of scope: distributing a single simulation across ranks/nodes, automatic placement, work stealing, remote services/SSH, file staging, automatic recovery, parallel startup optimization, performance/scientific convergence claims, and changes to RL/precursor behavior. Work in channel_sgs-cma on cma-development; preserve the original checkout and active runs and follow AGENTS.md/build safety requirements.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Fresh and resumed CMA campaigns can run independent persistent one-rank workers on at least two allocated TXE1 nodes through explicitly owned Slurm steps, with exactly one controller.
+- [ ] #2 Placement rejects nodes outside the allocation and invalid device assignments; each worker verifies its actual node and allowed node/step-local GPU visibility. Distinct and repeated GPU assignments are supported without physical-index assumptions or controller-list translation.
+- [ ] #3 Worker startup retains validated-registration gating and a single campaign startup deadline; no evaluation starts before all required registrations and publication readiness. Candidate population, deterministic queues, scoring and optimizer/checkpoint rules remain unchanged.
+- [ ] #4 Shared retained inputs, outputs and logs remain isolated per worker and segment. Short disposable scratch is created and cleaned on the execution node, and actual node/device/step identities and launch diagnostics are retained without controller dependence on remote local files.
+- [ ] #5 Completion, worker/step failure, disconnect and interruption use bounded cleanup of owned remote steps and their solver children only; unresolved cleanup prevents success, original failures and partial evidence are retained, and unrelated work is not cancelled.
+- [ ] #6 Optimizer-only resume preserves prior evidence, discards partial-generation scores, and supports changed allocated worker placement while applying ordinary restart and initial-warmup rules.
+- [ ] #7 Automated substitute-process/Slurm tests cover multi-node placement and per-node visibility, shared GPUs, uneven and idle-worker populations, registration ordering, launch/evaluation failures, interruption, remote cancellation and resume; existing single-node CMA and relevant RL/precursor regressions remain covered.
+- [ ] #8 Retained separately approved host-only two-node evidence establishes concurrent step resource sharing, CPU/GPU visibility, independent MPI rank 0/size 1, controller reachability and targeted cancellation. Exact commands, resources, outcomes and limitations are documented; failures stop for review rather than trigger unapproved retries.
+- [ ] #9 Separately approved short real-solver two-node qualification demonstrates concurrent independent evaluations, shared-GPU placement, a complete CMA generation, interruption/optimizer resume and clean owned remote shutdown, with retained evidence and no performance or scientific-validity claim.
+- [ ] #10 Documentation and a multi-node submit example explain explicit placement, shared-path assumptions, node/step device interpretation, controller reachability, resource-sharing requirements, failure/resume behavior, approval boundaries and remaining limitations; the existing single-node example remains usable.
+<!-- AC:END -->
