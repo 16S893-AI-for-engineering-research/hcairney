@@ -72,6 +72,8 @@ Investigation/preparation only, authorized in the current conversation:
 User explicitly approved one submission of the unchanged reviewed host-only probe packet. Verify packet hashes, submit the exact approved request once, and confirm scheduler acceptance and current pending/running state before returning. Collect outcomes/accounting after execution; stop on failure without retries or production changes.
 
 Prepare a revised approval packet for xeon-g6-volta only; keep all resource bounds and probe commands otherwise unchanged. Record partition/account limits and cancelled prior job, refresh packet hashes and static checks, then present for separate submission approval. No submission or probe execution authorized by this preparation request.
+
+User authorized investigation and report of the failed remote MPI launch. Inspect retained evidence, installed OpenMPI help/manuals and local library strings/configuration read-only; do not submit jobs, execute MPI, compile or change the probe recipe in this slice. Identify supported explanations and propose a minimal separately approved follow-up.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
