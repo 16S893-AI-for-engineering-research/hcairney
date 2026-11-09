@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 08:08'
-updated_date: '2026-11-09 08:41'
+updated_date: '2026-11-09 08:52'
 labels: []
 dependencies: []
 ordinal: 76000
@@ -46,4 +46,6 @@ User approved rerunning CPU suite with short unique /tmp basetemp, keeping persi
 Approved short-path CPU retry job 6198137 on d-7-5-2 stopped at first unexpected failure: 436 passed, 4 real-solver skips, 1 failed in 39.98 s. Failure tests/test_checkpoint_restore_validation.py::test_invalid_saved_learner_rejected_before_launch[missing_moment-critic], OSError errno 122 Disk quota exceeded writing /tmp/sgs.TwFgKj/t/.../array-00008.npy. No evidence of numerical/assertion failure; node-local temporary storage quota blocked test setup. No deletion, weakening, changes or additional retry. Built artifact hashes reverified unchanged; sibling clean; no active jobs. Logs/XML/accounting in backup directory cpu-short-6198137. Full regressions remain incomplete. Need storage/quota investigation and sufficient short-path test scratch before another attempt.
 
 User approved documented passing-test cleanup retry. Found sibling has untracked tests/test_analyze_cma_sigma.py; leave untouched. All new scripts/evidence outside checkout. No rebuild or source/numerical/test assertion changes.
+
+Cleanup-enabled CPU retry 6198155 on d-7-5-2: confirmed /tmp quota 24,998/25,000 files (287/512 MiB). Archived/read-verified/hashed and removed only our two previous scratch directories, reducing baseline to 17,670 files / 241 MiB. Used documented tmp_path_retention_policy=failed and short local path. Result 1,618 passed, 78 skipped, 1 failed in 427.76 s. Stopped at tests/test_live_faults.py::test_cleanup_kills_resistant_descendant_even_after_leader_exit[True]: /proc/PID/stat exists check succeeded, read_text raised ProcessLookupError as process disappeared; apparent test observation race. No fix/retry. Remaining scratch archived, verified and removed, final quota back to baseline. Storage sampler ended early on benign du/pytest-cleanup race, so no complete peak measurement claimed. Skips: 4 real solver, 69 CUDA-linked fixtures, 5 optional CPU field writer due omitted CHANNEL_SGS_CHARLES_SOURCE (configure original solver source on next approved attempt). Full suite still incomplete. Artifacts unchanged, no jobs active. Sibling concurrent user changes left untouched. See updated external REPORT.md and cpu-retention-6198155 evidence. Proposed next scope: approval to fix test observation race without weakening assertion, configure field writer fixture and rerun CPU suite.
 <!-- SECTION:NOTES:END -->
