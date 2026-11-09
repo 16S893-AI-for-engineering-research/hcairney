@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-09 21:07'
-updated_date: '2026-11-09 21:43'
+updated_date: '2026-11-09 21:53'
 labels: []
 dependencies: []
 references:
@@ -66,10 +66,15 @@ Final verification (all on debug-gpu, development imports verified, shared envir
 - git diff --check passed. Documentation and illustrative TOML explain the settings, output paths, equal-cell-value population, clipping counts, and nearest-rank occupied-bin-midpoint approximate percentiles.
 Implementation details: only sampled solver steps trigger reductions; all inference batches contribute, and repeated complete calls within a step retain the final call. Histograms are capped at 4096 bins and only reduced arrays/moments reach the CPU. Legacy result records receive explicit unavailable coefficient data; unfinished failed evaluations are identified as unavailable in the stopping log rather than fabricated successful results. Diagnostic settings are excluded from scientific resume compatibility.
 No numerical-flow solver episode, solver executable build/relink, original-checkout write, shared dependency installation or editable-environment change was performed.
+
+Subsequent explicit user request authorized rebuilding/relinking the development solver (build only, no solver execution). Completed clean native-library and in-source CharLES rebuild under debug-gpu job 6205270 on d-7-5-1, exit 0, elapsed 2m41s. All solver make commands explicitly selected CHANNEL_SGS_ROOT=/home/gridsan/hcairney/ALD/channel_sgs-cma and CHANNEL_SGS_BUILD=/home/gridsan/hcairney/ALD/channel_sgs-cma/build/native-cma. Preflight confirmed active campaigns use the original checkout; the pending TASK-074 probe builds only its own tiny C program, not the solver. No shared writable build paths/symlinks were found.
+Result: charles/src/BFM_RL_HC_TEST/charles_ig_gpu.exe, SHA256 bf16c6755c0d0059a3e781fc9d1604e451e0e4156d98e41a1844b08b6ebca563. Non-executing checks passed: ldd found no missing libraries; cuobjdump lists sm_70 ELF and PTX; nm confirms collect_coefficients and Device::configure_stats are linked. SHA256 verification proved the original executable, common libraries, and native archives unchanged. Git status before/after was identical, preserving all existing source changes. Log: build/task081/relink-6205270.log; detailed evidence: build/task081/relink-6205270/. No solver was launched or active-run configuration changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Implemented flushed per-segment progress.log reporting and bounded, solver-step-sampled applied clipped C_S^2 histograms/statistics in candidate records. Added validated defaults, preserved existing evidence and resume compatibility, and documented outputs and approximate percentiles. Verified on debug-gpu: 668 host regression tests passed, 241 final focused host checks passed, 20 follow-up summary checks passed, and 21 final V100 device/bridge checks passed; native libraries and fixtures built successfully. No solver executable was rebuilt or run, and the original checkout/shared environment were left untouched.
+
+Follow-up at the user’s explicit request: development solver cleanly rebuilt and relinked on debug-gpu (job 6205270, exit 0). Dependency, sm_70 image, and new coefficient-symbol inspections passed. Original builds and existing source changes were verified unchanged; no solver execution occurred.
 <!-- SECTION:FINAL_SUMMARY:END -->
