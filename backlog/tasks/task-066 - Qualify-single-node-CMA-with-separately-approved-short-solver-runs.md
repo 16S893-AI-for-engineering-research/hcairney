@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:54'
+updated_date: '2026-11-09 05:55'
 labels:
   - cma
 dependencies:
@@ -90,6 +90,8 @@ User has explicitly approved the revised r2 packet. Execute its unchanged start/
 Preparation-only revision approved: retain passing r2 CMA evidence without rerun. Add a regression-only packet/batch mode requesting one real Slurm GPU, preserving all solver/input/settings/check rules and GPU guard. Test approval case restrictions, one-GPU validation and batch generation first; prepare fresh t66-r3 precursor/RL paths, verify pins and bash syntax, record exact resources/commands/limits and stop for explicit launch approval. No GPU allocation or solver execution authorized.
 
 Explicit r3 launch approval received. Run only approved single-GPU precursor/RL batch, retaining passing r2 CMA without rerun. Observe execution and unchanged checkers; on any unexpected result stop for review without retries or fixes. If both pass, verify every criterion from retained r2/r3 evidence, complete report and task closeout.
+
+User authorized read-only missing precursor trace investigation/report only. Inspect r3 logs, launch environment construction and native trace gates; use CPU-only diagnostic probes if needed without solver invocation/build. Preserve pinned files and passing CMA evidence; record established cause versus uncertainty and proposed fix, then return for review. No implementation or solver/GPU launch authorized.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
