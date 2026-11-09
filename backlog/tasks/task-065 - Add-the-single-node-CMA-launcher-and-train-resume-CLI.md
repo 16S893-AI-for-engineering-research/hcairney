@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:46'
-updated_date: '2026-11-09 00:45'
+updated_date: '2026-11-09 00:59'
 labels:
   - cma
 dependencies:
@@ -373,4 +373,6 @@ Later-publication cancellation tests verify bounded foreground failure, stopped 
 Final exact command: sbatch --wait artifacts/task065-stage4/cpu-tests.sh tests/test_cma_recovery.py tests/test_cma_campaign.py tests/test_cma_startup.py tests/test_cma_launcher.py tests/test_cma_run.py tests/test_cma_launch.py tests/test_cma_solver_input.py tests/test_cma_config.py tests/test_cma_actor.py tests/test_cma_controller.py tests/test_cma_storage.py tests/test_cma_exchange.py tests/test_cma_tcp.py tests/test_cma_protocol.py tests/test_cma_integration.py tests/test_cma_timing.py tests/test_live_run.py tests/test_precursor.py tests/test_gpu_guard.py tests/test_mesh_cli.py tests/test_reference_cli.py tests/test_tracking_cli.py. CPU-only job 6195831: 588 passed, 10 skipped in 113.43 s, exit 0. Skips are existing optional CUDA timing compiler fixtures. git diff --check passed. Python 3.12.3/shared ../channel_sgs/.venv read-only, development imports printed/verified, two CPUs/4 GiB/no GPU requests. Baseline 6195712: 44 passed; focused green 6195781: 69 passed. Exact commands, expected red tests, corrected fixture/test expectations, full logs and accounting: artifacts/task065-stage4/findings.md and neighboring files. No real MPI/GPU/CharLES execution, solver/native builds, dependency changes, original-checkout writes or allocation probes.
 
 Stage 4 complete; no blocker or unresolved user decision. Finalization guide read for handoff. Stage 5 remains broader CPU/host-native regressions where supported, submit/shared-GPU examples, remaining user documentation and acceptance evidence. TASK-065 remains In Progress with no overall acceptance/DoD items checked; TASK-066 real solver/device qualification remains separate.
+
+Stage 5 progress: added non-production single-node submit template, shared/distinct visible-device examples, canonical source-field example and updated current CLI/resume/network documentation. Template/config smoke check job 6195874 passed (37 tests). Example-dependent fixture paths/type mutation corrected after an expected failing run. Concurrent broad/relevant CPU jobs on the same host exposed that campaign tests reused the example fixed TCP port (20 address-in-use failures in job 6195907); isolated campaign rerun 6195912 passed 19 tests. Updated only the test fixture to choose a kernel-selected free local port and launched the final relevant suite. No production listener behavior or solver/RL/native implementation changed. Broad-suite production-input absolute-path mismatch reproduced separately (6195886); leaving active-run inputs untouched as required. Full final results/acceptance review still pending.
 <!-- SECTION:NOTES:END -->
