@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 06:31'
-updated_date: '2026-11-09 06:51'
+updated_date: '2026-11-09 06:52'
 labels: []
 dependencies: []
 references:
@@ -37,3 +37,12 @@ CMA currently fixes its fitness to global-volume absolute profile error. The use
 - [ ] #6 Automated tests cover unequal-volume bins with distinct hand-checked equal-bin and volume-weighted scores, omitted/default selection, invalid configuration, native settings and summary labels for both modes, mismatched-summary rejection, and resume compatibility. No real solver execution occurs without separate approval.
 - [ ] #7 CMA authoritative design, configuration, exchange/native-worker documentation, and example TOML describe both modes, their consistent summary labels, unchanged within-bin averaging, bin-layout implications, and the new-campaign requirement when changing objective.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add tests for strict objective selection, hand-checked unequal-volume fitness, matching summary settings, and resume compatibility.
+2. Propagate the selected absolute-error mode through CMA-only collector preparation, native validation/labels, controller admission, and shared return arithmetic; preserve RL/precursor restrictions.
+3. Normalize the default for old campaign resume checks; update authoritative design, configuration, exchange, native-worker docs and example.
+4. Run Python and CPU-native regression tests only; no solver launches.
+<!-- SECTION:PLAN:END -->
