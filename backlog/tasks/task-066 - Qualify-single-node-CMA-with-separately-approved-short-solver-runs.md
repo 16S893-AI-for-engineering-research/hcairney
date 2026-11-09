@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 03:36'
+updated_date: '2026-11-09 03:40'
 labels:
   - cma
 dependencies:
@@ -67,6 +67,8 @@ Scientific improvement claims, duration/convergence studies, independent best-po
 
 ## Solver-test partition constraint
 Use the debug-gpu partition for all real solver qualification tests: CMA start/interruption/resume and the short RL and precursor regressions. The user is already using the normal GPU allocation for other jobs; do not request normal GPU-partition resources or interfere with those jobs. Check debug-gpu availability and partition limits during preparation, and include the exact debug-gpu allocation request in the final approval specification. If the required two-GPU single-node placement or bounded tests cannot be supported there, stop and ask rather than silently switching partitions or changing the design. This partition choice does not bypass the mandatory approval gate before solver execution.
+
+User-approved clarification: preserve CHANNEL_FORCE_DIRECT for CMA and precursor; use established CHANNEL_FORCE_PI smoke forcing for the 16-step RL check, retaining the selected actor, mesh, ordinary flow restart and common integrated executable. No direct-forcing RL checkpoint extension is in scope. Preparation and CPU tests only until final exact run approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -78,4 +80,6 @@ User additionally selected debug-gpu for solver qualification because their norm
 
 Preparation started at the user's request; stopped for clarification before code changes, builds, allocation requests or solver execution. Confirmed cma-development with an initially clean worktree; shared-environment Python imports resolve to channel_sgs-cma/src. The selected actor has a supported pi5 5-8-8-1 actor and eta critic. Required retained inputs exist. debug-gpu is UP, has two Volta GPUs per node and a two-hour maximum; idle nodes were reported at inspection (not a reservation).
 Blocking regression-design decision: the selected precursor human input uses CHANNEL_FORCE_DIRECT, but managed RL preparation unconditionally emits LOCAL_CHECKPOINTS (src/channel_sgs/live_run.py), and native/include/channel_sgs/solver_collection.inc rejects LOCAL_CHECKPOINTS without CHANNEL_FORCE_PI. Thus reusing the selected direct-forcing input for RL would fail before stepping. Do not silently change forcing, omit mandatory checkpoint handling, or expand solver/checkpoint support. Asked the user whether to keep direct forcing for CMA/precursor and use the established PI-forcing smoke input for the 16-step RL regression, with the same selected actor, mesh/restart and integrated executable. Final run approval gate remains unconsumed; no solver qualification evidence exists.
+
+User explicitly approved the forcing split: direct forcing for CMA/precursor and PI forcing for RL. This resolves the input-design blocker but is not authorization to execute solvers.
 <!-- SECTION:NOTES:END -->
