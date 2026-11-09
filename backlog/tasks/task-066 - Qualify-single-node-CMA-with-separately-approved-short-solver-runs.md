@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 04:57'
+updated_date: '2026-11-09 04:58'
 labels:
   - cma
 dependencies:
@@ -94,4 +94,6 @@ Isolated clean canonical build succeeded in CPU-only debug-gpu job 6197188 (4:06
 Final specification SHA256 31098bcb49e97e3b010cbbabfaf2355ad6ff87772a8de97a8b2f4359b771c6d4, 747 hashes verified at handoff. No approval.json or runs/t66-* execution directory exists. Task remains In Progress, all actual-run criteria pending. User approval of the forcing split does not authorize this final specification. Pressure-history limitation retained without investigation/correction; no physical convergence, learning quality, throughput, historical trajectory or multi-node claim.
 
 Explicit final execution approval received from user: "I approve the task 66 solver test runs. go ahead and launch these and observe the results. if everything passes go ahead and close out the task. if anything is not clear, or if something unexpected happens, return to me for review". Approval recorded in build/task066/review/approval.json, bound to specification SHA256 31098bcb49e97e3b010cbbabfaf2355ad6ff87772a8de97a8b2f4359b771c6d4. Reverified all 747 pinned files and fresh execution paths before launch; approved debug-gpu node d-7-2-1 is idle. Execute the unchanged reviewed batch sequence; stop without retry or tolerance changes on any unexpected result.
+
+STOPPED FOR USER REVIEW: approved unchanged batch submitted as debug-gpu job 6197560 on d-7-2-1. Slurm reports FAILED exit 2:0 after 4 seconds; allocation completed/released. build/task066/qualification-6197560.log reports shell parse error at line 16: unexpected EOF while looking for matching apostrophe. Read-only bash -n reproduces it; apparent cause is receipt apostrophe in the parameter-expansion error text. No runs/t66-* directories exist and no solver was launched. No correction, retry, tolerance change or further allocation attempted. docs/task066-qualification.md records the failed submission and retained approval. Task remains In Progress; run-dependent criteria remain unverified. Request user review before repairing pinned batch/specification and resubmitting.
 <!-- SECTION:NOTES:END -->
