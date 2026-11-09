@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 21:07'
-updated_date: '2026-11-09 21:13'
+updated_date: '2026-11-09 21:14'
 labels: []
 dependencies: []
 references:
@@ -43,3 +43,12 @@ Existing records.jsonl fields and other artifacts remain intact; the agreed exce
 - [ ] #9 progress.log contains compact coefficient mean/std/min/max, approximate p10/p50/p90 clearly labelled as approximate, and clipping-limit fractions, including a highlighted best-candidate generation summary; histogram arrays remain in records.jsonl rather than cluttering the readable log.
 - [ ] #10 Tests cover configuration defaults/validation, interval scheduling and short evaluations, warmup exclusion and candidate resets, applied clipping semantics, histogram edge inclusion and partial last bins, counts and statistical/percentile accuracy, unavailable statistics, record compatibility, and readable logging events. Documentation explains the settings, sampling population, approximate percentiles, and output locations. Real solver runs remain separately approval-gated.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add validated evaluation sampling settings and fixed-size native coefficient summaries from the clipped device values already used for viscosity. Schedule by evaluation solver step, exclude warmup, reset per candidate, and transfer only reduced statistics.
+2. Add additive coefficient evidence to candidate records and a promptly flushed per-segment progress.log covering startup, connections, episodes, errors, generation/best summaries, checkpoints and termination. Preserve existing evidence and resume compatibility.
+3. Add focused configuration, numerical, scheduling, compatibility and readable-event tests; run baseline and regression checks on debug-gpu only, with no solver episodes.
+4. Document settings and outputs, review all acceptance criteria, and record test evidence.
+<!-- SECTION:PLAN:END -->
