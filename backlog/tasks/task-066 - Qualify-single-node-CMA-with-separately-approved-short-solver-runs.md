@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 05:55'
+updated_date: '2026-11-09 05:58'
 labels:
   - cma
 dependencies:
@@ -17,6 +17,7 @@ references:
   - build/task066/review-r2/specification.json
   - docs/task066-r3-approval.md
   - build/task066/review-r3/specification.json
+  - docs/task066-trace-investigation.md
 documentation:
   - docs/implement_cma_training.md
   - docs/episodes.md
@@ -132,4 +133,6 @@ User approved preparation-only single-GPU regression fix, explicitly no CMA reru
 Explicit user approval: "I approve, go ahead and launch the precursor and RL checks. if everything goes as expected proceed to task closeout". Receipt build/task066/review-r3/approval.json binds specification SHA256 37afbb1b071c53cb71e1536ce164baa5a179baab6612fc45bff925e16fa98887. All743 pins,239 retained r2 files, development Python import, fresh execution paths and batch syntax rechecked. Approved debug-gpu node d-7-2-1 idle. Launch unchanged r3 batch; no CMA rerun; stop for unexpected result.
 
 STOPPED FOR USER REVIEW: approved unchanged r3 batch job6197710 ran on debug-gpu d-7-2-1 with oneVoltaGPU/8CPUs/64GiB; FAILED exit1:0 after31seconds, allocation ended. Single-GPU preflight passed. Precursor execution completed7steps; result.json records completed and final.05000007.sles STEP5000007 TIME298.98175852404586 (15822117bytes). Sentinel survived and output budget evidence retained. Unchanged checker passed final-restart/window-summary calls then failed at check_task066.py:121: Precursor flow count/continuity failed. Read-only inspection found zero LOCAL_PRECURSOR_STEP log records (requires7); PRECURSOR_WINDOW and15-array LIVE_PRESERVATION records present at5000004/5000007. Root cause not established. Thus precursor execution completed but qualification checks did NOT pass. RL did not run; fail-fast batch stopped. Log build/task066/t66-r3-qualification-6197710.log; outputs runs/t66-r3-pre and runs/t66-r3-operations/precursor. No fixes/retry/tolerance changes/checker relaxation/further allocation. CMA not rerun; retained passing r2 evidence. Updated docs/task066-qualification.md and docs/task066-r3-approval.md. Task remains In Progress; request review before missing-trace investigation/fix/new launch.
+
+Investigation/report only completed. Established missing precursor step traces are caused by environment removal: run_task066.py:173 sets CHANNEL_SGS_TRACE=1, but precursor.py:519 pops it before supervise; process_monitor passes that environment unchanged; native detailed_trace() requires exactly1 before precursor.inc emits LOCAL_PRECURSOR_STEP. CPU-only probe of unchanged production _execute captures absent child trace even with inherited1, with Popen/run forbidden; no GPU query/solver/build. Pinned executable contains trace string. All743 r3 pins,239 retained r2 files and73 r3 packet/run/output hashes unchanged. Probe/evidence build/task066/investigate-trace-6197710.{py,json}; detailed report docs/task066-trace-investigation.md and qualification report updated. This explains missing observations, not demonstrated flow discontinuity; failed precursor qualification remains failed. Actual rank environment was not separately recorded, but pinned launch path plus deterministic probe establish setting loss. Inspected RL path sets its own trace from preserve_fields/source_directory (both enabled), not this removal; RL still unexecuted/unqualified. Existing precursor run test replaces _execute entirely and missed environment boundary. Recommend CPU failing regression, minimal preserve-opt-in-TRACE fix while continuing to strip EVENT_SOCKET, regression tests and fresh precursor/RL packet for separate launch approval; no native/numerical/checker change or rebuild expected, no CMA rerun. No fix or new launch performed; return for review, task stays In Progress.
 <!-- SECTION:NOTES:END -->
