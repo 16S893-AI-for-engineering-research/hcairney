@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 22:13'
+updated_date: '2026-11-09 22:14'
 labels: []
 dependencies:
   - TASK-065
@@ -19,6 +19,7 @@ references:
   - artifacts/task074-two-node-probe/probe.py
   - artifacts/task074-two-node-probe/SHA256SUMS
   - docs/task074-remote-mpi-investigation.md
+  - docs/task074-sibling-cma-audit.md
 documentation:
   - docs/implement_cma_training.md
   - docs/cma-preparation.md
@@ -99,4 +100,6 @@ Submitted revised approved packet once as Slurm job 6204654 at 2026-11-09T16:31:
 Reviewed completed approved job 6204654. Retained sacct.txt in attempt directory: batch FAILED 1:0 after 12 seconds on d-10-2-1 and d-12-14-1; all launched steps terminal and squeue empty. Tiny MPI build succeeded (empty build.log, binary retained). First-node workers a0/a1/a2 reached independent rank=0,size=1,sum=17 with device ordinal pattern 0,1,0 and distinct short scratch; controller registrations retained. Remote Slurm worker b0 reached d-12-14-1 and inherited two local GPU UUIDs, but its mpirun exited before MPI readiness: "All nodes which are allocated for this job are already filled." No remote MPI readiness or cross-node TCP registration, full seven-worker overlap, targeted remote cancellation audit or normal MPI finalization established. Suspect MPI interpretation of inherited allocation/slot metadata despite isolated PLM/local --host; exact cause not yet established, and message does not establish GPU exhaustion. Controller stopped at first failure and cleaned up: result.json passed=false, cleanup_errors=[], all four worker outcomes report scratch_removed=true; first-node Signal 15 exits are failure cleanup, not independent initiating errors. Scheduler terminal state and wrapper cleanup do not substitute for the unreached remote descendant audit. No CUDA/solver work or retries. Stop for review per approval boundary; further recipe changes/execution need review and separate approval.
 
 Read-only remote MPI investigation complete; report: docs/task074-remote-mpi-investigation.md, raw installed-library disassembly/string tables/manual excerpts and worker summary under review/remote-mpi-failure/. Strong explanation: all wrappers inherit SLURM_NODELIST with both allocation nodes but SLURM_TASKS_PER_NODE=1. Installed Slurm RAS allocator reads that pair by default independently of isolated PLM; its parser zero-initializes one slot count per hostname, fills the first count from 1 and leaves the second zero at end of string. This explains first-host success and second-host failure under explicit --host. Not runtime-confirmed because allocation tracing was not enabled. Recommend review of narrow MPI-child-only SLURM_NODELIST adaptation to validated one-node step, preserving original environment and allocation identity, validating task count and retaining allocation-display diagnostics. No oversubscription, full-allocation exposure, environment stripping or fallback recommended. No MPI execution, build, submission, packet edit or production code change performed; existing five packet checksum entries still pass. A revised packet and separate execution approval are required for follow-up.
+
+Audited sibling rl_sgs current persistent CMA implementation read-only at user request; report docs/task074-sibling-cma-audit.md, source hashes retained under review/sibling-cma-audit/ (sibling has no discoverable Git repo). Actual multi-node path: auto-discovered allocation nodes/hardware GPU counts, one Python controller with per-worker threads/listeners and queues, direct head-node solver startup, SSH wrapper startup on remote nodes, TCP weights/results, no inter-node MPI communicator and no nested srun/mpirun. charles_launcher is bypassed in TCP mode; old scripts/configs mentioning srun are misleading, while communication_protocol.md documents actual SSH path. One worker per detected GPU, numeric GPU IDs, fixed stagger, per-worker startup timeouts, rounded CMA population, automatic restarts/retry and missing-score penalties differ from TASK-074 contract. Exception-path killing of local SSH handle and timed thread joins do not establish bounded remote descendant cleanup. Reuse architectural precedent (one optimizer/independent solvers/TCP/shared paths), not launch qualification. SSH remains explicitly out of scope absent approved scope change; direct MPI startup also remains unqualified for our environment given TASK-065 evidence. No historical campaign provenance inferred, source imported/executed, SSH/GPU command run, job submitted or launcher/probe changed.
 <!-- SECTION:NOTES:END -->
