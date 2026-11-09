@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 22:53'
+updated_date: '2026-11-09 23:17'
 labels: []
 dependencies:
   - TASK-065
@@ -126,6 +126,36 @@ Evidence and boundaries
 - Inspect exact job/step accounting and retained worker/native evidence; stop at the first failure for review without automatic retries or a fallback recipe. Make no performance or scientific-validity claim. Only after objective evidence review consider acceptance-criteria updates/task completion using the finalization workflow.
 
 Review gate: This plan replaces the investigation-only plan, whose history remains in implementation notes. Await user review/approval before implementation. Current authorization is recording this plan only; no code changes, builds, submissions or real solver runs are included.
+
+User-reviewed execution stages and testing clarification (supersedes the earlier pending-review gate; detailed technical steps above remain applicable)
+
+The user accepted the configuration proposal responsibility, cleanup semantics, supported-versus-qualified distinction and four-stage delivery. Record-only action in this conversation; do not start implementation or submit jobs. A future agent should work only on the explicitly requested stage, inspect current changes, and stop at its handoff boundary. Stage numbers below are the user-facing execution units, not the ten detailed technical step numbers above.
+
+Stage 1 — Configuration and placement (detailed steps 1–2; configuration portions of 9).
+- Propose and document the small run-configuration schema for local/slurm launch mode, explicit ordered worker node/device placement and validated CPU/memory/typed GPU resources. Preserve local defaults and public command validation.
+- Implement test-first allocation/node validation and placement resolution, keeping device ordinal resolution local to the eventual execution step. Separate execution metadata from scientific compatibility requirements.
+- Handoff: document schema, supported limits, changed files, test evidence and remaining work. Review before Stage 2; no real launch/build implied.
+
+Stage 2 — Worker launching, ownership and cleanup (detailed steps 3–4 and 6; launch-monitoring portions of 5).
+- Implement shared evidence, execution-node path/hash/visibility checks and disposable scratch, the tested Slurm/MPI recipe, authenticated step ownership, bounded monitoring and targeted cleanup. Add substitute-process/fake-Slurm tests before features.
+- Cleanup reporting distinguishes normal completion; original failure with confirmed cleanup; completed training with abnormal shutdown; and unresolved termination. Normal shutdown may use expected internal signals. Forced escalation after normal shutdown fails is abnormal and prevents overall success, but never invalidates an already committed checkpoint. Intentional interruption is not normal campaign completion. Preserve primary errors and report cleanup independently.
+- Handoff: document ownership/race handling, normal versus forced shutdown rules, commands/evidence and remaining integration. Review before Stage 3.
+
+Stage 3 — Full integration, tests and documentation (detailed steps 5, 7–9 and remaining automated coverage).
+- Complete registration-gated sequential startup/common deadline, fail-fast evaluation monitoring and optimizer-only resume with changed placement. Preserve scheduler/scoring/population/checkpoint contracts.
+- Complete failure/interruption/cleanup/resume coverage, local CMA and relevant RL/precursor regressions, multi-node configuration and submit example, and operational documentation.
+- Distinguish implemented/automatically tested configurations from the exact hardware/resource combinations qualified by real solver evidence; do not imply general GPU-sharing capacity or performance qualification.
+- Handoff: implementation/test review, exact limitations and proposed Stage 4 approval packet. No build or solver qualification without separate approval.
+
+Stage 4 — Separately approved real-solver qualification (detailed step 10).
+- Prepare exact resources, commands, hashes, budgets, evidence locations and cleanup expectations. Obtain separate approval for any build and each bounded qualification packet.
+- Use xeon-g6-volta for true two-node qualification: real independent evaluations, repeated GPU assignment, complete generation, normal shutdown, deliberate interruption and optimizer-only resume with changed placement as appropriate. Stop at first failure for review; no automatic retries. Follow worktree build safety. Review objective evidence before task finalization.
+
+Testing policy for all stages:
+- Run routine automated substitute-process/fake-Slurm tests in a CPU-only, single-node debug-gpu allocation, using the documented project test environment; do not request GPUs for these tests. This matches existing CMA test practice and keeps compute-node/toolchain conditions consistent. Fake multi-node tests do not establish real cross-node behavior.
+- Separately approved real single-node Slurm/MPI/GPU/solver checks may also use debug-gpu with the exact resources appropriate to the check. Keep these distinct from simulated Slurm tests.
+- Reserve xeon-g6-volta for separately approved actual two-node checks/qualification. Live user associations inspected during review: debug-gpu GrpNodes=1 and GrpTRES=node=1; xeon-g6-volta GrpNodes=4 and GrpTRES=node=4. One GPU on each of two debug-gpu nodes still violates the node limit; splitting jobs does not bypass the aggregate association limit. Recheck limits before preparing future packets.
+- Test location is agreed, not blanket job authorization. Obtain explicit bounded resource/command approval before allocation-only/host probes, test job submissions, builds or solver execution, as required by the task boundaries. No new jobs were authorized or submitted by this plan update.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -160,4 +190,6 @@ Submitted corrected approved packet once as Slurm job 6206180 at 2026-11-09T17:2
 Reviewed corrected approved job 6206180: host-only probe PASSED. Batch COMPLETED 0:0 after 16 seconds on d-7-6-2,d-12-8-1; accounting retained in attempt/sacct.txt and findings.md. Executed digest matches c1b5b5fec5b8370ad2a6d5d1f64447b09c61e3927edb3b778fb9b39ecd8291a1. Seven independent rank0/size1/sum17 probes registered and alive simultaneously, ordinary node-local ordinals 0,1,0 per node plus extra remote target. Each MPI allocation display shows one intended host with one slot, validating corrected child-only node list while wrapper/allocation identity remains preserved. Cross-node TCP worked. Targeted scancel TERM 6206180.7 stopped remote wrapper/launcher/rank per surviving same-node peer PID/start-tick audit and removed scratch; six peers survived, finalized normally and exited zero. Target FAILED 1:0 is expected deliberate cancellation, not a failed check. All seven scratch directories reported removed, cleanup_errors empty, all steps terminal in subsequent sacct, squeue empty. Initial final-step snapshot batch/extern RUNNING was inside exit handler; later accounting confirms completed. Evidence does not test GPU computation/access enforcement/capacity, native registration, CharLES, real generation or resume; no performance/scientific claim. No new job or production implementation performed. Next: reviewed production implementation plan, not more speculative launcher changes or unapproved real runs. No acceptance criteria checked in this review.
 
 Recorded production implementation plan for user review after passing host-only probe 6206180. Plan preserves explicit Slurm ownership, per-step GPU translation, child-only MPI node-list correction, registration-gated startup, fail-fast cleanup and optimizer-only resume. Includes test-first phases, documentation/example updates and separate build/real-solver approval gates. No implementation, build or submission performed; awaiting plan approval.
+
+User review accepted assistant-proposed run-configuration specifics, clarified abnormal-shutdown reporting and agreed four separately addressable stages. Added stage scope/handoffs to the plan, preserving the detailed technical plan. Confirmed existing docs/cma-exchange.md records CPU-only debug-gpu automated tests; routine tests should follow that project environment rather than run on the login node. Read-only live association inspection confirms debug-gpu one-node aggregate limit and xeon-g6-volta four-node limit. No implementation, build, test execution or submission performed.
 <!-- SECTION:NOTES:END -->
