@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-09 21:32'
+updated_date: '2026-11-09 22:06'
 labels: []
 dependencies:
   - TASK-065
@@ -90,4 +90,6 @@ Correction to prior queue interpretation: debug-gpu user association has GrpNode
 User explicitly approved one submission of the revised xeon-g6-volta packet with digest 8dd12bea4fcdf249f225e2d83d02f56d088455cf024c1e01be7746de9bfc5d47 and requested scheduler-state confirmation before returning. Digest and all five file checksums reverified immediately before submission.
 
 Submitted revised approved packet once as Slurm job 6204654 at 2026-11-09T16:31:55. scontrol confirms xeon-g6-volta/default_group, exactly two nodes, four Volta GPUs/eight CPUs/16G total, five minutes, no requeue. Two squeue checks confirm PENDING; Reason=None (scheduler has not reported a specific waiting reason), StartTime=Unknown, AllocTRES=(null). No resources allocated or probe execution yet. Output: artifacts/task074-two-node-probe/slurm-6204654.out; eventual evidence directory: artifacts/task074-two-node-probe/attempts/job-6204654/. No retries submitted.
+
+Reviewed completed approved job 6204654. Retained sacct.txt in attempt directory: batch FAILED 1:0 after 12 seconds on d-10-2-1 and d-12-14-1; all launched steps terminal and squeue empty. Tiny MPI build succeeded (empty build.log, binary retained). First-node workers a0/a1/a2 reached independent rank=0,size=1,sum=17 with device ordinal pattern 0,1,0 and distinct short scratch; controller registrations retained. Remote Slurm worker b0 reached d-12-14-1 and inherited two local GPU UUIDs, but its mpirun exited before MPI readiness: "All nodes which are allocated for this job are already filled." No remote MPI readiness or cross-node TCP registration, full seven-worker overlap, targeted remote cancellation audit or normal MPI finalization established. Suspect MPI interpretation of inherited allocation/slot metadata despite isolated PLM/local --host; exact cause not yet established, and message does not establish GPU exhaustion. Controller stopped at first failure and cleaned up: result.json passed=false, cleanup_errors=[], all four worker outcomes report scratch_removed=true; first-node Signal 15 exits are failure cleanup, not independent initiating errors. Scheduler terminal state and wrapper cleanup do not substitute for the unreached remote descendant audit. No CUDA/solver work or retries. Stop for review per approval boundary; further recipe changes/execution need review and separate approval.
 <!-- SECTION:NOTES:END -->
