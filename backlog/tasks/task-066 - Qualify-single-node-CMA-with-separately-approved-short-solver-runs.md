@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-06 08:47'
-updated_date: '2026-11-09 06:03'
+updated_date: '2026-11-09 06:09'
 labels:
   - cma
 dependencies:
@@ -18,6 +18,8 @@ references:
   - docs/task066-r3-approval.md
   - build/task066/review-r3/specification.json
   - docs/task066-trace-investigation.md
+  - docs/task066-r4-approval.md
+  - build/task066/review-r4/specification.json
 documentation:
   - docs/implement_cma_training.md
   - docs/episodes.md
@@ -95,6 +97,8 @@ Explicit r3 launch approval received. Run only approved single-GPU precursor/RL 
 User authorized read-only missing precursor trace investigation/report only. Inspect r3 logs, launch environment construction and native trace gates; use CPU-only diagnostic probes if needed without solver invocation/build. Preserve pinned files and passing CMA evidence; record established cause versus uncertainty and proposed fix, then return for review. No implementation or solver/GPU launch authorized.
 
 Authorized preparation-only trace fix: preserve existing CHANNEL_SGS_TRACE opt-in in precursor child environment while retaining EVENT_SOCKET removal. Add failing CPU environment-boundary test, apply minimal Python-only fix, test enabled/disabled/unset values and GPU/thread/cleanup invariants. Run relevant CPU regressions and actual-input preparation into fresh review-r4/t66-r4 paths; verify pinned identities, unchanged previous evidence, settings equivalence and bash syntax. Prepare exact precursor/RL-only single-GPU approval request and STOP before any GPU allocation or solver run. No CMA rerun, checker relaxation, native change or solver rebuild.
+
+r4 preparation handoff complete: await explicit approval bound to specification SHA256 25a520f6a47eb0e98fc74a4a4fe6b8296c732620637d598eaa8a3b786bddcd6b. Only after approval execute unchanged r4 precursor/RL batch and its strict checkers; preserve passing CMA without rerun and all prior evidence. Stop for any unexpected result.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -139,4 +143,6 @@ STOPPED FOR USER REVIEW: approved unchanged r3 batch job6197710 ran on debug-gpu
 Investigation/report only completed. Established missing precursor step traces are caused by environment removal: run_task066.py:173 sets CHANNEL_SGS_TRACE=1, but precursor.py:519 pops it before supervise; process_monitor passes that environment unchanged; native detailed_trace() requires exactly1 before precursor.inc emits LOCAL_PRECURSOR_STEP. CPU-only probe of unchanged production _execute captures absent child trace even with inherited1, with Popen/run forbidden; no GPU query/solver/build. Pinned executable contains trace string. All743 r3 pins,239 retained r2 files and73 r3 packet/run/output hashes unchanged. Probe/evidence build/task066/investigate-trace-6197710.{py,json}; detailed report docs/task066-trace-investigation.md and qualification report updated. This explains missing observations, not demonstrated flow discontinuity; failed precursor qualification remains failed. Actual rank environment was not separately recorded, but pinned launch path plus deterministic probe establish setting loss. Inspected RL path sets its own trace from preserve_fields/source_directory (both enabled), not this removal; RL still unexecuted/unqualified. Existing precursor run test replaces _execute entirely and missed environment boundary. Recommend CPU failing regression, minimal preserve-opt-in-TRACE fix while continuing to strip EVENT_SOCKET, regression tests and fresh precursor/RL packet for separate launch approval; no native/numerical/checker change or rebuild expected, no CMA rerun. No fix or new launch performed; return for review, task stays In Progress.
 
 Trace fix implemented for preparation only. New environment-boundary tests fail on old code (2failed/1passed, inherited0/1 removed), then all3pass after preserving CHANNEL_SGS_TRACE in precursor._execute; EVENT_SOCKET still stripped, validated GPU UUID and single-thread settings unchanged, parent/Slurm environment untouched. Tests forbid subprocess launch/GPU queries and capture unchanged supervisor call/cleanup budget. Logs build/task066/trace-fix-{red,green}.log. Snapshot build/task066/retained-before-r4.json protects314 prior r2/r3 packet/evidence files including batch logs. No solver/native/checker change or rebuild. Running CPU-only regression/preparation job with no GPU request; fresh review-r4/t66-r4 packet; stop before solver launch approval.
+
+Preparation-only trace fix/fresh packet completed at user request; no solver launch authorized or attempted. Minimal precursor.py change preserves CHANNEL_SGS_TRACE while continuing to strip EVENT_SOCKET. New CPU boundary test covers unset/0/1, validated GPU UUID, thread settings, unchanged parent/scheduler metadata and cleanup budget, forbids child/GPU query. Red2failed/1passed -> green3passed; evidence build/task066/trace-fix-{red,green}.log. CPU-only debug-gpu job6197737 (4CPUs/16GiB/noGPU) COMPLETED exit0 after3:39:508passed/no skips plus actual-input preparation. No native/solver/checker/GPU-guard changes or solver rebuild. New packet build/task066/review-r4, prefix t66-r4; spec SHA256 25a520f6a47eb0e98fc74a4a4fe6b8296c732620637d598eaa8a3b786bddcd6b. All743 pins/bash syntax reverified; configs/human inputs/batch match r3 except paths/IDs, settings/limits/tolerances identical. Only changed prior external pin is precursor.py. All314 prior r2/r3 packet/evidence hashes unchanged (retained-before-r4.json, manifestSHA256 8fc8fe848222dad5f19294f8ebf37ccdb3b48f0041015d2ae0a8fbf86988ad7a). Detailed verification build/task066/r4-verification.json. Exact approval request docs/task066-r4-approval.md: same oneVoltaGPU/debug-gpu/d-7-2-1/8CPUs/64GiB/45min, precursor7steps/RL16steps only, no CMA rerun. Node idle at final inspection, not reserved. Packet approved=false, no receipt, fresh execution paths absent. STOP for explicit approval of r4 specification before any GPU allocation/real solver run. Passing CMA retained; precursor/RL qualification pending; task remains In Progress.
 <!-- SECTION:NOTES:END -->
