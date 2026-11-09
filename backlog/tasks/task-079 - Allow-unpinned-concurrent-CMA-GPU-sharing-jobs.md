@@ -20,8 +20,8 @@ User moved configs to the original checkout and wants scheduler-selected nodes w
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Moved configs have no fixed compute-node requirement and retain development solver/output paths.
-- [ ] #2 An array launcher submits four independent one-GPU cases and resolves placement from each allocation without changing source configs.
-- [ ] #3 Static and CPU-only checks cover node substitution, path preservation and all four array mappings; document resource and approval boundaries.
+- [ ] #2 A minimal one-config Slurm script supports four independent one-GPU submissions and resolves placement from each allocation without changing source configs.
+- [ ] #3 Static and CPU-only checks cover node substitution and path preservation for all four cases; document resources and approval boundaries.
 <!-- AC:END -->
 
 ## Implementation Plan
