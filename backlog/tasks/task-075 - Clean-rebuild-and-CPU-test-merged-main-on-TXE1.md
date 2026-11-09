@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 08:08'
-updated_date: '2026-11-09 08:52'
+updated_date: '2026-11-09 08:59'
 labels: []
 dependencies: []
 ordinal: 76000
@@ -30,6 +30,8 @@ User authorizes rebuilding original checkout after merge 2e30099, overriding dev
 1. Inspect Git, paths, imports and jobs. 2. Back up artifacts and settings outside checkout. 3. Clean-build in CPU-only debug-gpu allocation. 4. Configure CPU test fixtures and run regressions, stopping on failures. 5. Record build identity and remaining checks.
 
 6. Approved quota-safe retry: inspect quota, archive/verify/remove only earlier owned node-local test scratch, use documented tmp_path_retention_policy=failed with short fresh scratch, monitor storage and preserve remaining fixtures before owned cleanup.
+
+7. User approved test-only /proc observation fix and focused plus remaining tests, NOT full-suite repeat. Add deterministic disappearance regression, demonstrate expected red in CPU allocation, fix only test observation, verify stopped/running/error cases. Select remaining node IDs by subtracting prior JUnit passed/skipped results, adding complete focused live-fault module and five omitted CPU field-writer cases. Configure original CHANNEL_SGS_CHARLES_SOURCE, retention cleanup and pinned host fixtures; stop on unexpected failure.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
