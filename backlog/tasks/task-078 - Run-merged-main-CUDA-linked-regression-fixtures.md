@@ -5,6 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-09 09:20'
+updated_date: '2026-11-09 09:24'
 labels: []
 dependencies: []
 ordinal: 77000
@@ -27,4 +28,12 @@ User explicitly requests the 224 CUDA-linked fixture tests skipped during TASK-0
 
 <!-- SECTION:PLAN:BEGIN -->
 1. Inspect docs, job/build state and recorded skipped node IDs. 2. Build five fixture executables in CPU-only debug-gpu allocation; verify original artifact hashes. 3. Request separate one-Volta GPU batch allocation; preserve Slurm GPU selection; execute exact 224 IDs with maxfail=0 and passing-temp cleanup. 4. Archive evidence and owned scratch, report results; no automatic fixes or reruns.
+
+5. First GPU run passed 220 but 4 cases discovered opt-in channel_sgs_adapter_test missing. Build this sixth supported fixture in another CPU-only allocation and run only those four skipped IDs in a separate GPU allocation; no code changes or assertion changes.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+CPU fixture build job 6198215 succeeded with pinned toolchain and unchanged canonical artifact hashes. GPU job 6198216 executed exact224: 220 passed, 4 skips in 38.16s, no failures. Four skips need channel_sgs_adapter_test sibling executable (tests/test_native_local.py). Completing build/configuration and running these4 only under existing user authorization.
+<!-- SECTION:NOTES:END -->
