@@ -3,9 +3,9 @@ id: TASK-074
 title: Support multi-node CMA candidate evaluation on TXE1
 status: In Progress
 assignee:
-  - '@pi'
+  - '@codex'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-10 01:04'
+updated_date: '2026-11-10 01:33'
 labels: []
 dependencies:
   - TASK-065
@@ -168,6 +168,8 @@ Stage 1 execution (current request): retain the reviewed stages; add a strict fl
 Stage 2 execution: add a launch-only SlurmSteps owner and execution-node entrypoint, leaving launch_cma Slurm integration guarded for Stage 3. First test step identity/visibility and literal MPI/srun commands; then test shared manifest materialization and wrapper path/hash/scratch checks; then test authenticated ownership, races, monitoring, scheduler confirmation and bounded targeted shutdown using fake Slurm/substitute processes. Retain atomic entry/launch/outcome/cleanup evidence and primary failures separately. Run red/green and local regressions in bounded CPU-only debug-gpu jobs (one node, four CPUs, 16 GiB, no GPUs, ten minutes, no requeue), record results and hand off before Stage 3. No build, actual remote step/MPI or real solver execution.
 
 Stage 3 execution (requested): reuse the existing LocalWorkers startup/lifecycle coordination for a Slurm campaign owner, connecting SlurmSteps only at launch/monitor/cleanup boundaries. Validate endpoint and pinned command before campaign output, preserve one server deadline and native registration/publication gates. Add test-first real TCP/substitute-worker fake-Slurm campaigns for fresh/changed-placement resume, failure/interruption and cleanup outcomes; run bounded CPU-only debug-gpu tests using the Stage 2 environment. Retain segment cleanup classification independently of primary failure/checkpoints. Add explicit multi-node config/submit example, operating guide and Stage 4 proposed approval packet; stop before any build or real-solver run.
+
+Stage 4 preparation (requested): inspect current build provenance and retained TASK-066 inputs first; pause for clarification if a build or scientific/input choice needs approval. Then prepare test-first bounded qualification runner/configurations and independent evidence checks, pin scripts/inputs/runtime/resources and document the approval packet. Use only eligible non-solver development tests; do not build or launch real solver checks. Return with packet and limitations before execution.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
