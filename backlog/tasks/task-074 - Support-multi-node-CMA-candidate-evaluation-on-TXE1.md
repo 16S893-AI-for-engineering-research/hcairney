@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-10 04:22'
+updated_date: '2026-11-10 04:24'
 labels: []
 dependencies:
   - TASK-065
@@ -176,6 +176,8 @@ Stage 4 clarification resolved: user accepted controller-side dispatch/result ev
 Runner-only q2 revision (user approved preparation, not solver execution): preserve q1 packet/run evidence, test-first runner timing journals and bounded one-time CPU import preparation, retain per-case startup progress even on failure, revise whole-case/allocation budgets explicitly, freeze fresh q2 paths/pins and return for separate solver approval. No production config, native solver, scientific settings, scoring/checks or cleanup policy changes.
 
 Native log-framing fix (user requested implementation): test-first a shared complete-record writer used by observations and solver preservation audits; retain stderr, existing prefixes/JSON and fail-closed checker behavior. Exercise opt-in/off, alternating records and output failures using CPU-only host-native tests, then relevant regressions in bounded debug-gpu jobs. Preserve q1/q2 packets/runs and current solver/native build products. No production rebuild or real solver run; return with implementation/test evidence and exact separately approved clean rebuild proposal.
+
+User approved native-fix clean rebuild and fresh package preparation only. Inspect active jobs/configuration/symlinks; submit one CPU-only debug-gpu clean native/CharLES rebuild (1 node/task, 4 CPUs, 16 GiB, 30 minutes, no GPU/no requeue) with explicit development root/build paths and retained source/build/toolchain evidence. Stop on failure, no fallback/retry. After successful non-executing inspections, test-first revise qualification-only defaults/pins/provenance to fresh q3 identities without scientific/resource/checker policy changes, run bounded CPU-only regressions and actual-input preparation, verify frozen checksums/pins and absent approval/execution roots. Preserve q1/q2 packet/run evidence and original checkout/shared installations. Return with fresh q3 digest and exact separate real-solver approval request; do not submit solver checks.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
