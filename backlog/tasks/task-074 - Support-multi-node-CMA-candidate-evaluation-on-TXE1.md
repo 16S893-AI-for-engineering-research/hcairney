@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-10 01:37'
+updated_date: '2026-11-10 01:45'
 labels: []
 dependencies:
   - TASK-065
@@ -170,6 +170,8 @@ Stage 2 execution: add a launch-only SlurmSteps owner and execution-node entrypo
 Stage 3 execution (requested): reuse the existing LocalWorkers startup/lifecycle coordination for a Slurm campaign owner, connecting SlurmSteps only at launch/monitor/cleanup boundaries. Validate endpoint and pinned command before campaign output, preserve one server deadline and native registration/publication gates. Add test-first real TCP/substitute-worker fake-Slurm campaigns for fresh/changed-placement resume, failure/interruption and cleanup outcomes; run bounded CPU-only debug-gpu tests using the Stage 2 environment. Retain segment cleanup classification independently of primary failure/checkpoints. Add explicit multi-node config/submit example, operating guide and Stage 4 proposed approval packet; stop before any build or real-solver run.
 
 Stage 4 preparation (requested): inspect current build provenance and retained TASK-066 inputs first; pause for clarification if a build or scientific/input choice needs approval. Then prepare test-first bounded qualification runner/configurations and independent evidence checks, pin scripts/inputs/runtime/resources and document the approval packet. Use only eligible non-solver development tests; do not build or launch real solver checks. Return with packet and limitations before execution.
+
+Stage 4 clarification resolved: user accepted controller-side dispatch/result evidence of overlapping outstanding work on both nodes, explicitly not proof of simultaneous GPU execution. Do not add clock calibration or remote measurement services. Implement an opt-in single-clock controller trace, test-first packet runner/checkers/config preparation, exact resource/runtime/input/source pins, independent retained-field/count/resume/cleanup checks and a frozen approval-gated three-case packet. Validate through bounded CPU-only debug-gpu tests and actual-input offline preparation. Reuse verified TASK-081 build; no rebuild or real two-node/solver launch. Stop with packet digest and exact launch approval request.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
