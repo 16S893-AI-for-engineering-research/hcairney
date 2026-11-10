@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-10 04:55'
+updated_date: '2026-11-10 04:58'
 labels: []
 dependencies:
   - TASK-065
@@ -180,6 +180,8 @@ Native log-framing fix (user requested implementation): test-first a shared comp
 User approved native-fix clean rebuild and fresh package preparation only. Inspect active jobs/configuration/symlinks; submit one CPU-only debug-gpu clean native/CharLES rebuild (1 node/task, 4 CPUs, 16 GiB, 30 minutes, no GPU/no requeue) with explicit development root/build paths and retained source/build/toolchain evidence. Stop on failure, no fallback/retry. After successful non-executing inspections, test-first revise qualification-only defaults/pins/provenance to fresh q3 identities without scientific/resource/checker policy changes, run bounded CPU-only regressions and actual-input preparation, verify frozen checksums/pins and absent approval/execution roots. Preserve q1/q2 packet/run evidence and original checkout/shared installations. Return with fresh q3 digest and exact separate real-solver approval request; do not submit solver checks.
 
 Q3 follow-up investigation (user requested): inspect retained normal/interruption evidence and pinned shutdown/checker code read-only; distinguish confirmed STOP/TERM/exit facts from inferred MPI shutdown races; retain an evidence report and recommend the smallest test-first follow-up. No production code/checker/packet changes, build, solver retry or additional runtime probe authorized by this investigation.
+
+User approved implementation of Q3 Python shutdown fix. Test-first scope: (1) reproduce repeated descendant signalling in bounded CPU-only debug-gpu tests and establish existing worker/step baselines; (2) signal each PID/start identity once per TERM/KILL phase while polling/discovering late descendants, retain bounded cleanup and final launcher returncode separately from primary interruption plus signal-attempt evidence; (3) test stale/reused identities, new/orphan descendants, delayed exit and KILL escalation; (4) exercise actual pinned single-node host-only MPI nonzero-rank exit plus wrapper cancellation, then relevant full CPU-only regressions; (5) document evidence/limits and stop before frozen-packet/checker changes or real solver submission. No solver/native rebuild, dependency edits, grace-budget change or real two-node launch.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
