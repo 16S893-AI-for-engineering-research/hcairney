@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-10 04:42'
+updated_date: '2026-11-10 04:51'
 labels: []
 dependencies:
   - TASK-065
@@ -178,6 +178,8 @@ Runner-only q2 revision (user approved preparation, not solver execution): prese
 Native log-framing fix (user requested implementation): test-first a shared complete-record writer used by observations and solver preservation audits; retain stderr, existing prefixes/JSON and fail-closed checker behavior. Exercise opt-in/off, alternating records and output failures using CPU-only host-native tests, then relevant regressions in bounded debug-gpu jobs. Preserve q1/q2 packets/runs and current solver/native build products. No production rebuild or real solver run; return with implementation/test evidence and exact separately approved clean rebuild proposal.
 
 User approved native-fix clean rebuild and fresh package preparation only. Inspect active jobs/configuration/symlinks; submit one CPU-only debug-gpu clean native/CharLES rebuild (1 node/task, 4 CPUs, 16 GiB, 30 minutes, no GPU/no requeue) with explicit development root/build paths and retained source/build/toolchain evidence. Stop on failure, no fallback/retry. After successful non-executing inspections, test-first revise qualification-only defaults/pins/provenance to fresh q3 identities without scientific/resource/checker policy changes, run bounded CPU-only regressions and actual-input preparation, verify frozen checksums/pins and absent approval/execution roots. Preserve q1/q2 packet/run evidence and original checkout/shared installations. Return with fresh q3 digest and exact separate real-solver approval request; do not submit solver checks.
+
+Q3 follow-up investigation (user requested): inspect retained normal/interruption evidence and pinned shutdown/checker code read-only; distinguish confirmed STOP/TERM/exit facts from inferred MPI shutdown races; retain an evidence report and recommend the smallest test-first follow-up. No production code/checker/packet changes, build, solver retry or additional runtime probe authorized by this investigation.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
