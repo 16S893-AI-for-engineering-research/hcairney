@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-10 03:32'
+updated_date: '2026-11-10 03:37'
 labels: []
 dependencies:
   - TASK-065
@@ -172,6 +172,8 @@ Stage 3 execution (requested): reuse the existing LocalWorkers startup/lifecycle
 Stage 4 preparation (requested): inspect current build provenance and retained TASK-066 inputs first; pause for clarification if a build or scientific/input choice needs approval. Then prepare test-first bounded qualification runner/configurations and independent evidence checks, pin scripts/inputs/runtime/resources and document the approval packet. Use only eligible non-solver development tests; do not build or launch real solver checks. Return with packet and limitations before execution.
 
 Stage 4 clarification resolved: user accepted controller-side dispatch/result evidence of overlapping outstanding work on both nodes, explicitly not proof of simultaneous GPU execution. Do not add clock calibration or remote measurement services. Implement an opt-in single-clock controller trace, test-first packet runner/checkers/config preparation, exact resource/runtime/input/source pins, independent retained-field/count/resume/cleanup checks and a frozen approval-gated three-case packet. Validate through bounded CPU-only debug-gpu tests and actual-input offline preparation. Reuse verified TASK-081 build; no rebuild or real two-node/solver launch. Stop with packet digest and exact launch approval request.
+
+Runner-only q2 revision (user approved preparation, not solver execution): preserve q1 packet/run evidence, test-first runner timing journals and bounded one-time CPU import preparation, retain per-case startup progress even on failure, revise whole-case/allocation budgets explicitly, freeze fresh q2 paths/pins and return for separate solver approval. No production config, native solver, scientific settings, scoring/checks or cleanup policy changes.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
