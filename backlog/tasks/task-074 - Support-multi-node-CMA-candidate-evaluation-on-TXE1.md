@@ -3,9 +3,9 @@ id: TASK-074
 title: Support multi-node CMA candidate evaluation on TXE1
 status: In Progress
 assignee:
-  - '@assistant'
+  - '@pi'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-10 00:16'
+updated_date: '2026-11-10 00:49'
 labels: []
 dependencies:
   - TASK-065
@@ -166,6 +166,8 @@ Standing development-test authorization (latest user clarification; overrides th
 Stage 1 execution (current request): retain the reviewed stages; add a strict flat [launch] table (mode defaults to local; slurm requires cpus_per_task, memory_mib, gpu_type and gpus_per_step). Keep ordered [[workers]] node/device fields. Test configuration and bounded scontrol allocation expansion/canonical node matching before implementation; defer GPU-token resolution to the execution step. Exclude launch settings from scientific compatibility, preserve local behavior and reject Slurm execution/materialization until Stage 2. Document schema and handoff; run baseline/red and green CPU-only debug-gpu jobs with retained commands/results, no builds or solver execution.
 
 Stage 2 execution: add a launch-only SlurmSteps owner and execution-node entrypoint, leaving launch_cma Slurm integration guarded for Stage 3. First test step identity/visibility and literal MPI/srun commands; then test shared manifest materialization and wrapper path/hash/scratch checks; then test authenticated ownership, races, monitoring, scheduler confirmation and bounded targeted shutdown using fake Slurm/substitute processes. Retain atomic entry/launch/outcome/cleanup evidence and primary failures separately. Run red/green and local regressions in bounded CPU-only debug-gpu jobs (one node, four CPUs, 16 GiB, no GPUs, ten minutes, no requeue), record results and hand off before Stage 3. No build, actual remote step/MPI or real solver execution.
+
+Stage 3 execution (requested): reuse the existing LocalWorkers startup/lifecycle coordination for a Slurm campaign owner, connecting SlurmSteps only at launch/monitor/cleanup boundaries. Validate endpoint and pinned command before campaign output, preserve one server deadline and native registration/publication gates. Add test-first real TCP/substitute-worker fake-Slurm campaigns for fresh/changed-placement resume, failure/interruption and cleanup outcomes; run bounded CPU-only debug-gpu tests using the Stage 2 environment. Retain segment cleanup classification independently of primary failure/checkpoints. Add explicit multi-node config/submit example, operating guide and Stage 4 proposed approval packet; stop before any build or real-solver run.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
