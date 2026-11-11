@@ -1,11 +1,11 @@
 ---
 id: TASK-084
 title: Support uniform mesh bins and prepare level0 eleven-bin configs
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-11 06:37'
-updated_date: '2026-11-11 06:37'
+updated_date: '2026-11-11 06:42'
 labels: []
 dependencies: []
 ordinal: 82000
@@ -19,9 +19,9 @@ The user wants eleven equal-width bins for level0 and level0_coarse. The existin
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Exponent 1 supports uniform bins through construction, shared validation, reuse, and precursor/CMA collection preparation; existing stretched definitions retain their identities and checks.
-- [ ] #2 Level0 and level0_coarse each have eleven-bin equal-spacing construct and validate configs; no real-mesh mappings are generated.
-- [ ] #3 Tests cover equal spacing, invalid parameters, saved-edge integrity and downstream preparation; documentation explains the new option.
+- [x] #1 Exponent 1 supports uniform bins through construction, shared validation, reuse, and precursor/CMA collection preparation; existing stretched definitions retain their identities and checks.
+- [x] #2 Level0 and level0_coarse each have eleven-bin equal-spacing construct and validate configs; no real-mesh mappings are generated.
+- [x] #3 Tests cover equal spacing, invalid parameters, saved-edge integrity and downstream preparation; documentation explains the new option.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -32,3 +32,16 @@ The user wants eleven equal-width bins for level0 and level0_coarse. The existin
 3. Add level0 and level0_coarse construct/validate configs and document usage; inspect configs without opening meshes.
 4. Run CPU regressions and inspect the final diff. Do not generate real-mesh mappings or run/build a solver.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Verification: 478 passed with .venv/bin/python -B -m pytest -q tests/test_power_bins.py tests/test_mesh_bins.py tests/test_mesh_cli.py tests/test_device_returns.py tests/test_returns.py tests/test_reference_profile.py tests/test_reference_cli.py tests/test_cma_config.py tests/test_precursor.py. Initial uniform tests failed on the old exponent > 1 guard as intended. Existing stretched boundary/mapping identities were recorded before changes and pinned in regression tests.
+Both construct configs passed inspect; all four configs passed load_config and pairing checks. Both planned real-mesh output paths are absent. git diff --check passed. No real-mesh mapping generation, solver builds, solver runs, or dependency changes. Backlog remote refresh is unavailable due to SSH permissions; local task operations succeeded.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Enabled exponent 1 in shared power-law construction/validation while preserving stretched edges and checks. Added eleven-bin uniform construct/validate config pairs for level0 and level0_coarse, documentation, and saved-mapping/precursor/CMA preparation tests. Verified 478 CPU tests and config inspection; no real-mesh mappings generated.
+<!-- SECTION:FINAL_SUMMARY:END -->
