@@ -5,6 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-11 07:23'
+updated_date: '2026-11-11 07:32'
 labels: []
 dependencies: []
 ordinal: 80000
@@ -22,3 +23,9 @@ Prepare the requested level0 campaign from the expected STEP 5000000 actor precu
 - [ ] #2 Submit workflow binds explicit worker node slots and controller address within an allocation, supports one controller and two distinct GPU selections per node, and preserves single-node submission.
 - [ ] #3 Host-only tests cover binding, invalid allocations and submit commands; usage and remaining resource assumptions are documented. No solver build or real job is performed.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Superseded before code changes: user redirected work to channel_sgs under TASK-086 after updating AGENTS.md.
+<!-- SECTION:NOTES:END -->
