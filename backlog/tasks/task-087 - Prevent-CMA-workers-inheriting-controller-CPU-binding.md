@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-11 12:17'
-updated_date: '2026-11-11 12:18'
+updated_date: '2026-11-11 12:20'
 labels: []
 dependencies: []
 type: bug
@@ -20,7 +20,7 @@ Job 6214991 failed before MPI: worker w0 requested nine CPUs but entry.json reco
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Worker step commands explicitly select their own CPU binding instead of inheriting the controller mask.
+- [x] #1 Worker step commands explicitly select their own CPU binding instead of inheriting the controller mask.
 - [ ] #2 Regression tests cover the binding option and existing Slurm execution tests pass.
 <!-- AC:END -->
 
@@ -29,3 +29,9 @@ Job 6214991 failed before MPI: worker w0 requested nine CPUs but entry.json reco
 <!-- SECTION:PLAN:BEGIN -->
 1. Add a regression assertion for explicit worker CPU binding with an inherited controller mask. 2. Set worker srun CPU binding to cores without weakening worker checks. 3. Run Slurm regression tests; report that live cluster confirmation requires resubmission.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Added --cpu-bind=cores to worker srun commands, keeping the affinity safety check intact. Regression was observed failing before the fix and all 16 execution tests pass afterward. Broader Slurm suite: 114 passed, 11 failed, 9 skipped; failing campaign fixture solver.log shows ConnectionRefusedError connecting to its controller, so broad verification remains blocked. Live cluster launch not run. User modifications to submission script and configs were preserved.
+<!-- SECTION:NOTES:END -->
