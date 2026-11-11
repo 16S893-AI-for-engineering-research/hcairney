@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-11 05:01'
+updated_date: '2026-11-11 05:12'
 labels: []
 dependencies:
   - TASK-065
@@ -186,6 +186,8 @@ User approved implementation of Q3 Python shutdown fix. Test-first scope: (1) re
 User approved preparation through the next launch gate only. Q4 plan: test-first qualification-only interruption policy allowing (a) natural failed STOP launcher255 and (b) exact owned TERM interruption with final launcher1 or255, only with authenticated cleanup primary SIGINT2, exact failed STOP/native identity, validated unique TERM-only signal ledger, crash/error-free shutdown logs and FAILED1:0 terminal accounting. Reject missing final exit, unrelated errors/signals/KILL, foreign/failed cancellation, duplicate attempts and crash markers; preserve numerical/scoring/count/replay/ordinary-shutdown checks. Refresh Q4 identities/provenance without solver/native rebuild or resource/scientific/budget changes. Run bounded CPU-only debug-gpu tests plus actual-input preparation, independently verify fresh pins/checksums/equality and absent approval/execution paths, preserve Q1-Q3 and staged shutdown work, then return frozen hashes and exact separate real-solver approval request. No solver submission or real two-node launch.
 
 User requests direct shutdown investigation on xeon-g6-volta. Preserve Q4 evidence, inspect solver/MPI termination and ownership paths, run bounded host-only pinned-MPI diagnostics on that partition first (no production edits/build or solver retry), compare natural/TERM exit boundaries and real step cancellation, then report reproduced mechanisms and remaining limits.
+
+User approved timing-only mitigation: change SlurmSteps pre-TERM default grace from2s to10s, no scheduler-confirmation redesign or checker relaxation. Test-first default/cleanup ordering, CPU-only real-MPI post-rank-exit and bounded stuck-worker coverage; prepare fresh Q5 identities and pins with unchanged solver/build/scientific/resource/case limits, explicit weaker prevention guarantees and separate solver launch gate. Preserve Q1-Q4 packets/evidence; no solver submission or rebuild.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
