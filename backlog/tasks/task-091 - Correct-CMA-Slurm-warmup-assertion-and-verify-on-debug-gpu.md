@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-11 18:42'
-updated_date: '2026-11-11 18:44'
+updated_date: '2026-11-11 18:45'
 labels: []
 dependencies: []
 references:
@@ -38,4 +38,6 @@ Follow-up to TASK-090: a Slurm resume test retains collection_start_step 120 aft
 Added scripts/test-task091-cpu.sh using README compiler/header/thread/scratch settings and the wider selection in docs/cma-exchange.md. Submitted baseline job 6219762 to default_group/debug-gpu: one node/task, four CPUs, 16 GiB, 15 minutes, no GPU request and no real solver. Baseline runs the unchanged Slurm resume test before correcting the assertion.
 
 Baseline job 6219762 ran on debug-gpu host d-7-1-1 and reached the intended assertion: actual collection_start_step 20 versus stale expectation 120 (1 failed, 66.45 s). Corrected only that expectation to 20. Full baseline log: artifacts/task091/baseline-6219762.log; JUnit XML alongside it.
+
+Submitted post-fix wider documented CMA/returns/reporting/live/native regression selection as CPU-only debug-gpu job 6219778. Includes tests/test_cma*.py, hence the corrected Slurm resume test. Logs/JUnit report: artifacts/task091/regression-6219778.{log,xml}.
 <!-- SECTION:NOTES:END -->
