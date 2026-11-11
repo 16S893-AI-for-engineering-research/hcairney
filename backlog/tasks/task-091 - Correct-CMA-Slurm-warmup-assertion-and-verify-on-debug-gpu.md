@@ -1,9 +1,11 @@
 ---
 id: TASK-091
 title: Correct CMA Slurm warmup assertion and verify on debug-gpu
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-11 18:42'
+updated_date: '2026-11-11 18:42'
 labels: []
 dependencies: []
 references:
@@ -23,3 +25,9 @@ Follow-up to TASK-090: a Slurm resume test retains collection_start_step 120 aft
 - [ ] #1 Slurm resume test expects collection after the configured 20-step initial warmup from step zero
 - [ ] #2 Relevant CMA regression suite is run in a CPU-only debug-gpu allocation with job ID, hostname, command, and complete results retained; any remaining failures are explicitly reported
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Use README CPU compiler/header/thread/scratch setup in a bounded debug-gpu allocation. 2. Reproduce the stale Slurm resume assertion on the compute node before changing it. 3. Correct only the expected collection start from 120 to 20. 4. Run the wider documented CMA regression selection on debug-gpu and retain logs, scheduler metadata, and any failures.
+<!-- SECTION:PLAN:END -->
