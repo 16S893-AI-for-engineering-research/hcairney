@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-09 07:15'
-updated_date: '2026-11-11 05:37'
+updated_date: '2026-11-11 05:50'
 labels: []
 dependencies:
   - TASK-065
@@ -188,6 +188,8 @@ User approved preparation through the next launch gate only. Q4 plan: test-first
 User requests direct shutdown investigation on xeon-g6-volta. Preserve Q4 evidence, inspect solver/MPI termination and ownership paths, run bounded host-only pinned-MPI diagnostics on that partition first (no production edits/build or solver retry), compare natural/TERM exit boundaries and real step cancellation, then report reproduced mechanisms and remaining limits.
 
 User approved timing-only mitigation: change SlurmSteps pre-TERM default grace from2s to10s, no scheduler-confirmation redesign or checker relaxation. Test-first default/cleanup ordering, CPU-only real-MPI post-rank-exit and bounded stuck-worker coverage; prepare fresh Q5 identities and pins with unchanged solver/build/scientific/resource/case limits, explicit weaker prevention guarantees and separate solver launch gate. Preserve Q1-Q4 packets/evidence; no solver submission or rebuild.
+
+Closeout authorized by user after Q5 result review: verify retained packet/checks/accounting against all ten acceptance criteria, document Q5 outcomes and remaining MPI/PMIx failure mechanism and timing-only mitigation, update the operating guide, and finalize without new jobs/builds or changing historical packets.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
