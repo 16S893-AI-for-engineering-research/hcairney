@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-11 18:42'
-updated_date: '2026-11-11 18:42'
+updated_date: '2026-11-11 18:43'
 labels: []
 dependencies: []
 references:
@@ -31,3 +31,9 @@ Follow-up to TASK-090: a Slurm resume test retains collection_start_step 120 aft
 <!-- SECTION:PLAN:BEGIN -->
 1. Use README CPU compiler/header/thread/scratch setup in a bounded debug-gpu allocation. 2. Reproduce the stale Slurm resume assertion on the compute node before changing it. 3. Correct only the expected collection start from 120 to 20. 4. Run the wider documented CMA regression selection on debug-gpu and retain logs, scheduler metadata, and any failures.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Added scripts/test-task091-cpu.sh using README compiler/header/thread/scratch settings and the wider selection in docs/cma-exchange.md. Submitted baseline job 6219762 to default_group/debug-gpu: one node/task, four CPUs, 16 GiB, 15 minutes, no GPU request and no real solver. Baseline runs the unchanged Slurm resume test before correcting the assertion.
+<!-- SECTION:NOTES:END -->
