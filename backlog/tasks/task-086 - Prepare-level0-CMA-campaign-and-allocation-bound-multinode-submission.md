@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-11-11 07:25'
-updated_date: '2026-11-11 07:25'
+updated_date: '2026-11-11 07:32'
 labels: []
 dependencies: []
 ordinal: 83000
@@ -32,3 +32,9 @@ Prepare the level0 campaign from the expected STEP 5000000 precursor restart and
 3. Add level0 config and physical solver input; retain the current 20 CPU/180 GiB per-node envelope, with 9 CPU/80 GiB worker steps, two distinct GPU ordinals per node and 48-hour allocation.
 4. Document submission and pending precursor/sigma/resource checks; run host-only regression checks without building or launching a solver.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented allocation-bound submit helper, backward-compatible local dispatch and four-node level0 campaign. Baseline 56 checks passed; initial focused regression 157 passed. Broader fake-Slurm campaign checks fail with connection refused, reproduced using untouched HEAD sources in /tmp/channel-sgs-baseline-2Fsjbs. A later broader suite yielded 224 passed and one timing-sensitive remote cleanup failure; rerunning that case separately. No real scheduler job, MPI, GPU solver or build was used.
+<!-- SECTION:NOTES:END -->
