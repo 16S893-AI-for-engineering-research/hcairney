@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-12 18:37'
-updated_date: '2026-11-12 22:09'
+updated_date: '2026-11-12 22:10'
 labels: []
 dependencies: []
 documentation:
@@ -32,6 +32,15 @@ CMA currently starts with a single parameter search scale. Users need to compare
 - [ ] #8 Automated tests cover reconstruction and sampling/error rules, formulas and gradients, separate floors and bounds, artifact round trips and rejection cases, exact CMA coordinate-scale mapping, unchanged uniform behavior and resume; documentation includes offline and training examples, sigma0 interpretation and sampling limits.
 - [ ] #9 Optional offline diagnostics support both methods using seeded independent Gaussian perturbations sigma0*d_i*z_i at configurable sizes, draw counts and sample budgets; record RMS, maximum absolute and selected percentile changes in raw output and clipped action, plus capped viscosity where supported, or explicitly record that diagnostics were disabled; response sizes do not impose pass/fail thresholds.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add versioned immutable JSON input/scale artifacts with content identities and strict validation; reconstruct all source rows with the existing float32 functions and mandatory viscosity check, then sample equal counts per snapshot.
+2. Add a strict offline TOML entry point for reconstruction and magnitude/sensitivity analysis, explicit numerical settings, balanced subsampling, and seeded optional response diagnostics.
+3. Add optional training initialization selection, validate before workers, map scales through CMA_stds, retain initialization in campaign/checkpoints, and bypass the external artifact on resume.
+4. Add analytical, artifact/reconstruction, startup and resume tests; run all development tests on debug-gpu. Document examples, tolerance, precision and limitations without overwriting the existing design edits.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
