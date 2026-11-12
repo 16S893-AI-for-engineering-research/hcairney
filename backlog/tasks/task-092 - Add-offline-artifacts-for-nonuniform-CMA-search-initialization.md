@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-12 18:37'
-updated_date: '2026-11-12 22:10'
+updated_date: '2026-11-12 22:20'
 labels: []
 dependencies: []
 documentation:
@@ -46,4 +46,6 @@ CMA currently starts with a single parameter search scale. Users need to compare
 
 <!-- SECTION:NOTES:BEGIN -->
 Design review agreed: separate positive absolute weight/bias floors; exact reference-1 bounded inverse-sensitivity formula; bounds before RMS normalization; equal cell counts per time with errors for insufficient cells and invalid sources/rows; existing viscosity reconstruction check required. Perturbation checks are optional configurable diagnostics for either method, not acceptance thresholds. Numerical defaults must be justified from current conventions or required explicitly. Updated docs/implement_cma_search_initialization.md; implementation has not started.
+
+Implemented immutable hashed JSON input/scale artifacts, offline TOML reconstruction and analytic magnitude/sensitivity methods, optional seeded raw/action/capped-viscosity diagnostics, training selection and campaign-owned resume provenance. Initial debug-gpu job 6229550 passed 166 existing/focused checks. Broader regression job 6229577 is running; final review and documentation are underway. Existing user changes to the implementation design document are untouched.
 <!-- SECTION:NOTES:END -->
