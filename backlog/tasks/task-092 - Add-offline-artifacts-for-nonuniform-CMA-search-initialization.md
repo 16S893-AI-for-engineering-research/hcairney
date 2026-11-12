@@ -1,10 +1,11 @@
 ---
 id: TASK-092
 title: Add offline artifacts for nonuniform CMA search initialization
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-12 18:37'
-updated_date: '2026-11-12 19:51'
+updated_date: '2026-11-12 22:09'
 labels: []
 dependencies: []
 documentation:
