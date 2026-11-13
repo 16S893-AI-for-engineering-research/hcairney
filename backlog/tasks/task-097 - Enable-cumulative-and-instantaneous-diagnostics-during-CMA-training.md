@@ -1,10 +1,11 @@
 ---
 id: TASK-097
 title: Enable cumulative and instantaneous diagnostics during CMA training
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 07:05'
+updated_date: '2026-11-13 07:07'
 labels: []
 dependencies: []
 references:
