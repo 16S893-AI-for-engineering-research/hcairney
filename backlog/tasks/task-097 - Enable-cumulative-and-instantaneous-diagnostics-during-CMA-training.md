@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 07:48'
+updated_date: '2026-11-13 07:52'
 labels: []
 dependencies: []
 references:
@@ -91,6 +91,8 @@ User explicitly approved steps 1–3 only: safety inspection and CPU-only CUDA/n
 Stage 2 build-only attempt 6235014 (debug-gpu d-node allocation, 4 CPUs/16G/30m cap, no GPU TRES, CUDA hidden) failed after 31 seconds. TXE1 configure/profile check and clean channel_sgs_native build passed. channel_sgs_adapter compilation failed in cma.cpp when Diagnostics::complete<Device> accesses private Device methods: installed_hash, intervals, diagnostic_sources, score, duration, instantaneous_sources (cma_diagnostics.hpp lines 48–60; cma_device.hpp lines 40–48). Host fixtures did not expose this concrete Device access-control failure. CharLES clean/rebuild was not reached, so canonical executable remains untouched. Logs slurm_logs/task097-build-6235014.{out,err}; reproduction build/task097/build-stage2.sh. No code fix, GPU execution or solver launch performed; report blocker to user before expanding approved build-only scope.
 
 Build-blocker regression: CPU-only job 6235033 reproduced the exact private Device access errors using g++ -fsyntax-only with explicit Worker<Device> instantiation and real CUDA headers (no linking/execution). Added Diagnostics as a friend of Device beside the existing Worker friendship, keeping methods private and numerical code unchanged. CPU-only focused job 6235036 passed 39 tests (solver wiring, host worker, CMA diagnostics), including the concrete backend syntax check, in 57.12 seconds. git diff --check passes. Proceeding to clean native/CharLES rebuild under the approved limits; no solver/GPU execution.
+
+Build-only steps 1–3 now complete: job 6235044 COMPLETED 0:0 on d-7-1-1 in 00:02:27, 4 CPUs/16G, 30-minute cap, no GPU TRES and CUDA devices hidden. Clean native and adapter libraries plus clean canonical CharLES compile/link passed under explicit TXE1 machine/worktree paths. ldd reports no missing libraries; cuobjdump lists sm_70 ELF/PTX images. Executable SHA256 c62d57c9d6240d044df439c5090112ad8bcd26a6cf6e416ca4f8f2b30f7116a4. Logs slurm_logs/task097-build-6235044.{out,err}; hashes and dependency report build/task097/build-6235044-{sha256,ldd}.txt. Updated docs/cma-native-worker.md execution scope and evidence. Only production-code change is Diagnostics friendship in Device; added real-backend compile regression. Original checkout/active campaign untouched. No GPU execution, solver launch, diagnostic-off/on comparison or verification allocation performed. Stopping before step 4 as requested; task remains In Progress pending separate verification agreement.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
