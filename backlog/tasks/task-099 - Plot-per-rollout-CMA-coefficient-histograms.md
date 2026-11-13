@@ -1,9 +1,11 @@
 ---
 id: TASK-099
 title: Plot per-rollout CMA coefficient histograms
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-13 07:28'
+updated_date: '2026-11-13 07:28'
 labels: []
 dependencies: []
 ordinal: 95000
