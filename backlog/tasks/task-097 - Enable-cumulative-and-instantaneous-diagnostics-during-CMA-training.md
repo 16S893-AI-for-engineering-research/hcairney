@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 07:30'
+updated_date: '2026-11-13 07:41'
 labels: []
 dependencies: []
 references:
@@ -66,6 +66,11 @@ Stage 1 only (no CUDA build or solver execution):
 3. Wire read-only cumulative/current-field sources and existing Collector scoring through the CMA Worker/Device boundary before result handoff. Keep cumulative finalization and controller summaries unchanged.
 4. Develop host tests first, then run focused and wider regressions in CPU-only debug-gpu Slurm jobs with the documented compiler/include/thread/device settings. Test cadence, identities, arithmetic, independent enablement and failures.
 5. Update preparation, worker, storage and diagnostic docs with exact Stage 1 evidence and unqualified solver scope. Leave task In Progress for separately approved Stage 2.
+
+Stage 2 build-only approval (2026-11-13):
+1. Inspect active Slurm jobs, local/environment settings, and worktree build isolation.
+2. In one CPU-only debug-gpu allocation (1 node, 1 task, 4 CPUs, 16 GB, 30 minutes; no GPU request; CUDA_VISIBLE_DEVICES empty), configure/check the TXE1 profile and clean-build native libraries in build/native-cma.
+3. Clean-build and relink canonical CharLES with explicit worktree root/native paths; retain logs, hashes and non-executing dependency/CUDA-image inspections. Stop and report before any GPU allocation, fixture execution or solver verification run.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -78,6 +83,8 @@ Stage 1 handoff (implemented and CPU-tested, NOT solver-qualified): final focuse
 Broad regression 6234904: 1320 passed, 41 skipped, 2 failed in 467.81 s. Both failures reproduced unchanged from clean HEAD 8a6691efb04e9dc68b6e0c2838da18641c0251a9 in CPU-only baseline job 6234957 on d-7-1-2: test_cma_submission.py::test_level0_campaign_settings_and_budget expects 400000 collection steps but the retained config has 250000; test_minimal_script_dispatches_one_controller[False-local] expects 20 CPUs but inherits this allocation CPU count 4. These unrelated files/settings were left untouched. Skips are unconfigured GPU/CUDA/nvcc and opt-in MPI checks. Baseline script/report: artifacts/task097/check-baseline.sh and baseline-6234957.xml.
 Documentation updated in docs/cma-preparation.md, cma-native-worker.md, cma-storage.md, collection-diagnostic.md and instantaneous-diagnostic.md, including exact Stage 1 evidence, CMA version-2 format, endpoint semantics, weighting, costs, locations, strict resume restrictions and remaining unqualified execution scope. Reproduction script: scripts/test-task097-cpu.sh. git diff --check passes.
 Task intentionally remains In Progress. No CUDA build, GPU execution or CFD solver run was performed for TASK-097; AC11 and concrete solver behavior remain unqualified. Stage 2 requires later explicit approval and bounded resource limits; no Stage 2 work was started.
+
+User explicitly approved steps 1–3 only: safety inspection and CPU-only CUDA/native/CharLES build, with return before agreeing on step 4 solver verification. Active job 6230192 belongs to original channel_sgs checkout; its TOML points to that checkout’s canonical executable, not channel_sgs-cma. Worktree native/dependency/solver paths resolve locally; no symlinks found. No Makefile.local exists, so use explicit CHANNEL_SGS_MACHINE=txe1 for configure and all solver make commands.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
