@@ -1,0 +1,55 @@
+---
+id: TASK-097
+title: Enable cumulative and instantaneous diagnostics during CMA training
+status: To Do
+assignee: []
+created_date: '2026-11-13 06:52'
+labels: []
+dependencies: []
+references:
+  - src/channel_sgs/cma_solver_input.py
+  - native/include/channel_sgs/solver_cma.inc
+  - native/include/channel_sgs/solver_collection.inc
+  - native/include/channel_sgs/cma_worker.hpp
+  - native/include/channel_sgs/cma_device.hpp
+  - native/src/cma_device.cpp
+  - native/include/channel_sgs/collector.hpp
+  - native/include/channel_sgs/collection_diagnostic.hpp
+  - native/include/channel_sgs/instantaneous_diagnostic.hpp
+documentation:
+  - docs/collection-diagnostic.md
+  - docs/instantaneous-diagnostic.md
+  - docs/cma-preparation.md
+  - docs/cma-native-worker.md
+  - docs/cma-storage.md
+type: feature
+ordinal: 94000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+CMA training currently rejects COLLECTION_DIAGNOSTIC and INSTANTANEOUS_DIAGNOSTIC even though it already owns the prepared scoring inputs and all-cell GPU collector. Users need the existing cumulative and current-field bin profiles while evaluating candidates, without changing candidate fitness, flow evolution, collection timing or optimizer behavior.
+
+Agreed scope: support both directives independently in CMA training, reuse the shared numerical and CSV behavior, and give output explicit CMA identities rather than fabricated RL episodes. Instantaneous output deliberately differs from the existing managed-training rule: every completed candidate endpoint forces a sample, rather than only the final worker endpoint. Regular cadence remains continuous across candidates. Keep existing per-bin and volume-weighted global score meanings; equal-bin-weighted error can be reconstructed from bin rows, so add no objective-matched score columns.
+
+Current integration context: preparation rejects both directives in src/channel_sgs/cma_solver_input.py; native/include/channel_sgs/solver_cma.inc rejects them at CMA startup; native/include/channel_sgs/solver_collection.inc assumes the RL/precursor collection owner. CMA has a separate lifecycle in cma_worker.hpp and cma_device.hpp. The shared Collector already offers non-finalizing cumulative and instantaneous source readouts, while the shared CSV owner currently only accepts training and precursor run types. Support must not introduce dummy RL episodes, learners or LOCAL_COLLECTION setup into CMA.
+
+This task records the agreed feature and verification scope, not authorization for GPU builds, solver launches or production campaigns. Execution planning and any required resource approvals remain separate. Preserve existing strict resume compatibility; changing diagnostic settings or solver binaries on an existing campaign gets no new exception.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The human-managed charles_ig.in accepts COLLECTION_DIAGNOSTIC N and INSTANTANEOUS_DIAGNOSTIC N independently or together during supported CMA runs. Each uses the existing single positive decimal integer range and duplicate/malformed-input rejection. Preparation records resolved cadence and worker-local location without rewriting human input or adding TOML cadence/path overrides; unsupported use fails before flow advancement.
+- [ ] #2 Cumulative output excludes initial and ordinary warmup, accumulates all scored owned cells using the existing time-average-before-error arithmetic, emits every N accepted collection steps and each candidate final collection endpoint exactly once, and resets its count and averaging per candidate evaluation. Readouts neither reset nor prematurely finalize the collector.
+- [ ] #3 Instantaneous output reads the completed current velocity, includes initial and ordinary warmup and collection, emits every N accepted solver steps continuously within a worker invocation, and additionally samples every completed candidate endpoint. Candidate boundaries do not reset or shift regular cadence. There is no initial-state sample or separate forced shutdown sample.
+- [ ] #4 Instantaneous sample_reason is regular, candidate_endpoint or regular+candidate_endpoint. A coincident endpoint produces only one bin group. A candidate endpoint is its final accepted collection step, not proof of controller acceptance or campaign success; interruption or failure does not manufacture an endpoint sample. Samples retain the completed candidate context and are written before result handoff or the next installation.
+- [ ] #5 Instantaneous phase counters distinguish warmup and collection and reset at the corresponding boundaries. Installation-age counters reset for every candidate installation, including repeated snapshot hashes; invocation cadence does not reset across candidates and waits do not advance diagnostic clocks.
+- [ ] #6 A documented shared CSV format update supports explicit CMA campaign, segment, worker, generation, candidate and worker evaluation identities plus the actual deployed snapshot hash, real solver/source step and time, phase and existing bin provenance. Inapplicable RL fields remain empty rather than fabricated. Existing managed-training and precursor consumers remain compatible or have explicit tested format handling.
+- [ ] #7 Existing per-bin scores and volume-weighted global absolute/squared return columns retain their meanings and arithmetic. No CMA objective-matched score columns are added and diagnostic squared returns do not change fitness. Documentation explains reconstruction of equal-bin error from bin rows and warns that repeated volume-weighted globals are not equal-bin fitness.
+- [ ] #8 Each requested CSV is exclusively created at segments/<segment>/workers/<worker>/collection-diagnostic.csv or instantaneous-diagnostic.csv in the current attempt. Disabled diagnostics create no CSV. There are no per-candidate CSVs, earlier-segment appends or overwrites; reserved filenames cannot collide with ordinary solver outputs. Complete endpoint groups are progressively flushed and requested creation/write/flush failures fail the worker rather than silently disabling diagnostics.
+- [ ] #9 Both diagnostics share existing scoring and output building blocks without adding RL collection ownership or changing fields, RHS preparation, inference scheduling, warmup/collection lengths, coefficient sampling, controller summaries, candidate fitness, optimizer inputs or checkpoint contents. Existing strict resume checks remain unchanged, including human-input and solver-executable compatibility.
+- [ ] #10 CPU/native tests cover both diagnostics disabled, each enabled alone, both together, invalid directives, cadence one, non-dividing cadence, cadence longer than an evaluation, multiple candidates, initial versus ordinary warmup, repeated policy hashes, coincident regular/candidate endpoints, worker isolation, output collisions/failures and fresh-segment behavior. Existing RL/precursor diagnostic behavior has regression coverage.
+- [ ] #11 A separately approved bounded diagnostic-off/on CMA solver comparison checks unchanged numerical fields, candidate summaries/fitness and optimizer inputs, and independently checks cumulative and instantaneous CSV values, cadence and candidate provenance. Until performed, documentation states the exact unqualified execution scope rather than treating fixture tests as solver qualification.
+- [ ] #12 Update CMA preparation/native-worker/storage and diagnostic documentation with enablement, output layout, CSV identities and format handling, candidate-endpoint sampling examples, weighting meanings, performance costs and unchanged resume restrictions.
+<!-- AC:END -->
