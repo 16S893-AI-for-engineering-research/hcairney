@@ -1,10 +1,11 @@
 ---
 id: TASK-096
 title: Use RMS-relative sensitivity for CMA scale adjustments
-status: To Do
+status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 05:49'
+updated_date: '2026-11-13 05:49'
 labels: []
 dependencies: []
 ordinal: 93000
@@ -22,3 +23,9 @@ Absolute inverse sensitivities saturate all adjustments in the Re550 analysis. U
 - [ ] #2 Future outputs identify the revised method and retain the reference and individual sensitivity/adjustment values.
 - [ ] #3 Focused tests cover the formula, clipping, relative floor, zero sensitivity and analysis output; existing artifacts and unrelated edits remain untouched.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Run existing focused tests and add analytical regression tests for RMS-relative sensitivity. 2. Update calculation, preserve legacy artifact loading while identifying new outputs, and retain reference/coordinate values in numerical metadata. 3. Run focused calculation/workflow/report tests; leave analysis artifacts and existing edits unchanged.
+<!-- SECTION:PLAN:END -->
