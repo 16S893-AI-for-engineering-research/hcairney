@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 07:07'
+updated_date: '2026-11-13 07:08'
 labels: []
 dependencies: []
 references:
@@ -56,6 +56,17 @@ This task records the agreed feature and verification scope, not authorization f
 - [ ] #12 Update CMA preparation/native-worker/storage and diagnostic documentation with enablement, output layout, CSV identities and format handling, candidate-endpoint sampling examples, weighting meanings, performance costs and unchanged resume restrictions.
 - [ ] #13 Development and verification are split into two stages. Stage 1 is implementation plus CPU/host-native tests during development, run inside CPU-only Slurm allocations on the debug-gpu partition (not on login nodes), with no GPU request or GPU execution, following docs/cma-native-worker.md section Reproduce the host checks and its host compiler/include, thread-limit and device-visibility settings. Stage 2 is a later CUDA solver build and bounded diagnostic-off/on solver verification, requiring separate explicit approval and resource limits before execution. Stage 1 alone is reported as implemented and CPU-tested, not solver-qualified; this task remains open until its solver-verification criterion is satisfied.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Stage 1 only (no CUDA build or solver execution):
+1. Add independent literal diagnostic parsing and reserved filenames to CMA preparation; record cadence and worker-local output locations in existing preparation/worker manifests without changing worker protocol, TOML or resume checks.
+2. Extend the shared CSV owner with CMA-only version 2 identity columns while preserving training/precursor version 1. Extend the shared instantaneous clock with candidate-endpoint reasons and per-installation ownership.
+3. Wire read-only cumulative/current-field sources and existing Collector scoring through the CMA Worker/Device boundary before result handoff. Keep cumulative finalization and controller summaries unchanged.
+4. Develop host tests first, then run focused and wider regressions in CPU-only debug-gpu Slurm jobs with the documented compiler/include/thread/device settings. Test cadence, identities, arithmetic, independent enablement and failures.
+5. Update preparation, worker, storage and diagnostic docs with exact Stage 1 evidence and unqualified solver scope. Leave task In Progress for separately approved Stage 2.
+<!-- SECTION:PLAN:END -->
 
 ## Comments
 
