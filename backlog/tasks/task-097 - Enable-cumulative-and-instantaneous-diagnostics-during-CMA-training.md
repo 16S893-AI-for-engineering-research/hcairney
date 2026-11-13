@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 07:08'
+updated_date: '2026-11-13 07:25'
 labels: []
 dependencies: []
 references:
@@ -67,6 +67,13 @@ Stage 1 only (no CUDA build or solver execution):
 4. Develop host tests first, then run focused and wider regressions in CPU-only debug-gpu Slurm jobs with the documented compiler/include/thread/device settings. Test cadence, identities, arithmetic, independent enablement and failures.
 5. Update preparation, worker, storage and diagnostic docs with exact Stage 1 evidence and unqualified solver scope. Leave task In Progress for separately approved Stage 2.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Stage 1 implementation is in place: human-input parsing and reserved output names, preparation/manifest cadence and worker-local paths, CMA-only shared CSV version 2 identities (training/precursor version 1 unchanged), shared candidate-endpoint instantaneous clock, and non-finalizing cumulative/current-field readouts through the existing Collector scoring kernel before result handoff. Both native startup rejection lists were updated; CMA bypasses RL collection setup without adding RL ownership. No controller summary, fitness, optimizer, checkpoint or resume-compatibility implementation was changed.
+CPU-only debug-gpu jobs so far: 6234841 intentional preparation red (8 failed, 95 passed); 6234854 intentional missing native API red; 6234863 125 passed; 6234895 found a test-only NumPy equality assertion (1 failed, 95 passed), corrected with assert_array_equal; 6234896 preparation 16 passed; 6234903 diagnostics/worker 52 passed; 6234923 intentional startup-gate source red (1 failed, 4 passed), then removed the remaining early CharLES rejection; 6234931 focused checks 144 passed. Broader regression 6234904 and final expanded focused checks 6234941 are pending. All jobs request CPU=4, memory=16G, one node, 15 minutes on debug-gpu, no GPU TRES, with CUDA devices hidden and documented host compiler/includes/thread limits. Logs: slurm_logs/task097-<job>.out; JUnit: artifacts/task097/checks-<job>.xml. No CUDA compilation, solver launch, GPU execution or production campaign was performed for this task.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
