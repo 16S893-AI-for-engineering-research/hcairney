@@ -23,3 +23,11 @@ CMA training CSVs need run-wide plots matching the saved training objective, inc
 - [ ] #2 Saved objective selects equal-bin or volume errors without guessing; unsupported or missing objective and malformed data give clear errors.
 - [ ] #3 Tests cover objective calculations, evaluation grouping, output discovery and command-line plotting; usage is documented.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reuse existing CSV readers and figures, adding explicit CMA evaluation grouping to the cumulative reader.
+2. Add shared run discovery and saved-objective detection plus two command-line entry points; preserve nested input paths to prevent collisions.
+3. Test weighting, grouping, discovery, failure messages, and both CLI outputs; document usage and smoke-test the supplied run.
+<!-- SECTION:PLAN:END -->
