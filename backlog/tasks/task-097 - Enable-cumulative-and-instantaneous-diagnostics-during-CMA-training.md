@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 07:41'
+updated_date: '2026-11-13 07:43'
 labels: []
 dependencies: []
 references:
@@ -85,6 +85,8 @@ Documentation updated in docs/cma-preparation.md, cma-native-worker.md, cma-stor
 Task intentionally remains In Progress. No CUDA build, GPU execution or CFD solver run was performed for TASK-097; AC11 and concrete solver behavior remain unqualified. Stage 2 requires later explicit approval and bounded resource limits; no Stage 2 work was started.
 
 User explicitly approved steps 1–3 only: safety inspection and CPU-only CUDA/native/CharLES build, with return before agreeing on step 4 solver verification. Active job 6230192 belongs to original channel_sgs checkout; its TOML points to that checkout’s canonical executable, not channel_sgs-cma. Worktree native/dependency/solver paths resolve locally; no symlinks found. No Makefile.local exists, so use explicit CHANNEL_SGS_MACHINE=txe1 for configure and all solver make commands.
+
+Stage 2 build-only attempt 6235014 (debug-gpu d-node allocation, 4 CPUs/16G/30m cap, no GPU TRES, CUDA hidden) failed after 31 seconds. TXE1 configure/profile check and clean channel_sgs_native build passed. channel_sgs_adapter compilation failed in cma.cpp when Diagnostics::complete<Device> accesses private Device methods: installed_hash, intervals, diagnostic_sources, score, duration, instantaneous_sources (cma_diagnostics.hpp lines 48–60; cma_device.hpp lines 40–48). Host fixtures did not expose this concrete Device access-control failure. CharLES clean/rebuild was not reached, so canonical executable remains untouched. Logs slurm_logs/task097-build-6235014.{out,err}; reproduction build/task097/build-stage2.sh. No code fix, GPU execution or solver launch performed; report blocker to user before expanding approved build-only scope.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
