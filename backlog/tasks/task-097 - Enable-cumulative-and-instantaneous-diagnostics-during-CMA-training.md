@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 07:46'
+updated_date: '2026-11-13 07:48'
 labels: []
 dependencies: []
 references:
@@ -89,6 +89,8 @@ Task intentionally remains In Progress. No CUDA build, GPU execution or CFD solv
 User explicitly approved steps 1–3 only: safety inspection and CPU-only CUDA/native/CharLES build, with return before agreeing on step 4 solver verification. Active job 6230192 belongs to original channel_sgs checkout; its TOML points to that checkout’s canonical executable, not channel_sgs-cma. Worktree native/dependency/solver paths resolve locally; no symlinks found. No Makefile.local exists, so use explicit CHANNEL_SGS_MACHINE=txe1 for configure and all solver make commands.
 
 Stage 2 build-only attempt 6235014 (debug-gpu d-node allocation, 4 CPUs/16G/30m cap, no GPU TRES, CUDA hidden) failed after 31 seconds. TXE1 configure/profile check and clean channel_sgs_native build passed. channel_sgs_adapter compilation failed in cma.cpp when Diagnostics::complete<Device> accesses private Device methods: installed_hash, intervals, diagnostic_sources, score, duration, instantaneous_sources (cma_diagnostics.hpp lines 48–60; cma_device.hpp lines 40–48). Host fixtures did not expose this concrete Device access-control failure. CharLES clean/rebuild was not reached, so canonical executable remains untouched. Logs slurm_logs/task097-build-6235014.{out,err}; reproduction build/task097/build-stage2.sh. No code fix, GPU execution or solver launch performed; report blocker to user before expanding approved build-only scope.
+
+Build-blocker regression: CPU-only job 6235033 reproduced the exact private Device access errors using g++ -fsyntax-only with explicit Worker<Device> instantiation and real CUDA headers (no linking/execution). Added Diagnostics as a friend of Device beside the existing Worker friendship, keeping methods private and numerical code unchanged. CPU-only focused job 6235036 passed 39 tests (solver wiring, host worker, CMA diagnostics), including the concrete backend syntax check, in 57.12 seconds. git diff --check passes. Proceeding to clean native/CharLES rebuild under the approved limits; no solver/GPU execution.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
