@@ -1,9 +1,11 @@
 ---
 id: TASK-101
 title: Plot objective-aware CMA training diagnostics by segment and worker
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-13 17:53'
+updated_date: '2026-11-13 17:54'
 labels: []
 dependencies: []
 ordinal: 97000
