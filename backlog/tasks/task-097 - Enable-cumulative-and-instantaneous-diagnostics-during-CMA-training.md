@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 07:43'
+updated_date: '2026-11-13 07:46'
 labels: []
 dependencies: []
 references:
@@ -71,6 +71,8 @@ Stage 2 build-only approval (2026-11-13):
 1. Inspect active Slurm jobs, local/environment settings, and worktree build isolation.
 2. In one CPU-only debug-gpu allocation (1 node, 1 task, 4 CPUs, 16 GB, 30 minutes; no GPU request; CUDA_VISIBLE_DEVICES empty), configure/check the TXE1 profile and clean-build native libraries in build/native-cma.
 3. Clean-build and relink canonical CharLES with explicit worktree root/native paths; retain logs, hashes and non-executing dependency/CUDA-image inspections. Stop and report before any GPU allocation, fixture execution or solver verification run.
+
+Build-blocker repair approved: add a host-compiler syntax regression that instantiates Worker<Device> against real CUDA headers; reproduce the private-access failure in a CPU-only allocation, grant Diagnostics the same narrow friendship as Worker, rerun focused host checks and retry the clean native/canonical build under the previously approved 4 CPU/16G/30m limits. No GPU or solver execution.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
