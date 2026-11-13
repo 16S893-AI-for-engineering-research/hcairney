@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 08:30'
+updated_date: '2026-11-13 08:39'
 labels: []
 dependencies: []
 references:
@@ -101,6 +101,8 @@ Build-blocker regression: CPU-only job 6235033 reproduced the exact private Devi
 Build-only steps 1–3 now complete: job 6235044 COMPLETED 0:0 on d-7-1-1 in 00:02:27, 4 CPUs/16G, 30-minute cap, no GPU TRES and CUDA devices hidden. Clean native and adapter libraries plus clean canonical CharLES compile/link passed under explicit TXE1 machine/worktree paths. ldd reports no missing libraries; cuobjdump lists sm_70 ELF/PTX images. Executable SHA256 c62d57c9d6240d044df439c5090112ad8bcd26a6cf6e416ca4f8f2b30f7116a4. Logs slurm_logs/task097-build-6235044.{out,err}; hashes and dependency report build/task097/build-6235044-{sha256,ldd}.txt. Updated docs/cma-native-worker.md execution scope and evidence. Only production-code change is Diagnostics friendship in Device; added real-backend compile regression. Original checkout/active campaign untouched. No GPU execution, solver launch, diagnostic-off/on comparison or verification allocation performed. Stopping before step 4 as requested; task remains In Progress pending separate verification agreement.
 
 User approved implementing worker-local DSM_FIELD_OUTPUT support for independent CSV verification, explicitly requiring matching velocity/time boundaries. Inspection found a native blocker before any edits: dsm_field_output.inc::setup requires local_actor != NULL for SGS_MODEL LOCAL_ACTOR, but CMA calls local_cma::setup instead and leaves local_actor NULL. Thus Python-only enablement would fail startup; existing executable does not support this pairing as-is. Also ordinary u export reads float64 u_d while CMA diagnostics read float32 u_f_d; a precise independent check needs an explicit matching source (or verified exact conversion relationship), not an assumed interchangeable velocity. capture() runs after advanceSolutionGpu and local_cma::after at the completed step. Pausing to flag required native changes/rebuild rather than silently proceeding under Python-only premise. No source edits, allocation, build or solver execution for this extension.
+
+Sequential debug-gpu solver verification explicitly approved by user. Added scripts/prepare_task097_verification.py, scripts/slurm-task097-verification.sh, independent cma_diagnostic_check.py and tests. Existing WRITE_SLES plus SYNC_INTERVAL 1 provides completed u_d; checker converts saved U through float32 before temporal averaging to reproduce u_f_d input. No solver/preparation implementation changes or rebuild needed. CPU red job 6235270 reproduced missing checker module; preflight 6235281 passed nine checks then exposed disallowed port=0 in new script, corrected to a free positive port. CPU preflight 6235290 passed 14 tests and validated both cases against real original-checkout precursor/mesh inputs; final focused CPU job 6235300 passed 55 checks in 72.44s, including positive/negative synthetic SLES/CSV/pair checks and existing run/wiring/diagnostic checks. Independent values use Python fsum and input-derived binary64 forward-error bounds, not native scoring code. Actual run script pins executable SHA256, requests one Volta GPU/four CPUs/16GiB/10m on debug-gpu, runs off then on sequentially with 200s command caps, and fails on any numerical/CSV comparison mismatch. Production settings/files untouched.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
