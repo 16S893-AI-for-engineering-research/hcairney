@@ -24,3 +24,12 @@ Inspect saved rollout coefficient distributions using worker-organized images th
 - [ ] #3 Frames have fixed dimensions and plotting-area placement, consistent y decimal precision, and short generation/worker titles.
 - [ ] #4 Tests cover records, missing statistics, normalization, layout, and CLI output; usage is documented.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Follow the existing probe script CLI and segment/worker output conventions; read available result histograms from records.jsonl.
+2. Add tests first for frequency normalization, fixed frame layout, adaptive y limits, and worker output paths.
+3. Implement validated record loading, configurable shared x limits, fixed-decimal y labels, and deterministic output names.
+4. Document usage and run the new tests plus related plotting regressions.
+<!-- SECTION:PLAN:END -->
