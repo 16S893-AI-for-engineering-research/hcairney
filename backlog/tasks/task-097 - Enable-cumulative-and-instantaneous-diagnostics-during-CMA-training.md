@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-13 06:52'
-updated_date: '2026-11-13 08:20'
+updated_date: '2026-11-13 08:30'
 labels: []
 dependencies: []
 references:
@@ -73,6 +73,12 @@ Stage 2 build-only approval (2026-11-13):
 3. Clean-build and relink canonical CharLES with explicit worktree root/native paths; retain logs, hashes and non-executing dependency/CUDA-image inspections. Stop and report before any GPU allocation, fixture execution or solver verification run.
 
 Build-blocker repair approved: add a host-compiler syntax regression that instantiates Worker<Device> against real CUDA headers; reproduce the private-access failure in a CPU-only allocation, grant Diagnostics the same narrow friendship as Worker, rerun focused host checks and retry the clean native/canonical build under the previously approved 4 CPU/16G/30m limits. No GPU or solver execution.
+
+Approved solver verification: sequential diagnostics-off then diagnostics-on campaigns on debug-gpu in one bounded allocation (1 GPU, 4 CPUs, 16 GiB, 10 minutes), each one generation/population two with two workers sharing device 0. Use original-checkout Re550 level0 precursor inputs read-only, rebuilt CMA-worktree executable, fixed dt 0.000125, two initial warmup plus five collection steps, diagnostic cadence two. Both write SLES every step with SYNC_INTERVAL 1. No DSM_FIELD_OUTPUT changes or rebuild.
+1. Add a bounded case preparer and independent SLES/CSV checker with synthetic CPU tests and explicit arithmetic tolerances; retain script/config/check reports.
+2. Run CPU checks/preflight in CPU-only debug-gpu allocation.
+3. Run the approved pair sequentially on debug-gpu; compare numerical restart records (not embedded input metadata), controller summaries/fitness/candidate vectors/optimizer exports, CSV values/cadence/identities. Stop on failure; no automatic resource expansion or production-file edits.
+4. Record exact evidence and remaining scope; keep task open unless all agreed criteria are supported.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
