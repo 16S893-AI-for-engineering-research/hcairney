@@ -4,6 +4,7 @@ title: Enable cumulative and instantaneous diagnostics during CMA training
 status: To Do
 assignee: []
 created_date: '2026-11-13 06:52'
+updated_date: '2026-11-13 07:05'
 labels: []
 dependencies: []
 references:
@@ -52,4 +53,14 @@ This task records the agreed feature and verification scope, not authorization f
 - [ ] #10 CPU/native tests cover both diagnostics disabled, each enabled alone, both together, invalid directives, cadence one, non-dividing cadence, cadence longer than an evaluation, multiple candidates, initial versus ordinary warmup, repeated policy hashes, coincident regular/candidate endpoints, worker isolation, output collisions/failures and fresh-segment behavior. Existing RL/precursor diagnostic behavior has regression coverage.
 - [ ] #11 A separately approved bounded diagnostic-off/on CMA solver comparison checks unchanged numerical fields, candidate summaries/fitness and optimizer inputs, and independently checks cumulative and instantaneous CSV values, cadence and candidate provenance. Until performed, documentation states the exact unqualified execution scope rather than treating fixture tests as solver qualification.
 - [ ] #12 Update CMA preparation/native-worker/storage and diagnostic documentation with enablement, output layout, CSV identities and format handling, candidate-endpoint sampling examples, weighting meanings, performance costs and unchanged resume restrictions.
+- [ ] #13 Development and verification are split into two stages. Stage 1 is implementation plus CPU/host-native tests during development, run inside CPU-only Slurm allocations on the debug-gpu partition (not on login nodes), with no GPU request or GPU execution, following docs/cma-native-worker.md section Reproduce the host checks and its host compiler/include, thread-limit and device-visibility settings. Stage 2 is a later CUDA solver build and bounded diagnostic-off/on solver verification, requiring separate explicit approval and resource limits before execution. Stage 1 alone is reported as implemented and CPU-tested, not solver-qualified; this task remains open until its solver-verification criterion is satisfied.
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-11-13 07:05
+---
+Agreed development split: implement and run CPU/host-native tests first, using CPU-only debug-gpu Slurm allocations as documented in docs/cma-native-worker.md (Reproduce the host checks). Defer CUDA solver builds and solver verification until later explicit approval. Do not treat CPU fixtures as solver qualification or close the task after stage 1. This update records the workflow only; no development, allocation, build or test run has started.
+---
+<!-- COMMENTS:END -->
