@@ -1,11 +1,11 @@
 ---
 id: TASK-104.03
 title: 'Stage 3: Build and verify fresh-process CMA lifecycle on debug-gpu'
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:29'
-updated_date: '2026-11-14 20:34'
+updated_date: '2026-11-14 20:37'
 labels: []
 dependencies:
   - TASK-104.02
@@ -30,18 +30,18 @@ Pressure-history modification and numerical correctness are explicitly deferred.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 After implementation and before solver execution, a concrete proposal receives explicit user approval covering scenarios, inputs, evaluation/generation placement, warmup/collection, launches/steps, CPUs/RAM/GPUs, walltime, checks and stop/retry rules. No fixed scenario or run budget is authorized in advance.
-- [ ] #2 The verification build follows docs/build-charles.md in debug-gpu; source revision, commands/logs, executable identity and environment are retained. Compilation does not authorize solver execution.
-- [ ] #3 Approved evidence demonstrates a fresh process for each evaluation, correct assigned policy and effective worker restart, normal restart-initialized step/time, full per-evaluation warmup/collection, correct score/result identity and no second candidate in a process.
-- [ ] #4 Approved evidence demonstrates unique evaluation directories under the preserved outer layout, no output overwrite despite repeated steps, final output handling and successful exit before GPU-slot reuse or optimizer use of the result.
-- [ ] #5 Failure/recovery and continuous-mode coverage is documented using Stage 2 tests and any separately approved solver checks: no partial/failed scores, bounded shutdown/cleanup, retained failure evidence, no duplicate result on recovery, new identities for repeated evaluations and mode compatibility.
-- [ ] #6 All verification tests run on default_group/debug-gpu; retain job IDs, commands, resources, accounting and outputs. No unapproved extra scenario, automatic rerun or budget extension occurs; unexpected failures stop for review.
-- [ ] #7 Final evidence separates process isolation/lifecycle/scoring checks from numerical correctness. Pressure-history initialization/filter modifications remain explicitly deferred; no A/B/A numerical equality, reproducibility or uninitialized-memory-independence claim is made.
+- [x] #1 After implementation and before solver execution, a concrete proposal receives explicit user approval covering scenarios, inputs, evaluation/generation placement, warmup/collection, launches/steps, CPUs/RAM/GPUs, walltime, checks and stop/retry rules. No fixed scenario or run budget is authorized in advance.
+- [x] #2 The verification build follows docs/build-charles.md in debug-gpu; source revision, commands/logs, executable identity and environment are retained. Compilation does not authorize solver execution.
+- [x] #3 Approved evidence demonstrates a fresh process for each evaluation, correct assigned policy and effective worker restart, normal restart-initialized step/time, full per-evaluation warmup/collection, correct score/result identity and no second candidate in a process.
+- [x] #4 Approved evidence demonstrates unique evaluation directories under the preserved outer layout, no output overwrite despite repeated steps, final output handling and successful exit before GPU-slot reuse or optimizer use of the result.
+- [x] #5 Failure/recovery and continuous-mode coverage is documented using Stage 2 tests and any separately approved solver checks: no partial/failed scores, bounded shutdown/cleanup, retained failure evidence, no duplicate result on recovery, new identities for repeated evaluations and mode compatibility.
+- [x] #6 All verification tests run on default_group/debug-gpu; retain job IDs, commands, resources, accounting and outputs. No unapproved extra scenario, automatic rerun or budget extension occurs; unexpected failures stop for review.
+- [x] #7 Final evidence separates process isolation/lifecycle/scoring checks from numerical correctness. Pressure-history initialization/filter modifications remain explicitly deferred; no A/B/A numerical equality, reproducibility or uninitialized-memory-independence claim is made.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 The approved five-launch/41-step Task 97-like packet passes, compliant Task 104 build and Stage 2 evidence are retained, acceptance criteria are reviewed against that evidence, and the final report states the limited solver coverage and deferred numerical/pressure-history questions. This is sufficient for TASK-104.03 closure; no additional solver scenarios are required.
+- [x] #1 The approved five-launch/41-step Task 97-like packet passes, compliant Task 104 build and Stage 2 evidence are retained, acceptance criteria are reviewed against that evidence, and the final report states the limited solver coverage and deferred numerical/pressure-history questions. This is sufficient for TASK-104.03 closure; no additional solver scenarios are required.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -97,4 +97,12 @@ User approved correcting synthetic RHO/RHOE records, implementing the shared-dea
 Implemented the user-approved fixture/deadline fixes and prepared scripts/slurm-task104-verification.sh; solver submission remains on explicit review hold. Added RHO/RHOE to synthetic continuous SLES steps8-13, without solver/reader/tolerance changes. New standalone task104_deadline owner bounds the controller and descendants with 330s normal+30s cleanup (fresh) and90s normal+30s cleanup (continuous); expiry always fails even after child exit0, with bounded TERM/KILL/reap evidence. Prepared launch script retains pinned environment/hashes/resources, verifies allocation time remaining, runs the two campaigns sequentially, stops on failure and refuses invocation without explicit approval flag. CPU-only job6252381 COMPLETED0:0 in3:14 (default_group/debug-gpu,4CPUs/16GiB/noGPU,10m/no-requeue):51 tests passed in57.15s, including fixed fixtures and success/nonzero/expiry/escaped-child deadline tests; bash syntax and real-input preparation/hash verification passed. Expected missing-deadline-API red evidence retained. Artifacts: artifacts/task104-preparation/6252381/; retained nonlaunching preflight packet runs/t104-preflight-6252381. Final inspection found long native output paths: after the CPU job, shortened new campaign directory names to f/c and solver packet root to runs/<job-id>. Those final path-only changes were inspected but not rerun in a CPU allocation; tested source.sha256 and final review-source.sha256 distinguish snapshots. Historical CPU packet still uses long names and is evidence only, not runnable with final checker. docs/task104-stage3-verification.md records details/remaining review. No solver/MPI/GPU execution, no solver job submitted, no task closure or AC completion claimed.
 
 User explicitly approved solver launch and task closure if the approved verification packet passes. Proceeding with the prepared five-launch/41-step script, one default_group/debug-gpu allocation (4 CPUs/16GiB/one Volta GPU/10m/no requeue), shared deadlines and stop-on-first-failure/no-retry rules. Review and retain accounting and lifecycle evidence before any closure.
+
+Approved solver packet PASSED, job6252474: default_group/debug-gpu, d-7-1-2,4CPUs/16GiB/oneVolta,10m/no-requeue; COMPLETED0:0 in1:14, batch peakRSS1169.22MiB. Fresh:4 evaluations/2 generations,4 launches/28steps; continuous:2 evaluations/1 generation,1 launch/13steps. Both deadline owners completed normally with descendants_done and no expiry/forced cleanup. Final checker passed identity/restart/warmup/collection/output/exit and own-field fitness/CSV checks. Five solver logs each show one normal finalization, final steps7/7/7/7/13. No retry/extra scenario/extension. Evidence: runs/6252474/verification.json and retained campaigns/owner reports; artifacts/task104-verification/6252474/ contains source/environment/resources/accounting/log review; slurm_logs/task104-verification-6252474.{out,err}. Acceptance review and limited-coverage final report in docs/task104-stage3-verification.md. Compliant build job6252037 and Stage2 host-tested failure/recovery/override evidence retained. All seven AC and DoD reviewed against this approved closure boundary; no numerical correctness/repeatability, A/B/A equality or defined pressure-history/uninitialized-memory claim. Parent task not changed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Completed approved five-launch/41-step solver verification in job6252474 (COMPLETED0:0,1:14). Fresh-process lifecycle across two generations and continuous smoke passed, including own-field scoring, output isolation and successful process/descendant exit checks. Report: docs/task104-stage3-verification.md; raw evidence: runs/6252474/ and artifacts/task104-verification/6252474/. Retained compliant build and Stage2 host tests satisfy the agreed closure scope. Failure injection/recovery/worker overrides remain host-tested only; numerical correctness, pressure-history changes, repeatability and uninitialized-memory independence remain deferred.
+<!-- SECTION:FINAL_SUMMARY:END -->
