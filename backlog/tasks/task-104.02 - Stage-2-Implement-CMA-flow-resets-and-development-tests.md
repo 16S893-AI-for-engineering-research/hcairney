@@ -66,4 +66,6 @@ PRESSURE-HISTORY MODIFICATION IS EXPLICITLY DEFERRED. Preserve current initializ
 Normal evaluation completion must include result acknowledgement, completion of the solver step and normal finalization, then confirmed successful process exit before optimizer use of the result or GPU-slot reuse. Use a dedicated bounded shutdown timeout; timeout/nonzero exit fails the campaign and triggers bounded terminate/kill/reap cleanup, not a successful result or next launch.
 
 Concrete solver verification scenarios and budgets will be proposed after implementation and require explicit approval. No solver execution is authorized by this scope revision. All development tests, including CPU-only tests, remain restricted to default_group/debug-gpu.
+
+Initial inspection found a clock-semantics ambiguity requiring user clarification before implementation: existing CMA preparation deliberately emits INIT step 0 and expects step=0 with restart TIME preserved (cma_solver_input.effective_solver_input; cma_config.prepare_cma_config). Stage 2 asks for ordinary restart step/time initialization, which could instead mean retaining restart STEP. Continuous mode must remain unchanged. Asked which fresh-process behavior is intended. No source changes, tests, builds, or solver execution performed.
 <!-- SECTION:NOTES:END -->
