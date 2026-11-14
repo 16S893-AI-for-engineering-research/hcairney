@@ -1,9 +1,11 @@
 ---
 id: TASK-107
 title: 'Add precursor configs for extracted w0 actors at generations 1, 23 and 45'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-14 09:03'
+updated_date: '2026-11-14 09:03'
 labels: []
 dependencies: []
 ordinal: 105000
