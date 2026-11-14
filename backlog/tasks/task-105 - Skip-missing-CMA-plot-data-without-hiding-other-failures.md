@@ -1,9 +1,11 @@
 ---
 id: TASK-105
 title: Skip missing CMA plot data without hiding other failures
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-14 02:50'
+updated_date: '2026-11-14 02:50'
 labels: []
 dependencies: []
 ordinal: 99000
