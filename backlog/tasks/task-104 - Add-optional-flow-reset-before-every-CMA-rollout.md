@@ -1,10 +1,11 @@
 ---
 id: TASK-104
 title: Add optional fresh-process CMA candidate evaluations
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-14 01:28'
-updated_date: '2026-11-14 18:20'
+updated_date: '2026-11-14 20:40'
 labels: []
 dependencies: []
 references:
@@ -43,6 +44,8 @@ Deliver implementation/development tests followed by build and separately approv
 1. Retain completed Stage 1 audit and record the approved fresh-process scope and explicit numerical deferral.
 2. Implement disposable single-evaluation solver processes under persistent controller/GPU slots, with isolated outputs, restart clocks, per-evaluation warmup, completion/shutdown, failure and recovery handling; retain development-test evidence.
 3. After implementation, propose concrete build/solver verification and resource budgets for user approval, then perform only approved verification.
+
+4. Parent closeout: review all six acceptance criteria against the completed Stage 1 audit, Stage 2 test/evidence report and approved Stage 3 build/solver verification; record coverage limits and close only if no in-scope work remains. Reuse retained objective evidence; no additional run or scope expansion.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
