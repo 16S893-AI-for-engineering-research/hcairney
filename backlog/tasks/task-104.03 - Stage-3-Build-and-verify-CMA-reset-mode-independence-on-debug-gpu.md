@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:29'
-updated_date: '2026-11-14 20:04'
+updated_date: '2026-11-14 20:12'
 labels: []
 dependencies:
   - TASK-104.02
@@ -14,6 +14,7 @@ references:
   - docs/task074-stage3.md
   - docs/task066-qualification.md
   - docs/task027-pressure-history-gap.md
+  - docs/task104-stage3-verification.md
 parent_task_id: TASK-104
 type: task
 ordinal: 103000
@@ -86,4 +87,6 @@ Approved build-only step succeeded in job 6252037, default_group/debug-gpu, 4 CP
 User approved the proposed Task 97-like minimal verification scope and explicitly requested that passing it be sufficient for task closure. The plan now records the five-launch/41-step packet, checks, limits, retained Stage 2 coverage and closure boundary. No solver run, test, allocation or build was performed while recording this decision. Task remains In Progress; no verification criterion is marked complete by this scope approval.
 
 User approved preparation/checker implementation and one CPU-only validation allocation: default_group/debug-gpu, one node, four CPUs, 16 GiB, no GPU, ten minutes, no requeue; stop on unexpected failure, no automatic retry. Explicit hold: return for user review after script validation and before launching any actual solver run.
+
+Preparation implementation and CPU validation stopped for review, as required. Added scripts/prepare_task104_verification.py (real Task 97-like inputs, pinned Task 104 executable, exclusive packet directories, config/budget and hash receipts), src/channel_sgs/task104_verification.py (read-only fresh/continuous lifecycle, field/CSV and independent equal-bin fitness checks), synthetic tests and scripts/validate-task104-preparation.sh. Shared Task 97 checker accepts an explicit worker_id for evaluation subdirectories. Job6252240: default_group/debug-gpu, 4 CPUs/16GiB/no GPU, ten-minute cap/no requeue, FAILED1:0 after4:59. Expected absent-preparer red confirmed; validation41 passed/2 failed. Both unexpected failures are incomplete synthetic continuous SLES fixture records (new steps8-13 omit required RHO/RHOE); stopped without correction/rerun or extra allocation. Real-input preparation and fresh lifecycle regressions passed; standalone retained preflight packet command was not reached. Evidence artifacts/task104-preparation/6252240/ and slurm_logs/task104-preparation-6252240.{out,err}. docs/task104-stage3-verification.md records limitations and remaining launch-script/deadline review: 90/120/30s individual timeout maxima do not all fit the 120s continuous campaign cap, so effective deadline/launch admission must be settled without budget extension. No actual solver/MPI/GPU execution; explicit hold remains. Need user review before fixture repair/revalidation and before solver launch.
 <!-- SECTION:NOTES:END -->
