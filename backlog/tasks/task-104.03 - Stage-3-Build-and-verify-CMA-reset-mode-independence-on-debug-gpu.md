@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:29'
-updated_date: '2026-11-14 19:47'
+updated_date: '2026-11-14 19:52'
 labels: []
 dependencies:
   - TASK-104.02
@@ -61,4 +61,6 @@ Normal evaluation completion must include result acknowledgement, completion of 
 Concrete solver verification scenarios and budgets will be proposed after implementation and require explicit approval. No solver execution is authorized by this scope revision. All development tests, including CPU-only tests, remain restricted to default_group/debug-gpu.
 
 User confirmed active job uses a different executable and explicitly approved rebuilding/relinking CharLES. No solver execution approved.
+
+Approved build-only step succeeded in job 6252037, default_group/debug-gpu, 4 CPUs/16 GiB/no GPU, elapsed 00:02:25, exit 0:0, peak step RSS 1934.39 MiB. Created ignored charles/Makefile.local selecting txe1. Configured JSON/native; clean-built channel_sgs_native and channel_sgs_adapter; ran solver vclean then default make with explicit worktree root/native paths. Evidence: build/task104-build-20261114-144745/ (build.sh, source revision/patch/status, environment, job details/accounting, full logs, archive/executable checksums, ldd, ELF/PTX inspection). Executable SHA256 8d857e48c7e913acd608b2761a6ba1eaea1cd67e5f87a6718d560c4b7f7d4e4a. No missing runtime libraries; CUDA units target sm_70. Compiler deprecation warnings present but build succeeded. No solver/test execution or numerical verification performed. Task remains In Progress pending separately approved verification scenarios.
 <!-- SECTION:NOTES:END -->
