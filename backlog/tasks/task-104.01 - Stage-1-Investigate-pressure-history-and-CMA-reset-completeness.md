@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:28'
-updated_date: '2026-11-14 01:40'
+updated_date: '2026-11-14 18:20'
 labels: []
 dependencies: []
 references:
@@ -52,6 +52,8 @@ Before introducing independent flow resets, investigate the current source again
 Completed source tracing and retained docs/task104-stage1-reset-audit.md plus source hashes/locations in artifacts/task104-stage1/source-audit.txt. Pressure-history order/coverage finding persists; reset helper rebuilds RHS before pressure initialization, allowing previous-rollout history. Inventoried restart/default/BC/forcing/prepared-field/cache/collection/diagnostic state and clock-sensitive modes. Numerical pressure scheme and optional clock-sensitive support remain explicit unresolved review gates. No implementation, build, tests, allocation, GPU query or solver execution; 0 started steps / 0 solver seconds.
 
 Manual final verification against all seven investigation criteria is retained in artifacts/task104-stage1/verification.md. Read the full report and checked source-path conclusions against the cited allocation, kernels, restart hooks, candidate lifecycle, forcing and diagnostic code. git diff --check passed. This verifies the audit deliverable only, not solver behaviour. Stage 2 remains unstarted pending user review of Gates P and C.
+
+Subsequent user decision (after this completed audit): TASK-104 now uses one fresh solver process per candidate, ordinary restart initialization of step/time, and evaluation subdirectories. The in-process reset handoff and monotonic-clock support proposal in this historical audit are superseded. Pressure-history initialization/filter modifications are explicitly deferred to separate investigation and correction; preserve current numerics in TASK-104 and document risks. This deferral resolves the implementation scope decision without correcting or dismissing the source findings. No numerical repeatability/A-B-A equality claim is required. See revised parent and Stage 2/3 tasks for the current contract; this completed audit and its acceptance evidence remain unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
