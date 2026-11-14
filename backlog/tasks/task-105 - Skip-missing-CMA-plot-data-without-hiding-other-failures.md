@@ -23,3 +23,11 @@ The CMA analysis wrapper currently stops on partially populated runs. The user w
 - [ ] #2 Malformed data and other failures stop the wrapper
 - [ ] #3 Tests cover skipping and fatal failures
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add an opt-in --skip-missing-data flag to the CMA plotters, using explicit no-data conditions rather than matching general error output.
+2. Enable the flag in cma_analysis.sh; retain ordinary fatal exit handling.
+3. Test all five plotters on missing and malformed inputs, plus the wrapper and existing plotting tests.
+<!-- SECTION:PLAN:END -->
