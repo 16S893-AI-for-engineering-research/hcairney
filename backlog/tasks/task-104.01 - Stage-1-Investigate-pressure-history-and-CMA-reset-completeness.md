@@ -1,9 +1,11 @@
 ---
 id: TASK-104.01
 title: 'Stage 1: Investigate pressure history and CMA reset completeness'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-14 01:28'
+updated_date: '2026-11-14 01:34'
 labels: []
 dependencies: []
 references:
@@ -33,3 +35,12 @@ Before introducing independent flow resets, investigate the current source again
 - [ ] #6 Any proposed correction changing numerical behaviour is presented for explicit approval before implementation; the handoff records the approval or unresolved gate and does not silently expand scope.
 - [ ] #7 No unapproved solver run occurs; any investigation tests execute only in documented debug-gpu allocations with retained commands and results.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read the prior pressure-history findings, parent reset contract, and environment guidance.
+2. Trace startup, CMA candidate transitions, flow/history/forcing preparation, clock dependencies, and diagnostic outputs in the current source.
+3. Retain source-backed findings and a reset handoff, explicitly separating unresolved numerical approvals from implementation scope. No solver runs or tests are planned.
+4. Verify the investigation against each acceptance criterion and report findings and approval gates.
+<!-- SECTION:PLAN:END -->
