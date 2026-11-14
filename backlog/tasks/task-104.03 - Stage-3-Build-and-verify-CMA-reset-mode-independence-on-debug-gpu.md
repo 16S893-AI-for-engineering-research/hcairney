@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:29'
-updated_date: '2026-11-14 20:00'
+updated_date: '2026-11-14 20:04'
 labels: []
 dependencies:
   - TASK-104.02
@@ -84,4 +84,6 @@ User confirmed active job uses a different executable and explicitly approved re
 Approved build-only step succeeded in job 6252037, default_group/debug-gpu, 4 CPUs/16 GiB/no GPU, elapsed 00:02:25, exit 0:0, peak step RSS 1934.39 MiB. Created ignored charles/Makefile.local selecting txe1. Configured JSON/native; clean-built channel_sgs_native and channel_sgs_adapter; ran solver vclean then default make with explicit worktree root/native paths. Evidence: build/task104-build-20261114-144745/ (build.sh, source revision/patch/status, environment, job details/accounting, full logs, archive/executable checksums, ldd, ELF/PTX inspection). Executable SHA256 8d857e48c7e913acd608b2761a6ba1eaea1cd67e5f87a6718d560c4b7f7d4e4a. No missing runtime libraries; CUDA units target sm_70. Compiler deprecation warnings present but build succeeded. No solver/test execution or numerical verification performed. Task remains In Progress pending separately approved verification scenarios.
 
 User approved the proposed Task 97-like minimal verification scope and explicitly requested that passing it be sufficient for task closure. The plan now records the five-launch/41-step packet, checks, limits, retained Stage 2 coverage and closure boundary. No solver run, test, allocation or build was performed while recording this decision. Task remains In Progress; no verification criterion is marked complete by this scope approval.
+
+User approved preparation/checker implementation and one CPU-only validation allocation: default_group/debug-gpu, one node, four CPUs, 16 GiB, no GPU, ten minutes, no requeue; stop on unexpected failure, no automatic retry. Explicit hold: return for user review after script validation and before launching any actual solver run.
 <!-- SECTION:NOTES:END -->
