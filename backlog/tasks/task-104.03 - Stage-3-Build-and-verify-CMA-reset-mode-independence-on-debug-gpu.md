@@ -1,9 +1,10 @@
 ---
 id: TASK-104.03
-title: 'Stage 3: Build and verify CMA reset-mode independence on debug-gpu'
+title: 'Stage 3: Build and verify fresh-process CMA lifecycle on debug-gpu'
 status: To Do
 assignee: []
 created_date: '2026-11-14 01:29'
+updated_date: '2026-11-14 18:20'
 labels: []
 dependencies:
   - TASK-104.02
@@ -20,17 +21,39 @@ ordinal: 103000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Build the completed reset-mode feature and run one separately approved short solver verification scenario. The agreed numerical check is A then B then A, not exact fresh-launch equivalence. Combine candidate independence, within/across-generation reset boundaries, and existing diagnostic output checks in that bounded scenario. Resume and continuous-mode control paths are covered by Stage 2 automated tests; no separate fresh-launch, resume, or continuous-mode CFD runs are in scope unless new evidence prompts user review. Builds and all verification tests must use documented default_group/debug-gpu allocations and the pinned project environment. Task creation is not approval to submit solver jobs.
+Build the implemented fresh-process feature and verify candidate assignment, restart initialization, warmup/collection/scoring, output isolation and normal/failure process lifecycle. Agree concrete scenarios and resource budgets only after implementation, and obtain explicit user approval before solver execution. Possible checks include sequential evaluations across a generation boundary, worker placement/restart overrides, failure/recovery and continuous-mode regression; these are topics for the proposal, not preauthorized runs.
+
+Pressure-history modification and numerical correctness are explicitly deferred. No A/B/A score/field equality, fresh-launch equivalence or independence from uninitialized memory is required or established. Preserve existing restart clock semantics. All builds and tests, including CPU-only checks, use documented default_group/debug-gpu allocations and pinned environment.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Before solver execution, a written verification proposal receives explicit user approval covering candidate/restart inputs, sequence and generation placement, warmup/collection steps, total steps, launches, CPUs/RAM/GPUs, walltime, comparison fields, tolerances, and stop/retry rules.
-- [ ] #2 The verification build follows docs/build-charles.md in debug-gpu allocations; source revision, build commands/logs, executable identity, and environment are retained. Successful compilation alone does not authorize solver execution.
-- [ ] #3 One approved short reset-mode scenario runs A, B, A through the real assignment/reset path with distinct evaluation identities and a sequence placement exercising resets both within and across generations.
-- [ ] #4 The two A rollouts have matching restored initial state and agree on preselected solver fields and rollout measurements at equal steps since reset under preapproved tolerances; absolute clock labels are not treated as physical differences, and scores alone are insufficient evidence.
-- [ ] #5 Verification demonstrates increasing absolute step/time, full warmup each rollout, preserved directory structure, unique preserved WRITE_IMAGE output, coherent WRITE_FORCE output, and CONDITIONAL_PROBE statistics without prior-candidate samples.
-- [ ] #6 All verification testing, including CPU-only checks, runs on default_group/debug-gpu with suitable explicit GPU requests only where needed; job IDs, commands, resources, accounting, outputs, and comparison results are retained.
-- [ ] #7 No dedicated fresh-launch, campaign-resume, or continuous-mode solver run is added, and no tolerance relaxation, budget extension, automatic rerun, or unapproved extra scenario occurs; failures or new shared-numerics concerns stop for review.
-- [ ] #8 Final evidence states what independence and diagnostic checks establish, documents limitations and any approved pressure-history changes, and references Stage 2 automated resume/continuous-mode evidence without claiming numerical identity for continuous mode.
+- [ ] #1 After implementation and before solver execution, a concrete proposal receives explicit user approval covering scenarios, inputs, evaluation/generation placement, warmup/collection, launches/steps, CPUs/RAM/GPUs, walltime, checks and stop/retry rules. No fixed scenario or run budget is authorized in advance.
+- [ ] #2 The verification build follows docs/build-charles.md in debug-gpu; source revision, commands/logs, executable identity and environment are retained. Compilation does not authorize solver execution.
+- [ ] #3 Approved evidence demonstrates a fresh process for each evaluation, correct assigned policy and effective worker restart, normal restart-initialized step/time, full per-evaluation warmup/collection, correct score/result identity and no second candidate in a process.
+- [ ] #4 Approved evidence demonstrates unique evaluation directories under the preserved outer layout, no output overwrite despite repeated steps, final output handling and successful exit before GPU-slot reuse or optimizer use of the result.
+- [ ] #5 Failure/recovery and continuous-mode coverage is documented using Stage 2 tests and any separately approved solver checks: no partial/failed scores, bounded shutdown/cleanup, retained failure evidence, no duplicate result on recovery, new identities for repeated evaluations and mode compatibility.
+- [ ] #6 All verification tests run on default_group/debug-gpu; retain job IDs, commands, resources, accounting and outputs. No unapproved extra scenario, automatic rerun or budget extension occurs; unexpected failures stop for review.
+- [ ] #7 Final evidence separates process isolation/lifecycle/scoring checks from numerical correctness. Pressure-history initialization/filter modifications remain explicitly deferred; no A/B/A numerical equality, reproducibility or uninitialized-memory-independence claim is made.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review completed implementation and development evidence.
+2. Propose a concrete bounded verification plan and resources; wait for explicit user approval before solver execution.
+3. Build under project guidance and execute only the approved checks, retaining lifecycle, clock, scoring, output and failure evidence as applicable.
+4. Report findings and limitations, explicitly retaining the pressure-history deferral and avoiding numerical-independence claims.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User-approved scope revision: replace the proposed in-process flow reset with one fresh solver process per candidate. Startup cost is acceptable based on representative progress.log files (roughly one minute). Physical time and step follow existing restart initialization for every process; only evaluation identities and campaign work accounting increase across evaluations. Evaluation subdirectories are approved. Fail fast on solver failure, retain evidence, reject incomplete results, and use new identities/workspaces for repeated evaluations on recovery.
+
+PRESSURE-HISTORY MODIFICATION IS EXPLICITLY DEFERRED. Preserve current initialization/filter numerical behaviour in this task. TASK-104.01 findings remain documented in docs/task104-stage1-reset-audit.md and docs/task027-pressure-history-gap.md; investigation and correction are separate future work. This is not approval of the existing numerics or evidence that the findings are harmless. Fresh processes remove previous-process carry-over but do not establish fully defined pressure history, numerical repeatability, or independence from uninitialized memory. Stage 1 Gate P is deferred out of scope; Gate C's in-process restore/monotonic-clock design is superseded by ordinary fresh-process restart semantics. Historical Stage 1 conclusions remain source-audit evidence, not the current implementation contract.
+
+Normal evaluation completion must include result acknowledgement, completion of the solver step and normal finalization, then confirmed successful process exit before optimizer use of the result or GPU-slot reuse. Use a dedicated bounded shutdown timeout; timeout/nonzero exit fails the campaign and triggers bounded terminate/kill/reap cleanup, not a successful result or next launch.
+
+Concrete solver verification scenarios and budgets will be proposed after implementation and require explicit approval. No solver execution is authorized by this scope revision. All development tests, including CPU-only tests, remain restricted to default_group/debug-gpu.
+<!-- SECTION:NOTES:END -->
