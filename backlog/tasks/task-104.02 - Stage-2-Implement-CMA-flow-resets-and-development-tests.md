@@ -1,11 +1,11 @@
 ---
 id: TASK-104.02
 title: 'Stage 2: Implement fresh-process CMA evaluations and development tests'
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:28'
-updated_date: '2026-11-14 18:51'
+updated_date: '2026-11-14 19:07'
 labels: []
 dependencies:
   - TASK-104.01
@@ -34,16 +34,16 @@ Development tests, including CPU-only tests, run only in documented default_grou
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An opt-in fresh-process evaluation mode is supported; continuous mode remains the default and existing configurations remain compatible.
-- [ ] #2 Each real assignment launches exactly one solver process with the assigned policy and effective worker restart; no process takes a second candidate and no process launches for idle/stop conditions. Worker-specific restart overrides remain supported.
-- [ ] #3 Solver step/time follow existing restart initialization for every process; per-instance registration/result validation supports repeated clock ranges while evaluation identities and campaign work accounting remain unambiguous.
-- [ ] #4 Every fresh-process evaluation receives initial_warmup_steps then collection_steps, with correct scoring exclusion of warmup, per-process NSTEPS budgets, result validation and total-work accounting. Continuous-mode warmup/budget behaviour is unchanged.
-- [ ] #5 Unique evaluation directories beneath campaign/segment/worker preserve configured diagnostic names and isolate outputs with repeated step numbers; manifests map evaluations to assignment, policy, worker and restart identities.
-- [ ] #6 Acknowledged result delivery leads through the completed solver-step tail and normal finalization to confirmed successful process/job-step exit before optimizer use or slot reuse. A dedicated bounded shutdown timeout escalates through terminate/kill/reap and is treated as failure.
-- [ ] #7 Crashes, missing/incomplete results, nonzero exits and shutdown timeouts fail fast with retained evidence and no accepted failed score. Recovery uses existing trusted optimizer-state rules, avoids duplicate results and gives repeated evaluations new identities/workspaces.
-- [ ] #8 Evaluation mode is pinned in scientific metadata and mode changes on resume are rejected. Existing continuous-mode launch/lifecycle behaviour is preserved.
-- [ ] #9 Development tests cover repeated launches, assignment/policy identity, restart clocks/overrides, per-evaluation warmup/scoring/budgets, generation boundaries, directory isolation, completion/exit ordering, timeouts/cleanup, recovery and continuous-mode compatibility; commands and allocation evidence are retained from debug-gpu.
-- [ ] #10 Configuration/design documentation describes fresh-process semantics, output layout, failures/recovery, shutdown and deferred pressure-history risks. No pressure-history numerical changes or numerical A/B/A equality requirement is introduced; concrete solver verification is returned for review after implementation.
+- [x] #1 An opt-in fresh-process evaluation mode is supported; continuous mode remains the default and existing configurations remain compatible.
+- [x] #2 Each real assignment launches exactly one solver process with the assigned policy and effective worker restart; no process takes a second candidate and no process launches for idle/stop conditions. Worker-specific restart overrides remain supported.
+- [x] #3 Solver step/time follow existing restart initialization for every process; per-instance registration/result validation supports repeated clock ranges while evaluation identities and campaign work accounting remain unambiguous.
+- [x] #4 Every fresh-process evaluation receives initial_warmup_steps then collection_steps, with correct scoring exclusion of warmup, per-process NSTEPS budgets, result validation and total-work accounting. Continuous-mode warmup/budget behaviour is unchanged.
+- [x] #5 Unique evaluation directories beneath campaign/segment/worker preserve configured diagnostic names and isolate outputs with repeated step numbers; manifests map evaluations to assignment, policy, worker and restart identities.
+- [x] #6 Acknowledged result delivery leads through the completed solver-step tail and normal finalization to confirmed successful process/job-step exit before optimizer use or slot reuse. A dedicated bounded shutdown timeout escalates through terminate/kill/reap and is treated as failure.
+- [x] #7 Crashes, missing/incomplete results, nonzero exits and shutdown timeouts fail fast with retained evidence and no accepted failed score. Recovery uses existing trusted optimizer-state rules, avoids duplicate results and gives repeated evaluations new identities/workspaces.
+- [x] #8 Evaluation mode is pinned in scientific metadata and mode changes on resume are rejected. Existing continuous-mode launch/lifecycle behaviour is preserved.
+- [x] #9 Development tests cover repeated launches, assignment/policy identity, restart clocks/overrides, per-evaluation warmup/scoring/budgets, generation boundaries, directory isolation, completion/exit ordering, timeouts/cleanup, recovery and continuous-mode compatibility; commands and allocation evidence are retained from debug-gpu.
+- [x] #10 Configuration/design documentation describes fresh-process semantics, output layout, failures/recovery, shutdown and deferred pressure-history risks. No pressure-history numerical changes or numerical A/B/A equality requirement is introduced; concrete solver verification is returned for review after implementation.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -73,4 +73,12 @@ Initial inspection found a clock-semantics ambiguity requiring user clarificatio
 User clarified startup clocks: every fresh-process evaluation retains existing CMA startup behavior, INIT step 0 and restart TIME. Preserve both the generated directive and independently expected registration clocks.
 
 Implemented optional fresh_process mode with INIT step 0/restart TIME, per-process budgets, isolated evaluation manifests/policy files, instance-bound native registration and one-assignment stop-after-receipt behavior. Separate fresh-process owner keeps validated results pending until normal process/descendant/Slurm-step exit; local wrapper reuses child subreaping and Slurm reuses authenticated ownership/cleanup. Added CPU lifecycle/native/Slurm/recovery tests and configuration/design documentation. Debug-gpu jobs 6251292: 126 passed; 6251305: 58 passed. Broader regression is in progress; no real solver build/run or numerical pressure-history changes.
+
+Final evidence: debug-gpu 6251471 passed 525 tests; 6251472 passed 595 with 10 optional nvcc compiler checks skipped. Three unrelated failures explicitly deselected after clean-HEAD archive 6251464 reproduced all three unchanged (analysis --ylim expectation; retained collection 250000 vs expected 400000; inherited 4 vs expected 20 CPUs). Broad 6251354 also found a fresh Slurm cleanup command-budget leak; fixed by restoring the separate cleanup timeout and retested. A final missing-local-descendant-proof test failed as intended in 6251520; fixed to retain scratch and report unresolved cleanup, then 6251541 passed all 75 fresh/local/Slurm/startup/recovery tests. Retired snapshots/owners/peers are released rather than retained across the campaign. All development jobs terminal; no test allocation remains active. Commands, source hashes, accounting and per-criterion review retained in artifacts/task104-stage2/. git diff whitespace checks passed. No real solver build/run, GPU execution, or pressure-history numerical change. docs/task104-stage2.md returns a concrete Stage 3 proposal (10 solver launches / 330 steps plus separate build budget) for explicit review; TASK-104.03 not started.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented optional evaluation.mode=fresh_process with step 0/restart TIME on every process, full initial warmup, per-process NSTEPS and isolated assignment/policy/restart manifests. Scores stay pending through acknowledgement, normal process/descendant/job-step exit, then enter the optimizer; failures/timeouts reject scores and retain cleanup evidence. Continuous defaults and legacy metadata compatibility preserved; trusted recovery uses new segment identities/workspaces. Verified by 1120 passing broad tests (10 optional compiler skips, 3 clean-HEAD-reproduced unrelated failures deselected) plus 75 passing final cleanup/lifecycle regressions, all default_group/debug-gpu CPU-only. Pressure-history numerics untouched; no real solver execution. Documentation and proposed Stage 3 build/run budget returned for review in docs/task104-stage2.md.
+<!-- SECTION:FINAL_SUMMARY:END -->
