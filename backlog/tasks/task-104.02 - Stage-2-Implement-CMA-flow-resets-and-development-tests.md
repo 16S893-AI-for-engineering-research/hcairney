@@ -1,9 +1,10 @@
 ---
 id: TASK-104.02
-title: 'Stage 2: Implement CMA flow resets and development tests'
+title: 'Stage 2: Implement fresh-process CMA evaluations and development tests'
 status: To Do
 assignee: []
 created_date: '2026-11-14 01:28'
+updated_date: '2026-11-14 18:20'
 labels: []
 dependencies:
   - TASK-104.01
@@ -23,19 +24,45 @@ ordinal: 102000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Implement the optional independent-rollout mode using the Stage 1 findings and any explicitly approved numerical corrections. Keep persistent workers, existing output directories, and increasing absolute solver step/time. Development testing, including CPU-only automated tests, must run exclusively in documented default_group/debug-gpu allocations. Follow project build guidance for any development compilation; full verification build and real solver execution belong to Stage 3. Do not add solver runs, fresh-launch equivalence requirements, or arbitrary candidate-sequence production settings.
+Implement optional fresh-process candidate evaluation instead of in-process flow reset. Retain the optimizer and worker GPU slots, but launch one solver process per assigned candidate from that worker's effective configured restart. Preserve normal restart step/time initialization. Use evaluation subdirectories under existing worker directories, full warmup per evaluation, and explicit result acknowledgement and clean-exit handling. Continuous mode remains unchanged.
+
+Pressure-history modifications are explicitly deferred: do not reorder initialization, widen filtering, or change shared startup numerics in this task. Document known initialization/coverage risks and do not promise numerical repeatability. No in-process state-restoration machinery or fixed A/B/A numerical-equality driver is required.
+
+Development tests, including CPU-only tests, run only in documented default_group/debug-gpu allocations. Follow project guidance for development compilation. Real solver execution and full verification belong to Stage 3 after a concrete plan and budget are approved.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An opt-in evaluation setting selects reset-each-rollout behaviour; continuous flow remains the default and existing configs remain compatible.
-- [ ] #2 Every reset-mode assignment restores the effective worker restart flow, clears relevant previous-candidate solver/forcing/history/cache state, installs the assigned actor before actor-dependent rebuilding, and resets collection state before warmup; no reset occurs for idle workers or controller stop.
-- [ ] #3 Absolute solver step/time, rollout identities, and total-work bookkeeping remain monotonic; restart clock values are not reapplied at rollout boundaries.
-- [ ] #4 Each reset rollout receives initial_warmup_steps followed by collection_steps, with consistent assignment validation, NSTEPS budgets, and result checks; continuous-mode warmup/budget behaviour remains unchanged.
-- [ ] #5 Worker-specific restart overrides remain supported; evaluation mode is recorded in campaign metadata and changes of mode on resume are rejected. Existing resume mechanics remain in use.
-- [ ] #6 Current output directories and unique image output are preserved; force/probe streams remain coherent, candidate-crossing accumulated samples are cleared, and diagnostic schedules are preserved where possible with tested boundary semantics.
-- [ ] #7 A test-only driver supplies fixed A, B, A actor weights with distinct assignment identities through the real worker assignment path, without changing production CMA sampling.
-- [ ] #8 Development tests cover reset ordering and boundaries within/across generations, resume configuration and warmup, metadata compatibility, diagnostics, and continuous-mode paths including absence of reset calls; commands, allocation/job details, and results are retained from debug-gpu only.
-- [ ] #9 Configuration and design documentation describe reset semantics, monotonic clocks, warmup, diagnostics, worker overrides, resume restrictions, and the distinction from exact fresh-launch equivalence.
-- [ ] #10 Implementation honours the Stage 1 approval gate; shared numerical-behaviour changes or a concrete need for extra solver verification are returned for review before proceeding.
+- [ ] #1 An opt-in fresh-process evaluation mode is supported; continuous mode remains the default and existing configurations remain compatible.
+- [ ] #2 Each real assignment launches exactly one solver process with the assigned policy and effective worker restart; no process takes a second candidate and no process launches for idle/stop conditions. Worker-specific restart overrides remain supported.
+- [ ] #3 Solver step/time follow existing restart initialization for every process; per-instance registration/result validation supports repeated clock ranges while evaluation identities and campaign work accounting remain unambiguous.
+- [ ] #4 Every fresh-process evaluation receives initial_warmup_steps then collection_steps, with correct scoring exclusion of warmup, per-process NSTEPS budgets, result validation and total-work accounting. Continuous-mode warmup/budget behaviour is unchanged.
+- [ ] #5 Unique evaluation directories beneath campaign/segment/worker preserve configured diagnostic names and isolate outputs with repeated step numbers; manifests map evaluations to assignment, policy, worker and restart identities.
+- [ ] #6 Acknowledged result delivery leads through the completed solver-step tail and normal finalization to confirmed successful process/job-step exit before optimizer use or slot reuse. A dedicated bounded shutdown timeout escalates through terminate/kill/reap and is treated as failure.
+- [ ] #7 Crashes, missing/incomplete results, nonzero exits and shutdown timeouts fail fast with retained evidence and no accepted failed score. Recovery uses existing trusted optimizer-state rules, avoids duplicate results and gives repeated evaluations new identities/workspaces.
+- [ ] #8 Evaluation mode is pinned in scientific metadata and mode changes on resume are rejected. Existing continuous-mode launch/lifecycle behaviour is preserved.
+- [ ] #9 Development tests cover repeated launches, assignment/policy identity, restart clocks/overrides, per-evaluation warmup/scoring/budgets, generation boundaries, directory isolation, completion/exit ordering, timeouts/cleanup, recovery and continuous-mode compatibility; commands and allocation evidence are retained from debug-gpu.
+- [ ] #10 Configuration/design documentation describes fresh-process semantics, output layout, failures/recovery, shutdown and deferred pressure-history risks. No pressure-history numerical changes or numerical A/B/A equality requirement is introduced; concrete solver verification is returned for review after implementation.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Inspect existing launcher/server/native worker contracts and tests; record an implementation plan for one-assignment processes without changing production CMA sampling or scoring.
+2. Implement mode/configuration/metadata, evaluation-instance identities and budgets, isolated worker evaluation workspaces, and repeated launches on existing GPU slots.
+3. Implement per-evaluation completion/acknowledgement, normal finalization and successful-exit gating, dedicated shutdown timeout, bounded cleanup, fail-fast behaviour and trusted recovery bookkeeping.
+4. Add development tests in debug-gpu for lifecycle, clocks, scoring, outputs, failures/recovery, generation boundaries and continuous-mode compatibility. Update documentation with explicit pressure-history deferral.
+5. Hand off implementation evidence and proposed concrete solver verification for user review; do not execute solver verification here.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User-approved scope revision: replace the proposed in-process flow reset with one fresh solver process per candidate. Startup cost is acceptable based on representative progress.log files (roughly one minute). Physical time and step follow existing restart initialization for every process; only evaluation identities and campaign work accounting increase across evaluations. Evaluation subdirectories are approved. Fail fast on solver failure, retain evidence, reject incomplete results, and use new identities/workspaces for repeated evaluations on recovery.
+
+PRESSURE-HISTORY MODIFICATION IS EXPLICITLY DEFERRED. Preserve current initialization/filter numerical behaviour in this task. TASK-104.01 findings remain documented in docs/task104-stage1-reset-audit.md and docs/task027-pressure-history-gap.md; investigation and correction are separate future work. This is not approval of the existing numerics or evidence that the findings are harmless. Fresh processes remove previous-process carry-over but do not establish fully defined pressure history, numerical repeatability, or independence from uninitialized memory. Stage 1 Gate P is deferred out of scope; Gate C's in-process restore/monotonic-clock design is superseded by ordinary fresh-process restart semantics. Historical Stage 1 conclusions remain source-audit evidence, not the current implementation contract.
+
+Normal evaluation completion must include result acknowledgement, completion of the solver step and normal finalization, then confirmed successful process exit before optimizer use of the result or GPU-slot reuse. Use a dedicated bounded shutdown timeout; timeout/nonzero exit fails the campaign and triggers bounded terminate/kill/reap cleanup, not a successful result or next launch.
+
+Concrete solver verification scenarios and budgets will be proposed after implementation and require explicit approval. No solver execution is authorized by this scope revision. All development tests, including CPU-only tests, remain restricted to default_group/debug-gpu.
+<!-- SECTION:NOTES:END -->
