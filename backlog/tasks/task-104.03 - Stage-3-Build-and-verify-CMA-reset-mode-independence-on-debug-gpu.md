@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:29'
-updated_date: '2026-11-14 20:12'
+updated_date: '2026-11-14 20:21'
 labels: []
 dependencies:
   - TASK-104.02
@@ -67,6 +67,8 @@ User-approved minimal verification scope (supersedes the larger Stage 3 proposal
 7. Retain job IDs/accounting/resources, commands, environment, input/executable hashes, manifests, process/descendant exit evidence, controller records, solver logs, SLES/CSV outputs and checker reports. Stop at the first unexpected failure, timeout, missing evidence or failed check; do not start continuous mode after fresh-mode failure. No automatic retry, extra scenario, fallback or budget extension. Cleanup remains bounded within the approved limits.
 
 8. Closure scope: passing this packet, together with the retained compliant Task 104 build and Stage 2 development evidence, is sufficient to close TASK-104.03 after acceptance/evidence review. Worker-specific restart overrides, multiple workers, intentional failures, shutdown-timeout cleanup and recovery rely on retained Stage 2 tests; no additional real-solver coverage of those cases is required. Report these as host-tested rather than solver-qualified. Pressure-history modifications, numerical correctness/repeatability, A/B/A equality and independence from uninitialized memory remain explicitly deferred. This plan replaces the older 10-launch/330-step proposal and does not authorize it.
+
+User-approved timing clarification: campaign deadlines supersede individual timeout maxima. Fresh campaign total360s = normal-completion deadline330s + cleanup reserve30s; continuous total120s = normal-completion deadline90s + cleanup reserve30s. At the normal deadline interrupt the owned campaign, fail the check and enter bounded cleanup; no retry/extension. Full individual timeout maxima need not fit simultaneously. Prepare a bounded launch script and validate fixture repair plus deadline behavior in one further default_group/debug-gpu CPU-only allocation (4 CPUs/16GiB/no GPU/10m/no requeue). Return for user review before any solver launch.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -89,4 +91,6 @@ User approved the proposed Task 97-like minimal verification scope and explicitl
 User approved preparation/checker implementation and one CPU-only validation allocation: default_group/debug-gpu, one node, four CPUs, 16 GiB, no GPU, ten minutes, no requeue; stop on unexpected failure, no automatic retry. Explicit hold: return for user review after script validation and before launching any actual solver run.
 
 Preparation implementation and CPU validation stopped for review, as required. Added scripts/prepare_task104_verification.py (real Task 97-like inputs, pinned Task 104 executable, exclusive packet directories, config/budget and hash receipts), src/channel_sgs/task104_verification.py (read-only fresh/continuous lifecycle, field/CSV and independent equal-bin fitness checks), synthetic tests and scripts/validate-task104-preparation.sh. Shared Task 97 checker accepts an explicit worker_id for evaluation subdirectories. Job6252240: default_group/debug-gpu, 4 CPUs/16GiB/no GPU, ten-minute cap/no requeue, FAILED1:0 after4:59. Expected absent-preparer red confirmed; validation41 passed/2 failed. Both unexpected failures are incomplete synthetic continuous SLES fixture records (new steps8-13 omit required RHO/RHOE); stopped without correction/rerun or extra allocation. Real-input preparation and fresh lifecycle regressions passed; standalone retained preflight packet command was not reached. Evidence artifacts/task104-preparation/6252240/ and slurm_logs/task104-preparation-6252240.{out,err}. docs/task104-stage3-verification.md records limitations and remaining launch-script/deadline review: 90/120/30s individual timeout maxima do not all fit the 120s continuous campaign cap, so effective deadline/launch admission must be settled without budget extension. No actual solver/MPI/GPU execution; explicit hold remains. Need user review before fixture repair/revalidation and before solver launch.
+
+User approved correcting synthetic RHO/RHOE records, implementing the shared-deadline/30s-cleanup rule, preparing the verification launch packet and one further CPU validation under the same limits. Solver launch remains explicitly on hold.
 <!-- SECTION:NOTES:END -->
