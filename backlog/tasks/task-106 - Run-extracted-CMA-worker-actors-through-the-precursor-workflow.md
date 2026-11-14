@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-14 08:05'
-updated_date: '2026-11-14 08:14'
+updated_date: '2026-11-14 08:18'
 labels: []
 dependencies: []
 references:
@@ -45,3 +45,9 @@ Users need to evaluate the exact actor assigned to a particular CMA worker in a 
 3. Add focused tests and run precursor/storage/snapshot regressions without solver execution.
 4. Document extraction, configuration, phase coverage and compatibility limits.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+User requires every development test on debug-gpu. Initial local baseline timed out (no surviving process); all subsequent tests use CPU-only default_group/debug-gpu, 1 node/task, 4 CPUs, 16 GiB, 15 minutes, no GPU/native build/solver run.
+<!-- SECTION:NOTES:END -->
