@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:28'
-updated_date: '2026-11-14 01:34'
+updated_date: '2026-11-14 01:39'
 labels: []
 dependencies: []
 references:
@@ -14,6 +14,7 @@ references:
   - charles/src/BFM_RL_HC_TEST/cti_solver_ig_gpu.cu
   - docs/build-charles.md
   - docs/task074-stage3.md
+  - docs/task104-stage1-reset-audit.md
 parent_task_id: TASK-104
 type: spike
 ordinal: 101000
@@ -44,3 +45,9 @@ Before introducing independent flow resets, investigate the current source again
 3. Retain source-backed findings and a reset handoff, explicitly separating unresolved numerical approvals from implementation scope. No solver runs or tests are planned.
 4. Verify the investigation against each acceptance criterion and report findings and approval gates.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Completed source tracing and retained docs/task104-stage1-reset-audit.md plus source hashes/locations in artifacts/task104-stage1/source-audit.txt. Pressure-history order/coverage finding persists; reset helper rebuilds RHS before pressure initialization, allowing previous-rollout history. Inventoried restart/default/BC/forcing/prepared-field/cache/collection/diagnostic state and clock-sensitive modes. Numerical pressure scheme and optional clock-sensitive support remain explicit unresolved review gates. No implementation, build, tests, allocation, GPU query or solver execution; 0 started steps / 0 solver seconds.
+<!-- SECTION:NOTES:END -->
