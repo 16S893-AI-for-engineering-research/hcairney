@@ -1,0 +1,36 @@
+---
+id: TASK-106
+title: Run extracted CMA worker actors through the precursor workflow
+status: To Do
+assignee: []
+created_date: '2026-11-14 08:05'
+labels: []
+dependencies: []
+references:
+  - src/channel_sgs/precursor.py
+  - src/channel_sgs/cma_storage.py
+  - src/channel_sgs/snapshots.py
+  - docs/precursor.md
+  - docs/local-actor.md
+type: feature
+ordinal: 104000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Users need to evaluate the exact actor assigned to a particular CMA worker in a separate fixed-actor precursor run, with existing settling and collection diagnostics. Campaigns such as runs/cma-Re550-L0-sens03-w250k retain deployed snapshots in segment candidates.bin files and assignment/result metadata in records.jsonl, but precursor preparation currently accepts only pretrained JSON artifacts. Preserve the original deployed actor rather than converting it back to a training artifact. Scope is Python tooling, automated tests, and documentation only: no native/CharLES changes or rebuilds, no solver verification run, and no new cumulative warmup diagnostics. Reusing an actor does not reproduce its original flow history.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 An extraction command selects a saved CMA actor by campaign segment, worker, and generation or worker episode; missing or ambiguous selections fail clearly.
+- [ ] #2 Extraction verifies saved snapshot length and hash and produces the exact actor.dpg bytes, the saved deployment contract as trusted-contract.json, and provenance identifying the segment, worker, generation, episode, snapshot hash, and recorded-result availability.
+- [ ] #3 Extraction requires a matching recorded result by default; prepared-only assignments are available only through an explicit option and are clearly labelled as such.
+- [ ] #4 Precursor configuration explicitly supports an existing deployed snapshot with an independently supplied expected contract and complete-file SHA-256, while existing pretrained-JSON configurations remain supported unchanged.
+- [ ] #5 Snapshot preparation validates file integrity, expected hash, deployment contract, supported network/execution and source-field compatibility, and zero parameter noise; incompatible or damaged inputs fail before solver execution.
+- [ ] #6 The prepared precursor actor is byte-for-byte identical to the extracted snapshot and retains its original complete-file hash; the contract and new inputs participate in existing input retention, integrity checks, provenance, and resource accounting.
+- [ ] #7 Snapshot-based precursors reuse the existing fixed-actor settling and collection schedule, generated solver configuration, instantaneous diagnostics in both phases, collection-only cumulative diagnostics, window summaries, and final restart without changing the solver interface.
+- [ ] #8 Automated tests cover extraction selection and result filtering, exact-byte/hash preservation, invalid inputs and compatibility failures, generated precursor configuration, and regression coverage for the pretrained-JSON route; no CFD or short solver run is required.
+- [ ] #9 Documentation explains extraction and precursor configuration, fresh run directory requirements, existing diagnostic directives and phase coverage, and that no native rebuild is needed for an executable already supporting these features.
+<!-- AC:END -->
