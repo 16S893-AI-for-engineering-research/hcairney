@@ -1,9 +1,11 @@
 ---
 id: TASK-106
 title: Run extracted CMA worker actors through the precursor workflow
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-11-14 08:05'
+updated_date: '2026-11-14 08:13'
 labels: []
 dependencies: []
 references:
