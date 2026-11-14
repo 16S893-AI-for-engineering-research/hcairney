@@ -1,9 +1,11 @@
 ---
 id: TASK-109
 title: Support fresh-process CMA analysis with combined worker diagnostics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-14 23:36'
+updated_date: '2026-11-14 23:38'
 labels: []
 dependencies: []
 ordinal: 107000
