@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-14 20:45'
-updated_date: '2026-11-14 20:52'
+updated_date: '2026-11-14 20:58'
 labels: []
 dependencies: []
 ordinal: 106000
@@ -41,6 +41,8 @@ User requests current native libraries and canonical CharLES rebuilt, plus a sep
 Original campaign settings inspected. New config differs only in campaign ID/output directory and evaluation.mode; solver input copied exactly. Output path shortened to runs/mag03-fp to satisfy native output path limits under fresh evaluation directories. Original executable retained in build/task108/charles-before.exe; original config/run hashes retained. No active user jobs found. Build-only script and read-only validation prepared in build/task108.
 
 Native and canonical solver clean-build/link succeeded in job6252571, 4 CPUs/16GiB/noGPU,2:34; job overall FAILED1:0 only at the later helper KeyError. Both archives and solver hashes retained, ldd has no missing libraries, ELF/PTX target sm_70. Fixed helper launch metadata; read-only job6252601 passed full real-input preparation, eight worker payload/path checks,500000-step per-process budgets, baseline config normalization/input-byte equality and retained campaign input identities. Original config files and campaign.json hashes unchanged; no new run directory or solver/GPU execution. Evidence: build/task108/{build.log,after.sha256,ldd.txt,elf.txt,ptx.txt,config-validation.json,config-validation-final.log,originals-check.txt,accounting.txt}. Rebuilt executable SHA2569187ddb43a9bab9c68192154a170042c918610670c3aafd0544fc144559d70d5. Four-node allocation/device checks remain deferred to future submission, not claimed here.
+
+User-requested naming amendment after completion: output directory is now runs/cma-R550-mag03-fp, campaign ID unchanged. Shortened images/velocity_zmid to images/vel, forces/force_all to forces/all, and cprobes_ig/{uvwp,stress} to probes/{uvwp,stress}; all other solver input settings remain byte-equivalent after those replacements. Read-only CPU allocation validated all eight worker payloads and real inputs; conservative path lengths including reserve are234,234,235,237 bytes (<240). Evidence build/task108/path-update-validation.json and path-update-job.txt supersedes prior path/input-copy claims. Original config/run hashes still pass. No solver execution or new run directory.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
