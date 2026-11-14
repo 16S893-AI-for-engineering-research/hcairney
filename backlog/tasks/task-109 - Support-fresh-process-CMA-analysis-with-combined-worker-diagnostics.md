@@ -23,3 +23,18 @@ Fresh-process runs place solver outputs in separate worker evaluation directorie
 - [ ] #2 Fresh-process probe frames and movies are generated under segment plots/, histograms/, and diagnostics/ outputs without collisions or lost evaluation ordering.
 - [ ] #3 Existing run layouts, missing-data skips, and error reporting remain covered by regression tests.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add regression coverage for grouped fresh-process worker diagnostics, generation colors, and repeated probe steps.
+2. Group diagnostics per worker while preserving non-evaluation nested paths; reuse validated instantaneous row parsing to overlay independent evaluations on elapsed evaluation time.
+3. Flatten fresh-process probe frames into ordered, evaluation-prefixed worker frames so existing movie assembly covers all evaluations. Retain histogram and history discovery, which already use segment records.
+4. Run plotting regressions and a small real-data analysis/movie smoke check without launching simulations.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Baseline: 80 passed, 2 existing failures: wrapper expectation omits history --ylim 0 0.1; history coefficient test expects four lines but current plot has three. User-staged config files are unrelated and will not be changed.
+<!-- SECTION:NOTES:END -->
