@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:29'
-updated_date: '2026-11-14 19:52'
+updated_date: '2026-11-14 20:00'
 labels: []
 dependencies:
   - TASK-104.02
@@ -38,15 +38,34 @@ Pressure-history modification and numerical correctness are explicitly deferred.
 - [ ] #7 Final evidence separates process isolation/lifecycle/scoring checks from numerical correctness. Pressure-history initialization/filter modifications remain explicitly deferred; no A/B/A numerical equality, reproducibility or uninitialized-memory-independence claim is made.
 <!-- AC:END -->
 
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 The approved five-launch/41-step Task 97-like packet passes, compliant Task 104 build and Stage 2 evidence are retained, acceptance criteria are reviewed against that evidence, and the final report states the limited solver coverage and deferred numerical/pressure-history questions. This is sufficient for TASK-104.03 closure; no additional solver scenarios are required.
+<!-- DOD:END -->
+
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Review completed implementation and development evidence.
-2. Propose a concrete bounded verification plan and resources; wait for explicit user approval before solver execution.
-3. Build under project guidance and execute only the approved checks, retaining lifecycle, clock, scoring, output and failure evidence as applicable.
-4. Report findings and limitations, explicitly retaining the pressure-history deferral and avoiding numerical-independence claims.
+User-approved minimal verification scope (supersedes the larger Stage 3 proposal in docs/task104-stage2.md):
 
-Build-only step approved by user: inspect worktree paths, configure TXE1 locally, clean-build native libraries and CharLES in a default_group/debug-gpu allocation (4 CPUs, 16 GiB, 30 minutes, no GPU), and retain source/environment/build/inspection evidence. Stop on unexpected failure; no solver or test execution.
+1. Retain/review the Task 104 verification build evidence under docs/build-charles.md: source revision/diff, pinned TXE1 environment, commands/logs and executable hash. Use the Task 104 executable, not the historical Task 97 binary. A build alone does not establish solver verification.
+
+2. Prepare Task 97-like Re550 level-0 inputs read-only from the original channel_sgs checkout: mesh/level0/restart.mles and runs/precursor_Re550_level0_dsm_actor_11bins_direct_width0p1_txe1_3m/{inputs/actor.json,inputs/mapping.json,inputs/reference.json,solver/final.05000000.sles}. Verify hashes and mesh/restart compatibility before execution; retain exact generated inputs. No production-file changes. Use fixed dt=0.000125, global_equal_bin, population=2, seed=17, sigma0=0.003, SYNC_INTERVAL 1, SLES output every step, COLLECTION_DIAGNOSTIC 2 and INSTANTANEOUS_DIAGNOSTIC 2.
+
+3. Run sequentially on one worker/one GPU:
+   A. Fresh-process campaign: two generations, four evaluations, initial warmup=2, ordinary warmup=1 (deliberately different), collection=5. Every evaluation must use initial warmup=2. Exactly four solver launches and 28 solver steps.
+   B. Continuous-mode smoke test: one generation, two evaluations in one process; initial warmup=2, ordinary warmup=1, collection=5. Exactly one solver launch and 13 solver steps.
+   Total ceiling: five solver launches and 41 solver steps; no overlap between campaigns.
+
+4. Resource limits: one default_group/debug-gpu allocation, one node, four CPUs, 16 GiB RAM, one Volta GPU, ten minutes, no requeue. Fresh campaign command cap six minutes; continuous campaign cap two minutes; remaining two minutes reserved for preflight, checks and bounded cleanup. Startup timeout 90 seconds, evaluation timeout 120 seconds, normal shutdown timeout 30 seconds, all subordinate to campaign/allocation limits. No launch when remaining time cannot accommodate its bounds and cleanup. Use the documented pinned environment for every build/test; CPU-only preparer/checker validation also requires default_group/debug-gpu, not login-node execution, with its resource packet agreed before execution if not already covered.
+
+5. Fresh-process checks: assignment/policy hash and generation/candidate/evaluation identities; effective configured restart; distinct solver launch per evaluation; registration at step 0/restart TIME; exactly two warmup steps excluded from scoring and five collection steps; correct result/scoring-window identity. Require unique evaluation directories, seven saved steps each, separate diagnostic files and no overwrite with repeated step numbers. Check receipt, completed final step/output, normal finalization and confirmed successful process exit before result admission or slot reuse. Verify the generation boundary, no duplicate results, no second candidate per process and no idle/stop extra launch. Adapt Task 97 independent SLES-based diagnostic checks to fresh evaluation directories/identities; compare scoring against each evaluation own fields, not across evaluations.
+
+6. Continuous checks: one process handles both candidates, existing continuous clock/output semantics remain, and initial/ordinary warmup lengths are 2/1. No fresh-versus-continuous numerical equality comparison.
+
+7. Retain job IDs/accounting/resources, commands, environment, input/executable hashes, manifests, process/descendant exit evidence, controller records, solver logs, SLES/CSV outputs and checker reports. Stop at the first unexpected failure, timeout, missing evidence or failed check; do not start continuous mode after fresh-mode failure. No automatic retry, extra scenario, fallback or budget extension. Cleanup remains bounded within the approved limits.
+
+8. Closure scope: passing this packet, together with the retained compliant Task 104 build and Stage 2 development evidence, is sufficient to close TASK-104.03 after acceptance/evidence review. Worker-specific restart overrides, multiple workers, intentional failures, shutdown-timeout cleanup and recovery rely on retained Stage 2 tests; no additional real-solver coverage of those cases is required. Report these as host-tested rather than solver-qualified. Pressure-history modifications, numerical correctness/repeatability, A/B/A equality and independence from uninitialized memory remain explicitly deferred. This plan replaces the older 10-launch/330-step proposal and does not authorize it.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -63,4 +82,6 @@ Concrete solver verification scenarios and budgets will be proposed after implem
 User confirmed active job uses a different executable and explicitly approved rebuilding/relinking CharLES. No solver execution approved.
 
 Approved build-only step succeeded in job 6252037, default_group/debug-gpu, 4 CPUs/16 GiB/no GPU, elapsed 00:02:25, exit 0:0, peak step RSS 1934.39 MiB. Created ignored charles/Makefile.local selecting txe1. Configured JSON/native; clean-built channel_sgs_native and channel_sgs_adapter; ran solver vclean then default make with explicit worktree root/native paths. Evidence: build/task104-build-20261114-144745/ (build.sh, source revision/patch/status, environment, job details/accounting, full logs, archive/executable checksums, ldd, ELF/PTX inspection). Executable SHA256 8d857e48c7e913acd608b2761a6ba1eaea1cd67e5f87a6718d560c4b7f7d4e4a. No missing runtime libraries; CUDA units target sm_70. Compiler deprecation warnings present but build succeeded. No solver/test execution or numerical verification performed. Task remains In Progress pending separately approved verification scenarios.
+
+User approved the proposed Task 97-like minimal verification scope and explicitly requested that passing it be sufficient for task closure. The plan now records the five-launch/41-step packet, checks, limits, retained Stage 2 coverage and closure boundary. No solver run, test, allocation or build was performed while recording this decision. Task remains In Progress; no verification criterion is marked complete by this scope approval.
 <!-- SECTION:NOTES:END -->
