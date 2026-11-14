@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:28'
-updated_date: '2026-11-14 18:27'
+updated_date: '2026-11-14 18:29'
 labels: []
 dependencies:
   - TASK-104.01
@@ -49,11 +49,12 @@ Development tests, including CPU-only tests, run only in documented default_grou
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Inspect existing launcher/server/native worker contracts and tests; record an implementation plan for one-assignment processes without changing production CMA sampling or scoring.
-2. Implement mode/configuration/metadata, evaluation-instance identities and budgets, isolated worker evaluation workspaces, and repeated launches on existing GPU slots.
-3. Implement per-evaluation completion/acknowledgement, normal finalization and successful-exit gating, dedicated shutdown timeout, bounded cleanup, fail-fast behaviour and trusted recovery bookkeeping.
-4. Add development tests in debug-gpu for lifecycle, clocks, scoring, outputs, failures/recovery, generation boundaries and continuous-mode compatibility. Update documentation with explicit pressure-history deferral.
-5. Hand off implementation evidence and proposed concrete solver verification for user review; do not execute solver verification here.
+1. Add evaluation.mode=continuous|fresh_process (continuous default), dedicated communication.shutdown_timeout, per-process budgets and scientific mode pinning with legacy continuous compatibility. Keep INIT step 0/restart TIME.
+2. Add a fresh-process coordinator alongside the unchanged continuous owner: reserve assignments before launch, validate instance-bound registration/activation/result, acknowledge validated but pending results, and admit to controller/storage only after launcher confirms clean exit.
+3. Materialize exclusive evaluation subdirectories and identity/restart/policy manifests on existing slots. Reuse existing local and Slurm ownership/cleanup components per instance; no launch for idle/stop. Bound startup and post-ack shutdown separately.
+4. Extend native configuration/session/evaluation to bind a process to exactly one assignment and stop locally after result acknowledgement, allowing the completed step tail and normal finalization without requesting another candidate. No numerical startup/filter changes.
+5. Develop tests first in default_group/debug-gpu CPU-only allocations; cover config/budgets/metadata, native session, local and substitute-Slurm campaigns, failures, timeout, isolation, recovery, and continuous regressions. Retain allocation/command evidence.
+6. Document behavior and deferred pressure-history risks; return a concrete Stage 3 solver verification proposal for review without running it.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
