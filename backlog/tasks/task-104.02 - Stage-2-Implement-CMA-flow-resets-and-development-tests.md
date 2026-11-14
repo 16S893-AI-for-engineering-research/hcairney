@@ -1,10 +1,11 @@
 ---
 id: TASK-104.02
 title: 'Stage 2: Implement fresh-process CMA evaluations and development tests'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-14 01:28'
-updated_date: '2026-11-14 18:20'
+updated_date: '2026-11-14 18:25'
 labels: []
 dependencies:
   - TASK-104.01
