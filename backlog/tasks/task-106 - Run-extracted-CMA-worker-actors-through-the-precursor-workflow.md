@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-14 08:05'
-updated_date: '2026-11-14 08:13'
+updated_date: '2026-11-14 08:14'
 labels: []
 dependencies: []
 references:
@@ -36,3 +36,12 @@ Users need to evaluate the exact actor assigned to a particular CMA worker in a 
 - [ ] #8 Automated tests cover extraction selection and result filtering, exact-byte/hash preservation, invalid inputs and compatibility failures, generated precursor configuration, and regression coverage for the pretrained-JSON route; no CFD or short solver run is required.
 - [ ] #9 Documentation explains extraction and precursor configuration, fresh run directory requirements, existing diagnostic directives and phase coverage, and that no native rebuild is needed for an executable already supporting these features.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a CPU-only CMA extraction command selecting a unique segment/worker/generation or worker episode, requiring a matching result unless explicitly overridden; preserve saved bytes and contract with provenance.
+2. Add explicit precursor actor format, expected contract and SHA-256 inputs; validate deployed snapshots and reuse existing scheduling, retention, diagnostics and integrity checks.
+3. Add focused tests and run precursor/storage/snapshot regressions without solver execution.
+4. Document extraction, configuration, phase coverage and compatibility limits.
+<!-- SECTION:PLAN:END -->
