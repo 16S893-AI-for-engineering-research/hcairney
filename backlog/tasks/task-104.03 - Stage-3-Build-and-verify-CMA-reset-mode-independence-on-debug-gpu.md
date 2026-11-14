@@ -1,10 +1,11 @@
 ---
 id: TASK-104.03
 title: 'Stage 3: Build and verify fresh-process CMA lifecycle on debug-gpu'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-14 01:29'
-updated_date: '2026-11-14 18:20'
+updated_date: '2026-11-14 19:47'
 labels: []
 dependencies:
   - TASK-104.02
@@ -44,6 +45,8 @@ Pressure-history modification and numerical correctness are explicitly deferred.
 2. Propose a concrete bounded verification plan and resources; wait for explicit user approval before solver execution.
 3. Build under project guidance and execute only the approved checks, retaining lifecycle, clock, scoring, output and failure evidence as applicable.
 4. Report findings and limitations, explicitly retaining the pressure-history deferral and avoiding numerical-independence claims.
+
+Build-only step approved by user: inspect worktree paths, configure TXE1 locally, clean-build native libraries and CharLES in a default_group/debug-gpu allocation (4 CPUs, 16 GiB, 30 minutes, no GPU), and retain source/environment/build/inspection evidence. Stop on unexpected failure; no solver or test execution.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -56,4 +59,6 @@ PRESSURE-HISTORY MODIFICATION IS EXPLICITLY DEFERRED. Preserve current initializ
 Normal evaluation completion must include result acknowledgement, completion of the solver step and normal finalization, then confirmed successful process exit before optimizer use of the result or GPU-slot reuse. Use a dedicated bounded shutdown timeout; timeout/nonzero exit fails the campaign and triggers bounded terminate/kill/reap cleanup, not a successful result or next launch.
 
 Concrete solver verification scenarios and budgets will be proposed after implementation and require explicit approval. No solver execution is authorized by this scope revision. All development tests, including CPU-only tests, remain restricted to default_group/debug-gpu.
+
+User confirmed active job uses a different executable and explicitly approved rebuilding/relinking CharLES. No solver execution approved.
 <!-- SECTION:NOTES:END -->
