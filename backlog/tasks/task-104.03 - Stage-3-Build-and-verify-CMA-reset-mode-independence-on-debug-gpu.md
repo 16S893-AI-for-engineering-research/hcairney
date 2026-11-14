@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:29'
-updated_date: '2026-11-14 20:30'
+updated_date: '2026-11-14 20:34'
 labels: []
 dependencies:
   - TASK-104.02
@@ -95,4 +95,6 @@ Preparation implementation and CPU validation stopped for review, as required. A
 User approved correcting synthetic RHO/RHOE records, implementing the shared-deadline/30s-cleanup rule, preparing the verification launch packet and one further CPU validation under the same limits. Solver launch remains explicitly on hold.
 
 Implemented the user-approved fixture/deadline fixes and prepared scripts/slurm-task104-verification.sh; solver submission remains on explicit review hold. Added RHO/RHOE to synthetic continuous SLES steps8-13, without solver/reader/tolerance changes. New standalone task104_deadline owner bounds the controller and descendants with 330s normal+30s cleanup (fresh) and90s normal+30s cleanup (continuous); expiry always fails even after child exit0, with bounded TERM/KILL/reap evidence. Prepared launch script retains pinned environment/hashes/resources, verifies allocation time remaining, runs the two campaigns sequentially, stops on failure and refuses invocation without explicit approval flag. CPU-only job6252381 COMPLETED0:0 in3:14 (default_group/debug-gpu,4CPUs/16GiB/noGPU,10m/no-requeue):51 tests passed in57.15s, including fixed fixtures and success/nonzero/expiry/escaped-child deadline tests; bash syntax and real-input preparation/hash verification passed. Expected missing-deadline-API red evidence retained. Artifacts: artifacts/task104-preparation/6252381/; retained nonlaunching preflight packet runs/t104-preflight-6252381. Final inspection found long native output paths: after the CPU job, shortened new campaign directory names to f/c and solver packet root to runs/<job-id>. Those final path-only changes were inspected but not rerun in a CPU allocation; tested source.sha256 and final review-source.sha256 distinguish snapshots. Historical CPU packet still uses long names and is evidence only, not runnable with final checker. docs/task104-stage3-verification.md records details/remaining review. No solver/MPI/GPU execution, no solver job submitted, no task closure or AC completion claimed.
+
+User explicitly approved solver launch and task closure if the approved verification packet passes. Proceeding with the prepared five-launch/41-step script, one default_group/debug-gpu allocation (4 CPUs/16GiB/one Volta GPU/10m/no requeue), shared deadlines and stop-on-first-failure/no-retry rules. Review and retain accounting and lifecycle evidence before any closure.
 <!-- SECTION:NOTES:END -->
