@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-11-14 08:05'
-updated_date: '2026-11-14 08:18'
+updated_date: '2026-11-14 08:24'
 labels: []
 dependencies: []
 references:
@@ -50,4 +50,6 @@ Users need to evaluate the exact actor assigned to a particular CMA worker in a 
 
 <!-- SECTION:NOTES:BEGIN -->
 User requires every development test on debug-gpu. Initial local baseline timed out (no surviving process); all subsequent tests use CPU-only default_group/debug-gpu, 1 node/task, 4 CPUs, 16 GiB, 15 minutes, no GPU/native build/solver run.
+
+Implemented cma-extract-actor and explicit deployed_snapshot precursor inputs, retained byte-for-byte with expected contract/hash checks and existing resource/pin accounting. debug-gpu baseline job 6247311: 226 passed; red extraction job 6247312 demonstrated missing module; red precursor job 6247322 demonstrated missing configuration fields. First green job 6247327: 247 passed, 1 test setup failure (default fixture was already compatible with optimized execution); corrected fixture to use tanh. Focused job 6247340: 26 passed, including pi10/batched and pi5/optimized, extraction-to-precursor CLI path and tamper checks. Documentation updated; no solver/native work.
 <!-- SECTION:NOTES:END -->
