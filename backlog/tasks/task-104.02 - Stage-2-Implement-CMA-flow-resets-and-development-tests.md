@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-14 01:28'
-updated_date: '2026-11-14 18:29'
+updated_date: '2026-11-14 18:51'
 labels: []
 dependencies:
   - TASK-104.01
@@ -71,4 +71,6 @@ Concrete solver verification scenarios and budgets will be proposed after implem
 Initial inspection found a clock-semantics ambiguity requiring user clarification before implementation: existing CMA preparation deliberately emits INIT step 0 and expects step=0 with restart TIME preserved (cma_solver_input.effective_solver_input; cma_config.prepare_cma_config). Stage 2 asks for ordinary restart step/time initialization, which could instead mean retaining restart STEP. Continuous mode must remain unchanged. Asked which fresh-process behavior is intended. No source changes, tests, builds, or solver execution performed.
 
 User clarified startup clocks: every fresh-process evaluation retains existing CMA startup behavior, INIT step 0 and restart TIME. Preserve both the generated directive and independently expected registration clocks.
+
+Implemented optional fresh_process mode with INIT step 0/restart TIME, per-process budgets, isolated evaluation manifests/policy files, instance-bound native registration and one-assignment stop-after-receipt behavior. Separate fresh-process owner keeps validated results pending until normal process/descendant/Slurm-step exit; local wrapper reuses child subreaping and Slurm reuses authenticated ownership/cleanup. Added CPU lifecycle/native/Slurm/recovery tests and configuration/design documentation. Debug-gpu jobs 6251292: 126 passed; 6251305: 58 passed. Broader regression is in progress; no real solver build/run or numerical pressure-history changes.
 <!-- SECTION:NOTES:END -->
