@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 07:23'
+updated_date: '2026-11-15 07:24'
 labels: []
 dependencies: []
 references:
@@ -66,4 +66,6 @@ All test executions so far used debug-gpu, one node/task, four CPUs, 16 GiB, one
 
 Job 6257894 COMPLETED: all 155 focused CPU/GPU checks passed in 29.04 s on d-7-1-1. Exact test selection: tests/test_cma_device_native.py tests/test_native_local.py tests/test_native_gpu.py tests/test_cs2_applied_wiring.py tests/test_cma_solver_wiring.py. Scheduler accounting confirms every test job used debug-gpu.
 Build-only job 6257895 failed before compilation because its fresh native build lacked the shared toolchain profile stamp; fixed build script to use scripts/configure_native.py before compiling. No solver was executed.
+
+Build-only job 6257913 correctly refused the initial native cache because it had inherited the Conda C++ compiler rather than the solver-pinned compiler. No compilation or solver execution occurred. Updated both Stage 1 scripts to source the pinned TXE1 environment and use scripts/configure_native.py with a fresh build/task111-pinned directory. Repeating all 155 CPU/GPU tests under the shared solver toolchain as job 6257916 before the solver build.
 <!-- SECTION:NOTES:END -->
