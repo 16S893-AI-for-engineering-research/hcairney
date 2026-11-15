@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 19:11'
+updated_date: '2026-11-15 19:12'
 labels: []
 dependencies: []
 references:
@@ -113,4 +113,6 @@ Initialization repair rebuild/relink handoff: job6261703 COMPLETED exit0 on debu
 Fresh setup only completed as requested; NO solver submission. Prepared runs/task111-stage2-initialized/{off,on} with rebuilt solver SHA256 6f8ae78ca0098dcd384b9825d83da90fe579a38f363b42a21eafad38ea145c47. Both failed directories preserved; previous setup/launch/checker files archived at artifacts/task111/pre-initialization-launch-scripts/. Same constant actor0.125, mesh/restart, seven-step dt0.000125 schedule, collection3–7, exact flow/stress rules and coefficient tolerance5e-9. CPU-only debug-gpu setup6261715 COMPLETED exit0 on d-7-5-1 in1:01,4CPUs/16GiB/no GPU/5min cap:8 tests passed in0.09s, policy/manifest identities verified, launch script syntax passed. Command sbatch --parsable scripts/prepare-task111-stage2.sh. Evidence slurm_logs/task111-setup-6261715.out, artifacts/task111/stage2-setup-6261715.xml, stage2-manifest-6261715.sha256, initialized-setup-accounting-6261715.txt. Updated docs/task111-stage2.md. Proposed launch sbatch --parsable scripts/slurm-task111-verification.sh remains NOT SUBMITTED; same one Volta GPU/4CPUs/16GiB/10min, sequential off/on with200s per invocation+15s kill grace, stop on failure/no retries. Returning before launch; await explicit authorization.
 
 Launch authorization received for the prepared runs/task111-stage2-initialized pair. No input, build or comparison-rule changes authorized or needed.
+
+Approved initialized pair submitted once as6261733 using sbatch --parsable scripts/slurm-task111-verification.sh. Job FAILED exit1 in11s on debug-gpu/d-7-1-1,one Volta GPU/4CPUs/16GiB/10min cap. Both off/on solver invocations completed all7steps and returned success (14:11:43–47 and14:11:47–52 EST). Host initialization repair passed startup. Checker passed all7 numerical restart comparisons, then stopped with missing coefficient column label: code expects avg(cs2_applied), actual probe writes avg(CS2_APPLIED). Read-only inspected rows have coefficient mean/min/max0.125 and RMS0; full stress/bin/coefficient checks not reached, so no overall pass or closure. No code modification, postprocessing rerun, solver retry or extra launch. Outputs/manifest preserved. Evidence runs/task111-stage2-initialized/execution/allocation.log, off/on solver.log and probe files, slurm_logs/task111-verify-6261733.{out,err}, artifacts/task111/initialized-verification-accounting-6261733.txt. Updated docs/task111-stage2.md. Task remains In Progress; report checker-only blocker and propose repairing label handling and checking existing outputs in CPU-only debug-gpu, with no new solver run.
 <!-- SECTION:NOTES:END -->
