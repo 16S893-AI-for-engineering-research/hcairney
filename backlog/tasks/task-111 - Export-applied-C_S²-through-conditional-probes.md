@@ -1,11 +1,11 @@
 ---
 id: TASK-111
 title: Export applied C_S² through conditional probes
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 19:14'
+updated_date: '2026-11-15 19:16'
 labels: []
 dependencies: []
 references:
@@ -43,13 +43,13 @@ Relevant source locations are starting points for implementation research, not a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Stage 1: cs2_applied is a registered conditional-probe-readable cell field for ordinary LOCAL_ACTOR and CMA, containing the directly clipped C_S² before the viscosity cap, with documented semantics and example probe syntax.
+- [x] #1 Stage 1: cs2_applied is a registered conditional-probe-readable cell field for ordinary LOCAL_ACTOR and CMA, containing the directly clipped C_S² before the viscosity cap, with documented semantics and example probe syntax.
 - [x] #2 Stage 1: Exported coefficients come from the evaluation that produced sampled mu_sgs; export requires no additional policy evaluation and handles evaluator batch-buffer reuse, field lifetime, host/device synchronization, and evaluation failures safely.
 - [x] #3 Stage 1: Focused small tests cover known clipped outputs, multiple evaluator batches, ordinary actor and CMA paths, viscosity-cap independence, and unchanged behavior when export is not requested; GPU copying is exercised on an actual GPU without a real flow simulation.
-- [ ] #4 Both stages: Every test execution, including CPU-only tests during development, runs in a Slurm debug-gpu allocation, with allocation IDs, commands, and results recorded.
-- [ ] #5 Stage 2 gate: Stage 1 results are recorded before the user agrees the exact two-run solver experiment and its budgets, comparison rules, and launch commands; no solver-check run occurs before that agreement.
-- [ ] #6 Stage 2: Exactly two approved short matched solver runs, without and with export, demonstrate that CONDITIONAL_PROBE reads cs2_applied, samples current values, and produces expected collection-window bin averages for a known policy.
-- [ ] #7 Stage 2: Comparisons between the two runs meet the pre-agreed unchanged-flow and existing-stress checks; preserve run inputs, build identities, logs, and comparison results, and document any limitations.
+- [x] #4 Both stages: Every test execution, including CPU-only tests during development, runs in a Slurm debug-gpu allocation, with allocation IDs, commands, and results recorded.
+- [x] #5 Stage 2 gate: Stage 1 results are recorded before the user agrees the exact two-run solver experiment and its budgets, comparison rules, and launch commands; no solver-check run occurs before that agreement.
+- [x] #6 Stage 2: Exactly two approved short matched solver runs, without and with export, demonstrate that CONDITIONAL_PROBE reads cs2_applied, samples current values, and produces expected collection-window bin averages for a known policy.
+- [x] #7 Stage 2: Comparisons between the two runs meet the pre-agreed unchanged-flow and existing-stress checks; preserve run inputs, build identities, logs, and comparison results, and document any limitations.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -117,4 +117,12 @@ Fresh setup only completed as requested; NO solver submission. Prepared runs/tas
 Launch authorization received for the prepared runs/task111-stage2-initialized pair. No input, build or comparison-rule changes authorized or needed.
 
 Approved initialized pair submitted once as6261733 using sbatch --parsable scripts/slurm-task111-verification.sh. Job FAILED exit1 in11s on debug-gpu/d-7-1-1,one Volta GPU/4CPUs/16GiB/10min cap. Both off/on solver invocations completed all7steps and returned success (14:11:43–47 and14:11:47–52 EST). Host initialization repair passed startup. Checker passed all7 numerical restart comparisons, then stopped with missing coefficient column label: code expects avg(cs2_applied), actual probe writes avg(CS2_APPLIED). Read-only inspected rows have coefficient mean/min/max0.125 and RMS0; full stress/bin/coefficient checks not reached, so no overall pass or closure. No code modification, postprocessing rerun, solver retry or extra launch. Outputs/manifest preserved. Evidence runs/task111-stage2-initialized/execution/allocation.log, off/on solver.log and probe files, slurm_logs/task111-verify-6261733.{out,err}, artifacts/task111/initialized-verification-accounting-6261733.txt. Updated docs/task111-stage2.md. Task remains In Progress; report checker-only blocker and propose repairing label handling and checking existing outputs in CPU-only debug-gpu, with no new solver run.
+
+Checker-only repair complete: case-insensitive coefficient header match; numerical rules unchanged. Red CPU-only debug-gpu6261776 reproduced uppercase-label failure (1 failed/23 passed,2.05s). Green/postprocessing CPU-only debug-gpu6261792 COMPLETED exit0 in4s on d-7-5-1,4CPUs/16GiB/no GPU/5min cap:24 tests passed in1.97s and full existing-output comparisons PASSED. All7 numerical restart pairs and all existing stress/bin columns exactly equal; coefficient mean/min/max0.125 in all23 populated bins within5e-9. No solver reruns or rebuild. Original run outputs/manifest untouched; original checker archived. scripts/check-task111-existing.sh verifies original manifest identities using archived checker, then makes separate symlink view and changes only checker hash in its copied manifest. Evidence artifacts/task111/postprocess-6261792/{comparison,provenance,manifest}.json, existing-6261792.xml, checker-repair-accounting.txt and slurm_logs/task111-existing-6261792.out. docs/task111-stage2.md records acceptance review. AC1 uses Stage1 actor/CMA GPU evidence plus final ordinary-actor solver probe integration; AC4 all tests in recorded debug-gpu allocations; AC5 prior explicit approvals; AC6 final authorized pair exactly2 invocations with earlier approved failures retained, constant-policy freshness limitation agreed before launch; AC7 complete original numerical comparisons pass. No separate real-solver CMA test or timestep freshness claim. No DoD items defined. All remaining AC justified; closing per user instruction.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Implemented opt-in cs2_applied export for ordinary actor/CMA from the same clipped evaluation as viscosity; documented semantics and probe use. Fixed startup support validation and host initialization. Stage1 pinned-toolchain GPU/CPU tests:155 passed (6257916); final startup/checker suite:24 passed (6261792). Approved final off/on solver pair6261733 completed7steps each; checker label repair and CPU-only reprocessing6261792 confirmed exact equality of7 numerical restart pairs and existing stress/bin statistics, and coefficient0.125 in23 bins. Original failed attempts, manifests, build identities and corrected-checker provenance preserved. Every test ran in debug-gpu; no solver reruns after checker repair. Constant policy does not establish timestep freshness; real-solver CMA switching not tested. Details docs/task111-stage2.md and artifacts/task111/postprocess-6261792/comparison.json.
+<!-- SECTION:FINAL_SUMMARY:END -->
