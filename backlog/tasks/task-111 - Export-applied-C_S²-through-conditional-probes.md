@@ -1,0 +1,47 @@
+---
+id: TASK-111
+title: Export applied C_S² through conditional probes
+status: To Do
+assignee: []
+created_date: '2026-11-15 07:03'
+labels: []
+dependencies: []
+references:
+  - native/adapter/adapter.cpp
+  - native/adapter/cma.cpp
+  - native/src/cma_device.cpp
+  - native/include/channel_sgs/evaluator.hpp
+  - charles/src/BFM_RL_HC_TEST/cti_solver_ig.cpp
+  - charles/src/BFM_RL_HC_TEST/cti_solver_ig_gpu.cu
+  - configs/cma_Re550_level0_11bins_magnitude_sigma3em1_warmup250k/charles_ig.in
+  - tests/test_plot_cma_training_stress_profiles.py
+type: feature
+ordinal: 109000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The existing stress conditional probe records averaged SGS viscosity and shear stress, which cannot uniquely recover the applied C_S² because strain information, correlations, and viscosity-cap information are lost. Expose the actual clipped policy coefficient as a probe-readable cell field named cs2_applied for ordinary LOCAL_ACTOR and CMA evaluation. Its meaning is the direct C_S² used to form viscosity, after action clipping and before the viscosity cap; it is not squared again and is not reconstructed from mu_sgs.
+
+Deliver this task in two stages:
+
+Stage 1 — implementation and small tests. Add the field and its native/solver integration, document probe usage, and verify with focused CPU and GPU tests without advancing a real flow simulation. Preserve existing inference, clipping, viscosity, and failure behavior. Complete this stage before agreeing the real-solver experiment.
+
+Stage 2 — real solver verification with exactly two short matched runs, one without coefficient export and one with export. Verify conditional-probe output and unchanged existing numerical results. The case, policy, sampling schedule, step counts, resource limits, comparison fields/tolerances, and launch commands will be decided with the user after Stage 1 is in place. Do not launch Stage 2 before that agreement.
+
+All testing, including CPU-only development tests, GPU tests, and both solver checks, must execute inside Slurm allocations on the debug-gpu partition. Do not run tests on login nodes or another partition. This task records future work only; creation does not authorize solver runs.
+
+Relevant source locations are starting points for implementation research, not a frozen implementation plan. Existing DSM-only c_smag is not a substitute for the LOCAL_ACTOR coefficient. Coefficient plotting, raw pre-clipping network-output export, second-moment export, and viscosity-cap-fraction diagnostics are outside the required scope.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Stage 1: cs2_applied is a registered conditional-probe-readable cell field for ordinary LOCAL_ACTOR and CMA, containing the directly clipped C_S² before the viscosity cap, with documented semantics and example probe syntax.
+- [ ] #2 Stage 1: Exported coefficients come from the evaluation that produced sampled mu_sgs; export requires no additional policy evaluation and handles evaluator batch-buffer reuse, field lifetime, host/device synchronization, and evaluation failures safely.
+- [ ] #3 Stage 1: Focused small tests cover known clipped outputs, multiple evaluator batches, ordinary actor and CMA paths, viscosity-cap independence, and unchanged behavior when export is not requested; GPU copying is exercised on an actual GPU without a real flow simulation.
+- [ ] #4 Both stages: Every test execution, including CPU-only tests during development, runs in a Slurm debug-gpu allocation, with allocation IDs, commands, and results recorded.
+- [ ] #5 Stage 2 gate: Stage 1 results are recorded before the user agrees the exact two-run solver experiment and its budgets, comparison rules, and launch commands; no solver-check run occurs before that agreement.
+- [ ] #6 Stage 2: Exactly two approved short matched solver runs, without and with export, demonstrate that CONDITIONAL_PROBE reads cs2_applied, samples current values, and produces expected collection-window bin averages for a known policy.
+- [ ] #7 Stage 2: Comparisons between the two runs meet the pre-agreed unchanged-flow and existing-stress checks; preserve run inputs, build identities, logs, and comparison results, and document any limitations.
+<!-- AC:END -->
