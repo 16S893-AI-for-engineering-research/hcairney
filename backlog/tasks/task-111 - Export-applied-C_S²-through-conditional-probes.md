@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 07:29'
+updated_date: '2026-11-15 08:19'
 labels: []
 dependencies: []
 references:
@@ -58,6 +58,8 @@ Stage 1 only; Stage 2 remains gated on a later explicit agreement.
 2. Add opt-in LOCAL_CS2_APPLIED solver field registration, device lifetime, and host synchronization alongside mu_sgs; document semantics and conditional-probe syntax.
 3. Extend focused native fixtures for clipped outputs, batch reuse, cap independence, disabled export and failures, plus CPU source integration checks. Build and execute all checks only in bounded debug-gpu allocations, recording commands, job IDs and results. No real flow simulation.
 4. Record Stage 1 evidence and ask the user to agree Stage 2 case, policy, schedule, budgets, comparisons and exact two launch commands.
+
+Stage 2 setup approved; stop before solver submission. Prepare ordinary LOCAL_ACTOR cell_relu_5_8_8_1 constant Cs2=0.125 using TASK-097 Re550 level0 mesh/restart read-only. Two sequential matched seven-step runs, dt=0.000125; sample every step, weight only steps 3–7, write step 7. Export-off/on pair; compare populated coefficient bins against 0.125 within file precision and require exact existing stress/numerical flow agreement. Proposed solver allocation debug-gpu, one GPU, four CPUs, 16 GiB, ten minutes. Preserve identities/inputs/logs; stop on failure, no automatic reruns. Prepare exact commands and return to user before launching.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
