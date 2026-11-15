@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 19:12'
+updated_date: '2026-11-15 19:14'
 labels: []
 dependencies: []
 references:
@@ -74,6 +74,8 @@ User approved initialization repair and rebuild/relink only. Add a regression fo
 User approved fresh solver-check setup only, explicitly return before launch. Preserve both previous experiment directories and archive current setup/launch/checker scripts. Prepare runs/task111-stage2-initialized with solver SHA256 6f8ae78ca0098dcd384b9825d83da90fe579a38f363b42a21eafad38ea145c47. Keep constant actor Cs2=0.125, seven-step schedule, original mesh/restart, exact comparisons and resource limits unchanged. Run CPU-only setup/checker tests and identity checks in debug-gpu, record evidence and proposed submission command; do not submit the solver script.
 
 User explicitly approved launching the prepared initialized pair and closing Task111 if all checks pass. Submit scripts/slurm-task111-verification.sh once, monitor the bounded off/on pair, preserve outputs and scheduler evidence, and stop without retries on failure. If successful, review all acceptance criteria against Stage1 and Stage2 evidence, document limitations and results, then close the task.
+
+User approved checker repair and proceeding to closure if existing-output checks pass; no solver reruns. Add uppercase-header regression and run red/green CPU-only checks in debug-gpu. Preserve the original run manifest and checker bytes; create a separate postprocessing view of existing outputs with a manifest differing only in the corrected checker hash. Verify all original identities against archived original checker before recording that update. Run complete pair comparisons, record provenance/results, then review acceptance criteria and close if justified.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
