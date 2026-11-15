@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 07:24'
+updated_date: '2026-11-15 07:26'
 labels: []
 dependencies: []
 references:
@@ -17,6 +17,8 @@ references:
   - charles/src/BFM_RL_HC_TEST/cti_solver_ig_gpu.cu
   - configs/cma_Re550_level0_11bins_magnitude_sigma3em1_warmup250k/charles_ig.in
   - tests/test_plot_cma_training_stress_profiles.py
+  - docs/cs2-applied.md
+  - docs/task111-stage1.md
 type: feature
 ordinal: 109000
 ---
@@ -68,4 +70,6 @@ Job 6257894 COMPLETED: all 155 focused CPU/GPU checks passed in 29.04 s on d-7-1
 Build-only job 6257895 failed before compilation because its fresh native build lacked the shared toolchain profile stamp; fixed build script to use scripts/configure_native.py before compiling. No solver was executed.
 
 Build-only job 6257913 correctly refused the initial native cache because it had inherited the Conda C++ compiler rather than the solver-pinned compiler. No compilation or solver execution occurred. Updated both Stage 1 scripts to source the pinned TXE1 environment and use scripts/configure_native.py with a fresh build/task111-pinned directory. Repeating all 155 CPU/GPU tests under the shared solver toolchain as job 6257916 before the solver build.
+
+Pinned-toolchain rerun 6257916 COMPLETED on debug-gpu/d-7-1-1: 155 passed in 28.86 s. Shared-profile build-only allocation 6257919 is now compiling this worktree solver; no solver execution. Authoritative native build directory: build/task111-pinned.
 <!-- SECTION:NOTES:END -->
