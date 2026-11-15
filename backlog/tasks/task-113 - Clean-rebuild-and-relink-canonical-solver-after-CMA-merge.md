@@ -37,6 +37,8 @@ User explicitly approved rebuilding native libraries and the original-checkout c
 Submitted build-only job 6262237: debug-gpu/default_group,4 CPUs,16GiB,30min,no GPU. Preflight found no active jobs/local solver; txe1 profile selected. Preserved canonical executable/native archives in build/task113/backup; tracked non-backlog file and historical executable hashes retained. User config/test edits left untouched. Evidence and reproducible script: build/task113/. No solver execution.
 
 Job6262237 COMPLETED0:0 on d-7-5-1 in2m34s; peak batch RSS1842212K;4CPUs/16GiB/no GPU. Both native-txe1 archives clean-built, canonical CharLES/common/core clean-built and linked with explicit project/native paths. ldd resolved all libraries; cuobjdump found35sm_70 ELF and35PTX units. Tracked non-backlog source, historical executable, backup hashes and before/after git status all match. git diff --check passed. No tests, solver launch or GPU execution. Evidence build/task113/{build.log,after.sha256,ldd.txt,cuda-elf.txt,cuda-ptx.txt,accounting.txt,source-after.txt,historical-after.txt}; backup retained.
+
+Correction: inspection output contains 36 sm_70 ELF images and 36 PTX units (not 35); both image-list files have 36 entries.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
