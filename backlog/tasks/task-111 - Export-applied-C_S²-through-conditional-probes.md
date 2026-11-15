@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 08:52'
+updated_date: '2026-11-15 08:54'
 labels: []
 dependencies: []
 references:
@@ -97,4 +97,6 @@ Startup-order repair implemented: removed the late b_defer_rl_smag_to_gpu check 
 Repair/rebuild handoff: clean build/relink job6258536 COMPLETED exit0 on debug-gpu/d-7-1-2 in1:59,4CPUs/16GiB/no GPU/30min cap. Native libraries and canonical solver compiled/linked; ldd reports no missing shared libraries. Native library SHA256 values unchanged. Rebuilt solver SHA256 e63e045035f21617ac4b07d9a959872053be38bbb71c3005864627f41dda9701. Evidence artifacts/task111/build-6258536/{sha256.txt,ldd.txt,build.log,...}, artifacts/task111/startup-6258535.xml (22 passed), artifacts/task111/startup-repair-accounting.txt, slurm_logs/task111-build-6258536.out. Updated docs/task111-stage2.md with repair, test failures/environment corrections, exact successful commands and build result. git diff --check passes. NO SOLVER INVOCATION after repair; no GPU execution, no failed-pair regeneration. Original run inputs/manifest/logs preserved; old manifest intentionally remains bound to failed-run executable. Another solver attempt requires separately agreed replacement-pair setup and launch scope. Returning to user before relaunch as requested; task remains In Progress.
 
 User authorized two replacement runs in addition to the retained failed original attempt, superseding the original total-two-attempt limit only for this replacement pair. No further retries authorized.
+
+Fresh replacement pair explicitly approved by user, prepared at runs/task111-stage2-repaired using rebuilt solver e63e045035f21617ac4b07d9a959872053be38bbb71c3005864627f41dda9701. Preserved original failed directory and copied original preparation/launch/checker files to artifacts/task111/original-launch-scripts/. Only pin/path updates; actor, schedule, rules and limits unchanged. CPU-only debug-gpu setup6258574 COMPLETED exit0 on d-7-1-2 in3s:8 checker tests passed, policy/manifest verification and shell syntax passed. Submitted once: sbatch --parsable --dependency=afterok:6258574 scripts/slurm-task111-verification.sh, job6258575. FAILED exit255 on debug-gpu/d-7-1-1 in12s,4CPUs/16GiB/one Volta GPU/10min cap. Off ran03:53:18–03:53:23 EST and completed7steps. On began03:53:23, passed repaired guard and registered/allocated CS2_APPLIED, then stopped before flow advancement: checkRegisteredData() failed: cv DN CS2_APPLIED has uninitialized values. Field lacks host initialization before the startup registered-data check, which precedes its first GPU population. No on restart or coefficient-probe outputs; pair checker not reached. No production code change or further retry. Evidence runs/task111-stage2-repaired/{off,on}/solver.log and execution/allocation.log, slurm_logs/task111-verify-6258575.{out,err}, artifacts/task111/replacement-accounting-6258575.txt. Task remains In Progress; report second startup blocker and seek approval before repair/rebuild or any additional solver launch.
 <!-- SECTION:NOTES:END -->
