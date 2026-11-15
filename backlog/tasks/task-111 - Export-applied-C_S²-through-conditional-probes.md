@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 08:54'
+updated_date: '2026-11-15 18:57'
 labels: []
 dependencies: []
 references:
@@ -68,6 +68,8 @@ User approved solver launch. Submit the prepared, unchanged scripts/slurm-task11
 User approved startup-order repair, regression checks and rebuild/relink only. Inspect GPU-support validation at field registration; add a regression that rejects reliance on the late initIg flag, fix at the correct startup boundary, execute checks only in debug-gpu, rebuild/relink with the shared pinned toolchain. Return before any solver relaunch; preserve failed pair and do not regenerate or submit it.
 
 User explicitly approved preparation and launch of one fresh replacement off/on pair after startup repair. Preserve runs/task111-stage2 and its failed outputs. Use runs/task111-stage2-repaired with rebuilt solver SHA256 e63e045035f21617ac4b07d9a959872053be38bbb71c3005864627f41dda9701; keep constant actor, seven-step schedule, fixed comparison rules and resource limits unchanged. CPU-only debug-gpu setup/checks followed by one GPU debug-gpu submission, exactly two sequential replacement solver invocations; no automatic retries. Record outcomes and remaining limitations.
+
+User approved initialization repair and rebuild/relink only. Add a regression for host coefficient initialization before the registered-data check, initialize the optional owned-cell field at initIgDataFinish before the first GPU evaluation, and run focused checks only in debug-gpu. Clean rebuild/relink with the pinned shared toolchain and record hashes/link checks. Preserve both failed experiment directories; do not prepare or launch another solver pair.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
