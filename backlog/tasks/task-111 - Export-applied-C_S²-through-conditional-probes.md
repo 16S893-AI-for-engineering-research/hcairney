@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 08:49'
+updated_date: '2026-11-15 08:52'
 labels: []
 dependencies: []
 references:
@@ -66,6 +66,8 @@ Stage 2 setup approved; stop before solver submission. Prepare ordinary LOCAL_AC
 User approved solver launch. Submit the prepared, unchanged scripts/slurm-task111-verification.sh once; monitor the bounded sequential off/on pair, retain results and scheduler evidence, and stop without reruns on failure.
 
 User approved startup-order repair, regression checks and rebuild/relink only. Inspect GPU-support validation at field registration; add a regression that rejects reliance on the late initIg flag, fix at the correct startup boundary, execute checks only in debug-gpu, rebuild/relink with the shared pinned toolchain. Return before any solver relaunch; preserve failed pair and do not regenerate or submit it.
+
+User explicitly approved preparation and launch of one fresh replacement off/on pair after startup repair. Preserve runs/task111-stage2 and its failed outputs. Use runs/task111-stage2-repaired with rebuilt solver SHA256 e63e045035f21617ac4b07d9a959872053be38bbb71c3005864627f41dda9701; keep constant actor, seven-step schedule, fixed comparison rules and resource limits unchanged. CPU-only debug-gpu setup/checks followed by one GPU debug-gpu submission, exactly two sequential replacement solver invocations; no automatic retries. Record outcomes and remaining limitations.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -93,4 +95,6 @@ Approved solver pair submitted once with sbatch --parsable scripts/slurm-task111
 Startup-order repair implemented: removed the late b_defer_rl_smag_to_gpu check from parseIg() field registration; added LOCAL_CS2_APPLIED rejection to the existing entry-point guard for builds lacking BUILD_CUDA or CHANNEL_SGS_LOCAL. GPU/local builds register the field normally; SGS_MODEL validation unchanged. Added real-preprocessor coverage of entry-point guards for CPU, CPU+local, HIP+local, CUDA without local, and CUDA+local, plus regression forbidding reliance on the late flag during registration. All tests remain inside CPU-only debug-gpu allocations:6258515 intended red (5 failed/3 passed);6258520 had21 passed/1 failed due to omitted JSON include/compiler environment;6258526 shell wrapper rejected pipefail before tests (no tests executed). Replaced wrapper with reproducible Bash scripts/check-task111-startup.sh sourcing the shared toolchain/include settings. Job6258535 COMPLETED on d-7-1-2,22 passed in2.05s (elapsed3s),4CPUs/16GiB/no GPU. Dependency-blocked build jobs6258524/6258527 cancelled without execution. Approved build-only job6258536 is clean-building/relinking using scripts/build-task111.sh,4CPUs/16GiB/no GPU/30min on debug-gpu. No solver execution or input regeneration; failed pair preserved. Will return before any solver relaunch.
 
 Repair/rebuild handoff: clean build/relink job6258536 COMPLETED exit0 on debug-gpu/d-7-1-2 in1:59,4CPUs/16GiB/no GPU/30min cap. Native libraries and canonical solver compiled/linked; ldd reports no missing shared libraries. Native library SHA256 values unchanged. Rebuilt solver SHA256 e63e045035f21617ac4b07d9a959872053be38bbb71c3005864627f41dda9701. Evidence artifacts/task111/build-6258536/{sha256.txt,ldd.txt,build.log,...}, artifacts/task111/startup-6258535.xml (22 passed), artifacts/task111/startup-repair-accounting.txt, slurm_logs/task111-build-6258536.out. Updated docs/task111-stage2.md with repair, test failures/environment corrections, exact successful commands and build result. git diff --check passes. NO SOLVER INVOCATION after repair; no GPU execution, no failed-pair regeneration. Original run inputs/manifest/logs preserved; old manifest intentionally remains bound to failed-run executable. Another solver attempt requires separately agreed replacement-pair setup and launch scope. Returning to user before relaunch as requested; task remains In Progress.
+
+User authorized two replacement runs in addition to the retained failed original attempt, superseding the original total-two-attempt limit only for this replacement pair. No further retries authorized.
 <!-- SECTION:NOTES:END -->
