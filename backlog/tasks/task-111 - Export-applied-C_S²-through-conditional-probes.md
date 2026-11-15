@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 08:19'
+updated_date: '2026-11-15 08:27'
 labels: []
 dependencies: []
 references:
@@ -19,6 +19,8 @@ references:
   - tests/test_plot_cma_training_stress_profiles.py
   - docs/cs2-applied.md
   - docs/task111-stage1.md
+  - docs/task111-stage2.md
+  - scripts/slurm-task111-verification.sh
 type: feature
 ordinal: 109000
 ---
@@ -77,4 +79,6 @@ Pinned-toolchain rerun 6257916 COMPLETED on debug-gpu/d-7-1-1: 155 passed in 28.
 
 Stage 1 handoff: pinned GPU/CPU allocation 6257916 passed all 155 checks (28.86 s); clean solver build allocation 6257919 COMPLETED, exit 0 (1:59), on debug-gpu/d-7-1-2. Solver compiled and linked, shared libraries resolved, hashes/logs saved in artifacts/task111/build-6257919/. No solver executable was invoked. Full evidence and all development failures/commands are recorded in docs/task111-stage1.md and artifacts/task111/accounting.txt. Usage: docs/cs2-applied.md; add LOCAL_CS2_APPLIED and VARS cs2_applied.
 AC2/AC3 checked against native GPU and CPU integration evidence. AC1 implementation and documentation are in place, but its actual conditional-probe readability claim is deliberately left unchecked pending Stage 2 rather than inferred from source-only checks. AC4 is satisfied for all Stage 1 executions; remains unchecked because it also covers future Stage 2 runs. No Stage 2 run has occurred. Task stays In Progress pending user agreement on the exact two-run experiment and its budgets, comparisons and launch commands.
+
+Stage 2 setup only, per user instruction to return before launching. Agreed ordinary LOCAL_ACTOR cell_relu_5_8_8_1 constant Cs2=0.125; generated runs/task111-stage2/{off,on}/charles_ig.in, constant.dpg, deployment.json and manifest.json. Seven steps at dt=0.000125; sample each step with volume weights only for steps3–7 and write at7. Read-only mesh/restart hashes match TASK-097. Only input differences are LOCAL_CS2_APPLIED and appended cs2_applied. Uses Stage1 solver SHA256 dbe82e2da8e6bbe222bb98fe864bce50935e194b521f7537af759c906da220a9, no rebuild. Added preparation/checker module, eight synthetic checker tests, CPU-only setup script, and bounded scripts/slurm-task111-verification.sh. Fixed comparison rules: exact all seven numerical restart record pairs and all existing stress/bin columns; coefficient mean/min/max 0.125 within5e-9 (8-significant-digit output). Constant test deliberately does not establish timestep freshness, accepted by user. CPU-only debug-gpu job6258382: intended missing-module red, exit2. CPU-only setup job6258393 COMPLETED exit0 on d-7-1-2 in1:31, four CPUs/16GiB/no GPU, eight tests passed in0.23s; generated inputs, verified policy parameters/all pinned hashes, bash syntax passed. No test ran on login node. Evidence slurm_logs/task111-setup-{red-6258382,6258393}.out, artifacts/task111/stage2-setup-6258393.xml and stage2-manifest-6258393.sha256. Exact experiment/commands/limitations in docs/task111-stage2.md. Proposed submission sbatch --parsable scripts/slurm-task111-verification.sh: one debug-gpu Volta GPU,4CPUs,16GiB,10min; sequential off/on mpirun -np1 invocations each capped200s plus15s kill grace. Exclusive execution directory prevents accidental repeat; no automatic retries. SOLVER SCRIPT NOT SUBMITTED; no solver or GPU execution. Await explicit launch approval.
 <!-- SECTION:NOTES:END -->
