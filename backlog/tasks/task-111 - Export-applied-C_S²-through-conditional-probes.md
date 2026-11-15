@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 07:12'
+updated_date: '2026-11-15 07:21'
 labels: []
 dependencies: []
 references:
@@ -57,3 +57,10 @@ Stage 1 only; Stage 2 remains gated on a later explicit agreement.
 3. Extend focused native fixtures for clipped outputs, batch reuse, cap independence, disabled export and failures, plus CPU source integration checks. Build and execute all checks only in bounded debug-gpu allocations, recording commands, job IDs and results. No real flow simulation.
 4. Record Stage 1 evidence and ask the user to agree Stage 2 case, policy, schedule, budgets, comparisons and exact two launch commands.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Stage 1 implementation in place: optional caller-owned device coefficient export for actor/CMA, per-batch same-stream copies, unchanged sticky finish boundary, opt-in LOCAL_CS2_APPLIED registration/allocation/host sync/cleanup. Added focused synthetic GPU checks and docs/cs2-applied.md. No solver execution.
+All test executions so far used debug-gpu, one node/task, four CPUs, 16 GiB, one Volta GPU, 20 min ceiling, command sbatch --parsable --output=slurm_logs/task111-%j.out scripts/test-task111.sh <test paths>. Job 6257818: intended red test, 2 missing cs2_applied failures. Job 6257863: 151 passed, 4 failed (new fixture missing snapshot provenance arguments; existing C++ source check missing JSON include environment). Job 6257879: 152 passed, 3 failed (new fixture attempted overwrite of its template snapshot). Fixed test setup only; production GPU checks passing in both latter jobs. Job 6257873 was dependency-blocked and cancelled before execution. Full rerun submitted as 6257894. Stage 2 still gated.
+<!-- SECTION:NOTES:END -->
