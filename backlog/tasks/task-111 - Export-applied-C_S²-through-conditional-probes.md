@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 07:26'
+updated_date: '2026-11-15 07:29'
 labels: []
 dependencies: []
 references:
@@ -42,8 +42,8 @@ Relevant source locations are starting points for implementation research, not a
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Stage 1: cs2_applied is a registered conditional-probe-readable cell field for ordinary LOCAL_ACTOR and CMA, containing the directly clipped C_S² before the viscosity cap, with documented semantics and example probe syntax.
-- [ ] #2 Stage 1: Exported coefficients come from the evaluation that produced sampled mu_sgs; export requires no additional policy evaluation and handles evaluator batch-buffer reuse, field lifetime, host/device synchronization, and evaluation failures safely.
-- [ ] #3 Stage 1: Focused small tests cover known clipped outputs, multiple evaluator batches, ordinary actor and CMA paths, viscosity-cap independence, and unchanged behavior when export is not requested; GPU copying is exercised on an actual GPU without a real flow simulation.
+- [x] #2 Stage 1: Exported coefficients come from the evaluation that produced sampled mu_sgs; export requires no additional policy evaluation and handles evaluator batch-buffer reuse, field lifetime, host/device synchronization, and evaluation failures safely.
+- [x] #3 Stage 1: Focused small tests cover known clipped outputs, multiple evaluator batches, ordinary actor and CMA paths, viscosity-cap independence, and unchanged behavior when export is not requested; GPU copying is exercised on an actual GPU without a real flow simulation.
 - [ ] #4 Both stages: Every test execution, including CPU-only tests during development, runs in a Slurm debug-gpu allocation, with allocation IDs, commands, and results recorded.
 - [ ] #5 Stage 2 gate: Stage 1 results are recorded before the user agrees the exact two-run solver experiment and its budgets, comparison rules, and launch commands; no solver-check run occurs before that agreement.
 - [ ] #6 Stage 2: Exactly two approved short matched solver runs, without and with export, demonstrate that CONDITIONAL_PROBE reads cs2_applied, samples current values, and produces expected collection-window bin averages for a known policy.
@@ -72,4 +72,7 @@ Build-only job 6257895 failed before compilation because its fresh native build 
 Build-only job 6257913 correctly refused the initial native cache because it had inherited the Conda C++ compiler rather than the solver-pinned compiler. No compilation or solver execution occurred. Updated both Stage 1 scripts to source the pinned TXE1 environment and use scripts/configure_native.py with a fresh build/task111-pinned directory. Repeating all 155 CPU/GPU tests under the shared solver toolchain as job 6257916 before the solver build.
 
 Pinned-toolchain rerun 6257916 COMPLETED on debug-gpu/d-7-1-1: 155 passed in 28.86 s. Shared-profile build-only allocation 6257919 is now compiling this worktree solver; no solver execution. Authoritative native build directory: build/task111-pinned.
+
+Stage 1 handoff: pinned GPU/CPU allocation 6257916 passed all 155 checks (28.86 s); clean solver build allocation 6257919 COMPLETED, exit 0 (1:59), on debug-gpu/d-7-1-2. Solver compiled and linked, shared libraries resolved, hashes/logs saved in artifacts/task111/build-6257919/. No solver executable was invoked. Full evidence and all development failures/commands are recorded in docs/task111-stage1.md and artifacts/task111/accounting.txt. Usage: docs/cs2-applied.md; add LOCAL_CS2_APPLIED and VARS cs2_applied.
+AC2/AC3 checked against native GPU and CPU integration evidence. AC1 implementation and documentation are in place, but its actual conditional-probe readability claim is deliberately left unchecked pending Stage 2 rather than inferred from source-only checks. AC4 is satisfied for all Stage 1 executions; remains unchecked because it also covers future Stage 2 runs. No Stage 2 run has occurred. Task stays In Progress pending user agreement on the exact two-run experiment and its budgets, comparisons and launch commands.
 <!-- SECTION:NOTES:END -->
