@@ -5,6 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 21:03'
+updated_date: '2026-11-15 21:04'
 labels: []
 dependencies: []
 type: chore
@@ -29,3 +30,9 @@ User explicitly approved rebuilding native libraries and the original-checkout c
 <!-- SECTION:PLAN:BEGIN -->
 1. Check active jobs, local settings and writable paths; retain pre-build identities and backup canonical binaries. 2. Submit one CPU-only debug-gpu build job (4 CPUs,16GiB,30min); clean-build native-txe1 and canonical CharLES using documented settings. 3. Inspect dependencies and sm_70 ELF/PTX, compare preserved files, record results and release allocation.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Submitted build-only job 6262237: debug-gpu/default_group,4 CPUs,16GiB,30min,no GPU. Preflight found no active jobs/local solver; txe1 profile selected. Preserved canonical executable/native archives in build/task113/backup; tracked non-backlog file and historical executable hashes retained. User config/test edits left untouched. Evidence and reproducible script: build/task113/. No solver execution.
+<!-- SECTION:NOTES:END -->
