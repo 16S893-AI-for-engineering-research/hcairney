@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 18:57'
+updated_date: '2026-11-15 18:59'
 labels: []
 dependencies: []
 references:
@@ -101,4 +101,6 @@ Repair/rebuild handoff: clean build/relink job6258536 COMPLETED exit0 on debug-g
 User authorized two replacement runs in addition to the retained failed original attempt, superseding the original total-two-attempt limit only for this replacement pair. No further retries authorized.
 
 Fresh replacement pair explicitly approved by user, prepared at runs/task111-stage2-repaired using rebuilt solver e63e045035f21617ac4b07d9a959872053be38bbb71c3005864627f41dda9701. Preserved original failed directory and copied original preparation/launch/checker files to artifacts/task111/original-launch-scripts/. Only pin/path updates; actor, schedule, rules and limits unchanged. CPU-only debug-gpu setup6258574 COMPLETED exit0 on d-7-1-2 in3s:8 checker tests passed, policy/manifest verification and shell syntax passed. Submitted once: sbatch --parsable --dependency=afterok:6258574 scripts/slurm-task111-verification.sh, job6258575. FAILED exit255 on debug-gpu/d-7-1-1 in12s,4CPUs/16GiB/one Volta GPU/10min cap. Off ran03:53:18–03:53:23 EST and completed7steps. On began03:53:23, passed repaired guard and registered/allocated CS2_APPLIED, then stopped before flow advancement: checkRegisteredData() failed: cv DN CS2_APPLIED has uninitialized values. Field lacks host initialization before the startup registered-data check, which precedes its first GPU population. No on restart or coefficient-probe outputs; pair checker not reached. No production code change or further retry. Evidence runs/task111-stage2-repaired/{off,on}/solver.log and execution/allocation.log, slurm_logs/task111-verify-6258575.{out,err}, artifacts/task111/replacement-accounting-6258575.txt. Task remains In Progress; report second startup blocker and seek approval before repair/rebuild or any additional solver launch.
+
+Initialization repair approved by user, with no solver relaunch. Added regression extracting and executing the actual host initialization block with sentinel-filled cells, disabled export and an empty partition. Red CPU-only debug-gpu job6261701 failed as intended (1 failed/22 passed). Initialized optional cs2_applied host cells to zero in initIgDataFinish before SGS setup, matching the deferred zero-viscosity startup state and leaving normal GPU evaluation/export unchanged. Green CPU-only debug-gpu job6261702 COMPLETED exit0 on d-7-5-1:23 passed in1.96s,4CPUs/16GiB/5min cap/no GPU. Commands: sbatch --parsable scripts/check-task111-startup.sh (both checks). Clean build/relink submitted with sbatch --parsable --dependency=afterok:6261702 --output=slurm_logs/task111-build-%j.out scripts/build-task111.sh as6261703. No solver invocation, no input regeneration; both failed experiment directories preserved.
 <!-- SECTION:NOTES:END -->
