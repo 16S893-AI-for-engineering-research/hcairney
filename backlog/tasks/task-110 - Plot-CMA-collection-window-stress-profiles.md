@@ -1,9 +1,11 @@
 ---
 id: TASK-110
 title: Plot CMA collection-window stress profiles
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-15 00:26'
+updated_date: '2026-11-15 00:26'
 labels: []
 dependencies: []
 ordinal: 108000
