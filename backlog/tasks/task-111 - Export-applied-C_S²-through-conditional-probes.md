@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 08:38'
+updated_date: '2026-11-15 08:42'
 labels: []
 dependencies: []
 references:
@@ -64,6 +64,8 @@ Stage 1 only; Stage 2 remains gated on a later explicit agreement.
 Stage 2 setup approved; stop before solver submission. Prepare ordinary LOCAL_ACTOR cell_relu_5_8_8_1 constant Cs2=0.125 using TASK-097 Re550 level0 mesh/restart read-only. Two sequential matched seven-step runs, dt=0.000125; sample every step, weight only steps 3–7, write step 7. Export-off/on pair; compare populated coefficient bins against 0.125 within file precision and require exact existing stress/numerical flow agreement. Proposed solver allocation debug-gpu, one GPU, four CPUs, 16 GiB, ten minutes. Preserve identities/inputs/logs; stop on failure, no automatic reruns. Prepare exact commands and return to user before launching.
 
 User approved solver launch. Submit the prepared, unchanged scripts/slurm-task111-verification.sh once; monitor the bounded sequential off/on pair, retain results and scheduler evidence, and stop without reruns on failure.
+
+User approved startup-order repair, regression checks and rebuild/relink only. Inspect GPU-support validation at field registration; add a regression that rejects reliance on the late initIg flag, fix at the correct startup boundary, execute checks only in debug-gpu, rebuild/relink with the shared pinned toolchain. Return before any solver relaunch; preserve failed pair and do not regenerate or submit it.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
