@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 07:10'
+updated_date: '2026-11-15 07:12'
 labels: []
 dependencies: []
 references:
@@ -47,3 +47,13 @@ Relevant source locations are starting points for implementation research, not a
 - [ ] #6 Stage 2: Exactly two approved short matched solver runs, without and with export, demonstrate that CONDITIONAL_PROBE reads cs2_applied, samples current values, and produces expected collection-window bin averages for a known policy.
 - [ ] #7 Stage 2: Comparisons between the two runs meet the pre-agreed unchanged-flow and existing-stress checks; preserve run inputs, build identities, logs, and comparison results, and document any limitations.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Stage 1 only; Stage 2 remains gated on a later explicit agreement.
+1. Add an optional caller-owned device destination for clipped coefficients to ordinary actor and CMA apply calls, keeping existing entry points unchanged. Copy each evaluated batch on its stream before buffer reuse; retain the existing all-batch failure boundary.
+2. Add opt-in LOCAL_CS2_APPLIED solver field registration, device lifetime, and host synchronization alongside mu_sgs; document semantics and conditional-probe syntax.
+3. Extend focused native fixtures for clipped outputs, batch reuse, cap independence, disabled export and failures, plus CPU source integration checks. Build and execute all checks only in bounded debug-gpu allocations, recording commands, job IDs and results. No real flow simulation.
+4. Record Stage 1 evidence and ask the user to agree Stage 2 case, policy, schedule, budgets, comparisons and exact two launch commands.
+<!-- SECTION:PLAN:END -->
