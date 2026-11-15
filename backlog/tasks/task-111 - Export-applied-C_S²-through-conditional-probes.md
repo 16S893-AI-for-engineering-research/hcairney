@@ -1,9 +1,11 @@
 ---
 id: TASK-111
 title: Export applied C_S² through conditional probes
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-15 07:03'
+updated_date: '2026-11-15 07:10'
 labels: []
 dependencies: []
 references:
