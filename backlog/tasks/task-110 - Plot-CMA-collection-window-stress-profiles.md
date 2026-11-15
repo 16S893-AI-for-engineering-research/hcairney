@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 00:26'
-updated_date: '2026-11-15 00:26'
+updated_date: '2026-11-15 00:27'
 labels: []
 dependencies: []
 ordinal: 108000
@@ -24,3 +24,12 @@ Velocity plots do not show how molecular, resolved, and modeled stresses contrib
 - [ ] #3 Integrate with analysis and support fresh-process filenames, missing data, and useful errors
 - [ ] #4 Tests cover stress arithmetic, windows, discovery and plotting
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add tests for stress decomposition and collection windows, then implement a standalone plotter using force normalization already provided by read_utau.
+2. Discover continuous and fresh-process probe files, use segment/campaign evaluation settings and worker start steps, and reject mismatched windows or incomplete force sampling.
+3. Write comparable frames to segment/stress_profiles/worker and add a separate movie pass so velocity and stress frames are not mixed.
+4. Run plotting regressions and a read-only calculation plus temporary-directory rendering using the supplied run.
+<!-- SECTION:PLAN:END -->
