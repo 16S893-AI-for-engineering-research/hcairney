@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 08:42'
+updated_date: '2026-11-15 08:47'
 labels: []
 dependencies: []
 references:
@@ -89,4 +89,6 @@ Stage 2 setup only, per user instruction to return before launching. Agreed ordi
 User explicitly authorized the prepared solver check. Launch authorization covers exactly the documented two sequential seven-step runs and fixed debug-gpu limits/comparison rules.
 
 Approved solver pair submitted once with sbatch --parsable scripts/slurm-task111-verification.sh as job6258464. FAILED exit255 on debug-gpu/d-7-1-1 after8s, four CPUs/16GiB/one Volta GPU, ten-minute cap. Export-off ran 03:37:44–03:37:49 EST, completed seven steps and wrote seven SLES files plus stress.00000007.cp. Export-on started03:37:49 and failed before flow advancement: LOCAL_CS2_APPLIED requires the CUDA GPU executable. Same pinned GPU executable used for both runs. Read-only diagnosis: cti_solver_ig.cpp registration checks b_defer_rl_smag_to_gpu in parseIg(), but charles_ig.cu sets that flag only after parseIg()/parseIgGpu(), immediately before initIg(); hence false rejection during GPU startup. No code fix, build, extra solver launch or retry performed. Pair comparisons did not execute; cs2_applied probe readability remains unqualified. Evidence runs/task111-stage2/{off,on}/solver.log, execution/allocation.log, slurm_logs/task111-verify-6258464.{out,err}, artifacts/task111/stage2-accounting-6258464.txt. Task remains In Progress; report blocker and seek approval before repair/rebuild/new run scope.
+
+Startup-order repair implemented: removed the late b_defer_rl_smag_to_gpu check from parseIg() field registration; added LOCAL_CS2_APPLIED rejection to the existing entry-point guard for builds lacking BUILD_CUDA or CHANNEL_SGS_LOCAL. GPU/local builds register the field normally; SGS_MODEL validation unchanged. Added real-preprocessor coverage of entry-point guards for CPU, CPU+local, HIP+local, CUDA without local, and CUDA+local, plus regression forbidding reliance on the late flag during registration. All tests remain inside CPU-only debug-gpu allocations:6258515 intended red (5 failed/3 passed);6258520 had21 passed/1 failed due to omitted JSON include/compiler environment;6258526 shell wrapper rejected pipefail before tests (no tests executed). Replaced wrapper with reproducible Bash scripts/check-task111-startup.sh sourcing the shared toolchain/include settings. Job6258535 COMPLETED on d-7-1-2,22 passed in2.05s (elapsed3s),4CPUs/16GiB/no GPU. Dependency-blocked build jobs6258524/6258527 cancelled without execution. Approved build-only job6258536 is clean-building/relinking using scripts/build-task111.sh,4CPUs/16GiB/no GPU/30min on debug-gpu. No solver execution or input regeneration; failed pair preserved. Will return before any solver relaunch.
 <!-- SECTION:NOTES:END -->
