@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-15 07:03'
-updated_date: '2026-11-15 19:09'
+updated_date: '2026-11-15 19:11'
 labels: []
 dependencies: []
 references:
@@ -72,6 +72,8 @@ User explicitly approved preparation and launch of one fresh replacement off/on 
 User approved initialization repair and rebuild/relink only. Add a regression for host coefficient initialization before the registered-data check, initialize the optional owned-cell field at initIgDataFinish before the first GPU evaluation, and run focused checks only in debug-gpu. Clean rebuild/relink with the pinned shared toolchain and record hashes/link checks. Preserve both failed experiment directories; do not prepare or launch another solver pair.
 
 User approved fresh solver-check setup only, explicitly return before launch. Preserve both previous experiment directories and archive current setup/launch/checker scripts. Prepare runs/task111-stage2-initialized with solver SHA256 6f8ae78ca0098dcd384b9825d83da90fe579a38f363b42a21eafad38ea145c47. Keep constant actor Cs2=0.125, seven-step schedule, original mesh/restart, exact comparisons and resource limits unchanged. Run CPU-only setup/checker tests and identity checks in debug-gpu, record evidence and proposed submission command; do not submit the solver script.
+
+User explicitly approved launching the prepared initialized pair and closing Task111 if all checks pass. Submit scripts/slurm-task111-verification.sh once, monitor the bounded off/on pair, preserve outputs and scheduler evidence, and stop without retries on failure. If successful, review all acceptance criteria against Stage1 and Stage2 evidence, document limitations and results, then close the task.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -109,4 +111,6 @@ Initialization repair approved by user, with no solver relaunch. Added regressio
 Initialization repair rebuild/relink handoff: job6261703 COMPLETED exit0 on debug-gpu/d-7-5-1 in2:02,4CPUs/16GiB/no GPU/30min cap. Canonical executable charles/src/BFM_RL_HC_TEST/charles_ig_gpu.exe rebuilt and linked with pinned shared toolchain; ldd reports no missing libraries. Solver SHA256 6f8ae78ca0098dcd384b9825d83da90fe579a38f363b42a21eafad38ea145c47; native library hashes unchanged. Evidence artifacts/task111/build-6261703/, artifacts/task111/initialization-repair-accounting.txt, slurm_logs/task111-build-6261703.out. Updated docs/cs2-applied.md and docs/task111-stage2.md with startup semantics, exact commands, regression and build results. No solver invocation or GPU execution; both failed pairs and manifests preserved. Real probe/flow acceptance criteria remain unproven, so task remains In Progress. Returning after repair/rebuild as requested; no further solver launch authorized.
 
 Fresh setup only completed as requested; NO solver submission. Prepared runs/task111-stage2-initialized/{off,on} with rebuilt solver SHA256 6f8ae78ca0098dcd384b9825d83da90fe579a38f363b42a21eafad38ea145c47. Both failed directories preserved; previous setup/launch/checker files archived at artifacts/task111/pre-initialization-launch-scripts/. Same constant actor0.125, mesh/restart, seven-step dt0.000125 schedule, collection3–7, exact flow/stress rules and coefficient tolerance5e-9. CPU-only debug-gpu setup6261715 COMPLETED exit0 on d-7-5-1 in1:01,4CPUs/16GiB/no GPU/5min cap:8 tests passed in0.09s, policy/manifest identities verified, launch script syntax passed. Command sbatch --parsable scripts/prepare-task111-stage2.sh. Evidence slurm_logs/task111-setup-6261715.out, artifacts/task111/stage2-setup-6261715.xml, stage2-manifest-6261715.sha256, initialized-setup-accounting-6261715.txt. Updated docs/task111-stage2.md. Proposed launch sbatch --parsable scripts/slurm-task111-verification.sh remains NOT SUBMITTED; same one Volta GPU/4CPUs/16GiB/10min, sequential off/on with200s per invocation+15s kill grace, stop on failure/no retries. Returning before launch; await explicit authorization.
+
+Launch authorization received for the prepared runs/task111-stage2-initialized pair. No input, build or comparison-rule changes authorized or needed.
 <!-- SECTION:NOTES:END -->
