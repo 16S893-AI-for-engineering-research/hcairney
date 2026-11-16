@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 05:16'
+updated_date: '2026-11-16 05:20'
 labels: []
 dependencies: []
 references:
@@ -67,6 +67,8 @@ User approved CPU checker implementation/tests and one clean workstation build. 
 Approved CPU checker/build step complete with a build blocker. Instantaneous freeze/check implementation and 426 CPU regression tests passed. First clean build attempt: native libraries built; direct executable target failed after cleaning because common libraries were absent. No retry made. Await approval for a second 900 s build using the existing charles_ig_gpu wrapper target (builds core/common then solver). GPU queries, preparation and solver launches remain separately unapproved.
 
 User approved one additional build attempt using existing charles_ig_gpu wrapper (core/common then solver), four workers, 900 s aggregate timeout, same workstation/native profile. Preserve build-01 evidence/backup and write build-02 logs/identities. GPUs hidden; no device query/test, precursor preparation or solver launch. Stop on failure without further retry.
+
+Second separately approved clean build completed successfully: corrected charles_ig_gpu wrapper, four workers, 900 s timeout, exit 0 in 156 s. File-only CUDA/dependency/link/hash checks passed. No source repair, GPU query/device test, precursor preparation or solver launch. Next: assemble exact two-run approval receipt with final code/build pins and obtain separate GPU/preparation/launch approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -87,6 +89,8 @@ User approved CPU-only inspection and concrete planning for Stage 2. Build and l
 CPU/file-only Stage 2 inspection passed for existing level1 mesh/mapping/reference (133120 scored cells, 29 bins), ordinary source restart STEP 2000000/TIME 148.9814086105636, and full CPU load of production-actor.json (ReLU 5-8-8-1). Workstation tools/dependencies exist: CUDA 12.4.99, GCC 8.5.0, CMake 3.26.5, sm_80 profile; existing executable loader trace has no missing dependencies. GPU 2 availability/model/UUID not queried. No configure/build/relink, precursor preparation, solver launch or GPU context. Evidence: artifacts/task120/stage2-inspection/{inspect_inputs.py,inputs.json,toolchain.txt,profile-check.txt,sha256.txt}. Existing task037 instantaneous checker arithmetic is reusable but training ownership assumptions need a precursor extension; not implemented in this inspection. Exact proposal and remaining approvals: docs/task120-stage2-plan.md. Stage 2 acceptance criteria remain unchecked.
 
 User approved CPU checker/tests and one clean workstation build. Added scripts/check_precursor_instantaneous.py and extended check_precursor freeze/check for single-field instantaneous expectations, settling/window identities, cadence/final reasons, numeric bounds, exact repeated globals, field/static-mesh file-set pins and Python helper identities. Test-first red evidence retained; final CPU regression: 426 passed in 54.04 s (artifacts/task120/stage2-checker-regression.log and XML). No GPU context/query/test or solver launch. Clean build attempt under 900 s aggregate timeout exited 2 after 33 s: fresh native configure and both archives passed, vclean passed, direct charles_ig_gpu.exe target failed: No rule to make target ../common/libcommon_d.a. This is the proposed command error; correct existing wrapper target is charles_ig_gpu, but no second attempt is authorized yet. Prior normal executable removed by clean, byte-verified backup retained at artifacts/task120/build-01/before/charles/src/BFM_RL_HC_TEST/charles_ig_gpu.exe (SHA256 unchanged); normal executable path is currently absent. Build logs/source/backup identities under artifacts/task120/build-01; successful native archive hashes retained there. Details, exact regression command, failure and next approval: docs/task120-stage2-preparation.md. Stage 2 criteria remain unchecked; parent remains In Progress.
+
+Additional build approved by user and executed once via artifacts/task120/build-task120-workstation-02.sh under 900 s aggregate timeout, CUDA_VISIBLE_DEVICES empty. Exit 0 after 156 s. Native targets retained their first-attempt hashes; clean common/core and full solver compile/link succeeded using charles_ig_gpu wrapper. New normal executable SHA256 bcbfa3a80a98a7c48e52be7166dafe2bc20c9799ab9aaea9bff59251dd01dd63; matching native archives recorded in artifacts/task120/build-02/built.sha256. File inspection shows sm_80 images and no missing runtime libraries. Two compiler warnings retained (unused variable, NULL-to-double conversion); no source fix or suppression. Hash rechecks passed for new outputs and original backup. First-attempt evidence retained; cumulative build wall 189 s, final accounted build/evidence footprint about 1.18 GiB. Full evidence in artifacts/task120/build-02 and updated docs/task120-stage2-preparation.md. No GPU query/context/device test, precursor preparation or solver launch. Stage 2 solver-verification criteria remain unchecked; launch approval still required.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
