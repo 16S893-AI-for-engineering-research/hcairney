@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 04:36'
+updated_date: '2026-11-16 04:56'
 labels: []
 dependencies: []
 references:
@@ -57,6 +57,8 @@ Stage 1 only:
 3. Extend native precursor ownership and solver hooks for DSM, preserving lifecycle/sampling and fail-closed restrictions; retain existing actor checks.
 4. Add development coverage for preparation, output validation, native startup/boundaries/failures and LOCAL_ACTOR compatibility; run relevant regression checks without solver/GPU launches.
 5. Document selection, shared statistics, compatibility and development-test limits. Record Stage 1 evidence and hand off with Stage 2 unstarted; agree machine/allocation and detailed verification separately.
+
+Stage 2, user-approved step 1 only: inspect candidate workstation inputs, actor, current solver/adapter build setup and independent-checker coverage using CPU/file operations. Write an exact proposed build/run plan, including instantaneous cadence 1 and collection cadence 2, two six-step precursor runs (DSM then LOCAL_ACTOR reading DSM restart), finite limits and retained evidence. No rebuild/relink, GPU query or solver launch until separate approval. Workstation GPU 2 is the proposed device, not a reservation.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -71,6 +73,8 @@ User clarified this is a workstation: local development tests require no allocat
 Stage 1 handoff complete after user approved allocation-free workstation development tests. Final local CPU regression: 406 passed, 1 skipped (optional cma dependency missing), 2 deselected (existing Re950/Re2000 configuration tests require unavailable solver executable). The unfiltered prior run had 393 passed, 2 failed, 1 skipped; loading starting-commit precursor.load_config independently reproduced the same executable-unavailable error for both cases. Final additions cover DSM instantaneous CSV identity and corrupted window step/time/count/duration evidence for both models. Full commands/results/coverage/limits and environment clarification: docs/task120-stage1.md. Logs/XML: artifacts/task120/local-development{,-final}.{log,xml}. git diff --check and bash -n scripts/test-task120-cpu.sh passed.
 Stage 1 criteria are supported by CPU/file tests, real host-compiled precursor controls and shared C++ diagnostic writers, manufactured-history arithmetic checks and existing compatibility regressions. The controls harness uses collector/device/IO stand-ins; no actual CUDA sampling, full solver build, solver launch, GPU query/run, restart read by a solver, flow convergence or scientific validity has been established. Native interface requires rebuilding matching solver/adapter. Documentation distinguishes local workstation tests from optional cluster CPU allocation.
 Stage 2 remains unstarted: agree build, machine/GPU, short-run inputs, checks and retained evidence before any solver/GPU launch. Keep parent task In Progress; only Stage 1 criteria are complete.
+
+User approved CPU-only inspection and concrete planning for Stage 2. Build and launch approval remain separate. Instantaneous diagnostic cadence changed to 1 to include the single settling step.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
