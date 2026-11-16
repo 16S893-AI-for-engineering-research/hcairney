@@ -1,9 +1,11 @@
 ---
 id: TASK-118
 title: Prepare Re2000 fresh-process magnitude CMA configs for review
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-16 01:35'
+updated_date: '2026-11-16 01:35'
 labels: []
 dependencies: []
 ordinal: 116000
@@ -21,3 +23,9 @@ User approved adapting the Re550 sigma-0.3 fresh-process template to Re2000 leve
 - [ ] #2 README documents inputs, evaluation settings and later submission; no training is launched.
 - [ ] #3 Configuration loading, input existence and actor-scale compatibility checks pass.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Copy the Re550 fresh-process configuration into a separate Re2000 directory and change only case-specific inputs, physical settings and campaign identity. 2. Write review documentation with settings and later submission command. 3. Validate configuration, input paths, scale compatibility and differences without preparing or launching a campaign.
+<!-- SECTION:PLAN:END -->
