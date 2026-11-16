@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 04:56'
+updated_date: '2026-11-16 05:01'
 labels: []
 dependencies: []
 references:
@@ -59,6 +59,8 @@ Stage 1 only:
 5. Document selection, shared statistics, compatibility and development-test limits. Record Stage 1 evidence and hand off with Stage 2 unstarted; agree machine/allocation and detailed verification separately.
 
 Stage 2, user-approved step 1 only: inspect candidate workstation inputs, actor, current solver/adapter build setup and independent-checker coverage using CPU/file operations. Write an exact proposed build/run plan, including instantaneous cadence 1 and collection cadence 2, two six-step precursor runs (DSM then LOCAL_ACTOR reading DSM restart), finite limits and retained evidence. No rebuild/relink, GPU query or solver launch until separate approval. Workstation GPU 2 is the proposed device, not a reservation.
+
+Stage 2 step 1 inspection complete; proposed build, checker work, two-run inputs/endpoints, limits and evidence are in docs/task120-stage2-plan.md. Await explicit approval for CPU checker implementation/tests and one clean workstation native/solver build (900 s aggregate); GPU query/launch remains separately gated. Proposed SYNC_INTERVAL 5, collection cadence 2, instantaneous cadence 1.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -75,6 +77,8 @@ Stage 1 criteria are supported by CPU/file tests, real host-compiled precursor c
 Stage 2 remains unstarted: agree build, machine/GPU, short-run inputs, checks and retained evidence before any solver/GPU launch. Keep parent task In Progress; only Stage 1 criteria are complete.
 
 User approved CPU-only inspection and concrete planning for Stage 2. Build and launch approval remain separate. Instantaneous diagnostic cadence changed to 1 to include the single settling step.
+
+CPU/file-only Stage 2 inspection passed for existing level1 mesh/mapping/reference (133120 scored cells, 29 bins), ordinary source restart STEP 2000000/TIME 148.9814086105636, and full CPU load of production-actor.json (ReLU 5-8-8-1). Workstation tools/dependencies exist: CUDA 12.4.99, GCC 8.5.0, CMake 3.26.5, sm_80 profile; existing executable loader trace has no missing dependencies. GPU 2 availability/model/UUID not queried. No configure/build/relink, precursor preparation, solver launch or GPU context. Evidence: artifacts/task120/stage2-inspection/{inspect_inputs.py,inputs.json,toolchain.txt,profile-check.txt,sha256.txt}. Existing task037 instantaneous checker arithmetic is reusable but training ownership assumptions need a precursor extension; not implemented in this inspection. Exact proposal and remaining approvals: docs/task120-stage2-plan.md. Stage 2 acceptance criteria remain unchecked.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
