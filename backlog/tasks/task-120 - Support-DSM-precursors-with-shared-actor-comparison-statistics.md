@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 05:01'
+updated_date: '2026-11-16 05:03'
 labels: []
 dependencies: []
 references:
@@ -61,6 +61,8 @@ Stage 1 only:
 Stage 2, user-approved step 1 only: inspect candidate workstation inputs, actor, current solver/adapter build setup and independent-checker coverage using CPU/file operations. Write an exact proposed build/run plan, including instantaneous cadence 1 and collection cadence 2, two six-step precursor runs (DSM then LOCAL_ACTOR reading DSM restart), finite limits and retained evidence. No rebuild/relink, GPU query or solver launch until separate approval. Workstation GPU 2 is the proposed device, not a reservation.
 
 Stage 2 step 1 inspection complete; proposed build, checker work, two-run inputs/endpoints, limits and evidence are in docs/task120-stage2-plan.md. Await explicit approval for CPU checker implementation/tests and one clean workstation native/solver build (900 s aggregate); GPU query/launch remains separately gated. Proposed SYNC_INTERVAL 5, collection cadence 2, instantaneous cadence 1.
+
+User approved CPU checker implementation/tests and one clean workstation build. Implement precursor instantaneous freeze/check using existing arithmetic with test-first coverage; run CPU regressions. Back up affected binaries/archives/settings, then one clean CUDA/native/solver build with GPUs hidden, -j4 and 900 s aggregate timeout. Retain build identities/logs and report results. No GPU query, native device test, precursor preparation or solver launch.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
