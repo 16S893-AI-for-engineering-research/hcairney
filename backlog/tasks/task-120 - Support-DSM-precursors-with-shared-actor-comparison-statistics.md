@@ -1,0 +1,47 @@
+---
+id: TASK-120
+title: Support DSM precursors with shared actor-comparison statistics
+status: To Do
+assignee: []
+created_date: '2026-11-16 03:41'
+labels: []
+dependencies: []
+references:
+  - src/channel_sgs/precursor.py
+  - src/channel_sgs/run_storage.py
+  - native/adapter/precursor.inc
+  - native/include/channel_sgs/solver_collection.inc
+documentation:
+  - docs/precursor.md
+type: feature
+ordinal: 118000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Users need to compare ordinary DSM against fixed LOCAL_ACTOR runs using the same precursor settling, measurement windows and statistics. Today precursor preparation and native controls require a neural-network actor, so ordinary DSM cannot use that workflow. DSM must be a first-class model choice, not a dummy actor.
+
+Agreed scope: add solver.sgs_model with LOCAL_ACTOR as the backward-compatible default and DSM as the alternative. DSM uses the existing solver implementation and settings without changing physics, clipping or filtering. It needs no actor files and rejects explicitly supplied actor-only settings. Both models retain the existing single-rank, single-GPU, fixed-timestep CUDA restrictions and learner-free operation. Outputs must identify the selected model and preserve solver input/build provenance.
+
+This feature has TWO DISTINCT STAGES:
+
+Stage 1 — Implementation with development tests. Deliver the configuration, preparation, native integration, shared statistics, validation and documentation changes, supported by development tests. Development tests are not actual solver verification and do not establish physical validity. Completion of this stage is a handoff point, not completion of the entire feature.
+
+Stage 2 — Solver verification. Define the detailed verification procedure only AFTER Stage 1 is implemented and its results are available. At that point agree the solver build, machine/allocation, short-run inputs, checks and evidence with the user before any solver/GPU launch. Record the agreed checks and their results or limitations separately from Stage 1. Do not invent production configurations or assume launch approval now.
+
+Out of scope: production run configuration, new statistics, comparison plotting/reporting, changes to DSM physics, multi-rank support, and claims of flow convergence or scientific validation. Actual comparison runs can be configured after implementation.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Stage 1: Existing precursor configurations retain LOCAL_ACTOR behavior by default; explicit DSM selection is supported and invalid model choices fail clearly.
+- [ ] #2 Stage 1: DSM preparation requires no actor files and generates no dummy actor or snapshot; explicitly supplied actor-only settings are rejected. Existing actor formats and their checks remain supported.
+- [ ] #3 Stage 1: DSM runs use the existing precursor settling/window lifecycle and shared statistics/diagnostics, with the same sampling timing, cells/bins/reference semantics, output formats and final restart checks as LOCAL_ACTOR.
+- [ ] #4 Stage 1: Native precursor controls safely support DSM without actor access, including startup, step boundaries and failure handling; learner-free and existing rank/GPU/fixed-DT restrictions remain enforced.
+- [ ] #5 Stage 1: Prepared inputs, resource accounting, integrity checks and output validation support both models; saved provenance and statistics clearly distinguish DSM from LOCAL_ACTOR and retain actor snapshot identity where applicable.
+- [ ] #6 Stage 1: Development tests cover DSM preparation, invalid actor/model combinations, native lifecycle and failure paths, window/output validation, and existing LOCAL_ACTOR behavior; test commands, results and limitations are recorded.
+- [ ] #7 Stage 1: Documentation explains model selection, DSM actor-setting restrictions, shared statistics, compatibility and remaining verification limits; no production run setup is required.
+- [ ] #8 Stage 2: After implementation, a concrete solver verification scope and evidence requirements are agreed with the user and recorded before any solver/GPU launch, including explicit machine/allocation approval.
+- [ ] #9 Stage 2: Execute the agreed solver verification and record evidence for the agreed lifecycle/statistics/diagnostic/restart checks, including failures and limits. Do not label development-test success as solver verification or scientific validation.
+<!-- AC:END -->
