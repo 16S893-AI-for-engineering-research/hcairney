@@ -1,11 +1,11 @@
 ---
 id: TASK-120
 title: Support DSM precursors with shared actor-comparison statistics
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 05:57'
+updated_date: '2026-11-16 06:01'
 labels: []
 dependencies: []
 references:
@@ -45,7 +45,7 @@ Out of scope: production run configuration, new statistics, comparison plotting/
 - [x] #6 Stage 1: Development tests cover DSM preparation, invalid actor/model combinations, native lifecycle and failure paths, window/output validation, and existing LOCAL_ACTOR behavior; test commands, results and limitations are recorded.
 - [x] #7 Stage 1: Documentation explains model selection, DSM actor-setting restrictions, shared statistics, compatibility and remaining verification limits; no production run setup is required.
 - [x] #8 Stage 2: After implementation, a concrete solver verification scope and evidence requirements are agreed with the user and recorded before any solver/GPU launch, including explicit machine/allocation approval.
-- [ ] #9 Stage 2: Execute the agreed solver verification and record evidence for the agreed lifecycle/statistics/diagnostic/restart checks, including failures and limits. Do not label development-test success as solver verification or scientific validation.
+- [x] #9 Stage 2: Execute the agreed solver verification and record evidence for the agreed lifecycle/statistics/diagnostic/restart checks, including failures and limits. Do not label development-test success as solver verification or scientific validation.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -75,6 +75,8 @@ Current user request: stage the proposed two-run solver checks and return before
 User now explicitly approves GPU checks, managed preparation and the staged two-run verification on workstation GPU 2. Execute pinned scope under 600 s campaign timeout plus 10 s cleanup; bounded queries/preparation/checks, 180 s managed runs, unchanged limits and no retries. Stop and return immediately on any unexpected result. Gate B on complete independent A success and actual restart identity; retain approval, commands/statuses, device/build/source identities, output and failure/cleanup evidence.
 
 User confirms GPU 2 is unused and explicitly approves require_idle_gpu=false for both staged scenarios, continuing the same two-run verification. Preserve blocked-attempt evidence and original configurations/pins/executor. Make only the approved idle-policy change in TOMLs and executor preflight; retain capability/free-memory/device identity and all finite limits, independent checks and DSM-to-actor dependency gates. Record a fresh attempt-02 approval/delta receipt and pins derived from the previously validated manifest, execute once under 600 s plus 10 s cleanup, stop on any other unexpected result.
+
+Closeout: both approved solver runs and independent checks passed; user accepted the OpenFabrics warning and explicitly requested task closure. Retain warnings, failed-attempt evidence and scientific-validity limits; update public documentation and mark Done without further launches.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -103,10 +105,12 @@ Launch staging complete for current user request; stopped before execution. Exac
 User explicitly approved staged GPU checks/preparation/two-run verification and required return on unexpected results. Executed campaign once under outer 600 s timeout plus 10 s forced cleanup; stopped at GPU idle preflight after 1.32 s, exit 1. All 851 staged pins and solver/archive build pins passed. GPU 2 is NVIDIA A100-PCIE-40GB, compute capability 8.0, UUID GPU-3d54fdf1-0815-750f-57d7-570994eee6f5. Existing require_idle_gpu rejected reported 123 MiB usage at 0% utilization (idle ceiling 64 MiB); retained compute-process query listed no processes. Cause of memory usage is unknown; empty process listing does not override guard. No managed preparation, solver launch, restart reuse, history freeze/check, retry, other-device selection, process termination, guard/input change or rebuild occurred. Evidence: artifacts/task120/stage2-results (approval, pin checks, GPU/process outputs/statuses, campaign.json), artifacts/task120/stage2-campaign-driver.log and stage2-campaign-status.txt. Explanation: docs/task120-stage2-verification-attempt.md. Both managed run roots remain absent; task stays In Progress. Returning to user before any further GPU query or launch; preserve blocked attempt evidence.
 
 User explicitly approved require_idle_gpu=false after personally confirming GPU 2 unused. Preserved blocked attempt/original TOMLs; derived attempt-02 receipt proving only the two approved idle-policy changes among original pins. Retained device/compatibility/free-memory and finite guards. Attempt 02 ran once under 600 s + 10 s outer timeout, exit 0, 121.79 s, 178179446 accounted bytes. Both DSM 2000000->2000006 and LOCAL_ACTOR 2000006->2000012 completed, solver exits 0, owned cleanup stopped without escalation. Each independent freeze/check passed two windows, 87 collection rows/3 readouts, 174 instantaneous rows/6 readouts with unchanged bounds. A final actual restart TIME 148.98170861056352/hash pinned before B preparation; B actual readSles path/STEP/TIME and six-step advance confirmed in solver log. B final TIME 148.98200861056344. All 853 attempt-02 pins passed before/between/after. No solver/checker source or physics change/rebuild/retry. IMPORTANT: post-run log review found an OpenFabrics initialization warning (mlx5_0 on tifa) in both solver logs; discovered after the two-run sequence, so it did not halt before B. Both runs also emit restored-PI-history provenance warning. No warning suppression or MPI fix attempted. Returning to user with warnings; task remains In Progress and criterion 9 left unchecked pending review. Full results/limits: docs/task120-stage2-results.md; evidence: artifacts/task120/stage2-{approval-02,results-02}, campaign-02 driver/status, both managed run roots. Stage 2 bounded solver checks passed, not scientific validity or long-run/trajectory validation.
+
+User accepted the OpenFabrics warning and explicitly approved closure. Re-inspected retained completion/check/resource and actual restart-read log evidence for both scenarios; no solver or checker rerun. Both successful runs, prior blocked preflight, idle-policy approval and warning/PI-history limits remain documented. Updated docs/precursor.md to distinguish completed bounded solver verification from scientific validation, and docs/task120-stage2-results.md to record warning acceptance. Criterion 9 now satisfied; all nine criteria complete. No separate Definition of Done items. No new production configuration, MPI change or further launch.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Stage 1 only: implemented first-class DSM precursors without actors, preserving default LOCAL_ACTOR behavior and shared lifecycle/statistics/diagnostics. Added model-aware native controls, provenance/resources/output checks, development tests and documentation. Final CPU development regression: 406 passed, 1 optional-dependency skip, 2 existing unavailable-executable cases excluded after confirming identical baseline failure. See docs/task120-stage1.md for commands and limits. Stage 2 is not started; task remains In Progress pending an agreed solver verification scope and explicit launch approval.
+Implemented first-class DSM precursors without actor artifacts, preserving default LOCAL_ACTOR behavior, shared settling/window statistics and diagnostics, model identity and build/input provenance. Stage 1 final regression: 406 passed, 1 optional-dependency skip and 2 existing unavailable-executable cases excluded after baseline confirmation. Stage 2 checker regression: 426 passed; clean workstation solver/native build passed on separately approved corrected second attempt. Approved GPU-2 solver verification passed DSM and LOCAL_ACTOR six-step runs, each with two windows, 87 collection rows and 174 instantaneous rows checked independently against retained fields. Actor solver actually read DSM final restart and advanced six steps. Source/build/input pins and cleanup passed. User approved idle checks disabled for these runs and accepted recorded OpenFabrics warnings. Evidence and prior failures retained in docs/task120-stage2-results.md and artifacts/task120/stage2-results-02. Task complete; no claim of physical convergence, scientific validity, long-run stability or exact trajectory continuation.
 <!-- SECTION:FINAL_SUMMARY:END -->
