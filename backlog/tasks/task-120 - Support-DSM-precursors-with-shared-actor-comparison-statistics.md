@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 04:05'
+updated_date: '2026-11-16 04:16'
 labels: []
 dependencies: []
 references:
@@ -58,3 +58,11 @@ Stage 1 only:
 4. Add development coverage for preparation, output validation, native startup/boundaries/failures and LOCAL_ACTOR compatibility; run relevant regression checks without solver/GPU launches.
 5. Document selection, shared statistics, compatibility and development-test limits. Record Stage 1 evidence and hand off with Stage 2 unstarted; agree machine/allocation and detailed verification separately.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Stage 1 implementation is present: explicit model selection, actor-free DSM preparation/reservations/provenance, native model-aware precursor controls and null-actor failure handling, shared summary/checker model identity, and docs. Added CPU adapter controls harness and DSM preparation/output tests. No solver/GPU build or launch.
+Development baseline: .venv/bin/pytest -q tests/test_precursor.py tests/test_precursor_snapshot.py tests/test_precursor_native.py => 130 passed. New DSM tests initially 13 failed (unsupported sgs_model), then passed. Intermediate regression: .venv/bin/pytest -q tests/test_precursor_dsm.py tests/test_precursor_check.py tests/test_precursor_adapter_native.py tests/test_precursor_native.py tests/test_instantaneous_precursor.py tests/test_precursor_snapshot.py tests/test_precursor.py => 199 passed. Final CSV/instantaneous parameterizations added afterward still need execution.
+Noticed docs require development tests on default_group/debug-gpu after the local intermediate checks. Added scripts/test-task120-cpu.sh (CPU-only Python/host-C++ tests, no GPU request). Broader regression submission failed: sbatch: error: Batch job submission failed: Unable to contact slurm controller (connect failure). No job started. Await user decision: run remaining CPU-only checks locally or wait for scheduler. Stage 1 criteria not checked pending final regression/review; Stage 2 entirely unstarted. Interim commands/results/limits: docs/task120-stage1.md.
+<!-- SECTION:NOTES:END -->
