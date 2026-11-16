@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 04:16'
+updated_date: '2026-11-16 04:32'
 labels: []
 dependencies: []
 references:
@@ -65,4 +65,6 @@ Stage 1 only:
 Stage 1 implementation is present: explicit model selection, actor-free DSM preparation/reservations/provenance, native model-aware precursor controls and null-actor failure handling, shared summary/checker model identity, and docs. Added CPU adapter controls harness and DSM preparation/output tests. No solver/GPU build or launch.
 Development baseline: .venv/bin/pytest -q tests/test_precursor.py tests/test_precursor_snapshot.py tests/test_precursor_native.py => 130 passed. New DSM tests initially 13 failed (unsupported sgs_model), then passed. Intermediate regression: .venv/bin/pytest -q tests/test_precursor_dsm.py tests/test_precursor_check.py tests/test_precursor_adapter_native.py tests/test_precursor_native.py tests/test_instantaneous_precursor.py tests/test_precursor_snapshot.py tests/test_precursor.py => 199 passed. Final CSV/instantaneous parameterizations added afterward still need execution.
 Noticed docs require development tests on default_group/debug-gpu after the local intermediate checks. Added scripts/test-task120-cpu.sh (CPU-only Python/host-C++ tests, no GPU request). Broader regression submission failed: sbatch: error: Batch job submission failed: Unable to contact slurm controller (connect failure). No job started. Await user decision: run remaining CPU-only checks locally or wait for scheduler. Stage 1 criteria not checked pending final regression/review; Stage 2 entirely unstarted. Interim commands/results/limits: docs/task120-stage1.md.
+
+User clarified this is a workstation: local development tests require no allocation; GPUs are selected with CUDA_VISIBLE_DEVICES. Proceeding with CPU-only development tests locally. Broader regression: 393 passed, 2 failed, 1 skipped. Both failures are existing Re950/Re2000 configuration tests requiring unavailable solver launch executable; confirmed HEAD precursor.load_config rejects both with the identical error. Optional cma storage suite skipped because cma is not installed. No solver/GPU launched. Logs: artifacts/task120/local-development.log and local-development.xml.
 <!-- SECTION:NOTES:END -->
