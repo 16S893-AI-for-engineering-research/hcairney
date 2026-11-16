@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-15 21:50'
-updated_date: '2026-11-16 00:08'
+updated_date: '2026-11-16 00:10'
 labels: []
 dependencies: []
 ordinal: 112000
@@ -19,10 +19,9 @@ Prepare separate input-collection configurations for offline CMA scale analysis 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Two new level0 precursor configurations preserve their existing Reynolds-specific actor, flow, forcing, diagnostics, and 3M-step schedule, with distinct valid run identities.
-- [x] #2 Both solver inputs export pi5 reconstruction fields including independent viscosity-check data every 250000 steps.
-- [ ] #3 Focused checks cover the new configurations and documentation describes snapshot selection and separate preparation/launch.
-- [ ] #4 Input-collection variants match Re550: 250k settling plus three 250k windows and four snapshots ending at absolute step 3000000.
+- [ ] #1 Two distinct level0 input-collection configs preserve Reynolds-specific actors, flows, forcing and limits while matching Re550's 250k settling plus three 250k measurement windows.
+- [ ] #2 Both inputs export the pi5 reconstruction fields every 250k steps, producing four expected snapshots at absolute steps 2250000, 2500000, 2750000 and 3000000.
+- [ ] #3 Focused configuration checks pass and documentation reflects 1m_inputs paths, the shorter schedule and separate preparation/launch.
 <!-- AC:END -->
 
 ## Implementation Plan
