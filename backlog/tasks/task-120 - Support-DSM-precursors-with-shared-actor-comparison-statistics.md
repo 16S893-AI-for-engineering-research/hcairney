@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 04:32'
+updated_date: '2026-11-16 04:36'
 labels: []
 dependencies: []
 references:
@@ -37,13 +37,13 @@ Out of scope: production run configuration, new statistics, comparison plotting/
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Stage 1: Existing precursor configurations retain LOCAL_ACTOR behavior by default; explicit DSM selection is supported and invalid model choices fail clearly.
-- [ ] #2 Stage 1: DSM preparation requires no actor files and generates no dummy actor or snapshot; explicitly supplied actor-only settings are rejected. Existing actor formats and their checks remain supported.
-- [ ] #3 Stage 1: DSM runs use the existing precursor settling/window lifecycle and shared statistics/diagnostics, with the same sampling timing, cells/bins/reference semantics, output formats and final restart checks as LOCAL_ACTOR.
-- [ ] #4 Stage 1: Native precursor controls safely support DSM without actor access, including startup, step boundaries and failure handling; learner-free and existing rank/GPU/fixed-DT restrictions remain enforced.
-- [ ] #5 Stage 1: Prepared inputs, resource accounting, integrity checks and output validation support both models; saved provenance and statistics clearly distinguish DSM from LOCAL_ACTOR and retain actor snapshot identity where applicable.
-- [ ] #6 Stage 1: Development tests cover DSM preparation, invalid actor/model combinations, native lifecycle and failure paths, window/output validation, and existing LOCAL_ACTOR behavior; test commands, results and limitations are recorded.
-- [ ] #7 Stage 1: Documentation explains model selection, DSM actor-setting restrictions, shared statistics, compatibility and remaining verification limits; no production run setup is required.
+- [x] #1 Stage 1: Existing precursor configurations retain LOCAL_ACTOR behavior by default; explicit DSM selection is supported and invalid model choices fail clearly.
+- [x] #2 Stage 1: DSM preparation requires no actor files and generates no dummy actor or snapshot; explicitly supplied actor-only settings are rejected. Existing actor formats and their checks remain supported.
+- [x] #3 Stage 1: DSM runs use the existing precursor settling/window lifecycle and shared statistics/diagnostics, with the same sampling timing, cells/bins/reference semantics, output formats and final restart checks as LOCAL_ACTOR.
+- [x] #4 Stage 1: Native precursor controls safely support DSM without actor access, including startup, step boundaries and failure handling; learner-free and existing rank/GPU/fixed-DT restrictions remain enforced.
+- [x] #5 Stage 1: Prepared inputs, resource accounting, integrity checks and output validation support both models; saved provenance and statistics clearly distinguish DSM from LOCAL_ACTOR and retain actor snapshot identity where applicable.
+- [x] #6 Stage 1: Development tests cover DSM preparation, invalid actor/model combinations, native lifecycle and failure paths, window/output validation, and existing LOCAL_ACTOR behavior; test commands, results and limitations are recorded.
+- [x] #7 Stage 1: Documentation explains model selection, DSM actor-setting restrictions, shared statistics, compatibility and remaining verification limits; no production run setup is required.
 - [ ] #8 Stage 2: After implementation, a concrete solver verification scope and evidence requirements are agreed with the user and recorded before any solver/GPU launch, including explicit machine/allocation approval.
 - [ ] #9 Stage 2: Execute the agreed solver verification and record evidence for the agreed lifecycle/statistics/diagnostic/restart checks, including failures and limits. Do not label development-test success as solver verification or scientific validation.
 <!-- AC:END -->
@@ -67,4 +67,14 @@ Development baseline: .venv/bin/pytest -q tests/test_precursor.py tests/test_pre
 Noticed docs require development tests on default_group/debug-gpu after the local intermediate checks. Added scripts/test-task120-cpu.sh (CPU-only Python/host-C++ tests, no GPU request). Broader regression submission failed: sbatch: error: Batch job submission failed: Unable to contact slurm controller (connect failure). No job started. Await user decision: run remaining CPU-only checks locally or wait for scheduler. Stage 1 criteria not checked pending final regression/review; Stage 2 entirely unstarted. Interim commands/results/limits: docs/task120-stage1.md.
 
 User clarified this is a workstation: local development tests require no allocation; GPUs are selected with CUDA_VISIBLE_DEVICES. Proceeding with CPU-only development tests locally. Broader regression: 393 passed, 2 failed, 1 skipped. Both failures are existing Re950/Re2000 configuration tests requiring unavailable solver launch executable; confirmed HEAD precursor.load_config rejects both with the identical error. Optional cma storage suite skipped because cma is not installed. No solver/GPU launched. Logs: artifacts/task120/local-development.log and local-development.xml.
+
+Stage 1 handoff complete after user approved allocation-free workstation development tests. Final local CPU regression: 406 passed, 1 skipped (optional cma dependency missing), 2 deselected (existing Re950/Re2000 configuration tests require unavailable solver executable). The unfiltered prior run had 393 passed, 2 failed, 1 skipped; loading starting-commit precursor.load_config independently reproduced the same executable-unavailable error for both cases. Final additions cover DSM instantaneous CSV identity and corrupted window step/time/count/duration evidence for both models. Full commands/results/coverage/limits and environment clarification: docs/task120-stage1.md. Logs/XML: artifacts/task120/local-development{,-final}.{log,xml}. git diff --check and bash -n scripts/test-task120-cpu.sh passed.
+Stage 1 criteria are supported by CPU/file tests, real host-compiled precursor controls and shared C++ diagnostic writers, manufactured-history arithmetic checks and existing compatibility regressions. The controls harness uses collector/device/IO stand-ins; no actual CUDA sampling, full solver build, solver launch, GPU query/run, restart read by a solver, flow convergence or scientific validity has been established. Native interface requires rebuilding matching solver/adapter. Documentation distinguishes local workstation tests from optional cluster CPU allocation.
+Stage 2 remains unstarted: agree build, machine/GPU, short-run inputs, checks and retained evidence before any solver/GPU launch. Keep parent task In Progress; only Stage 1 criteria are complete.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Stage 1 only: implemented first-class DSM precursors without actors, preserving default LOCAL_ACTOR behavior and shared lifecycle/statistics/diagnostics. Added model-aware native controls, provenance/resources/output checks, development tests and documentation. Final CPU development regression: 406 passed, 1 optional-dependency skip, 2 existing unavailable-executable cases excluded after confirming identical baseline failure. See docs/task120-stage1.md for commands and limits. Stage 2 is not started; task remains In Progress pending an agreed solver verification scope and explicit launch approval.
+<!-- SECTION:FINAL_SUMMARY:END -->
