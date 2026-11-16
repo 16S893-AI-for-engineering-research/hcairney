@@ -47,3 +47,14 @@ Out of scope: production run configuration, new statistics, comparison plotting/
 - [ ] #8 Stage 2: After implementation, a concrete solver verification scope and evidence requirements are agreed with the user and recorded before any solver/GPU launch, including explicit machine/allocation approval.
 - [ ] #9 Stage 2: Execute the agreed solver verification and record evidence for the agreed lifecycle/statistics/diagnostic/restart checks, including failures and limits. Do not label development-test success as solver verification or scientific validation.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Stage 1 only:
+1. Add explicit solver.sgs_model selection (LOCAL_ACTOR default, DSM alternative), rejecting explicitly supplied actor-only fields for DSM.
+2. Prepare actor-free DSM inputs with model identity, shared collection settings, model-aware reservations and unchanged provenance/integrity checks.
+3. Extend native precursor ownership and solver hooks for DSM, preserving lifecycle/sampling and fail-closed restrictions; retain existing actor checks.
+4. Add development coverage for preparation, output validation, native startup/boundaries/failures and LOCAL_ACTOR compatibility; run relevant regression checks without solver/GPU launches.
+5. Document selection, shared statistics, compatibility and development-test limits. Record Stage 1 evidence and hand off with Stage 2 unstarted; agree machine/allocation and detailed verification separately.
+<!-- SECTION:PLAN:END -->
