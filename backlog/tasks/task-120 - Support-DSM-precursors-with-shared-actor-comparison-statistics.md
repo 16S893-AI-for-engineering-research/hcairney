@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 05:44'
+updated_date: '2026-11-16 05:52'
 labels: []
 dependencies: []
 references:
@@ -73,6 +73,8 @@ Second separately approved clean build completed successfully: corrected charles
 Current user request: stage the proposed two-run solver checks and return before running them. Create exact DSM/LOCAL_ACTOR human inputs and TOMLs plus a launch approval receipt with current source/checker/build/input hashes, finite limits, commands, expected endpoints and stop gates. Use CPU/file-only static validation; do not prepare managed runs, query GPUs, rebuild, execute solver checks or launch solvers. Actor preparation remains conditional on DSM passing and its actual final restart hash/TIME being recorded. Leave Stage 2 criteria unchecked pending explicit launch approval.
 
 User now explicitly approves GPU checks, managed preparation and the staged two-run verification on workstation GPU 2. Execute pinned scope under 600 s campaign timeout plus 10 s cleanup; bounded queries/preparation/checks, 180 s managed runs, unchanged limits and no retries. Stop and return immediately on any unexpected result. Gate B on complete independent A success and actual restart identity; retain approval, commands/statuses, device/build/source identities, output and failure/cleanup evidence.
+
+User confirms GPU 2 is unused and explicitly approves require_idle_gpu=false for both staged scenarios, continuing the same two-run verification. Preserve blocked-attempt evidence and original configurations/pins/executor. Make only the approved idle-policy change in TOMLs and executor preflight; retain capability/free-memory/device identity and all finite limits, independent checks and DSM-to-actor dependency gates. Record a fresh attempt-02 approval/delta receipt and pins derived from the previously validated manifest, execute once under 600 s plus 10 s cleanup, stop on any other unexpected result.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
