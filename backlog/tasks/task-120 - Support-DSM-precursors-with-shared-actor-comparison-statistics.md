@@ -1,9 +1,11 @@
 ---
 id: TASK-120
 title: Support DSM precursors with shared actor-comparison statistics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-16 03:41'
+updated_date: '2026-11-16 04:05'
 labels: []
 dependencies: []
 references:
