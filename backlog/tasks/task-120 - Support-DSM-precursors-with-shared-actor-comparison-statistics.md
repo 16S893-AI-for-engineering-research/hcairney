@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 05:14'
+updated_date: '2026-11-16 05:16'
 labels: []
 dependencies: []
 references:
@@ -65,6 +65,8 @@ Stage 2 step 1 inspection complete; proposed build, checker work, two-run inputs
 User approved CPU checker implementation/tests and one clean workstation build. Implement precursor instantaneous freeze/check using existing arithmetic with test-first coverage; run CPU regressions. Back up affected binaries/archives/settings, then one clean CUDA/native/solver build with GPUs hidden, -j4 and 900 s aggregate timeout. Retain build identities/logs and report results. No GPU query, native device test, precursor preparation or solver launch.
 
 Approved CPU checker/build step complete with a build blocker. Instantaneous freeze/check implementation and 426 CPU regression tests passed. First clean build attempt: native libraries built; direct executable target failed after cleaning because common libraries were absent. No retry made. Await approval for a second 900 s build using the existing charles_ig_gpu wrapper target (builds core/common then solver). GPU queries, preparation and solver launches remain separately unapproved.
+
+User approved one additional build attempt using existing charles_ig_gpu wrapper (core/common then solver), four workers, 900 s aggregate timeout, same workstation/native profile. Preserve build-01 evidence/backup and write build-02 logs/identities. GPUs hidden; no device query/test, precursor preparation or solver launch. Stop on failure without further retry.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
