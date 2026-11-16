@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-16 03:41'
-updated_date: '2026-11-16 05:20'
+updated_date: '2026-11-16 05:26'
 labels: []
 dependencies: []
 references:
@@ -69,6 +69,8 @@ Approved CPU checker/build step complete with a build blocker. Instantaneous fre
 User approved one additional build attempt using existing charles_ig_gpu wrapper (core/common then solver), four workers, 900 s aggregate timeout, same workstation/native profile. Preserve build-01 evidence/backup and write build-02 logs/identities. GPUs hidden; no device query/test, precursor preparation or solver launch. Stop on failure without further retry.
 
 Second separately approved clean build completed successfully: corrected charles_ig_gpu wrapper, four workers, 900 s timeout, exit 0 in 156 s. File-only CUDA/dependency/link/hash checks passed. No source repair, GPU query/device test, precursor preparation or solver launch. Next: assemble exact two-run approval receipt with final code/build pins and obtain separate GPU/preparation/launch approval.
+
+Current user request: stage the proposed two-run solver checks and return before running them. Create exact DSM/LOCAL_ACTOR human inputs and TOMLs plus a launch approval receipt with current source/checker/build/input hashes, finite limits, commands, expected endpoints and stop gates. Use CPU/file-only static validation; do not prepare managed runs, query GPUs, rebuild, execute solver checks or launch solvers. Actor preparation remains conditional on DSM passing and its actual final restart hash/TIME being recorded. Leave Stage 2 criteria unchecked pending explicit launch approval.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
