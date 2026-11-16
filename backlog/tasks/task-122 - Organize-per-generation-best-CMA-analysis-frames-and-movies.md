@@ -1,9 +1,11 @@
 ---
 id: TASK-122
 title: Organize per-generation best CMA analysis frames and movies
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-11-16 22:38'
+updated_date: '2026-11-16 22:39'
 labels: []
 dependencies: []
 ordinal: 120000
