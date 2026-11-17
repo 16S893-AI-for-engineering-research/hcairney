@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-17 08:28'
-updated_date: '2026-11-17 08:33'
+updated_date: '2026-11-17 08:34'
 labels: []
 dependencies: []
 references:
@@ -35,3 +35,12 @@ Scope: Python-only configuration, initialization, offline diagnostics, artifact/
 - [ ] #7 Tests cover expansion/order, ratio preservation and RMS normalization, invalid settings, training/offline equivalence, optimizer forwarding, actor/layout mismatch rejection, artifact/report round trips, fresh-campaign bookkeeping and resume, plus regressions for existing modes and legacy artifacts. Tests do not require solver execution or a native rebuild.
 - [ ] #8 Update docs/cma-search-initialization.md with direct training and offline TOML examples, artifact reuse/report commands, normalization and sigma0 semantics, and the fact that finite perturbations can activate paths with zero local gradients. Diagnostics remain descriptive fixed-state evidence, not automatic scale selection or pass/fail thresholds for CFD stability; reused Re2000 states are not a constant-actor trajectory.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add shared validation, canonical layer expansion and RMS normalization for manual scales, with focused tests.
+2. Connect direct training configuration, retained campaign metadata and existing CMA_stds/resume behavior.
+3. Add offline manual artifacts and report support, preserving existing modes and legacy artifacts.
+4. Add the illustrative manual config and documentation; run Python-only regression tests without solver/training/production analysis.
+<!-- SECTION:PLAN:END -->
