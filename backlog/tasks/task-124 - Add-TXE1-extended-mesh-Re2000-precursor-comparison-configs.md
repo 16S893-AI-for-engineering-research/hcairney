@@ -1,11 +1,11 @@
 ---
 id: TASK-124
 title: Add TXE1 extended-mesh Re2000 precursor comparison configs
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-17 06:57'
-updated_date: '2026-11-17 06:57'
+updated_date: '2026-11-17 07:02'
 labels: []
 dependencies: []
 ordinal: 122000
@@ -19,9 +19,9 @@ The user needs new constant-0.0289, pretrained-actor and ordinary DSM configs fo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Three new cluster configs preserve shared mesh, 23-bin mapping, reference and physical settings
-- [ ] #2 All three use 500k warmup plus five 500k windows and correct model selection
-- [ ] #3 Cluster paths, Slurm GPU handling and configuration checks are documented
+- [x] #1 Three new cluster configs preserve shared mesh, 23-bin mapping, reference and physical settings
+- [x] #2 All three use 500k warmup plus five 500k windows and correct model selection
+- [x] #3 Cluster paths, Slurm GPU handling and configuration checks are documented
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -31,3 +31,15 @@ The user needs new constant-0.0289, pretrained-actor and ordinary DSM configs fo
 2. Use existing cluster MPI/solver conventions, local cluster paths and Slurm GPU assignment; extend actor schedule and add DSM without actor fields.
 3. Add shared usage notes and focused static checks; do not prepare or launch runs.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Added three new TXE1 configuration directories and shared guide. Configuration-only CPU job 6270147 passed all 22 checks (new extended configs plus existing TXE1/Reynolds config regressions); log slurm_logs/task124-6270147.out. Initial check caught an overlong constant run ID, corrected before passing rerun. Original configs and channel_sgs-cma remain unchanged. Shared STEP 2000000 extended-mesh restart is absent; documented as a preparation prerequisite. No managed run preparation, GPU check or solver launch. git diff --check passed.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Created constant-0.0289, pretrained-actor and ordinary DSM TXE1 configs sharing the extended-mesh Re2000 case, with 500k warmup plus five 500k windows, cluster paths and Slurm GPU assignment. Added usage/prerequisite documentation and configuration checks; all 22 checks passed in CPU job 6270147. Missing source restart remains a documented prerequisite, not replaced.
+<!-- SECTION:FINAL_SUMMARY:END -->
