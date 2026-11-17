@@ -23,3 +23,12 @@ Support starting CMA and fixed-actor precursors from a network with zero weights
 - [ ] #2 CMA accepts constructed artifacts while pretrained loading remains unchanged; invalid artifacts are rejected
 - [ ] #3 Tests verify constant parameters and inference, CMA starting centre, precursor compatibility, bounds and overwrite protection; usage is documented
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add a strict constructed constant-actor format and generator with explicit source precisions and fresh-directory output.
+2. Extend only the CMA loader; retain pretrained validation unchanged.
+3. Test parameters, inference, invalid input, CMA centre and precursor preparation using real small fixtures.
+4. Document commands and run focused regressions; no solver launches.
+<!-- SECTION:PLAN:END -->
