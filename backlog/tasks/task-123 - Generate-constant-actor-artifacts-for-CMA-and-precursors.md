@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-17 05:05'
-updated_date: '2026-11-17 05:05'
+updated_date: '2026-11-17 05:13'
 labels: []
 dependencies: []
 ordinal: 121000
@@ -32,3 +32,9 @@ Support starting CMA and fixed-actor precursors from a network with zero weights
 3. Test parameters, inference, invalid input, CMA centre and precursor preparation using real small fixtures.
 4. Document commands and run focused regressions; no solver launches.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented constructed-artifact generator, strict CMA loading, precursor snapshot export, documentation and focused tests. CPU-only debug-gpu job 6269566 passed 22 tests. Expanded job 6269587 passed 136 tests with one test-only attribute typo (corrected); expanded rerun submitted as 6269594. Initial login-node baseline timed out; subsequent checks use bounded debug-gpu allocations.
+<!-- SECTION:NOTES:END -->
