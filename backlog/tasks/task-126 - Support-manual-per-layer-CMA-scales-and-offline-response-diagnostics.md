@@ -1,9 +1,11 @@
 ---
 id: TASK-126
 title: Support manual per-layer CMA scales and offline response diagnostics
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-17 08:28'
+updated_date: '2026-11-17 08:33'
 labels: []
 dependencies: []
 references:
