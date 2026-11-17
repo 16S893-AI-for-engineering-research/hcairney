@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-17 08:28'
-updated_date: '2026-11-17 08:34'
+updated_date: '2026-11-17 08:48'
 labels: []
 dependencies: []
 references:
@@ -44,3 +44,9 @@ Scope: Python-only configuration, initialization, offline diagnostics, artifact/
 3. Add offline manual artifacts and report support, preserving existing modes and legacy artifacts.
 4. Add the illustrative manual config and documentation; run Python-only regression tests without solver/training/production analysis.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented shared manual layer expansion/RMS normalization, direct training and retained metadata validation, offline manual artifacts and report support. Added illustrative config and documentation. First debug-gpu regression: 225 passed, two new tests failed because they supplied two scales to a three-layer fixture; corrected those test inputs. No solver, training or production analysis launched.
+<!-- SECTION:NOTES:END -->
