@@ -1,0 +1,23 @@
+---
+id: TASK-123
+title: Generate constant actor artifacts for CMA and precursors
+status: To Do
+assignee: []
+created_date: '2026-11-17 05:05'
+labels: []
+dependencies: []
+ordinal: 121000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Support starting CMA and fixed-actor precursors from a network with zero weights and biases except an output bias of 0.01, without inventing training history. Preserve existing pretrained behavior and do not launch campaigns.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Generator creates validated CMA artifact, precursor snapshot, deployment contract and hash manifest in a fresh directory with configurable in-bounds output bias defaulting to 0.01
+- [ ] #2 CMA accepts constructed artifacts while pretrained loading remains unchanged; invalid artifacts are rejected
+- [ ] #3 Tests verify constant parameters and inference, CMA starting centre, precursor compatibility, bounds and overwrite protection; usage is documented
+<!-- AC:END -->
