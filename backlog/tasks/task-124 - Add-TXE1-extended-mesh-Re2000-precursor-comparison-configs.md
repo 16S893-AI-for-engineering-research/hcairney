@@ -1,9 +1,11 @@
 ---
 id: TASK-124
 title: Add TXE1 extended-mesh Re2000 precursor comparison configs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-17 06:57'
+updated_date: '2026-11-17 06:57'
 labels: []
 dependencies: []
 ordinal: 122000
@@ -21,3 +23,11 @@ The user needs new constant-0.0289, pretrained-actor and ordinary DSM configs fo
 - [ ] #2 All three use 500k warmup plus five 500k windows and correct model selection
 - [ ] #3 Cluster paths, Slurm GPU handling and configuration checks are documented
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Copy source configs to new TXE1-named directories without modifying originals.
+2. Use existing cluster MPI/solver conventions, local cluster paths and Slurm GPU assignment; extend actor schedule and add DSM without actor fields.
+3. Add shared usage notes and focused static checks; do not prepare or launch runs.
+<!-- SECTION:PLAN:END -->
