@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-17 06:57'
-updated_date: '2026-11-17 07:04'
+updated_date: '2026-11-17 07:20'
 labels: []
 dependencies: []
 ordinal: 122000
@@ -40,6 +40,8 @@ Added three new TXE1 configuration directories and shared guide. Configuration-o
 User supplied the starting flow at initial_condition/level0_extended_Re2000_dsm/result.02000000.sles. Confirmed it exists and updated all three new solver inputs, shared documentation and regression assertion to that path. Supersedes the earlier missing-source prerequisite note. No run preparation or solver launch.
 
 Updated-path regression check: CPU-only job 6270170 passed all 22 tests; slurm_logs/task124-6270170.out.
+
+User preparation exposed native probe-output path limit for the long constant run directory. Shortened only its configured output to runs/precursor_Re2000_l0ext_const0p0289_txe1_3m, preserving config name and original actor/DSM destinations (already present). Updated guide and regression check to exercise the actual native output-path guard for all three destinations. No runs prepared or launched by the agent.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
