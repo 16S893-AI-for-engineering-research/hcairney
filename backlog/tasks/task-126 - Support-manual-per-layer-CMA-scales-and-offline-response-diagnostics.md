@@ -1,0 +1,35 @@
+---
+id: TASK-126
+title: Support manual per-layer CMA scales and offline response diagnostics
+status: To Do
+assignee: []
+created_date: '2026-11-17 08:28'
+labels: []
+dependencies: []
+references:
+  - configs/constant_0p0289_Re2000_scale_analysis/magnitude.toml
+documentation:
+  - docs/cma-search-initialization.md
+type: feature
+ordinal: 124000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+The constant actor in artifacts/constant-0p0289/actor.json has 129 parameters in a 5-8-8-1 ReLU network, all zero except output bias 0.0289. Magnitude scales therefore reflect numerical floors, while local derivatives vanish except for the output bias. Allow explicit relative exploration scales that keep hidden-layer parameters near 1 while reducing final-layer weights and output-bias changes, and inspect finite perturbations on the existing Re2000 fields before training.
+
+Scope: Python-only configuration, initialization, offline diagnostics, artifact/report support, tests and documentation. No solver/native code or rebuild, solver launch, training launch, or production analysis run. Existing magnitude config and results must remain untouched. Relevant code: src/channel_sgs/cma_initialization.py, cma_initialization_offline.py, cma_config.py, cma_run.py, cma_storage.py; the controller already accepts per-parameter CMA_stds. Existing reporting: scripts/extract_scale_analysis_report.py. Prior functionality is tracked by completed TASK-092, TASK-095 and TASK-096.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Training accepts [initialization] mode="manual" with weight_scales and bias_scales, each containing exactly one finite positive standard-deviation multiplier per forward layer. Reject missing values, wrong lengths, invalid numbers and incompatible mode-specific settings, including an artifact path with manual mode. No per-parameter overrides are required.
+- [ ] #2 Training and offline analysis use identical expansion in canonical parameter order (each layer W[out,in] row-major, then b[out]) and automatic RMS-1 normalization of the complete vector, preserving requested ratios. Initial perturbation standard deviation is sigma0 times normalized scale; scales are initial values, not permanent limits. Direct manual initialization requires no reconstructed flow inputs.
+- [ ] #3 Campaign metadata retains requested layer scales, normalized parameter scales and actor/layout identity. Fresh training passes these scales through existing CMA_stds support; resume validates retained metadata and restores optimizer state without recomputing or reapplying initial scales. Existing campaigns, uniform initialization and magnitude/sensitivity artifacts remain compatible.
+- [ ] #4 Offline analyze accepts method="manual" with weight_scales and bias_scales in [settings], alongside existing cells_per_time and seed. Reject magnitude/sensitivity-only settings for this method. Use existing actor/input compatibility checks and diagnostics settings (including enabled=false), sampling, seeds, sigma sizes, draws and percentiles; report changes in raw output, clipped action and capped viscosity globally and at exact y planes.
+- [ ] #5 Offline manual results are honestly identified manual scale artifacts, retaining requested/normalized scales, actor/input identities and provenance, normalization information and optional diagnostics. They load through training mode="artifact" and work with the existing Markdown/CSV/PNG/PDF report extraction. Manual and artifact initialization using the same scales give identical initial parameter standard deviations; do not relabel edited magnitude artifacts as manual results.
+- [ ] #6 Add configs/constant_0p0289_Re2000_scale_analysis/manual.toml using the constant actor, existing artifacts/cma_Re2000_level0_scale_analysis_v3/inputs.json, weight_scales=[1.0,1.0,0.1] and bias_scales=[1.0,1.0,0.01]. Match the sibling magnitude.toml sampling and diagnostic settings; write to a distinct manual-scales.json output without overwriting existing artifacts. These numerical choices are illustrative, not calibrated recommendations.
+- [ ] #7 Tests cover expansion/order, ratio preservation and RMS normalization, invalid settings, training/offline equivalence, optimizer forwarding, actor/layout mismatch rejection, artifact/report round trips, fresh-campaign bookkeeping and resume, plus regressions for existing modes and legacy artifacts. Tests do not require solver execution or a native rebuild.
+- [ ] #8 Update docs/cma-search-initialization.md with direct training and offline TOML examples, artifact reuse/report commands, normalization and sigma0 semantics, and the fact that finite perturbations can activate paths with zero local gradients. Diagnostics remain descriptive fixed-state evidence, not automatic scale selection or pass/fail thresholds for CFD stability; reused Re2000 states are not a constant-actor trajectory.
+<!-- AC:END -->
