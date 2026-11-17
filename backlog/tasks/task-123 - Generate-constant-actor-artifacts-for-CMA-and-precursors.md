@@ -1,9 +1,11 @@
 ---
 id: TASK-123
 title: Generate constant actor artifacts for CMA and precursors
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-17 05:05'
+updated_date: '2026-11-17 05:05'
 labels: []
 dependencies: []
 ordinal: 121000
