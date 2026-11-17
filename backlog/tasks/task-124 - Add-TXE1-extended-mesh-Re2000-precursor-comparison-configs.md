@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-17 06:57'
-updated_date: '2026-11-17 07:02'
+updated_date: '2026-11-17 07:04'
 labels: []
 dependencies: []
 ordinal: 122000
@@ -36,6 +36,8 @@ The user needs new constant-0.0289, pretrained-actor and ordinary DSM configs fo
 
 <!-- SECTION:NOTES:BEGIN -->
 Added three new TXE1 configuration directories and shared guide. Configuration-only CPU job 6270147 passed all 22 checks (new extended configs plus existing TXE1/Reynolds config regressions); log slurm_logs/task124-6270147.out. Initial check caught an overlong constant run ID, corrected before passing rerun. Original configs and channel_sgs-cma remain unchanged. Shared STEP 2000000 extended-mesh restart is absent; documented as a preparation prerequisite. No managed run preparation, GPU check or solver launch. git diff --check passed.
+
+User supplied the starting flow at initial_condition/level0_extended_Re2000_dsm/result.02000000.sles. Confirmed it exists and updated all three new solver inputs, shared documentation and regression assertion to that path. Supersedes the earlier missing-source prerequisite note. No run preparation or solver launch.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
