@@ -1,9 +1,11 @@
 ---
 id: TASK-130
 title: Report equal-bin endpoint errors in initial comparison
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-18 00:32'
+updated_date: '2026-11-18 00:32'
 labels: []
 dependencies: []
 ordinal: 127000
