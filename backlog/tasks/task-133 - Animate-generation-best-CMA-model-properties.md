@@ -23,3 +23,11 @@ Compare how generation-best model properties evolve during CMA training while re
 - [ ] #2 Profiles use only the winning candidate's final collection endpoints; the histogram uses that winner's recorded rollout counts.
 - [ ] #3 Axes remain fixed across frames and tests cover selection, normalization, missing data, and export.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reuse completed-generation winner selection and existing collection/probe readers, resolving probes within the winning evaluation only.
+2. Add a fixed-layout three-profile animation with retained baselines and a full-width normalized histogram, with MP4/GIF options.
+3. Add focused fixture tests and run existing related tests, then export and inspect an animation from runs/r2ke-c01.
+<!-- SECTION:PLAN:END -->
