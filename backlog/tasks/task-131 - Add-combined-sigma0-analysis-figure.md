@@ -1,9 +1,11 @@
 ---
 id: TASK-131
 title: Add combined sigma0 analysis figure
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-18 01:48'
+updated_date: '2026-11-18 01:49'
 labels: []
 dependencies: []
 ordinal: 128000
@@ -21,3 +23,11 @@ Combine the parameter scales and clipped coefficient response panels from the ma
 - [ ] #2 Saved statistics and parameter order are preserved; wall-normal coordinates are normalized by an explicit channel half-height.
 - [ ] #3 Tests cover panel layout, data selection, normalization, and file export.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read the saved report CSV tables and preserve the existing plot conventions.
+2. Add the combined three-panel script with configurable half-height and PNG/PDF export.
+3. Test layout, data selection, normalization, and CLI output; render the requested report for visual inspection.
+<!-- SECTION:PLAN:END -->
