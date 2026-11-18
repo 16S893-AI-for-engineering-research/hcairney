@@ -1,9 +1,11 @@
 ---
 id: TASK-135
 title: Compare baseline coefficient distributions in overall-best PNG
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-18 05:50'
+updated_date: '2026-11-18 05:51'
 labels: []
 dependencies: []
 ordinal: 132000
