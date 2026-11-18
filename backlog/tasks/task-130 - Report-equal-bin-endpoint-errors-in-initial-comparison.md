@@ -1,11 +1,11 @@
 ---
 id: TASK-130
 title: Report equal-bin endpoint errors in initial comparison
-status: In Progress
+status: Done
 assignee:
   - '@pi'
 created_date: '2026-11-18 00:32'
-updated_date: '2026-11-18 00:32'
+updated_date: '2026-11-18 00:35'
 labels: []
 dependencies: []
 ordinal: 127000
@@ -19,9 +19,9 @@ The initial comparison needs terminal error summaries for DSM and Constant Actor
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Report each case mean equal-bin absolute error from collection endpoints, excluding warmup and intermediate rows.
-- [ ] #2 Average absolute bin errors within each window before averaging windows; do not calculate error after folding the channel or averaging windows.
-- [ ] #3 Tests verify reported errors and preserve the current plot limits; run on both requested cases.
+- [x] #1 Report each case mean equal-bin absolute error from collection endpoints, excluding warmup and intermediate rows.
+- [x] #2 Average absolute bin errors within each window before averaging windows; do not calculate error after folding the channel or averaging windows.
+- [x] #3 Tests verify reported errors and preserve the current plot limits; run on both requested cases.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -37,4 +37,12 @@ The initial comparison needs terminal error summaries for DSM and Constant Actor
 
 <!-- SECTION:NOTES:BEGIN -->
 Baseline: 7 tests pass and one stale layout assertion fails because the user extended velocity ylim from 0.5 to 0.6. Preserve the script limit and update the test. Existing plot_cumulative_error.py defines equal-bin absolute error as the arithmetic mean of -bin_absolute_return.
+
+The endpoint reader now validates and retains -bin_absolute_return. read_run_profiles averages these original bins per window and then averages windows equally; printed values include a percentage. Preserved the user velocity limits x=0.6–1.0, y=0–0.6 and updated the stale test assertion only. Verification: 55 tests passed across initial comparison and existing probe plotting suites; git diff --check clean. Real-data PNG/PDF exports each report five windows: DSM 0.004587636757 (0.4588%), Constant Actor 0.006332492153 (0.6332%). Tests cover known arithmetic means, exclusion of warmup/intermediate rows, unequal side volumes, invalid returns and CLI text. Error normalization follows the CSV, not the selected plotted reference.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added terminal mean equal-bin absolute error reports for both runs, preserving user-edited limits. Verified with 55 passing tests and real-data PNG/PDF runs selecting the five completed collection windows.
+<!-- SECTION:FINAL_SUMMARY:END -->
