@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-18 00:15'
-updated_date: '2026-11-18 00:16'
+updated_date: '2026-11-18 00:17'
 labels: []
 dependencies: []
 ordinal: 126000
@@ -23,3 +23,12 @@ Compare the two Re2000 extended level0 precursor runs using collection-only endp
 - [ ] #2 Velocity comes from collection-diagnostic.csv; coefficient and viscosity use only matching collection endpoints from conditional probes, excluding warmup and averaging both halves.
 - [ ] #3 Tests cover endpoint selection, averaging, reference normalization and plot layout; script runs on both supplied runs.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read final_endpoint=1 collection rows and use saved mapping volume-mean y coordinates for velocity bins.
+2. Read cs2 and musgs files at exactly those endpoint steps; fold symmetric halves equally and average endpoint profiles equally, rejecting missing data or mismatched grids.
+3. Normalize velocity by the selected reference centreline, draw three horizontal panels with requested labels and velocity-only limits, and provide run/reference/output options.
+4. Add focused tests and run the script against both supplied runs; inspect the exported preview.
+<!-- SECTION:PLAN:END -->
