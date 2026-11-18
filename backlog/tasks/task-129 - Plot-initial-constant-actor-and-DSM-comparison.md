@@ -1,9 +1,11 @@
 ---
 id: TASK-129
 title: Plot initial constant actor and DSM comparison
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-18 00:15'
+updated_date: '2026-11-18 00:16'
 labels: []
 dependencies: []
 ordinal: 126000
