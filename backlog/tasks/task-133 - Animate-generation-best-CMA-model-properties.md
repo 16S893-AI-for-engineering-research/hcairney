@@ -1,9 +1,11 @@
 ---
 id: TASK-133
 title: Animate generation-best CMA model properties
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-18 04:21'
+updated_date: '2026-11-18 04:21'
 labels: []
 dependencies: []
 ordinal: 130000
