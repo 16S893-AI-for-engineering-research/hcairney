@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi'
 created_date: '2026-11-18 04:21'
-updated_date: '2026-11-18 04:21'
+updated_date: '2026-11-18 04:26'
 labels: []
 dependencies: []
 ordinal: 130000
@@ -31,3 +31,9 @@ Compare how generation-best model properties evolve during CMA training while re
 2. Add a fixed-layout three-profile animation with retained baselines and a full-width normalized histogram, with MP4/GIF options.
 3. Add focused fixture tests and run existing related tests, then export and inspect an animation from runs/r2ke-c01.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implemented winner-only collection and probe reading, fixed profile/histogram axes, retained comparison curves, MP4/GIF export, and optional histogram cropping without renormalization. Initial real-run export succeeded for 18 generations; inspected a rendered frame. Existing user changes were left untouched.
+<!-- SECTION:NOTES:END -->
