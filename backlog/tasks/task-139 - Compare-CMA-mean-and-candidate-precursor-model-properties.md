@@ -23,3 +23,11 @@ Compare two fixed-actor precursor evaluations against the same DSM and constant-
 - [ ] #2 Mean profiles are solid blue with circles; candidate profiles are dashed blue with circles; candidate histogram is unfilled with blue outline and cross-hatching.
 - [ ] #3 Tests cover plotting styles, command-line output, and invalid inputs.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Reuse precursor endpoint averaging, histogram pooling, and the shared four-panel layout.
+2. Add a two-directory CLI and comparison figure with the requested mean/candidate styles, retaining baseline defaults and output controls.
+3. Add focused tests, run related tests, and generate and inspect a plot from the supplied example runs.
+<!-- SECTION:PLAN:END -->
