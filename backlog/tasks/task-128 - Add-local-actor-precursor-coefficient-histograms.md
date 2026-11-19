@@ -1,11 +1,11 @@
 ---
 id: TASK-128
 title: Add local-actor precursor coefficient histograms
-status: In Progress
+status: Done
 assignee:
   - '@assistant'
 created_date: '2026-11-17 20:05'
-updated_date: '2026-11-19 07:05'
+updated_date: '2026-11-19 07:11'
 labels: []
 dependencies: []
 type: feature
@@ -15,15 +15,15 @@ ordinal: 126000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Precursor measurement windows need coefficient distributions directly comparable with CMA rollouts. Implement source changes for review only; user prohibits all compilation/linking until review. DSM must remain unaffected.
+Precursor measurement windows need coefficient distributions directly comparable with CMA rollouts. Implemented source-first under the user's initial no-build restriction. The user subsequently approved native/GPU verification and the bounded solver rebuild/checks, all on debug-gpu. DSM must remain unaffected.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Local-actor precursor windows save CMA-equivalent sampled clipped coefficient statistics, excluding settling and resetting between windows.
-- [ ] #2 Defaults and configurable interval/bin width are validated and budgeted; DSM has no histogram allocation/output.
-- [ ] #3 A separate plotting command produces one CMA-style histogram per precursor window.
-- [ ] #4 Tests and documentation cover sampling, validation, plotting, and unchanged DSM behavior; native/GPU verification is explicitly deferred until build approval.
+- [x] #1 Local-actor precursor windows save CMA-equivalent sampled clipped coefficient statistics, excluding settling and resetting between windows.
+- [x] #2 Defaults and configurable interval/bin width are validated and budgeted; DSM has no histogram allocation/output.
+- [x] #3 A separate plotting command produces one CMA-style histogram per precursor window.
+- [x] #4 Tests and documentation cover sampling, validation, plotting, and unchanged DSM behavior; native/GPU verification is explicitly deferred until build approval.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -50,4 +50,16 @@ User now explicitly approves rebuilding the native library and running the discu
 Approved native/GPU verification completed in debug-gpu job 6281084 (COMPLETED, exit 0). Fresh isolated build: build/task128-native, TXE1 CUDA12.9 sm70 profile. Built native/adapter archives and collection bridge, CMA coefficient-device, CMA device and CMA bridge fixtures. All 159 selected tests passed with no skips in 39.52s: precursor adapter controls (45), host coefficient arithmetic/cadence (15), collection bridge (27), CMA device/bridge (8), precursor config/stat validation (26), precursor plotting (11), CMA plotting (13), DSM configuration (14). Logs and hashes: artifacts/task128/native-6281084/{allocation,configure,build,tests}.log and sha256.txt. Reproduction: scripts/test-task128-native.sh; used CHANNEL_SGS_TEST_PYTHON=/home/gridsan/hcairney/tmp/sgs-histogram-review-venv/bin/python. No solver executable rebuilt/relinked or executed; fresh constant-actor/DSM solver check remains pending.
 
 User explicitly approves solver rebuild/relink and the short constant-actor/DSM solver checks, requiring debug-gpu for all jobs. No active Slurm jobs found before build; checkout solver/common directories are local (no symlinks). Historical builds and existing run outputs will remain unchanged.
+
+Solver verification completed after explicit approval, all on default_group/debug-gpu. Build-only job 6281090 clean-rebuilt/relinked this checkout's CharLES against the already-tested build/task128-native archives; native archive hashes stayed unchanged, ldd found no missing dependencies, CUDA ELF/PTX inspection retained. Solver SHA256: eb58831b28800976ca4d6c152d758d7cd7affb36566e7d88d09ee99bee403405. Logs/hashes: artifacts/task128/build-6281090/.
+
+Fresh pair job 6281104 completed successfully (exit 0, 48s). runs/task128-solver-6281104/{actor,dsm}: each advanced 19 accepted steps from STEP 2000000 to 2000019, using five settling steps and two seven-step windows; both normal completed-run/restart checks passed. Actor interval 3/bin width .001: each window sampled exactly two steps and 94208 values (47104 owned cells), counts summed to 94208 in a single bin, mean/min/max 0.009999999776482582, std 0, no clipping-limit counts. Window summaries had identical statistics rather than cumulative totals. Two PNGs generated and visually inspected. DSM had two completed windows, no coefficient_stats, zero histogram resource reservation, no actor/contract artifacts and no histogram output. The comparison checker and tolerances were pinned before execution in manifest.json; comparison.json passed. Logs: artifacts/task128/solver-6281104/. Both solver logs contain only the noted UCX unused-UCX_ROOT environment warning at startup; successful completion was not blocked. No production configs, historical binaries or prior run outputs changed.
+
+Updated docs/precursor.md with the now-approved verification and limits. Reproduction scripts: scripts/build-task128-solver.sh, scripts/slurm-task128-solver.sh and scripts/check_task128_solver.py. Script syntax and git diff --check pass. No feature source fixes were needed. This supersedes the earlier pending-build notes: all task-specific software checks are complete; no physical convergence/long-run validity claim, old-binary DSM trajectory comparison, or real-solver time-varying-actor qualification is made. The previously recorded seven baseline Python failures remain unrelated and were not changed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added CMA-equivalent per-window precursor coefficient histograms, shared bounded native sampling, validation/resource estimates and a separate CMA-style plotting command, with DSM histogram-free. Source-only review boundary was respected until explicit build/run approval. Verified 159 native/GPU/config/plot/DSM tests without skips (debug-gpu job 6281084), clean solver build/relink (6281090), and a fresh 19-step constant-actor/DSM pair (6281104): both completed two windows; actor totals were 2 sampled steps and 94208 cell values per window, float32 0.01 mean and zero spread, with reset and two inspected plots; DSM produced no histogram data/allocation/output. Evidence and reproducible scripts documented in docs/precursor.md. Checks establish bounded software integration, not scientific validity.
+<!-- SECTION:FINAL_SUMMARY:END -->
