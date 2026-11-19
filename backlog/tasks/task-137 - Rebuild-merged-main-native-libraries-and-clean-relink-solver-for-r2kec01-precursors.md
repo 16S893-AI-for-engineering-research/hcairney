@@ -7,6 +7,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-19 07:21'
+updated_date: '2026-11-19 07:22'
 labels: []
 dependencies: []
 type: chore
@@ -31,3 +32,9 @@ User approved native rebuild and preferred clean canonical solver rebuild after 
 <!-- SECTION:PLAN:BEGIN -->
 1. Check active runs and local build paths. 2. Submit CPU-only debug-gpu build: configure native-txe1, clean-build native archives, vclean and rebuild canonical solver. 3. Inspect dependencies and CUDA images, retain logs and hashes, report results without running solver.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Submitted build-only debug-gpu job 6281110 on d-7-1-2 (4 CPUs, 16 GiB, 30 minutes, no GPU requested). Rebuild script artifacts/task137/build.sh; evidence artifacts/task137/build-6281110/. Before executable and native archive bytes retained there. No active Slurm jobs or checkout symlinks found before submission.
+<!-- SECTION:NOTES:END -->
