@@ -1,9 +1,11 @@
 ---
 id: TASK-139
 title: Compare CMA mean and candidate precursor model properties
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi'
 created_date: '2026-11-19 18:53'
+updated_date: '2026-11-19 18:54'
 labels: []
 dependencies: []
 ordinal: 136000
