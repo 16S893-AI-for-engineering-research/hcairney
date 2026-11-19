@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-17 20:05'
-updated_date: '2026-11-19 07:01'
+updated_date: '2026-11-19 07:04'
 labels: []
 dependencies: []
 type: feature
@@ -44,4 +44,6 @@ Python-only debug-gpu job 6273350: 345 passed, 7 failed. All seven failures repr
 Remain In Progress pending user source review and explicit permission to build/link and run native/GPU checks. No solver or native test executables rebuilt or run. Reproduction script: scripts/test-precursor-histograms-python.sh (Python-only explicit test list; supports CHANNEL_SGS_TEST_PYTHON). Next stage after approval: build native tests/adapter, run precursor adapter controls plus collection bridge and CMA coefficient/device tests on debug-gpu, then separately agree any solver rebuild/qualification.
 
 User now explicitly approves rebuilding the native library and running the discussed checks. Begin with an isolated native/adapter build and native/GPU tests; historical solver binaries and existing run directories remain untouched.
+
+Approved native/GPU verification completed in debug-gpu job 6281084 (COMPLETED, exit 0). Fresh isolated build: build/task128-native, TXE1 CUDA12.9 sm70 profile. Built native/adapter archives and collection bridge, CMA coefficient-device, CMA device and CMA bridge fixtures. All 159 selected tests passed with no skips in 39.52s: precursor adapter controls (45), host coefficient arithmetic/cadence (15), collection bridge (27), CMA device/bridge (8), precursor config/stat validation (26), precursor plotting (11), CMA plotting (13), DSM configuration (14). Logs and hashes: artifacts/task128/native-6281084/{allocation,configure,build,tests}.log and sha256.txt. Reproduction: scripts/test-task128-native.sh; used CHANNEL_SGS_TEST_PYTHON=/home/gridsan/hcairney/tmp/sgs-histogram-review-venv/bin/python. No solver executable rebuilt/relinked or executed; fresh constant-actor/DSM solver check remains pending.
 <!-- SECTION:NOTES:END -->
