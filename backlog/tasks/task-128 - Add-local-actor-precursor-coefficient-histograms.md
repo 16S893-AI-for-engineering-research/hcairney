@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-11-17 20:05'
-updated_date: '2026-11-19 07:04'
+updated_date: '2026-11-19 07:05'
 labels: []
 dependencies: []
 type: feature
@@ -32,6 +32,8 @@ Precursor measurement windows need coefficient distributions directly comparable
 1. Add test coverage without invoking compilation. 2. Share bounded GPU coefficient collection between CMA and fixed actor; connect precursor step/window lifecycle and output. 3. Add configuration validation, reservations, completed-run validation and shared plotting. 4. Run pure Python checks only, document native test commands for later, and leave task pending review/build verification.
 
 5. Configure a fresh build/task128-native directory with the TXE1 profile, build native/adapter and GPU fixtures in Slurm, and run host adapter/coefficient plus collection/CMA GPU tests. Record exact logs and results. 6. After native checks, prepare the separate solver rebuild and bounded constant-actor/DSM fresh-run verification.
+
+7. Clean-rebuild this checkout's CharLES against build/task128-native in a debug-gpu CPU allocation; inspect dependencies and record binary/archive hashes. 8. In debug-gpu with one GPU, prepare and execute fresh constant-0.01 actor and DSM cases (5 settling steps, two 7-step windows; actor interval 3/bin width 0.001). Run completed-run checks, independently check histogram totals/reset and constant moments, export two actor plots and confirm DSM absence. Preserve logs and report limits.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -46,4 +48,6 @@ Remain In Progress pending user source review and explicit permission to build/l
 User now explicitly approves rebuilding the native library and running the discussed checks. Begin with an isolated native/adapter build and native/GPU tests; historical solver binaries and existing run directories remain untouched.
 
 Approved native/GPU verification completed in debug-gpu job 6281084 (COMPLETED, exit 0). Fresh isolated build: build/task128-native, TXE1 CUDA12.9 sm70 profile. Built native/adapter archives and collection bridge, CMA coefficient-device, CMA device and CMA bridge fixtures. All 159 selected tests passed with no skips in 39.52s: precursor adapter controls (45), host coefficient arithmetic/cadence (15), collection bridge (27), CMA device/bridge (8), precursor config/stat validation (26), precursor plotting (11), CMA plotting (13), DSM configuration (14). Logs and hashes: artifacts/task128/native-6281084/{allocation,configure,build,tests}.log and sha256.txt. Reproduction: scripts/test-task128-native.sh; used CHANNEL_SGS_TEST_PYTHON=/home/gridsan/hcairney/tmp/sgs-histogram-review-venv/bin/python. No solver executable rebuilt/relinked or executed; fresh constant-actor/DSM solver check remains pending.
+
+User explicitly approves solver rebuild/relink and the short constant-actor/DSM solver checks, requiring debug-gpu for all jobs. No active Slurm jobs found before build; checkout solver/common directories are local (no symlinks). Historical builds and existing run outputs will remain unchanged.
 <!-- SECTION:NOTES:END -->
