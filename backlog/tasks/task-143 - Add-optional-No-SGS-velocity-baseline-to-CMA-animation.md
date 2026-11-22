@@ -1,9 +1,11 @@
 ---
 id: TASK-143
 title: Add optional No SGS velocity baseline to CMA animation
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@openai'
 created_date: '2026-11-22 03:37'
+updated_date: '2026-11-22 03:37'
 labels: []
 dependencies: []
 ordinal: 140000
@@ -21,3 +23,9 @@ Allow direct comparison of CMA velocity profiles with the same No SGS baseline u
 - [ ] #2 An optional --nosgs-run overrides the default run and the baseline remains fixed across frames.
 - [ ] #3 Tests cover the optional curve and CLI loading.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Add tests for a fixed optional No SGS curve and CLI export/loading. 2. Reuse read_nosgs_profiles and its default run; add opt-in flags and matching baseline style. 3. Run relevant tests and inspect a preview.
+<!-- SECTION:PLAN:END -->
