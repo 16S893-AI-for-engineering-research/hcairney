@@ -28,3 +28,10 @@ Show the class how a shared project plan became Backlog tasks and how fresh agen
 - [ ] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
 - [ ] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Draw the one-time plan-to-Backlog handoff above a four-stage task loop; mark the two fresh sessions and separate task-dependent GPU and solver checks from development tests.
+2. Use TASK-010 as the spoken example. Render the slide, run lint and inspect the preview.
+<!-- SECTION:PLAN:END -->
