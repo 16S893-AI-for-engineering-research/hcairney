@@ -1,11 +1,11 @@
 ---
 id: TASK-154
 title: Draft an agent-assisted development workflow slide
-status: In Progress
+status: Done
 assignee:
   - '@assistant'
 created_date: '2026-12-03 06:35'
-updated_date: '2026-12-03 06:48'
+updated_date: '2026-12-03 06:49'
 labels: []
 dependencies: []
 references:
@@ -28,14 +28,14 @@ Show the class how a shared project plan became Backlog tasks and how fresh agen
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A 16:9 figure distinguishes initial planning from the task loop and shows fresh agents for clarification, implementation, and walkthrough.
+- [x] #1 A 16:9 figure distinguishes initial planning from the task loop and shows fresh agents for clarification, implementation, and walkthrough.
 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
 
-- [ ] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
-- [ ] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
-- [ ] #4 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
+- [x] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
+- [x] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
+- [x] #4 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -49,4 +49,6 @@ Match the CMA solver handoff slide capitalization, spell out specification, and 
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Rendered and visually checked the 1920×1080 workflow slide. Lint reported zero findings. TASK-010 and docs/local-actor-validation.md supply the spoken example: development tests, a separately run native/GPU suite, and four short CharLES runs with independent CPU reconstruction of viscosity from exported fields; this does not establish long-run or physical validity.
+
+Revised the headings to match the CMA slide and made the handoff explicit: clarification records the agreed scope in Backlog; a fresh agent implements from that task. Regenerated and visually checked the PNG; SVG lint again reported zero findings.
 <!-- SECTION:FINAL_SUMMARY:END -->
