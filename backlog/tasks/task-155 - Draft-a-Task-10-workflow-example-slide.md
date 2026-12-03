@@ -32,8 +32,8 @@ Add a companion to the development workflow slide for the class presentation. Sh
 <!-- AC:BEGIN -->
 - [ ] #1 Match the general slide structure and use the subtitle Example: Connecting Model Inference to CharLES.
 - [x] #2 Show the optimized GPU path as a clarification decision, and distinguish new GPU checks, regressions and the four solver configurations.
-- [ ] #3 Provide a linted SVG, visually checked PNG and generator without changing the general slide.
-- [ ] #4 Both slides use the same larger boxes and type while retaining a readable 16:9 layout.
+- [ ] #3 Both slides use the same larger boxes and type while retaining a readable 16:9 layout.
+- [ ] #4 Provide linted SVGs, visually checked PNGs, and generators for both slides; retain the general slide wording.
 <!-- AC:END -->
 
 ## Implementation Plan
