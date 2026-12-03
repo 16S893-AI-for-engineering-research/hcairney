@@ -1,11 +1,11 @@
 ---
 id: TASK-155
 title: Draft a Task 10 workflow example slide
-status: Done
+status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-12-03 07:57'
-updated_date: '2026-12-03 07:58'
+updated_date: '2026-12-03 08:07'
 labels: []
 dependencies:
   - TASK-154
@@ -30,9 +30,10 @@ Add a companion to the development workflow slide for the class presentation. Sh
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Match the general slide structure and use the subtitle Example: Connecting Model Inference to CharLES.
+- [ ] #1 Match the general slide structure and use the subtitle Example: Connecting Model Inference to CharLES.
 - [x] #2 Show the optimized GPU path as a clarification decision, and distinguish new GPU checks, regressions and the four solver configurations.
-- [x] #3 Provide a linted SVG, visually checked PNG and generator without changing the general slide.
+- [ ] #3 Provide a linted SVG, visually checked PNG and generator without changing the general slide.
+- [ ] #4 Both slides use the same larger boxes and type while retaining a readable 16:9 layout.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -41,6 +42,8 @@ Add a companion to the development workflow slide for the class presentation. Sh
 1. Share the layout with the existing workflow generator and preserve the general slide output.
 2. Fill the same boxes with the documented TASK-010 scope decision, implementation, tests, and limits. List the four configurations in the footer.
 3. Render and lint both slides, confirm the general slide is unchanged, and inspect the new preview.
+
+4. Enlarge the boxes and scale the fonts in the shared layout. Regenerate and visually check both 16:9 slides.
 <!-- SECTION:PLAN:END -->
 
 ## Final Summary
