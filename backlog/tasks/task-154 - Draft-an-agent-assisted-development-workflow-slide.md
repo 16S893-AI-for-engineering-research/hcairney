@@ -1,0 +1,28 @@
+---
+id: TASK-154
+title: Draft an agent-assisted development workflow slide
+status: To Do
+assignee: []
+created_date: '2026-12-03 06:35'
+labels: []
+dependencies: []
+references:
+  - implementation_plan.md
+documentation:
+  - docs/local-actor-validation.md
+type: docs
+ordinal: 150000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Show the class how a shared project plan became Backlog tasks and how fresh agent sessions helped clarify and review work. Use a project example to explain why development tests, GPU tests and checked solver runs are different kinds of evidence.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 A 16:9 figure distinguishes one-time planning from the per-task loop and makes the two fresh-agent handoffs visible.
+- [ ] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
+- [ ] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
+<!-- AC:END -->
