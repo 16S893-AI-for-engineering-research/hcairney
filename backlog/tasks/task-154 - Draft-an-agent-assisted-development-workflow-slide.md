@@ -1,7 +1,7 @@
 ---
 id: TASK-154
 title: Draft an agent-assisted development workflow slide
-status: In Progress
+status: Done
 assignee:
   - '@assistant'
 created_date: '2026-12-03 06:35'
@@ -34,10 +34,10 @@ Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
 
 - [x] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
-- [ ] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
+- [x] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 - [x] #4 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
 - [x] #5 The title is Development Workflow, the Implement box omits usually, and the two sections use different colors.
-- [ ] #6 Box fills, outlines, padding, and heading treatment match the CMA solver handoff slide while keeping separate section colors.
+- [x] #6 Box fills, outlines, padding, and heading treatment match the CMA solver handoff slide while keeping separate section colors.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -59,4 +59,6 @@ Rendered and visually checked the 1920×1080 workflow slide. Lint reported zero 
 Revised the headings to match the CMA slide and made the handoff explicit: clarification records the agreed scope in Backlog; a fresh agent implements from that task. Regenerated and visually checked the PNG; SVG lint again reported zero findings.
 
 Renamed the slide Development Workflow, removed usually from Implement, and used blue for Project Setup and orange for For Each Task. Visually checked the regenerated slide; SVG lint reported zero findings.
+
+Matched the CMA solver handoff box style with stronger fills, darker outlines and headings, and the same padding. Kept blue for setup and orange for per-task work. PNG visually checked; SVG lint reported zero findings.
 <!-- SECTION:FINAL_SUMMARY:END -->
