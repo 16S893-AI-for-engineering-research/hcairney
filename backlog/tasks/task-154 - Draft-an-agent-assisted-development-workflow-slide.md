@@ -1,9 +1,11 @@
 ---
 id: TASK-154
 title: Draft an agent-assisted development workflow slide
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@assistant'
 created_date: '2026-12-03 06:35'
+updated_date: '2026-12-03 06:36'
 labels: []
 dependencies: []
 references:
