@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-12-03 04:13'
-updated_date: '2026-12-03 04:14'
+updated_date: '2026-12-03 04:15'
 labels: []
 dependencies: []
 documentation:
@@ -27,3 +27,11 @@ Explain where live training data is collected, what crosses the solver and learn
 - [ ] #1 A color SVG distinguishes solver, transport, and learner, and accurately traces data collection, replay, optimization, snapshot deployment, and next-episode activation.
 - [ ] #2 The generator and PNG preview accompany the SVG; lint has zero findings and the preview is visually checked.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Verify the collection, boundary transaction, optimization and solver activation contracts against code and documentation.
+2. Make a color swimlane diagram with separate collection branches and directional upload/download arrows.
+3. Generate SVG and PNG, run lint, and inspect the rendered preview.
+<!-- SECTION:PLAN:END -->
