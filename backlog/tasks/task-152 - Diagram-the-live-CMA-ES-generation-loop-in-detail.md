@@ -1,9 +1,11 @@
 ---
 id: TASK-152
 title: Diagram the live CMA-ES generation loop in detail
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@assistant'
 created_date: '2026-12-03 04:21'
+updated_date: '2026-12-03 04:21'
 labels: []
 dependencies: []
 documentation:
