@@ -1,9 +1,11 @@
 ---
 id: TASK-151
 title: Diagram the live terminal-return actor–critic loop in detail
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@assistant'
 created_date: '2026-12-03 04:13'
+updated_date: '2026-12-03 04:14'
 labels: []
 dependencies: []
 documentation:
