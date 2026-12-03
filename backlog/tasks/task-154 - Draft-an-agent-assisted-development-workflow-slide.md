@@ -1,11 +1,11 @@
 ---
 id: TASK-154
 title: Draft an agent-assisted development workflow slide
-status: In Progress
+status: Done
 assignee:
   - '@assistant'
 created_date: '2026-12-03 06:35'
-updated_date: '2026-12-03 07:02'
+updated_date: '2026-12-03 07:03'
 labels: []
 dependencies: []
 references:
@@ -34,9 +34,9 @@ Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
 
 - [x] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
-- [ ] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
+- [x] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 - [x] #4 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
-- [ ] #5 The title is Development Workflow, the Implement box omits usually, and the two sections use different colors.
+- [x] #5 The title is Development Workflow, the Implement box omits usually, and the two sections use different colors.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -54,4 +54,6 @@ Match the CMA solver handoff slide capitalization, spell out specification, and 
 Rendered and visually checked the 1920×1080 workflow slide. Lint reported zero findings. TASK-010 and docs/local-actor-validation.md supply the spoken example: development tests, a separately run native/GPU suite, and four short CharLES runs with independent CPU reconstruction of viscosity from exported fields; this does not establish long-run or physical validity.
 
 Revised the headings to match the CMA slide and made the handoff explicit: clarification records the agreed scope in Backlog; a fresh agent implements from that task. Regenerated and visually checked the PNG; SVG lint again reported zero findings.
+
+Renamed the slide Development Workflow, removed usually from Implement, and used blue for Project Setup and orange for For Each Task. Visually checked the regenerated slide; SVG lint reported zero findings.
 <!-- SECTION:FINAL_SUMMARY:END -->
