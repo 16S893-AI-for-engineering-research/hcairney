@@ -1,9 +1,11 @@
 ---
 id: TASK-150
 title: Diagram actor–critic and CMA-ES training
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@assistant'
 created_date: '2026-12-03 04:08'
+updated_date: '2026-12-03 04:08'
 labels: []
 dependencies: []
 documentation:
