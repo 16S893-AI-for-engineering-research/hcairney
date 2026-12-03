@@ -1,11 +1,11 @@
 ---
 id: TASK-154
 title: Draft an agent-assisted development workflow slide
-status: Done
+status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-12-03 06:35'
-updated_date: '2026-12-03 06:49'
+updated_date: '2026-12-03 07:02'
 labels: []
 dependencies: []
 references:
@@ -34,8 +34,9 @@ Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
 
 - [x] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
-- [x] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
+- [ ] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 - [x] #4 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
+- [ ] #5 The title is Development Workflow, the Implement box omits usually, and the two sections use different colors.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -43,6 +44,8 @@ Match the CMA solver handoff slide capitalization, spell out specification, and 
 <!-- SECTION:PLAN:BEGIN -->
 1. Match the CMA slide’s heading capitalization and show how the agreed scope passes through Backlog to a fresh implementer.
 2. Regenerate the slide, run lint and inspect the preview.
+
+3. Apply the requested wording and use distinct palette colors for Project Setup and For Each Task; render and recheck.
 <!-- SECTION:PLAN:END -->
 
 ## Final Summary
