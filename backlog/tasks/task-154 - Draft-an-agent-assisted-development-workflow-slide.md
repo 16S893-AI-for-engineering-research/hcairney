@@ -32,6 +32,10 @@ Show the class how a shared project plan became Backlog tasks and how fresh agen
 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
+
+- [ ] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
+- [ ] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
+- [ ] #4 Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
 <!-- AC:END -->
 
 ## Implementation Plan
