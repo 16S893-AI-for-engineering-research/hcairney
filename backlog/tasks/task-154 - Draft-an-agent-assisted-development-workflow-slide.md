@@ -1,11 +1,11 @@
 ---
 id: TASK-154
 title: Draft an agent-assisted development workflow slide
-status: Done
+status: In Progress
 assignee:
   - '@assistant'
 created_date: '2026-12-03 06:35'
-updated_date: '2026-12-03 06:37'
+updated_date: '2026-12-03 06:48'
 labels: []
 dependencies: []
 references:
@@ -28,16 +28,17 @@ Show the class how a shared project plan became Backlog tasks and how fresh agen
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 A 16:9 figure distinguishes one-time planning from the per-task loop and makes the two fresh-agent handoffs visible.
-- [x] #2 Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
-- [x] #3 Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
+- [ ] #1 A 16:9 figure distinguishes initial planning from the task loop and shows fresh agents for clarification, implementation, and walkthrough.
+Show GPU and solver checks as task-dependent and give a documented project example in the handoff.
+Provide SVG, PNG and generator; lint passes and the PNG is visually checked.
+Match the CMA solver handoff slide capitalization, spell out specification, and show that agreed scope is recorded in the Backlog task before implementation.
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Draw the one-time plan-to-Backlog handoff above a four-stage task loop; mark the two fresh sessions and separate task-dependent GPU and solver checks from development tests.
-2. Use TASK-010 as the spoken example. Render the slide, run lint and inspect the preview.
+1. Match the CMA slide’s heading capitalization and show how the agreed scope passes through Backlog to a fresh implementer.
+2. Regenerate the slide, run lint and inspect the preview.
 <!-- SECTION:PLAN:END -->
 
 ## Final Summary
