@@ -21,3 +21,19 @@ I prompted the agent to:
 
 The agent then produced the [first html](/walkthrough_example/local-actor-precursor-histograms-from-solver-step-to-verifie.html). 
 
+Essentially, the feature being implemented here is for standalone evaluations (using the 
+"precursor") using a neural network SGS model to produce similar network output histograms
+as the cma training runs already do. "Precursor" is not a great name, this mode was originally
+intended for running long warmup simulations to use as initial conditions for the training
+runs and for inspecting averaging windows, but I found it also useful for evaluating
+the trained models so it has morphed to also suit that purpose as well.
+
+The original walkthrough reported being blocked on some tests that required compilation of a
+small test program since the agent failed to account for a needed include path. That is why the
+[second html](/walkthrough_example/host-coefficient-tests-with-the-txe1-build-environment.html)
+is also present. This was essentially just to follow up and rerun the blocked tests using the
+correct build setup.
+
+The implementation happend on a separate worktree and so raw run results were not available in
+the checkout where I ran the walkthrough. This is the reason the historical native/GPU and solver 
+inspection checks are reported as inspected.
