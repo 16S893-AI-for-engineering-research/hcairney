@@ -1,7 +1,7 @@
 ---
-title: "Week 11"
+title: "Week 11: Context for the walkthrough example"
 date: 2026-12-04
-summary: "Context for the walkthrough example"
+summary: ""
 ---
 
 ## What I added
