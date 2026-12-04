@@ -1,5 +1,5 @@
 ---
-title: "Week 7: "
+title: "Week 7"
 date: 2026-11-03
 summary: ""
 ---
