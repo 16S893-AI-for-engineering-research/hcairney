@@ -1,5 +1,5 @@
 ---
-title: "Week 11"
+title: "Week 11:"
 date: 2026-12-04
 summary: "Context for the walkthrough example"
 ---
